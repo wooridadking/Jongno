@@ -1192,7 +1192,8 @@
   }
 
   function mapEmbedUrl(lat, lng, zoom) {
-    const z = Math.max(12, Math.min(19, zoom || 16));
+    lat = Number(lat); lng = Number(lng); zoom = Number(zoom) || 16;
+    const z = Math.max(12, Math.min(19, zoom));
     const spanLng = 400 * 360 / (256 * Math.pow(2, z));
     const spanLat = spanLng * Math.cos(lat * Math.PI / 180);
     const w = (lng - spanLng / 2).toFixed(6), e = (lng + spanLng / 2).toFixed(6);
