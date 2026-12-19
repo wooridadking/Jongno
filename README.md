@@ -4,7 +4,8 @@
 
 ## 바로 보기
 
-- 홈페이지: https://wooridadking.github.io/jongno-parking/
+- 홈페이지: https://wooridadking.github.io/Jongno/
+- 저장소: https://github.com/wooridadking/Jongno
 
 ## 담긴 기능
 
