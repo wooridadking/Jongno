@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>종로 거주자부정주차관리</title>
+<style>
+  :root {
+    --ground: #F6F7F9;
+    --card: #FFFFFF;
+    --fill: #F1F3F5;
+    --text: #111214;
+    --quiet: #5C626B;
+    --faint: #8D949E;
+    --key: #111214;
+    --on-key: #FFFFFF;
+    --red: #D92D20;
+    --red-bg: rgba(217, 45, 32, 0.10);
+    --amber: #B54708;
+    --amber-bg: rgba(181, 71, 8, 0.11);
+    --green: #067647;
+    --green-bg: rgba(6, 118, 71, 0.10);
+    --blue: #175CD3;
+    --blue-bg: rgba(23, 92, 211, 0.10);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #101114;
+      --card: #1B1D22;
+      --fill: rgba(255, 255, 255, 0.08);
+      --text: #F4F5F7;
+      --quiet: #B6BAC4;
+      --faint: #7E8490;
+      --key: #F4F5F7;
+      --on-key: #111214;
+      --red: #F97066;
+      --red-bg: rgba(249, 112, 102, 0.16);
+      --amber: #FDB022;
+      --amber-bg: rgba(253, 176, 34, 0.16);
+      --green: #32D583;
+      --green-bg: rgba(50, 213, 131, 0.16);
+      --blue: #53B1FD;
+      --blue-bg: rgba(83, 177, 253, 0.16);
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--ground);
+    color: var(--text);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .header {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 4px 2px 0;
+  }
+  .header h1 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+  .header p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--quiet);
+  }
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+    background: var(--card);
+    padding: 6px;
+    border-radius: 999px;
+  }
+  .tab-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--quiet);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    min-height: 44px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform 120ms ease-out, background-color 150ms ease-out, color 150ms ease-out;
+  }
+  .tab-btn:active { transform: scale(0.97); }
+  .tab-btn.active {
+    background: var(--key);
+    color: var(--on-key);
+  }
+
+  .panel { display: none; flex-direction: column; gap: 14px; }
+  .panel.active { display: flex; }
+
+  .card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .card-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .card-sub {
+    margin: 0;
+    font-size: 13px;
+    color: var(--quiet);
+    line-height: 1.45;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .stat {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .stat-label {
+    font-size: 13px;
+    color: var(--quiet);
+    font-weight: 500;
+  }
+  .stat-val {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .stat-val span {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--quiet);
+    margin-left: 2px;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  @media (max-width: 560px) {
+    .form-grid { grid-template-columns: 1fr; }
+  }
+  .field-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .field-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--quiet);
+  }
+  .input {
+    appearance: none;
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: none;
+    background: var(--fill);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 16px;
+    outline: none;
+  }
+  .input:focus {
+    box-shadow: 0 0 0 2px var(--key);
+  }
+  .input::placeholder { color: var(--faint); }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .chip {
+    appearance: none;
+    border: none;
+    background: var(--fill);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform 120ms ease-out, background-color 150ms ease-out;
+  }
+  .chip:active { transform: scale(0.97); }
+  .chip.selected {
+    background: var(--key);
+    color: var(--on-key);
+  }
+
+  .btn-primary {
+    appearance: none;
+    border: none;
+    background: var(--key);
+    color: var(--on-key);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    min-height: 48px;
+    padding: 0 18px;
+    border-radius: 12px;
+    cursor: pointer;
+    width: 100%;
+    transition: transform 120ms ease-out, opacity 150ms ease-out;
+  }
+  .btn-primary:active { transform: scale(0.97); }
+
+  .filter-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .log-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .log-item {
+    background: var(--fill);
+    border-radius: 14px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .log-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .log-main {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .tag-red { background: var(--red-bg); color: var(--red); }
+  .tag-amber { background: var(--amber-bg); color: var(--amber); }
+  .tag-green { background: var(--green-bg); color: var(--green); }
+  .tag-blue { background: var(--blue-bg); color: var(--blue); }
+
+  .log-meta {
+    font-size: 13px;
+    color: var(--quiet);
+  }
+  .log-memo {
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .log-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 2px;
+  }
+  .btn-sm {
+    appearance: none;
+    border: none;
+    background: var(--card);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    min-height: 40px;
+    padding: 0 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .btn-sm:active { transform: scale(0.97); }
+  .btn-sm.danger { color: var(--red); }
+
+  .diagram-box {
+    background: var(--fill);
+    border-radius: 14px;
+    overflow: hidden;
+    padding: 8px;
+  }
+  .diagram-box img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 10px;
+  }
+
+  .zone-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    gap: 8px;
+  }
+  .bay-btn {
+    appearance: none;
+    border: none;
+    background: var(--fill);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    min-height: 46px;
+    padding: 8px 10px;
+    border-radius: 12px;
+    cursor: pointer;
+    text-align: center;
+    transition: transform 120ms ease-out;
+  }
+  .bay-btn:active { transform: scale(0.97); }
+  .bay-btn small {
+    display: block;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--quiet);
+    margin-top: 2px;
+  }
+
+  .info-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    background: var(--fill);
+    border-radius: 12px;
+    flex-wrap: wrap;
+  }
+  .info-label {
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .info-desc {
+    font-size: 13px;
+    color: var(--quiet);
+    margin-top: 2px;
+  }
+  .call-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 10px;
+    background: var(--key);
+    color: var(--on-key);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .fee-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  .fee-table th, .fee-table td {
+    padding: 10px 8px;
+    text-align: left;
+  }
+  .fee-table th {
+    color: var(--quiet);
+    font-weight: 600;
+    font-size: 13px;
+  }
+  .fee-table td:last-child, .fee-table th:last-child {
+    text-align: right;
+    font-weight: 700;
+  }
+  .ext-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 12px;
+    background: var(--fill);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .empty {
+    text-align: center;
+    padding: 24px 12px;
+    color: var(--quiet);
+    font-size: 14px;
+  }
+
+  /* 구간 목록 */
+  .zone-result-count {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--quiet);
+    white-space: nowrap;
+  }
+  .filter-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .filter-label {
+    flex: 0 0 auto;
+    width: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--quiet);
+  }
+  .dong-chips {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+  .dong-chips::-webkit-scrollbar { display: none; }
+  .dong-chips .chip { flex: 0 0 auto; white-space: nowrap; }
+  .chip-n {
+    margin-left: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    opacity: 0.7;
+  }
+  .zone-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .zone-item {
+    background: var(--fill);
+    border-radius: 14px;
+    scroll-margin-top: 8px;
+  }
+  .zone-row {
+    display: flex;
+    align-items: stretch;
+    gap: 2px;
+    padding: 4px 6px 4px 0;
+  }
+  .zone-open {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--text);
+    font-family: inherit;
+    text-align: left;
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 52px;
+    padding: 8px 4px 8px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    align-content: center;
+    gap: 0 8px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .zone-open:active { transform: scale(0.985); }
+  .zone-name {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+  }
+  .zone-meta {
+    font-size: 13px;
+    color: var(--quiet);
+    line-height: 1.35;
+    white-space: nowrap;
+  }
+  .zk { font-weight: 700; }
+  .zk-on { color: var(--blue); }
+  .zk-off { color: var(--amber); }
+  .zone-row .zone-map-btn {
+    flex: 0 0 auto;
+    align-self: center;
+    min-width: 50px;
+    min-height: 44px;
+    padding: 0 10px;
+  }
+  .zone-detail {
+    padding: 0 10px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .zd-info {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .zd-line {
+    display: flex;
+    gap: 8px;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .zd-k {
+    flex: 0 0 44px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--quiet);
+    padding-top: 2px;
+  }
+  .zd-v {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-weight: 600;
+  }
+  .zd-actions { display: flex; gap: 6px; }
+  .zd-btn {
+    appearance: none;
+    border: none;
+    flex: 1 1 0;
+    min-height: 46px;
+    padding: 0 4px;
+    border-radius: 12px;
+    background: var(--card);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .zd-btn:active { transform: scale(0.97); }
+  .zd-btn-key { background: var(--key); color: var(--on-key); }
+  .zd-bays-head {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    padding: 2px 2px 0;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--quiet);
+  }
+  .zd-bays-head b { color: var(--text); font-weight: 700; }
+  .zone-detail .zone-grid {
+    grid-template-columns: repeat(auto-fill, minmax(122px, 1fr));
+    gap: 6px;
+  }
+  .zone-detail .bay-btn {
+    background: var(--card);
+    font-size: 13px;
+    min-height: 44px;
+    padding: 6px 4px;
+    word-break: break-all;
+  }
+  .zone-detail .bay-btn.bay-hit {
+    background: var(--key);
+    color: var(--on-key);
+  }
+  .zd-hint {
+    margin: 0;
+    padding: 0 2px;
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--quiet);
+  }
+  .source-note {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--faint);
+  }
+  /* 지도·길찾기 */
+  .map-target { display: flex; flex-direction: column; gap: 2px; }
+  .map-name { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.25; }
+  .map-sub { font-size: 13px; color: var(--quiet); line-height: 1.4; }
+  .map-loc { font-size: 15px; font-weight: 600; line-height: 1.4; }
+  .map-frame {
+    display: block;
+    width: 100%;
+    height: 230px;
+    border: 0;
+    border-radius: 14px;
+    background: var(--fill);
+  }
+  .map-links { display: flex; flex-direction: column; gap: 8px; }
+  .map-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 16px;
+    border-radius: 12px;
+    background: var(--fill);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 700;
+    text-align: center;
+  }
+  .map-link-primary { background: var(--key); color: var(--on-key); }
+  .map-link[hidden] { display: none; }
+  .map-fill-btn {
+    appearance: none;
+    border: none;
+    width: 100%;
+    min-height: 46px;
+    padding: 0 16px;
+    border-radius: 12px;
+    background: var(--fill);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .map-fill-btn:active { transform: scale(0.98); }
+  .zone-map-btn {
+    appearance: none;
+    border: none;
+    background: var(--blue-bg);
+    color: var(--blue);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .zone-map-btn:active { transform: scale(0.97); }
+  .bay-cell { display: flex; gap: 4px; min-width: 0; }
+  .bay-cell .bay-btn { flex: 1 1 auto; min-width: 0; }
+  .bay-map-btn {
+    appearance: none;
+    border: none;
+    flex: 0 0 44px;
+    min-height: 44px;
+    padding: 0;
+    border-radius: 10px;
+    background: var(--blue-bg);
+    color: var(--blue);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .bay-map-btn:active { transform: scale(0.95); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="header">
+    <h1>종로 거주자부정주차관리</h1>
+    <p>종로구시설관리공단 기준 · 구간 조회 · 주민 안내</p>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="zones" type="button">구간·구획</button>
+    <button class="tab-btn" data-tab="guide" type="button">공단 안내</button>
+  </nav>
+
+  <!-- 1. 구간·구획 -->
+  <section id="panel-zones" class="panel active">
+    <div class="card" id="map-card">
+      <h2 class="card-title">지도·길찾기</h2>
+      <div class="map-target">
+        <div class="map-name" id="map-name">2-4 구간</div>
+        <div class="map-sub" id="map-sub">청운효자동 · 노상 · 구획제 · 53면</div>
+        <div class="map-loc" id="map-loc">필운대로</div>
+      </div>
+      <iframe id="map-frame" class="map-frame" src="https://www.openstreetmap.org/export/embed.html?bbox=126.964424%2C37.576568%2C126.973007%2C37.583372&amp;layer=mapnik&amp;marker=37.579970%2C126.968715" title="선택한 구간·구획 위치 지도"></iframe>
+      <div class="map-links" id="map-links">
+        <a class="map-link map-link-primary" id="map-generic" href="https://map.kakao.com/" hidden>카카오맵 열기</a>
+        <a class="map-link map-link-primary" data-zroute="2" href="https://map.kakao.com/link/to/2-4%20%EA%B5%AC%EA%B0%84,37.579970,126.968715">카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="106" href="https://map.kakao.com/link/to/9-9%20%EA%B5%AC%EA%B0%84,37.583732,126.985155" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="0" href="https://map.kakao.com/link/to/1-4%20%EA%B5%AC%EA%B0%84,37.585782,126.971649" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="1" href="https://map.kakao.com/link/to/2-1%20%EA%B5%AC%EA%B0%84,37.582186,126.964934" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="3" href="https://map.kakao.com/link/to/2-6%20%EA%B5%AC%EA%B0%84,37.583317,126.971017" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="4" href="https://map.kakao.com/link/to/2-7%20%EA%B5%AC%EA%B0%84,37.583184,126.972442" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="5" href="https://map.kakao.com/link/to/2-8%20%EA%B5%AC%EA%B0%84,37.581034,126.972101" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="6" href="https://map.kakao.com/link/to/2-11%20%EA%B5%AC%EA%B0%84,37.579616,126.972137" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="7" href="https://map.kakao.com/link/to/2-12%20%EA%B5%AC%EA%B0%84,37.580113,126.973297" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="8" href="https://map.kakao.com/link/to/2-13%20%EA%B5%AC%EA%B0%84,37.580134,126.973086" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="9" href="https://map.kakao.com/link/to/2-14%20%EC%97%B0%EB%AC%B4%EA%B4%80%20%EB%82%A8%EC%B8%A1,37.582938,126.971703" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="18" href="https://map.kakao.com/link/to/3-1%20%EA%B5%AC%EA%B0%84,37.578111,126.968553" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="19" href="https://map.kakao.com/link/to/3-2%20%EA%B5%AC%EA%B0%84,37.577127,126.969282" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="20" href="https://map.kakao.com/link/to/3-3%20%EA%B5%AC%EA%B0%84,37.572843,126.973786" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="21" href="https://map.kakao.com/link/to/3-4%20%EA%B5%AC%EA%B0%84,37.572711,126.968326" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="22" href="https://map.kakao.com/link/to/3-6%20%EA%B5%AC%EA%B0%84,37.572877,126.965306" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="23" href="https://map.kakao.com/link/to/3-8%20%EA%B5%AC%EA%B0%84,37.575463,126.966199" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="24" href="https://map.kakao.com/link/to/3-10%20%EA%B5%AC%EA%B0%84,37.577705,126.971020" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="25" href="https://map.kakao.com/link/to/3-11%20%EA%B5%AC%EA%B0%84,37.570796,126.974873" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="26" href="https://map.kakao.com/link/to/3-12%20%EA%B5%AC%EA%B0%84,37.577461,126.968862" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="27" href="https://map.kakao.com/link/to/3-14%20%EA%B5%AC%EA%B0%84,37.572041,126.973917" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="28" href="https://map.kakao.com/link/to/3-16%20%EA%B5%AC%EA%B0%84,37.577295,126.972429" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="29" href="https://map.kakao.com/link/to/3-17%20%EA%B5%AC%EA%B0%84,37.573928,126.964446" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="34" href="https://map.kakao.com/link/to/4-2%20%EA%B5%AC%EA%B0%84,37.585608,126.983719" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="35" href="https://map.kakao.com/link/to/4-3%20%EA%B5%AC%EA%B0%84,37.577973,126.983613" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="36" href="https://map.kakao.com/link/to/4-4%20%EA%B5%AC%EA%B0%84,37.582307,126.980392" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="37" href="https://map.kakao.com/link/to/4-5%20%EA%B5%AC%EA%B0%84,37.583890,126.980647" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="38" href="https://map.kakao.com/link/to/4-7%20%EA%B5%AC%EA%B0%84,37.577397,126.984987" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="39" href="https://map.kakao.com/link/to/4-9%20%EA%B5%AC%EA%B0%84,37.586613,126.984777" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="40" href="https://map.kakao.com/link/to/4-10%20%EA%B5%AC%EA%B0%84,37.579585,126.983882" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="41" href="https://map.kakao.com/link/to/4-11%20%EA%B5%AC%EA%B0%84,37.588559,126.982123" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="42" href="https://map.kakao.com/link/to/4-14%20%EA%B5%AC%EA%B0%84,37.587265,126.983673" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="43" href="https://map.kakao.com/link/to/4-15%20%EA%B5%AC%EA%B0%84,37.585993,126.983720" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="44" href="https://map.kakao.com/link/to/4-16%20%EA%B5%AC%EA%B0%84,37.586733,126.983965" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="45" href="https://map.kakao.com/link/to/4-17%20%EA%B5%AC%EA%B0%84,37.588211,126.981556" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="51" href="https://map.kakao.com/link/to/5-1%20%EA%B5%AC%EA%B0%84,37.593632,126.964038" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="52" href="https://map.kakao.com/link/to/5-2%20%EA%B5%AC%EA%B0%84,37.593754,126.963658" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="53" href="https://map.kakao.com/link/to/5-3%20%EA%B5%AC%EA%B0%84,37.601028,126.961858" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="54" href="https://map.kakao.com/link/to/5-4%20%EA%B5%AC%EA%B0%84,37.590933,126.962932" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="55" href="https://map.kakao.com/link/to/5-5%20%EA%B5%AC%EA%B0%84,37.603629,126.957567" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="56" href="https://map.kakao.com/link/to/5-6%20%EA%B5%AC%EA%B0%84,37.593261,126.965798" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="57" href="https://map.kakao.com/link/to/5-8%20%EA%B5%AC%EA%B0%84,37.594446,126.968931" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="58" href="https://map.kakao.com/link/to/5-9%20%EA%B5%AC%EA%B0%84,37.594214,126.966364" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="66" href="https://map.kakao.com/link/to/6-2%20%EA%B5%AC%EA%B0%84,37.612533,126.958171" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="67" href="https://map.kakao.com/link/to/6-5%20%EA%B5%AC%EA%B0%84,37.606322,126.963145" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="68" href="https://map.kakao.com/link/to/6-6%20%EA%B5%AC%EA%B0%84,37.609783,126.963938" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="69" href="https://map.kakao.com/link/to/6-7%20%EA%B5%AC%EA%B0%84,37.605445,126.967312" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="70" href="https://map.kakao.com/link/to/6-8%20%EA%B5%AC%EA%B0%84,37.615328,126.960992" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="71" href="https://map.kakao.com/link/to/6-9%20%EA%B5%AC%EA%B0%84,37.609155,126.966194" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="72" href="https://map.kakao.com/link/to/6-10%20%EA%B5%AC%EA%B0%84,37.604477,126.965694" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="73" href="https://map.kakao.com/link/to/6-11%20%EA%B5%AC%EA%B0%84,37.610579,126.971197" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="74" href="https://map.kakao.com/link/to/6-12%20%EA%B5%AC%EA%B0%84,37.616352,126.974717" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="75" href="https://map.kakao.com/link/to/6-13%20%EA%B5%AC%EA%B0%84,37.614742,126.975335" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="76" href="https://map.kakao.com/link/to/6-14%20%EA%B5%AC%EA%B0%84,37.607956,126.972813" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="77" href="https://map.kakao.com/link/to/6-15%20%EA%B5%AC%EA%B0%84,37.608899,126.975412" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="78" href="https://map.kakao.com/link/to/6-17%20%EA%B5%AC%EA%B0%84,37.610623,126.974884" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="79" href="https://map.kakao.com/link/to/6-18%20%EA%B5%AC%EA%B0%84,37.611948,126.975894" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="80" href="https://map.kakao.com/link/to/6-19%20%EA%B5%AC%EA%B0%84,37.610781,126.974341" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="81" href="https://map.kakao.com/link/to/6-21%20%EA%B5%AC%EA%B0%84,37.606856,126.956828" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="82" href="https://map.kakao.com/link/to/6-22%20%EA%B5%AC%EA%B0%84,37.609695,126.963204" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="83" href="https://map.kakao.com/link/to/6-25%20%EA%B5%AC%EA%B0%84,37.614521,126.955802" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="84" href="https://map.kakao.com/link/to/6-26%20%EA%B5%AC%EA%B0%84,37.612338,126.956838" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="85" href="https://map.kakao.com/link/to/6-27%20%EA%B5%AC%EA%B0%84,37.610678,126.967638" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="90" href="https://map.kakao.com/link/to/8-4%20%EA%B5%AC%EA%B0%84,37.575591,126.962057" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="91" href="https://map.kakao.com/link/to/8-8%20%EA%B5%AC%EA%B0%84,37.575299,126.963389" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="92" href="https://map.kakao.com/link/to/8-12%20%EA%B5%AC%EA%B0%84,37.571386,126.965086" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="93" href="https://map.kakao.com/link/to/8-14%20%EA%B5%AC%EA%B0%84,37.573466,126.963534" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="94" href="https://map.kakao.com/link/to/8-18%20%EA%B5%AC%EA%B0%84,37.578759,126.961969" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="99" href="https://map.kakao.com/link/to/9-2%20%EA%B5%AC%EA%B0%84,37.580545,126.989305" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="100" href="https://map.kakao.com/link/to/9-3%20%EA%B5%AC%EA%B0%84,37.583198,126.986221" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="101" href="https://map.kakao.com/link/to/9-4%20%EA%B5%AC%EA%B0%84,37.582658,126.989462" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="102" href="https://map.kakao.com/link/to/9-5%20%EA%B5%AC%EA%B0%84,37.578739,126.984707" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="103" href="https://map.kakao.com/link/to/9-6%20%EA%B5%AC%EA%B0%84,37.584172,126.984669" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="104" href="https://map.kakao.com/link/to/9-7%20%EA%B5%AC%EA%B0%84,37.583107,126.989161" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="105" href="https://map.kakao.com/link/to/9-8%20%EA%B5%AC%EA%B0%84,37.583115,126.989257" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="107" href="https://map.kakao.com/link/to/9-10%20%EA%B5%AC%EA%B0%84,37.578177,126.986798" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="108" href="https://map.kakao.com/link/to/10-1%20%EA%B5%AC%EA%B0%84,37.573107,126.987964" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="109" href="https://map.kakao.com/link/to/10-4%20%EA%B5%AC%EA%B0%84,37.573379,126.996848" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="110" href="https://map.kakao.com/link/to/10-5%20%EA%B5%AC%EA%B0%84,37.574794,126.991336" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="111" href="https://map.kakao.com/link/to/10-6%20%EA%B5%AC%EA%B0%84,37.574060,126.996454" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="112" href="https://map.kakao.com/link/to/10-8%20%EA%B5%AC%EA%B0%84,37.569682,126.981283" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="113" href="https://map.kakao.com/link/to/10-15%20%EA%B5%AC%EA%B0%84,37.571736,126.985754" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="114" href="https://map.kakao.com/link/to/10-17%20%EA%B5%AC%EA%B0%84,37.573883,126.997255" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="117" href="https://map.kakao.com/link/to/11-1%20%EA%B5%AC%EA%B0%84,37.575105,127.003068" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="118" href="https://map.kakao.com/link/to/11-2%20%EA%B5%AC%EA%B0%84,37.575767,127.007107" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="119" href="https://map.kakao.com/link/to/11-4%20%EA%B5%AC%EA%B0%84,37.574803,127.000327" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="120" href="https://map.kakao.com/link/to/11-5%20%EA%B5%AC%EA%B0%84,37.573305,126.999053" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="121" href="https://map.kakao.com/link/to/11-6%20%EA%B5%AC%EA%B0%84,37.572116,127.005545" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="122" href="https://map.kakao.com/link/to/11-8%20%EA%B5%AC%EA%B0%84,37.572202,127.006449" hidden>카카오맵 길찾기</a>
+        <a class="map-link map-link-primary" data-zroute="125" href="https://map.kakao.com/link/to/12-2%20%EA%B5%AC%EA%B0%84,37.576703,127.006860" hidden>카카오맵 길찾기</a>
+              </div>
+    </div>
+    <div class="card">
+      <div class="filter-row">
+        <h2 class="card-title">종로구 전체 구간 목록</h2>
+        <span class="zone-result-count" id="zone-count"></span>
+      </div>
+      <p class="card-sub">동·노상/노외를 고르거나 구간번호·구획번호·위치로 찾습니다. 구간을 누르면 위치·시간대·구획번호가 펼쳐지고, 오른쪽 ‘지도’를 누르면 위 지도·길찾기에 표시됩니다.</p>
+      <input id="zone-search" class="input" type="search" placeholder="예: 9-9, 2-4, 누상, 북촌로, 9-9-12" autocomplete="off">
+      <div class="filter-line">
+        <span class="filter-label">동</span>
+        <div class="dong-chips" id="dong-chips" role="group" aria-label="동 선택"></div>
+      </div>
+      <div class="filter-line">
+        <span class="filter-label">구분</span>
+        <div class="chips" id="kind-chips" role="group" aria-label="노상·노외 선택"></div>
+      </div>
+      <div class="zone-list" id="zone-list"></div>
+    </div>
+    <div class="card">
+      <h2 class="card-title">2-4 · 9-9 구간 구획도</h2>
+      <div class="diagram-box">
+        <img src="diagram.png" alt="종로구 거주자우선주차장 2-4·9-9 구간표">
+      </div>
+    </div>
+
+  </section>
+
+  <!-- 3. 공단 안내 -->
+  <section id="panel-guide" class="panel">
+    <div class="card">
+      <h2 class="card-title">부정주차 신고·단속 공식 연락처</h2>
+      <p class="card-sub">일반 도로 불법 주정차는 종로구청, 거주자우선주차 구획 내 부정주차는 종로구시설관리공단에서 담당합니다.</p>
+      <div class="info-list">
+        <div class="info-row">
+          <div>
+            <div class="info-label">24시간 주차상황실 (야간 단속요청)</div>
+            <div class="info-desc">노상·노외 거주자우선주차 야간 상황</div>
+          </div>
+          <a class="call-link" href="tel:02-745-0445">02-745-0445</a>
+        </div>
+        <div class="info-row">
+          <div>
+            <div class="info-label">부정주차 단속 · 견인차량보관소</div>
+            <div class="info-desc">종로구(홍제) 견인보관소 · 24시간 연중무휴</div>
+          </div>
+          <a class="call-link" href="tel:02-3417-0551">02-3417-0551</a>
+        </div>
+        <div class="info-row">
+          <div>
+            <div class="info-label">부정주차 단속 추가 연락처</div>
+            <div class="info-desc">공단 주차단속 담당</div>
+          </div>
+          <a class="call-link" href="tel:070-4119-5021">070-4119-5021</a>
+        </div>
+        <div class="info-row">
+          <div>
+            <div class="info-label">거주자우선주차 신청·배정 문의</div>
+            <div class="info-desc">종로구시설관리공단 주차사업부 (대표 02-6048-1234)</div>
+          </div>
+          <a class="call-link" href="tel:02-6048-1375">02-6048-1375</a>
+        </div>
+        <div class="info-row">
+          <div>
+            <div class="info-label">일반도로 불법 주·정차 단속</div>
+            <div class="info-desc">종로구청 주차관리과 주차단속팀</div>
+          </div>
+          <a class="call-link" href="tel:02-2148-3373">02-2148-3373</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">부정주차 과태료·가산금 기준</h2>
+      <p class="card-sub">주차장법 제8조의2·제9조 및 종로구 주차장 설치 및 관리 조례 제6조 근거</p>
+      <table class="fee-table">
+        <thead>
+          <tr><th>항목</th><th>기준 / 금액</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>단속 산정 기준</td><td>주차시간 4시간 초과 + 요금 4배 가산</td></tr>
+          <tr><td>3급지 주차요금 (4시간)</td><td>7,200원</td></tr>
+          <tr><td>3급지 가산금 (4배)</td><td>28,800원</td></tr>
+          <tr><td>합계 부과액 (3급지 기준)</td><td>36,000원</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">견인료 · 보관료 및 차량 인수</h2>
+      <p class="card-sub">종로구(홍제) 견인차량보관소: 서울 서대문구 홍제내길 227 (24시간 연중무휴) · 신분증 지참 · 카드/계좌결제 가능</p>
+      <table class="fee-table">
+        <thead>
+          <tr><th>차량 구분</th><th>견인료</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>경형 승용차 · 이륜차</td><td>40,000원</td></tr>
+          <tr><td>소형 승용차</td><td>45,000원</td></tr>
+          <tr><td>중형 승용차</td><td>50,000원</td></tr>
+          <tr><td>대형 승용차</td><td>60,000원</td></tr>
+          <tr><td>승합(소/중/대) · 화물</td><td>40,000 ~ 140,000원</td></tr>
+          <tr><td>보관료 (30분당)</td><td>700원 (중·대형 승합/화물 1,200원)</td></tr>
+        </tbody>
+      </table>
+      <p class="card-sub">※ 1회 보관료는 50만 원 한도. 보관일로부터 1개월 이내 미반환 시 강제 매각·폐차될 수 있습니다.</p>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">의견진술(이의신청) 안내</h2>
+      <p class="card-sub">
+        • 대상: 응급환자 수송, 장애인·유공자 승하차, 도난·교통사고·차량고장(수리/견인내역서 첨부) 등 부득이한 사유 (도로교통법 시행규칙 제142조)<br>
+        • 기한: 단속일로부터 15일 이내 (견인 제비용 납부 후 의견진술은 10일 이내)<br>
+        • 불가 사유: 구간 이탈 주차, 단순 병원·약국·은행 방문, 배터리 방전·타이어 펑크 등<br>
+        • 접수처: 서울 종로구 성균관로 91 방문·우편 / 팩스 02-6048-1394
+      </p>
+      <div class="chips">
+        <a class="ext-link" href="https://park.ijongno.co.kr/ASPX/resident_parking/illegal_parking_information.aspx">공단 부정주차 안내</a>
+        <a class="ext-link" href="https://www.ijongno.co.kr/www/422">견인보관소 안내</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+(function() {
+  // Tabs
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  function escapeHtml(s) {
+    return String(s || '').replace(/[&<>"']/g, m => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[m]));
+  }
+
+  // ---- 종로구 전체 구간 검색 (구간·구획 탭) ----
+  const ZONES = [{"n":"1-4 구간","d":"청운효자동","k":"노상","a":"구획제","b":3,"t":"전일 3","l":"자하문로28가길","x":null,"al":"1-4구역","bl":"1-4-1,1-4-2,1-4-3","la":37.585782,"lo":126.971649},{"n":"2-1 구간","d":"청운효자동","k":"노상","a":"구획제","b":57,"t":"전일 57","l":"필운대로9길 22","x":null,"al":"2-1구역","bl":"2-1-2,2-1-3,2-1-4,2-1-5,2-1-7,2-1-11,2-1-12,2-1-13,2-1-14,2-1-15,2-1-16,2-1-20,2-1-21,2-1-22,2-1-23,2-1-24,2-1-25,2-1-26,2-1-27,2-1-28,2-1-29,2-1-30,2-1-31,2-1-32,2-1-33,2-1-34,2-1-35,2-1-40,2-1-41,2-1-42,2-1-43,2-1-44,2-1-45,2-1-46,2-1-47,2-1-48,2-1-49,2-1-50,2-1-51,2-1-52,2-1-53,2-1-54,2-1-55,2-1-56,2-1-57,2-1-58,2-1-59,2-1-62,2-1-63,2-1-64,2-1-66,2-1-67,2-1-68,2-1-69,2-1-70,2-1-71,2-1-72","la":37.582186,"lo":126.964934},{"n":"2-4 구간","d":"청운효자동","k":"노상","a":"구획제","b":53,"t":"전일 47·주간 4·야간 4 (미표기 2)","l":"필운대로","x":null,"al":"2-4구역","bl":"2-4-3,2-4-4,2-4-5,2-4-8,2-4-9,2-4-11,2-4-18,2-4-19,2-4-20,2-4-21,2-4-25,2-4-26,2-4-27,2-4-35,2-4-36,2-4-37,2-4-51,2-4-52,2-4-53,2-4-54,2-4-55,2-4-60,2-4-61,2-4-62,2-4-63,2-4-65,2-4-66,2-4-67,2-4-68,2-4-69,2-4-75,2-4-76,2-4-79,2-4-80,2-4-81,2-4-82,2-4-83,2-4-84,2-4-85,2-4-86,2-4-89,2-4-90,2-4-91,2-4-95,2-4-96,2-4-97,2-4-98,2-4-99,2-4-100,2-4-101,2-4-102,2-4-103,2-4-104","la":37.57997,"lo":126.968715},{"n":"2-6 구간","d":"청운효자동","k":"노상","a":"구획제","b":2,"t":"전일 2","l":"자하문로24길","x":null,"al":"2-6구역","bl":"2-6-1,2-6-2","la":37.583317,"lo":126.971017},{"n":"2-7 구간","d":"청운효자동","k":"노상","a":"구획제","b":11,"t":"전일 11","l":"효자로 97","x":null,"al":"2-7구역","bl":"2-7-1,2-7-2,2-7-3,2-7-4,2-7-5,2-7-6,2-7-7,2-7-8,2-7-9,2-7-10,2-7-11","la":37.583184,"lo":126.972442},{"n":"2-8 구간","d":"청운효자동","k":"노상","a":"구획제","b":11,"t":"전일 8·주간 1·야간 1 (미표기 2)","l":"효자로9길","x":null,"al":"2-8구역","bl":"2-8-2,2-8-3,2-8-4,2-8-5,2-8-6,2-8-7,2-8-8,2-8-9,2-8-10,2-8-11,2-8-12","la":37.581034,"lo":126.972101},{"n":"2-11 구간","d":"청운효자동","k":"노상","a":"구획제","b":1,"t":"시간대 미표기 (미표기 1)","l":"자하문로12길","x":null,"al":"2-11구역","bl":"2-11-5","la":37.579616,"lo":126.972137},{"n":"2-12 구간","d":"청운효자동","k":"노상","a":"구획제","b":3,"t":"전일 3","l":"효자로9길","x":null,"al":"2-12구역","bl":"2-12-1,2-12-2,2-12-3","la":37.580113,"lo":126.973297},{"n":"2-13 구간","d":"청운효자동","k":"노상","a":"구획제","b":3,"t":"전일 3","l":"효자로9길","x":null,"al":"2-13구역","bl":"2-13-1,2-13-2,2-13-3","la":37.580134,"lo":126.973086},{"n":"2-14 연무관 남측","d":"청운효자동","k":"노외","a":"구획제","b":4,"t":"전일 3·주간 1·야간 1","l":"자하문로24길","x":null,"al":null,"bl":"2-14-1,2-14-2,2-14-3,2-14-4","la":37.582938,"lo":126.971703},{"n":"누상공영주차장","d":"청운효자동","k":"노외","a":"공영","b":34,"t":"전일 32·주간 2·야간 2","l":"옥인6길","x":"누상동50번지 전기차 충전구획 설치에 따른 장시간 주차 불가로 1구획 줄임(2026.9.1.)","al":null,"bl":"","la":37.580347,"lo":126.964596},{"n":"서울맹학교 (야간)","d":"청운효자동","k":"노외","a":"구간제","b":5,"t":"야간 5","l":"필운대로","x":"필운대로 97","al":null,"bl":"","la":37.584567,"lo":126.967229},{"n":"세종마을신교공영주차장","d":"청운효자동","k":"노외","a":"공영","b":141,"t":"전일 139·주간 2·야간 2","l":"자하문로","x":"청운동 동사무소 건너편","al":null,"bl":"","la":37.584092,"lo":126.969664},{"n":"옥인제1공영주차장","d":"청운효자동","k":"노외","a":"공영","b":61,"t":"전일 60·주간 3·야간 3","l":"필운대로9가길","x":null,"al":null,"bl":"","la":37.582655,"lo":126.967039},{"n":"옥인제2공영주차장(경차4구획)","d":"청운효자동","k":"노외","a":"공영","b":14,"t":"전일 14","l":"필운대로9길","x":null,"al":null,"bl":"","la":37.582284,"lo":126.965535},{"n":"유휴지 옥인1","d":"청운효자동","k":"노외","a":"전용","b":4,"t":"전일 4","l":"필운대로9가길","x":null,"al":null,"bl":"유휴지 옥인1-1,유휴지 옥인1-2,유휴지 옥인1-3,유휴지 옥인1-4","la":37.582455,"lo":126.966909},{"n":"유휴지 옥인2","d":"청운효자동","k":"노외","a":"구획제","b":4,"t":"전일 4","l":"필운대로7길","x":null,"al":null,"bl":"유휴지 옥인2-1,유휴지 옥인2-2,유휴지 옥인2-3,유휴지 옥인2-4","la":37.581751,"lo":126.967607},{"n":"효자공영주차장(구간)","d":"청운효자동","k":"노외","a":"공영","b":23,"t":"전일 22·주간 1·야간 1","l":"자하문로","x":"중국대사관 옆","al":null,"bl":"","la":37.583013,"lo":126.970635},{"n":"3-1 구간","d":"사직동","k":"노상","a":"구획제","b":9,"t":"전일 7·주간 2·야간 2","l":"필운대로1길","x":null,"al":"3-1구역","bl":"3-1-2,3-1-3,3-1-4,3-1-5,3-1-6,3-1-7,3-1-8,3-1-9,3-1-10","la":37.578111,"lo":126.968553},{"n":"3-2 구간","d":"사직동","k":"노상","a":"구획제","b":28,"t":"전일 27·주간 1·야간 1","l":"사직로9길 18-1","x":null,"al":"3-2구역","bl":"3-2-2,3-2-3,3-2-4,3-2-5,3-2-6,3-2-7,3-2-8,3-2-9,3-2-10,3-2-15,3-2-16,3-2-17,3-2-18,3-2-19,3-2-20,3-2-21,3-2-22,3-2-26,3-2-27,3-2-33,3-2-34,3-2-43,3-2-44,3-2-45,3-2-46,3-2-47,3-2-48,3-2-49","la":37.577127,"lo":126.969282},{"n":"3-3 구간","d":"사직동","k":"노상","a":"구획제","b":9,"t":"전일 9","l":"새문안로5가길","x":null,"al":"3-3구역","bl":"3-3-5,3-3-7,3-3-8,3-3-9,3-3-10,3-3-11,3-3-12,3-3-14,3-3-16","la":37.572843,"lo":126.973786},{"n":"3-4 구간","d":"사직동","k":"노상","a":"구획제","b":19,"t":"전일 15 (미표기 3)","l":"경희궁1길 33","x":null,"al":"3-4구역","bl":"3-4-2,3-4-3,3-4-4,3-4-5,3-4-7,3-4-8,3-4-9,3-4-15,3-4-18,3-4-30,3-4-31,3-4-32,3-4-33,3-4-35,3-4-36,3-4-37,3-4-38,3-4-39,3-4-40","la":37.572711,"lo":126.968326},{"n":"3-6 구간","d":"사직동","k":"노상","a":"구획제","b":2,"t":"전일 2","l":"송월1길 73-10","x":null,"al":"3-6구역","bl":"3-6-4,3-6-5","la":37.572877,"lo":126.965306},{"n":"3-8 구간","d":"사직동","k":"노상","a":"구획제","b":4,"t":"전일 4","l":"인왕산로 17","x":null,"al":"3-8구역","bl":"3-8-1,3-8-2,3-8-3,3-8-4","la":37.575463,"lo":126.966199},{"n":"3-10 구간","d":"사직동","k":"노상","a":"전용","b":2,"t":"전일 1","l":"자하문로5길","x":null,"al":"3-10구역","bl":"3-10-4,3-10-5","la":37.577705,"lo":126.97102},{"n":"3-11 구간","d":"사직동","k":"노상","a":"전용","b":3,"t":"전일 3","l":"새문안로5길","x":null,"al":"3-11구역","bl":"3-11-5,3-11-6,3-11-7","la":37.570796,"lo":126.974873},{"n":"3-12 구간","d":"사직동","k":"노상","a":"구획제","b":4,"t":"전일 4","l":"사직로9길 18-1","x":null,"al":"3-12구역","bl":"3-12-2,3-12-3,3-12-4,3-12-5","la":37.577461,"lo":126.968862},{"n":"3-14 구간","d":"사직동","k":"노상","a":"구획제","b":12,"t":"전일 10 (미표기 2)","l":"새문안로5길","x":null,"al":"3-14구역","bl":"3-14-8,3-14-14,3-14-15,3-14-16,3-14-17,3-14-18,3-14-19,3-14-20,3-14-21,3-14-22,3-14-23,3-14-24","la":37.572041,"lo":126.973917},{"n":"3-16 구간","d":"사직동","k":"노상","a":"전용","b":1,"t":"전일 1","l":"자하문로4길","x":null,"al":"3-16구역","bl":"3-16-1","la":37.577295,"lo":126.972429},{"n":"3-17 구간","d":"사직동","k":"노상","a":"구획제","b":7,"t":"전일 7","l":"사직로5길","x":null,"al":"3-17구역","bl":"3-17-1,3-17-2,3-17-3,3-17-4,3-17-5,3-17-6,3-17-7","la":37.573928,"lo":126.964446},{"n":"사직공영주차장","d":"사직동","k":"노외","a":"공영","b":17,"t":"전일 17","l":"사직로7길","x":"사직동262-84 주차관제장치 설치에 따른 미인식 및 주차 불가 구획2면 줄임(2026.9.1.)","al":null,"bl":"","la":37.574641,"lo":126.966467},{"n":"수도교회 부설주차장","d":"사직동","k":"노외","a":"구간제","b":8,"t":"야간 8","l":"인왕산로1길","x":null,"al":null,"bl":"","la":37.57495,"lo":126.964859},{"n":"스페이스본상가 협력주차장","d":"사직동","k":"노외","a":"구간제","b":7,"t":"전일 7","l":"경희궁4길","x":"광화문스페이스본 오피스텔,상가(종로구 사직로8길 4) 최초 개방일(2020.12.1)","al":null,"bl":"","la":37.574469,"lo":126.96988},{"n":"인왕산길주차장","d":"사직동","k":"노외","a":"구간제","b":15,"t":"전일 16","l":"사직로9길","x":"사직동 산1-11","al":null,"bl":"","la":37.576946,"lo":126.965039},{"n":"4-2 구간","d":"삼청동","k":"노상","a":"구획제","b":2,"t":"전일 2","l":"북촌로15길","x":null,"al":"4-2구역","bl":"4-2-1,4-2-2","la":37.585608,"lo":126.983719},{"n":"4-3 구간","d":"삼청동","k":"노상","a":"구획제","b":6,"t":"전일 5·주간 1·야간 1","l":"율곡로3길 50","x":null,"al":"4-3구역","bl":"4-3-23,4-3-24,4-3-25,4-3-27,4-3-28,4-3-29","la":37.577973,"lo":126.983613},{"n":"4-4 구간","d":"삼청동","k":"노상","a":"구획제","b":10,"t":"전일 8·주간 2·야간 1","l":"삼청로5길","x":null,"al":"4-4구역","bl":"4-4-1,4-4-2,4-4-3,4-4-4,4-4-5,4-4-6,4-4-7,4-4-8,4-4-9,4-4-10","la":37.582307,"lo":126.980392},{"n":"4-5 구간","d":"삼청동","k":"노상","a":"구획제","b":14,"t":"전일 13·주간 1","l":"삼청로7길","x":null,"al":"4-5구역","bl":"4-5-1,4-5-2,4-5-3,4-5-4,4-5-5,4-5-6,4-5-11,4-5-12,4-5-13,4-5-14,4-5-15,4-5-16,4-5-17,4-5-18","la":37.58389,"lo":126.980647},{"n":"4-7 구간","d":"삼청동","k":"노상","a":"구획제","b":6,"t":"전일 6","l":"북촌로1길","x":null,"al":"4-7구역","bl":"4-7-2,4-7-3,4-7-4,4-7-5,4-7-6,4-7-7","la":37.577397,"lo":126.984987},{"n":"4-9 구간","d":"삼청동","k":"노상","a":"구획제","b":19,"t":"전일 15·주간 4·야간 1","l":"북촌로","x":null,"al":"4-9구역","bl":"4-9-1,4-9-2,4-9-3,4-9-4,4-9-5,4-9-6,4-9-7,4-9-8,4-9-9,4-9-10,4-9-11,4-9-12,4-9-13,4-9-14,4-9-15,4-9-16,4-9-17,4-9-18,4-9-19","la":37.586613,"lo":126.984777},{"n":"4-10 구간","d":"삼청동","k":"노상","a":"구획제","b":1,"t":"전일 1","l":"북촌로","x":null,"al":"4-10구역","bl":"4-10-4","la":37.579585,"lo":126.983882},{"n":"4-11 구간","d":"삼청동","k":"노상","a":"구획제","b":9,"t":"전일 7·주간 2","l":"삼청로9길 70","x":null,"al":"4-11구역","bl":"4-11-1,4-11-2,4-11-3,4-11-4,4-11-5,4-11-6,4-11-7,4-11-8,4-11-10","la":37.588559,"lo":126.982123},{"n":"4-14 구간","d":"삼청동","k":"노상","a":"구획제","b":8,"t":"전일 7·주간 1","l":"북촌로","x":null,"al":"4-14구역","bl":"4-14-2,4-14-3,4-14-4,4-14-5,4-14-6,4-14-7,4-14-8,4-14-9","la":37.587265,"lo":126.983673},{"n":"4-15 구간","d":"삼청동","k":"노상","a":"구획제","b":3,"t":"전일 3","l":"북촌로15길 2","x":null,"al":"4-15구역","bl":"4-15-3,4-15-4,4-15-5","la":37.585993,"lo":126.98372},{"n":"4-16 구간","d":"삼청동","k":"노상","a":"구획제","b":5,"t":"전일 5","l":"북촌로","x":null,"al":"4-16구역","bl":"4-16-1,4-16-2,4-16-3,4-16-4,4-16-5","la":37.586733,"lo":126.983965},{"n":"4-17 구간","d":"삼청동","k":"노상","a":"구획제","b":2,"t":"전일 2","l":"삼청로 143","x":null,"al":"4-17구역","bl":"4-17-1,4-17-2","la":37.588211,"lo":126.981556},{"n":"삼청동주민센터공영","d":"삼청동","k":"노상","a":"구획제","b":8,"t":"전일 8","l":"삼청로","x":null,"al":null,"bl":"삼청동주민센터공영(1),삼청동주민센터공영(2),삼청동주민센터공영(3),삼청동주민센터공영(4),삼청동주민센터공영(5),삼청동주민센터공영(6),삼청동주민센터공영(7),삼청동주민센터공영(8)","la":37.584934,"lo":126.981869},{"n":"삼청제1공영주차장","d":"삼청동","k":"노외","a":"공영","b":89,"t":"전일 84·주간 5·야간 5","l":"삼청로10길","x":null,"al":null,"bl":"","la":37.587685,"lo":126.982346},{"n":"삼청제1공영주차장(야간전용)","d":"삼청동","k":"노외","a":"공영","b":20,"t":"야간 20","l":"북촌로","x":null,"al":null,"bl":"","la":37.58758,"lo":126.9827},{"n":"삼청제2공영주차장","d":"삼청동","k":"노외","a":"공영","b":26,"t":"전일 26·주간 1·야간 1","l":"삼청로","x":null,"al":null,"bl":"","la":37.588228,"lo":126.98129},{"n":"삼청제3공영주차장","d":"삼청동","k":"노외","a":"구획제","b":4,"t":"전일 4","l":"삼청로7가길","x":null,"al":null,"bl":"삼청제3공영주차장-1,삼청제3공영주차장-2,삼청제3공영주차장-3,삼청제3공영주차장-4","la":37.58453,"lo":126.980533},{"n":"5-1 구간","d":"부암동","k":"노상","a":"구획제","b":12,"t":"전일 11·주간 1·야간 1","l":"자하문로 225","x":null,"al":"5-1구역","bl":"5-1-3,5-1-4,5-1-5,5-1-6,5-1-8,5-1-9,5-1-10,5-1-12,5-1-13,5-1-14,5-1-15,5-1-16","la":37.593632,"lo":126.964038},{"n":"5-2 구간","d":"부암동","k":"노상","a":"구획제","b":9,"t":"전일 7·주간 2·야간 2","l":"창의문로","x":null,"al":"5-2구역","bl":"5-2-2,5-2-3,5-2-4,5-2-5,5-2-6,5-2-7,5-2-8,5-2-9,5-2-10","la":37.593754,"lo":126.963658},{"n":"5-3 구간","d":"부암동","k":"노상","a":"구획제","b":70,"t":"전일 53·주간 6","l":"세검정로 244","x":null,"al":"5-3구역","bl":"5-3-1,5-3-2,5-3-3,5-3-4,5-3-5,5-3-6,5-3-7,5-3-9,5-3-10,5-3-11,5-3-12,5-3-13,5-3-14,5-3-15,5-3-16,5-3-17,5-3-18,5-3-19,5-3-20,5-3-21,5-3-22,5-3-23,5-3-24,5-3-25,5-3-26,5-3-27,5-3-28,5-3-29,5-3-30,5-3-31,5-3-32,5-3-33,5-3-34,5-3-35,5-3-36,5-3-37,5-3-38,5-3-40,5-3-41,5-3-42,5-3-43,5-3-44,5-3-45,5-3-46,5-3-47,5-3-48,5-3-49,5-3-50,5-3-52,5-3-53,5-3-54,5-3-55,5-3-56,5-3-57,5-3-58,5-3-59,5-3-60,5-3-61,5-3-62,5-3-63,5-3-64,5-3-65,5-3-66,5-3-67,5-3-68,5-3-69,5-3-70,5-3-71,5-3-72,5-3-73","la":37.601028,"lo":126.961858},{"n":"5-4 구간","d":"부암동","k":"노상","a":"구획제","b":9,"t":"전일 8·주간 1","l":"창의문로5가길 5-1","x":null,"al":"5-4구역","bl":"5-4-9,5-4-10,5-4-14,5-4-15,5-4-16,5-4-17,5-4-18,5-4-21,5-4-22","la":37.590933,"lo":126.962932},{"n":"5-5 구간","d":"부암동","k":"노상","a":"구획제","b":5,"t":"전일 4·야간 1","l":"홍지문길 56","x":null,"al":"5-5구역","bl":"5-5-11,5-5-12,5-5-13,5-5-14,5-5-15","la":37.603629,"lo":126.957567},{"n":"5-6 구간","d":"부암동","k":"노상","a":"구획제","b":6,"t":"전일 6","l":"백석동길","x":null,"al":"5-6구역","bl":"5-6-1,5-6-2,5-6-3,5-6-4,5-6-5,5-6-6","la":37.593261,"lo":126.965798},{"n":"5-8 구간","d":"부암동","k":"노상","a":"구획제","b":20,"t":"전일 20","l":"평창문화로 5-4","x":null,"al":"5-8구역","bl":"5-8-3,5-8-4,5-8-5,5-8-6,5-8-7,5-8-8,5-8-9,5-8-10,5-8-12,5-8-13,5-8-14,5-8-15,5-8-16,5-8-17,5-8-18,5-8-19,5-8-21,5-8-22,5-8-23,5-8-24","la":37.594446,"lo":126.968931},{"n":"5-9 구간","d":"부암동","k":"노상","a":"구획제","b":2,"t":"전일 2","l":"백석동1가길","x":null,"al":"5-9구역","bl":"5-9-1,5-9-2","la":37.594214,"lo":126.966364},{"n":"무계원공영","d":"부암동","k":"노외","a":"공영","b":13,"t":"전일 12·주간 1·야간 1","l":"창의문로5가길","x":"종로구 부암동 328-2 총 22구획(거주자13구획, 시간제 9구획)","al":null,"bl":"","la":37.591641,"lo":126.963334},{"n":"부암동공영(경차전용)","d":"부암동","k":"노외","a":"공영","b":1,"t":"전일 1","l":"창의문로9가길","x":null,"al":null,"bl":"","la":37.592969,"lo":126.960701},{"n":"부암동공영(일반)","d":"부암동","k":"노외","a":"공영","b":7,"t":"전일 7","l":"창의문로9가길","x":null,"al":null,"bl":"","la":37.593061,"lo":126.960644},{"n":"신영동공영(경차2)","d":"부암동","k":"노외","a":"공영","b":2,"t":"전일 2","l":"세검정로7나길","x":null,"al":null,"bl":"","la":37.602993,"lo":126.960571},{"n":"신영동공영(일반8)","d":"부암동","k":"노외","a":"공영","b":8,"t":"전일 8","l":"세검정로7나길","x":null,"al":null,"bl":"","la":37.602993,"lo":126.960571},{"n":"홍지공영(경차1)","d":"부암동","k":"노외","a":"공영","b":1,"t":"전일 1","l":"자하문로41길","x":null,"al":null,"bl":"","la":37.59761,"lo":126.960206},{"n":"홍지공영(일반12)","d":"부암동","k":"노외","a":"공영","b":12,"t":"전일 12","l":"자하문로41길","x":"홍지동 129-33(도로 끝) 일반 12, 경차 1","al":null,"bl":"","la":37.597692,"lo":126.960214},{"n":"6-2 구간","d":"평창동","k":"노상","a":"전용","b":3,"t":"전일 3","l":"비봉4길","x":null,"al":"6-2구역","bl":"6-2-1,6-2-2,6-2-3","la":37.612533,"lo":126.958171},{"n":"6-5 구간","d":"평창동","k":"노상","a":"구획제","b":27,"t":"전일 27","l":"평창길","x":null,"al":"6-5구역","bl":"6-5-7,6-5-8,6-5-9,6-5-10,6-5-11,6-5-12,6-5-13,6-5-14,6-5-16,6-5-17,6-5-18,6-5-19,6-5-20,6-5-22,6-5-23,6-5-24,6-5-25,6-5-26,6-5-27,6-5-28,6-5-40,6-5-41,6-5-42,6-5-45,6-5-47,6-5-48,6-5-49","la":37.606322,"lo":126.963145},{"n":"6-6 구간","d":"평창동","k":"노상","a":"구획제","b":19,"t":"전일 11·주간 1·야간 6 (미표기 2)","l":"평창길 80","x":null,"al":"6-6구역","bl":"6-6-12,6-6-13,6-6-15,6-6-16,6-6-18,6-6-19,6-6-20,6-6-22,6-6-23,6-6-24,6-6-29,6-6-30,6-6-32,6-6-33,6-6-34,6-6-35,6-6-36,6-6-37,6-6-38","la":37.609783,"lo":126.963938},{"n":"6-7 구간","d":"평창동","k":"노상","a":"구획제","b":3,"t":"주간 3","l":"평창동 235-1","x":null,"al":"6-7구역","bl":"6-7-1,6-7-2,6-7-3","la":37.605445,"lo":126.967312},{"n":"6-8 구간","d":"평창동","k":"노상","a":"구획제","b":2,"t":"전일 2","l":"비봉2길","x":null,"al":"6-8구역","bl":"6-8-1,6-8-2","la":37.615328,"lo":126.960992},{"n":"6-9 구간","d":"평창동","k":"노상","a":"구획제","b":23,"t":"전일 20·주간 3","l":"평창11길 46","x":null,"al":"6-9구역","bl":"6-9-0,6-9-1,6-9-2,6-9-3,6-9-10,6-9-11,6-9-12,6-9-13,6-9-14,6-9-16,6-9-17,6-9-19,6-9-20,6-9-21,6-9-22,6-9-24,6-9-25,6-9-26,6-9-38,6-9-39,6-9-40,6-9-41,6-9-42","la":37.609155,"lo":126.966194},{"n":"6-10 구간","d":"평창동","k":"노상","a":"구획제","b":3,"t":"전일 2·주간 1","l":"평창8길 3","x":null,"al":"6-10구역","bl":"6-10-1,6-10-2,6-10-3","la":37.604477,"lo":126.965694},{"n":"6-11 구간","d":"평창동","k":"노상","a":"구획제","b":27,"t":"전일 16·주간 1·야간 1 (미표기 2)","l":"평창20길 48","x":null,"al":"6-11구역","bl":"6-11-1,6-11-2,6-11-3,6-11-4,6-11-5,6-11-6,6-11-7,6-11-8,6-11-9,6-11-10,6-11-11,6-11-12,6-11-13,6-11-14,6-11-15,6-11-16,6-11-17,6-11-18,6-11-19,6-11-20,6-11-21,6-11-22,6-11-24,6-11-25,6-11-26,6-11-37,6-11-38","la":37.610579,"lo":126.971197},{"n":"6-12 구간","d":"평창동","k":"노상","a":"구획제","b":3,"t":"전일 2·주간 1","l":"평창6길","x":null,"al":"6-12구역","bl":"6-12-1,6-12-2,6-12-3","la":37.616352,"lo":126.974717},{"n":"6-13 구간","d":"평창동","k":"노상","a":"구획제","b":10,"t":"전일 3","l":"평창34길","x":null,"al":"6-13구역","bl":"6-13-2,6-13-3,6-13-4,6-13-5,6-13-6,6-13-7,6-13-8,6-13-9,6-13-10,6-13-11","la":37.614742,"lo":126.975335},{"n":"6-14 구간","d":"평창동","k":"노상","a":"구획제","b":7,"t":"전일 6·주간 1","l":"평창문화로","x":null,"al":"6-14구역","bl":"6-14-2,6-14-3,6-14-4,6-14-5,6-14-6,6-14-7,6-14-8","la":37.607956,"lo":126.972813},{"n":"6-15 구간","d":"평창동","k":"노상","a":"구획제","b":7,"t":"전일 7","l":"진흥로25길 31","x":null,"al":"6-15구역","bl":"6-15-1,6-15-2,6-15-3,6-15-4,6-15-5,6-15-6,6-15-7","la":37.608899,"lo":126.975412},{"n":"6-17 구간","d":"평창동","k":"노상","a":"구획제","b":9,"t":"전일 8","l":"평창30길","x":null,"al":"6-17구역","bl":"6-17-1,6-17-2,6-17-3,6-17-4,6-17-5,6-17-6,6-17-7,6-17-8,6-17-9","la":37.610623,"lo":126.974884},{"n":"6-18 구간","d":"평창동","k":"노상","a":"구획제","b":31,"t":"전일 12·주간 15 (미표기 4)","l":"평창30길 10","x":null,"al":"6-18구역","bl":"6-18-7,6-18-8,6-18-9,6-18-10,6-18-11,6-18-12,6-18-13,6-18-14,6-18-19,6-18-20,6-18-21,6-18-22,6-18-23,6-18-24,6-18-25,6-18-26,6-18-27,6-18-28,6-18-29,6-18-30,6-18-33,6-18-34,6-18-37,6-18-38,6-18-39,6-18-40,6-18-41,6-18-42,6-18-51,6-18-52,6-18-53","la":37.611948,"lo":126.975894},{"n":"6-19 구간","d":"평창동","k":"노상","a":"구획제","b":10,"t":"전일 2","l":"평창26길","x":null,"al":"6-19구역","bl":"6-19-1,6-19-2,6-19-3,6-19-4,6-19-5,6-19-6,6-19-7,6-19-8,6-19-9,6-19-10","la":37.610781,"lo":126.974341},{"n":"6-21 구간","d":"평창동","k":"노상","a":"구획제","b":3,"t":"전일 2·주간 1","l":"진흥로22나길 15","x":null,"al":"6-21구역","bl":"6-21-1,6-21-2,6-21-3","la":37.606856,"lo":126.956828},{"n":"6-22 구간","d":"평창동","k":"노상","a":"구획제","b":7,"t":"전일 6·주간 1·야간 1","l":"평창4길","x":null,"al":"6-22구역","bl":"6-22-1,6-22-2,6-22-3,6-22-4,6-22-5,6-22-6,6-22-7","la":37.609695,"lo":126.963204},{"n":"6-25 구간","d":"평창동","k":"노상","a":"전용","b":2,"t":"시간대 미표기","l":"구기동 187-9","x":null,"al":"6-25구역","bl":"6-25-1,6-25-2","la":37.614521,"lo":126.955802},{"n":"6-26 구간","d":"평창동","k":"노상","a":"구획제","b":21,"t":"전일 20·주간 1","l":"구기동 139-39","x":null,"al":"6-26구역","bl":"6-26-5,6-26-6,6-26-7,6-26-8,6-26-9,6-26-10,6-26-13,6-26-14,6-26-15,6-26-16,6-26-17,6-26-18,6-26-19,6-26-20,6-26-21,6-26-22,6-26-23,6-26-24,6-26-25,6-26-26,6-26-27","la":37.612338,"lo":126.956838},{"n":"6-27 구간","d":"평창동","k":"노상","a":"구획제","b":7,"t":"전일 5","l":"평창14길","x":null,"al":"6-27구역","bl":"6-27-1,6-27-2,6-27-3,6-27-4,6-27-5,6-27-6,6-27-7","la":37.610678,"lo":126.967638},{"n":"럭키평창빌라주차장","d":"평창동","k":"노외","a":"구간제","b":3,"t":"주간 3","l":"평창11길","x":null,"al":null,"bl":"","la":37.606452,"lo":126.966408},{"n":"평창 해누리주차장","d":"평창동","k":"노외","a":"구간제","b":6,"t":"전일 6","l":"평창30길","x":"평창동 462-3 8구획중 2구획은 토지소유주 전용배정","al":null,"bl":"","la":37.612578,"lo":126.974808},{"n":"평창 해누리주차장(전용)","d":"평창동","k":"노외","a":"전용","b":2,"t":"전일 2","l":"평창30길","x":null,"al":null,"bl":"평창 해누리주차장-1,평창 해누리주차장-2","la":37.612547,"lo":126.974887},{"n":"평창빛들주차장","d":"평창동","k":"노외","a":"구획제","b":9,"t":"전일 8·주간 1·야간 1","l":"평창8길","x":null,"al":null,"bl":"평창빛들주차장-1,평창빛들주차장-2,평창빛들주차장-3,평창빛들주차장-4,평창빛들주차장-5,평창빛들주차장-6,평창빛들주차장-7,평창빛들주차장-8,평창빛들주차장-9","la":37.602862,"lo":126.968223},{"n":"8-4 구간","d":"교남동","k":"노상","a":"구획제","b":43,"t":"전일 36·주간 3·야간 4 (미표기 3)","l":"사직로1라길 25-1","x":null,"al":"8-4구역","bl":"8-4-1,8-4-2,8-4-3,8-4-4,8-4-5,8-4-8,8-4-9,8-4-10,8-4-11,8-4-12,8-4-13,8-4-14,8-4-17,8-4-18,8-4-19,8-4-22,8-4-23,8-4-24,8-4-25,8-4-27,8-4-36,8-4-37,8-4-38,8-4-45,8-4-46,8-4-47,8-4-48,8-4-49,8-4-61,8-4-64,8-4-66,8-4-73,8-4-80,8-4-84,8-4-86,8-4-87,8-4-88,8-4-89,8-4-90,8-4-91,8-4-92,8-4-93,8-4-94","la":37.575591,"lo":126.962057},{"n":"8-8 구간","d":"교남동","k":"노상","a":"구획제","b":2,"t":"전일 2","l":"행촌동 210-762","x":null,"al":"8-8구역","bl":"8-8-3,8-8-4","la":37.575299,"lo":126.963389},{"n":"8-12 구간","d":"교남동","k":"노상","a":"구획제","b":9,"t":"전일 9","l":"송월1길","x":null,"al":"8-12구역","bl":"8-12-1,8-12-2,8-12-3,8-12-4,8-12-5,8-12-6,8-12-7,8-12-8,8-12-9","la":37.571386,"lo":126.965086},{"n":"8-14 구간","d":"교남동","k":"노상","a":"구획제","b":7,"t":"전일 6·야간 1","l":"사직로1가길","x":null,"al":"8-14구역","bl":"8-14-1,8-14-4,8-14-5,8-14-6,8-14-7,8-14-9,8-14-10","la":37.573466,"lo":126.963534},{"n":"8-18 구간","d":"교남동","k":"노상","a":"구획제","b":9,"t":"전일 2","l":"통일로18나길","x":null,"al":"8-18구역","bl":"8-18-1,8-18-2,8-18-3,8-18-4,8-18-5,8-18-6,8-18-7,8-18-8,8-18-9","la":37.578759,"lo":126.961969},{"n":"교남공영주차장","d":"교남동","k":"노외","a":"공영","b":28,"t":"전일 28","l":"사직로","x":"경차4구획에서 일반2구획으로 변경","al":null,"bl":"","la":37.572778,"lo":126.963881},{"n":"서울영천교회","d":"교남동","k":"노외","a":"구간제","b":10,"t":"주간 10","l":"통일로12길","x":null,"al":null,"bl":"","la":37.573232,"lo":126.960349},{"n":"평동교회 부설주차장","d":"교남동","k":"노외","a":"구간제","b":17,"t":"주간 17","l":"송월길","x":"송월길 140 (평일(월~금), 주간(09:00~18:00) 평일(월~금), 주간(09:00~18:00)","al":null,"bl":"","la":37.571764,"lo":126.96243},{"n":"행촌공영주차장","d":"교남동","k":"노외","a":"구획제","b":11,"t":"전일 11","l":"인왕산로1길","x":null,"al":null,"bl":"행촌공영주차장(1),행촌공영주차장(2),행촌공영주차장(3),행촌공영주차장(4),행촌공영주차장(5),행촌공영주차장(6),행촌공영주차장(7),행촌공영주차장(8),행촌공영주차장(9),행촌공영주차장(10),행촌공영주차장(11)","la":37.575314,"lo":126.963073},{"n":"9-2 구간","d":"가회동","k":"노상","a":"구획제","b":67,"t":"전일 57·주간 3 (미표기 4)","l":"창덕궁3나길 6","x":null,"al":"9-2구역","bl":"9-2-2,9-2-3,9-2-4,9-2-5,9-2-6,9-2-7,9-2-8,9-2-9,9-2-10,9-2-11,9-2-12,9-2-13,9-2-14,9-2-15,9-2-16,9-2-17,9-2-18,9-2-19,9-2-20,9-2-21,9-2-22,9-2-23,9-2-24,9-2-25,9-2-26,9-2-27,9-2-28,9-2-29,9-2-30,9-2-31,9-2-32,9-2-33,9-2-34,9-2-35,9-2-36,9-2-37,9-2-38,9-2-39,9-2-40,9-2-41,9-2-42,9-2-52,9-2-53,9-2-54,9-2-55,9-2-56,9-2-57,9-2-58,9-2-59,9-2-60,9-2-63,9-2-64,9-2-66,9-2-71,9-2-72,9-2-73,9-2-75,9-2-78,9-2-79,9-2-80,9-2-81,9-2-82,9-2-83,9-2-84,9-2-85,9-2-86,9-2-88","la":37.580545,"lo":126.989305},{"n":"9-3 구간","d":"가회동","k":"노상","a":"구획제","b":8,"t":"전일 7·주간 1·야간 1","l":"창덕궁4길 45-5","x":null,"al":"9-3구역","bl":"9-3-8,9-3-9,9-3-10,9-3-11,9-3-12,9-3-13,9-3-14,9-3-18","la":37.583198,"lo":126.986221},{"n":"9-4 구간","d":"가회동","k":"노상","a":"구획제","b":9,"t":"전일 9","l":"창덕궁길 118","x":null,"al":"9-4구역","bl":"9-4-1,9-4-2,9-4-3,9-4-4,9-4-5,9-4-6,9-4-7,9-4-8,9-4-9","la":37.582658,"lo":126.989462},{"n":"9-5 구간","d":"가회동","k":"노상","a":"전용","b":3,"t":"전일 2","l":"북촌로","x":null,"al":"9-5구역","bl":"9-5-19,9-5-20,9-5-21","la":37.578739,"lo":126.984707},{"n":"9-6 구간","d":"가회동","k":"노상","a":"구획제","b":7,"t":"전일 5 (미표기 2)","l":"북촌로11길","x":null,"al":"9-6구역","bl":"9-6-1,9-6-2,9-6-4,9-6-5,9-6-6,9-6-7,9-6-9","la":37.584172,"lo":126.984669},{"n":"9-7 구간","d":"가회동","k":"노상","a":"구획제","b":4,"t":"전일 4","l":"창덕궁5길","x":null,"al":"9-7구역","bl":"9-7-1,9-7-2,9-7-3,9-7-4","la":37.583107,"lo":126.989161},{"n":"9-8 구간","d":"가회동","k":"노상","a":"구획제","b":3,"t":"전일 3","l":"창덕궁5길","x":null,"al":"9-8구역","bl":"9-8-1,9-8-2,9-8-3","la":37.583115,"lo":126.989257},{"n":"9-9 구간","d":"가회동","k":"노상","a":"구획제","b":69,"t":"전일 58·주간 5 (미표기 6)","l":"북촌로 66·71","x":null,"al":"9-9구역","bl":"9-9-11,9-9-12,9-9-14,9-9-21,9-9-22,9-9-23,9-9-24,9-9-25,9-9-26,9-9-27,9-9-28,9-9-30,9-9-31,9-9-34,9-9-35,9-9-39,9-9-40,9-9-41,9-9-42,9-9-43,9-9-44,9-9-45,9-9-46,9-9-47,9-9-48,9-9-49,9-9-50,9-9-53,9-9-54,9-9-55,9-9-56,9-9-57,9-9-58,9-9-59,9-9-60,9-9-61,9-9-62,9-9-63,9-9-64,9-9-65,9-9-66,9-9-67,9-9-68,9-9-69,9-9-71,9-9-72,9-9-73,9-9-75,9-9-76,9-9-77,9-9-78,9-9-79,9-9-80,9-9-87,9-9-88,9-9-91,9-9-92,9-9-93,9-9-95,9-9-96,9-9-97,9-9-98,9-9-99,9-9-115,9-9-116,9-9-117,9-9-118,9-9-119,9-9-121","la":37.583732,"lo":126.985155},{"n":"9-10 구간","d":"가회동","k":"노상","a":"구획제","b":20,"t":"전일 18·주간 2·야간 1","l":"계동길 28-2","x":null,"al":"9-10구역","bl":"9-10-1,9-10-2,9-10-3,9-10-4,9-10-5,9-10-6,9-10-7,9-10-8,9-10-9,9-10-10,9-10-11,9-10-12,9-10-13,9-10-14,9-10-15,9-10-16,9-10-17,9-10-18,9-10-19,9-10-20","la":37.578177,"lo":126.986798},{"n":"10-1 구간","d":"1~4가동","k":"노상","a":"전용구획제","b":18,"t":"전일 15","l":"삼일대로 428","x":null,"al":"10-1, 낙원상가A · 10-1구역","bl":"10-1-1,10-1-2,10-1-3,10-1-4,10-1-5,10-1-6,10-1-7,10-1-8,10-1-9,10-1-10,10-1-11,10-1-12,10-1-13,10-1-14,10-1-15,10-1-16,10-1-17,10-1-18","la":37.573107,"lo":126.987964},{"n":"10-4 구간","d":"1~4가동","k":"노상","a":"구획제","b":19,"t":"전일 15·주간 4·야간 2","l":"김상옥로","x":null,"al":"10-4구역","bl":"10-4-5,10-4-6,10-4-7,10-4-8,10-4-9,10-4-10,10-4-11,10-4-12,10-4-13,10-4-17,10-4-18,10-4-19,10-4-20,10-4-21,10-4-22,10-4-24,10-4-25,10-4-26,10-4-49","la":37.573379,"lo":126.996848},{"n":"10-5 구간","d":"1~4가동","k":"노상","a":"구획제","b":1,"t":"시간대 미표기 (미표기 1)","l":"율곡로8길","x":null,"al":"10-5구역","bl":"10-5-19","la":37.574794,"lo":126.991336},{"n":"10-6 구간","d":"1~4가동","k":"노상","a":"구획제","b":4,"t":"전일 4","l":"동순라길","x":null,"al":"10-6구역","bl":"10-6-1,10-6-2,10-6-3,10-6-4","la":37.57406,"lo":126.996454},{"n":"10-8 구간","d":"1~4가동","k":"노상","a":"구획제","b":3,"t":"시간대 미표기 (미표기 3)","l":"종로 38","x":null,"al":"10-8구역","bl":"10-8-1,10-8-2,10-8-3","la":37.569682,"lo":126.981283},{"n":"10-15 구간","d":"1~4가동","k":"노상","a":"구획제","b":3,"t":"전일 3","l":"인사동3길 17-2","x":null,"al":"10-15구역","bl":"10-15-1,10-15-2,10-15-3","la":37.571736,"lo":126.985754},{"n":"10-17 구간","d":"1~4가동","k":"노상","a":"구획제","b":3,"t":"전일 2·주간 1","l":"김상옥로","x":null,"al":"10-17구역","bl":"10-17-1,10-17-2,10-17-3","la":37.573883,"lo":126.997255},{"n":"운현신화타워기계식","d":"1~4가동","k":"노외","a":"구간제","b":5,"t":"전일 5","l":"삼일대로32길","x":"삼일대로 32길 36 입차제한 - 길이: 5500mm, 넓이:1950mm, 높이:1550mm, 중량:1600kg","al":null,"bl":"","la":37.575254,"lo":126.98909},{"n":"원남교회 부설주차장","d":"1~4가동","k":"노외","a":"구간제","b":8,"t":"전일 7","l":"율곡로13가길","x":"종로구 연건동 302-24","al":null,"bl":"","la":37.576275,"lo":126.999723},{"n":"11-1 구간","d":"5~6가동","k":"노상","a":"전용","b":32,"t":"전일 30·주간 2·야간 1","l":"대학로 60","x":null,"al":"11-1구역","bl":"11-1-1,11-1-2,11-1-3,11-1-4,11-1-5,11-1-6,11-1-7,11-1-8,11-1-9,11-1-10,11-1-11,11-1-12,11-1-13,11-1-14,11-1-15,11-1-16,11-1-17,11-1-22,11-1-23,11-1-24,11-1-25,11-1-26,11-1-27,11-1-28,11-1-29,11-1-30,11-1-31,11-1-33,11-1-34,11-1-35,11-1-36,11-1-37","la":37.575105,"lo":127.003068},{"n":"11-2 구간","d":"5~6가동","k":"노상","a":"구획제","b":6,"t":"전일 5 (미표기 1)","l":"충신길 69","x":null,"al":"11-2구역","bl":"11-2-7,11-2-8,11-2-12,11-2-13,11-2-14,11-2-15","la":37.575767,"lo":127.007107},{"n":"11-4 구간","d":"5~6가동","k":"노상","a":"구획제","b":10,"t":"전일 8·주간 2","l":"창경궁로16길 59-1","x":null,"al":"11-4구역","bl":"11-4-2,11-4-3,11-4-7,11-4-8,11-4-9,11-4-10,11-4-11,11-4-12,11-4-16,11-4-17","la":37.574803,"lo":127.000327},{"n":"11-5 구간","d":"5~6가동","k":"노상","a":"구획제","b":14,"t":"전일 13·주간 1","l":"김상옥로 16","x":null,"al":"11-5구역","bl":"11-5-3,11-5-4,11-5-5,11-5-6,11-5-7,11-5-11,11-5-12,11-5-13,11-5-14,11-5-15,11-5-16,11-5-17,11-5-18,11-5-19","la":37.573305,"lo":126.999053},{"n":"11-6 구간","d":"5~6가동","k":"노상","a":"전용","b":31,"t":"전일 19·주간 9 (미표기 2)","l":"종로39길 33","x":null,"al":"11-6구역","bl":"11-6-1,11-6-2,11-6-5,11-6-7,11-6-9,11-6-11,11-6-12,11-6-15,11-6-16,11-6-17,11-6-18,11-6-19,11-6-20,11-6-21,11-6-22,11-6-25,11-6-28,11-6-29,11-6-30,11-6-44,11-6-45,11-6-48,11-6-49,11-6-61,11-6-66,11-6-67,11-6-68,11-6-69,11-6-70,11-6-71,11-6-72","la":37.572116,"lo":127.005545},{"n":"11-8 구간","d":"5~6가동","k":"노상","a":"구획제","b":46,"t":"시간대 미표기 (미표기 46)","l":"종로 262-1","x":null,"al":"11-8구역","bl":"11-8-10,11-8-11,11-8-14,11-8-15,11-8-16,11-8-17,11-8-18,11-8-19,11-8-20,11-8-21,11-8-22,11-8-23,11-8-24,11-8-25,11-8-26,11-8-27,11-8-28,11-8-29,11-8-30,11-8-31,11-8-32,11-8-33,11-8-34,11-8-35,11-8-36,11-8-37,11-8-38,11-8-39,11-8-40,11-8-43,11-8-44,11-8-45,11-8-46,11-8-48,11-8-49,11-8-50,11-8-51,11-8-52,11-8-53,11-8-54,11-8-55,11-8-56,11-8-57,11-8-58,11-8-59,11-8-60","la":37.572202,"lo":127.006449},{"n":"이화공영주차장(5~6가동)","d":"5~6가동","k":"노외","a":"공영","b":34,"t":"전일 33·주간 1·야간 1","l":"율곡로17길","x":"이화동 27-4","al":null,"bl":"","la":37.576337,"lo":127.005469},{"n":"중앙성결교회 부설주차장(야간/구간)","d":"5~6가동","k":"노외","a":"구간제","b":10,"t":"야간 10","l":"충신길","x":null,"al":null,"bl":"","la":37.573914,"lo":127.008224},{"n":"12-2 구간","d":"이화동","k":"노상","a":"구획제","b":3,"t":"전일 3","l":"율곡로19길","x":null,"al":"12-2구역","bl":"12-2-4,12-2-5,12-2-6","la":37.576703,"lo":127.00686},{"n":"12-3 구간","d":"이화동","k":"노상","a":"구획제","b":11,"t":"전일 11","l":"율곡로13길","x":null,"al":"12-3구역","bl":"12-3-1,12-3-2,12-3-3,12-3-5,12-3-6,12-3-7,12-3-8,12-3-9,12-3-10,12-3-13,12-3-16","la":37.577024,"lo":126.99991},{"n":"12-4 구간","d":"이화동","k":"노상","a":"구획제","b":7,"t":"전일 6","l":"대학로10길 20","x":null,"al":"12-4구역","bl":"12-4-12,12-4-13,12-4-14,12-4-15,12-4-16,12-4-17,12-4-18","la":37.581287,"lo":127.003358},{"n":"12-8 구간","d":"이화동","k":"노상","a":"구획제","b":17,"t":"전일 15·주간 1·야간 1 (미표기 1)","l":"율곡로19길 41-6","x":null,"al":"12-8구역","bl":"12-8-2,12-8-3,12-8-4,12-8-5,12-8-6,12-8-7,12-8-17,12-8-20,12-8-21,12-8-22,12-8-23,12-8-27,12-8-28,12-8-29,12-8-30,12-8-31,12-8-32","la":37.577602,"lo":127.00718},{"n":"12-9 구간","d":"이화동","k":"노상","a":"구획제","b":6,"t":"전일 5·주간 1·야간 1","l":"동숭4나길 2","x":null,"al":"12-9구역","bl":"12-9-3,12-9-7,12-9-10,12-9-11,12-9-12,12-9-13","la":37.583432,"lo":127.003952},{"n":"12-12 구간","d":"이화동","k":"노상","a":"구획제","b":8,"t":"전일 8","l":"이화장1길","x":null,"al":"12-12구역","bl":"12-12-1,12-12-2,12-12-3,12-12-4,12-12-5,12-12-6,12-12-11,12-12-12","la":37.577852,"lo":127.005912},{"n":"12-14 구간","d":"이화동","k":"노상","a":"전용","b":5,"t":"전일 5","l":"대학로5길 31","x":null,"al":"12-14구역","bl":"12-14-4,12-14-5,12-14-7,12-14-8,12-14-13","la":37.579013,"lo":127.000836},{"n":"12-18 구간","d":"이화동","k":"노상","a":"구획제","b":25,"t":"전일 23·주간 1·야간 1","l":"낙산성곽서길 184","x":null,"al":"12-18구역","bl":"12-18-1,12-18-2,12-18-3,12-18-4,12-18-5,12-18-6,12-18-7,12-18-8,12-18-9,12-18-10,12-18-11,12-18-12,12-18-13,12-18-14,12-18-15,12-18-16,12-18-17,12-18-18,12-18-19,12-18-20,12-18-21,12-18-22,12-18-23,12-18-24,12-18-25","la":37.57976,"lo":127.008272},{"n":"동숭공영주차장","d":"이화동","k":"노외","a":"공영","b":23,"t":"전일 22·주간 1·야간 1","l":"동숭길","x":"마로니에공원 뒷편","al":null,"bl":"","la":37.58002,"lo":127.005086},{"n":"백동공영주차장","d":"이화동","k":"노외","a":"공영","b":10,"t":"전일 8·주간 2·야간 2","l":"동숭4가길","x":"동숭동 2-2번지외 1필지","al":null,"bl":"","la":37.584344,"lo":127.005211},{"n":"이화공영주차장(이화동)","d":"이화동","k":"노외","a":"공영","b":44,"t":"전일 45","l":"율곡로17길","x":"이화동 27-4","al":null,"bl":"","la":37.576363,"lo":127.005466},{"n":"한국패션실용전문학교(야간)","d":"이화동","k":"노외","a":"구간제","b":8,"t":"야간 8","l":"이화장길","x":null,"al":null,"bl":"","la":37.578208,"lo":127.005055},{"n":"한국패션실용전문학교(주간)","d":"이화동","k":"노외","a":"구간제","b":5,"t":"주간 5","l":"이화장길","x":null,"al":null,"bl":"","la":37.578248,"lo":127.005058},{"n":"13-1 구간","d":"혜화동","k":"노상","a":"구획제","b":9,"t":"전일 8·주간 1·야간 1","l":"창경궁로33길","x":null,"al":"13-1구역","bl":"13-1-1,13-1-2,13-1-3,13-1-4,13-1-5,13-1-6,13-1-7,13-1-8,13-1-10","la":37.585861,"lo":126.998477},{"n":"13-2 구간","d":"혜화동","k":"노상","a":"구획제","b":2,"t":"전일 2","l":"혜화로 32","x":null,"al":"13-2구역","bl":"13-2-26,13-2-27","la":37.589443,"lo":127.000346},{"n":"13-3 구간","d":"혜화동","k":"노상","a":"구획제","b":6,"t":"전일 5 (미표기 1)","l":"혜화로11길","x":null,"al":"13-3구역","bl":"13-3-1,13-3-4,13-3-34,13-3-35,13-3-37,13-3-40","la":37.588881,"lo":126.998227},{"n":"13-6 구간","d":"혜화동","k":"노상","a":"구획제","b":12,"t":"전일 10·주간 2·야간 2","l":"성균관로7길 13","x":null,"al":"13-6구역","bl":"13-6-1,13-6-2,13-6-3,13-6-4,13-6-5,13-6-6,13-6-7,13-6-8,13-6-9,13-6-10,13-6-11,13-6-12","la":37.587878,"lo":127.002769},{"n":"13-7 구간","d":"혜화동","k":"노상","a":"구획제","b":13,"t":"전일 11·주간 1 (미표기 1)","l":"대학로11길","x":null,"al":"13-7구역","bl":"13-7-1,13-7-2,13-7-3,13-7-4,13-7-5,13-7-6,13-7-7,13-7-8,13-7-9,13-7-10,13-7-11,13-7-12,13-7-39","la":37.582464,"lo":126.999332},{"n":"14-1 구간","d":"혜화동","k":"노상","a":"구획제","b":98,"t":"전일 91·주간 2·야간 2 (미표기 5)","l":"성균관로5길 55-8","x":null,"al":"14-1구역","bl":"14-1-11,14-1-12,14-1-13,14-1-14,14-1-15,14-1-16,14-1-17,14-1-18,14-1-19,14-1-20,14-1-21,14-1-22,14-1-23,14-1-24,14-1-25,14-1-26,14-1-27,14-1-33,14-1-35,14-1-36,14-1-39,14-1-40,14-1-41,14-1-42,14-1-43,14-1-44,14-1-45,14-1-46,14-1-47,14-1-48,14-1-49,14-1-51,14-1-52,14-1-53,14-1-54,14-1-55,14-1-56,14-1-57,14-1-58,14-1-59,14-1-60,14-1-61,14-1-62,14-1-63,14-1-64,14-1-65,14-1-66,14-1-67,14-1-68,14-1-69,14-1-70,14-1-71,14-1-72,14-1-73,14-1-74,14-1-75,14-1-76,14-1-77,14-1-78,14-1-79,14-1-80,14-1-81,14-1-82,14-1-83,14-1-84,14-1-87,14-1-88,14-1-89,14-1-90,14-1-91,14-1-92,14-1-93,14-1-95,14-1-96,14-1-97,14-1-98,14-1-99,14-1-100,14-1-101,14-1-102,14-1-103,14-1-104,14-1-105,14-1-106,14-1-107,14-1-108,14-1-109,14-1-110,14-1-111,14-1-112,14-1-113,14-1-114,14-1-115,14-1-116,14-1-121,14-1-122,14-1-123,14-1-124","la":37.585965,"lo":126.994506},{"n":"14-2 구간","d":"혜화동","k":"노상","a":"구획제","b":5,"t":"전일 5","l":"성균관로13길","x":null,"al":"14-2구역","bl":"14-2-7,14-2-8,14-2-9,14-2-10,14-2-11","la":37.59093,"lo":126.995516},{"n":"14-5 구간","d":"혜화동","k":"노상","a":"구획제","b":4,"t":"전일 3","l":"창경궁로27길","x":null,"al":"14-5구역","bl":"14-5-1,14-5-2,14-5-3,14-5-4","la":37.583489,"lo":126.996255},{"n":"14-6 구간","d":"혜화동","k":"노외","a":"구획제","b":16,"t":"전일 15·주간 1","l":"성균관로","x":null,"al":"14-6구역","bl":"14-6-1,14-6-2,14-6-3,14-6-4,14-6-5,14-6-6,14-6-7,14-6-8,14-6-9,14-6-10,14-6-11,14-6-12,14-6-13,14-6-14,14-6-15,14-6-16","la":37.584469,"lo":126.997955},{"n":"명광교회 부설주차장","d":"혜화동","k":"노외","a":"구간제","b":5,"t":"주간 5","l":"성균관로7길","x":null,"al":null,"bl":"","la":37.586914,"lo":126.996301},{"n":"명륜1가공영주차장","d":"혜화동","k":"노외","a":"공영","b":43,"t":"전일 41·주간 2·야간 2","l":"성균관로15길","x":"국민생활관옆 전기차 충전기 및 경차 구획 주차 불편 사항으로 2면 줄임(2026.9.1)","al":null,"bl":"","la":37.589924,"lo":126.997718},{"n":"명륜국제공영주차장","d":"혜화동","k":"노외","a":"공영","b":36,"t":"전일 36","l":"성균관로13길","x":"경차 및 장애인구획 주차 불가에 따른 구획 2면 줄임(2026.9.1.)","al":null,"bl":"","la":37.59035,"lo":126.996677},{"n":"명륜동3가공영주차장","d":"혜화동","k":"노외","a":"공영","b":40,"t":"전일 41","l":"명륜3길","x":"성균관대 양현관 아랫 길 경차 및 기계실 앞 구획 폐쇄에 따른 2구획 줄임(2026.9.1.)","al":null,"bl":"","la":37.588994,"lo":126.994045},{"n":"명륜와룡공영(야간)","d":"혜화동","k":"노외","a":"공영","b":28,"t":"야간 28","l":"명륜길","x":null,"al":null,"bl":"","la":37.588586,"lo":126.995519},{"n":"명륜와룡공영주차장","d":"혜화동","k":"노외","a":"공영","b":60,"t":"전일 60·주간 1·야간 1","l":"성균관로9길","x":"명륜3가 1-21번지","al":null,"bl":"","la":37.588671,"lo":126.995522},{"n":"선비재공영주차장","d":"혜화동","k":"노외","a":"공영","b":15,"t":"전일 14·주간 1·야간 1","l":"성균관로15길","x":null,"al":null,"bl":"","la":37.588793,"lo":126.996468},{"n":"성균관대학교 상단 부설주차장","d":"혜화동","k":"노외","a":"구간제","b":14,"t":"전일 14","l":"명륜10길","x":null,"al":null,"bl":"","la":37.590271,"lo":126.991671},{"n":"성균관대학교 하단 부설주차장","d":"혜화동","k":"노외","a":"구간제","b":6,"t":"전일 6","l":"명륜3길","x":null,"al":null,"bl":"","la":37.5896,"lo":126.992947},{"n":"성균관대학교 하단 부설주차장(경차전용)","d":"혜화동","k":"노외","a":"구간제","b":2,"t":"전일 2","l":"명륜3길","x":null,"al":null,"bl":"","la":37.589559,"lo":126.992959},{"n":"15-4 구간","d":"창신1동","k":"노상","a":"구획제","b":4,"t":"전일 4","l":"종로 312-2","x":null,"al":"15-4구역","bl":"15-4-4,15-4-5,15-4-6,15-4-7","la":37.571342,"lo":127.010836},{"n":"15-5 구간","d":"창신1동","k":"노상","a":"구획제","b":2,"t":"전일 1·주간 1·야간 1","l":"종로50길","x":null,"al":"15-5구역","bl":"15-5-1,15-5-2","la":37.570884,"lo":127.012593},{"n":"창일공영주차장","d":"창신1동","k":"노외","a":"공영","b":79,"t":"전일 79·주간 3·야간 3","l":"지봉로7길","x":"두산아파트옆 전기차충전구획, 장애인, 경차 구획에 따른 구획 줄임 3구획(2026.9.1.)","al":null,"bl":"","la":37.574869,"lo":127.014919},{"n":"16-1 구간","d":"창신2동","k":"노상","a":"구획제","b":20,"t":"전일 15 (미표기 5)","l":"창신11길 67","x":null,"al":"16-1구역","bl":"16-1-1,16-1-2,16-1-7,16-1-8,16-1-9,16-1-10,16-1-13,16-1-14,16-1-15,16-1-21,16-1-22,16-1-23,16-1-24,16-1-27,16-1-28,16-1-29,16-1-32,16-1-33,16-1-34,16-1-35","la":37.578277,"lo":127.01062},{"n":"16-2 구간","d":"창신2동","k":"노상","a":"구획제","b":12,"t":"전일 12","l":"낙산성곽동길","x":null,"al":"16-2구역","bl":"16-2-1,16-2-2,16-2-6,16-2-17,16-2-19,16-2-20,16-2-21,16-2-22,16-2-23,16-2-24,16-2-25,16-2-26","la":37.57732,"lo":127.009097},{"n":"16-3 구간","d":"창신2동","k":"노상","a":"구획제","b":12,"t":"전일 11·야간 1","l":"창신길 210-11","x":null,"al":"16-3구역","bl":"16-3-1,16-3-4,16-3-5,16-3-6,16-3-7,16-3-8,16-3-9,16-3-10,16-3-11,16-3-12,16-3-13,16-3-14","la":37.579858,"lo":127.010686},{"n":"16-4 구간","d":"창신2동","k":"노상","a":"구획제","b":1,"t":"전일 1","l":"낙산5길","x":null,"al":"16-4구역","bl":"16-4-18","la":37.577874,"lo":127.011748},{"n":"16-5 구간","d":"창신2동","k":"노상","a":"구획제","b":49,"t":"전일 48·주간 1·야간 1","l":"낙산성곽동길","x":null,"al":"16-5구역","bl":"16-5-1,16-5-2,16-5-3,16-5-4,16-5-5,16-5-6,16-5-7,16-5-8,16-5-9,16-5-10,16-5-11,16-5-12,16-5-13,16-5-14,16-5-15,16-5-16,16-5-17,16-5-18,16-5-21,16-5-22,16-5-23,16-5-24,16-5-27,16-5-28,16-5-29,16-5-30,16-5-31,16-5-32,16-5-33,16-5-34,16-5-35,16-5-36,16-5-37,16-5-38,16-5-39,16-5-40,16-5-41,16-5-42,16-5-43,16-5-44,16-5-45,16-5-46,16-5-47,16-5-48,16-5-49,16-5-50,16-5-51,16-5-52,16-5-53","la":37.573886,"lo":127.009195},{"n":"16-6 구간","d":"창신2동","k":"노상","a":"구획제","b":15,"t":"전일 14·주간 1","l":"창신길 191-6","x":null,"al":"16-6구역","bl":"16-6-20,16-6-21,16-6-22,16-6-23,16-6-24,16-6-25,16-6-26,16-6-27,16-6-28,16-6-29,16-6-30,16-6-31,16-6-32,16-6-33,16-6-34","la":37.579808,"lo":127.00982},{"n":"16-7 구간","d":"창신2동","k":"노상","a":"구획제","b":3,"t":"전일 3","l":"낙산성곽동길 57-30","x":null,"al":"16-7구역","bl":"16-7-1,16-7-2,16-7-3","la":37.576688,"lo":127.008847},{"n":"16-8 구간","d":"창신2동","k":"노상","a":"구획제","b":2,"t":"전일 2","l":"낙산성곽길","x":null,"al":"16-8구역","bl":"16-8-1,16-8-2","la":37.576489,"lo":127.008899},{"n":"16-9 구간","d":"창신2동","k":"노상","a":"구획제","b":10,"t":"전일 10","l":"낙산성곽길","x":null,"al":"16-9구역","bl":"16-9-1,16-9-2,16-9-3,16-9-4,16-9-5,16-9-6,16-9-7,16-9-8,16-9-9,16-9-10","la":37.579958,"lo":127.008854},{"n":"창신2공영주차장","d":"창신2동","k":"노외","a":"공영","b":17,"t":"전일 17","l":"창신8길","x":"창신동 63-611 지하층 천장부 누수 지속발생에 따른 3구획 줄임(2026.9.1.)","al":null,"bl":"","la":37.577615,"lo":127.010319},{"n":"창신소담공영","d":"창신2동","k":"노외","a":"공영","b":92,"t":"전일 90·주간 3·야간 3","l":"창신길","x":null,"al":null,"bl":"","la":37.57552,"lo":127.010568},{"n":"17-1 구간","d":"창신3동","k":"노상","a":"구획제","b":29,"t":"전일 25·주간 2","l":"낙산5길 67","x":null,"al":"17-1구역","bl":"17-1-1,17-1-2,17-1-3,17-1-4,17-1-5,17-1-6,17-1-8,17-1-9,17-1-10,17-1-11,17-1-12,17-1-13,17-1-14,17-1-15,17-1-16,17-1-17,17-1-18,17-1-19,17-1-20,17-1-21,17-1-22,17-1-23,17-1-24,17-1-28,17-1-29,17-1-30,17-1-31,17-1-32,17-1-33","la":37.577164,"lo":127.012265},{"n":"17-2 구간","d":"창신3동","k":"노상","a":"구획제","b":19,"t":"전일 17 (미표기 2)","l":"낙산길","x":null,"al":"17-2구역","bl":"17-2-52,17-2-53,17-2-60,17-2-61,17-2-62,17-2-63,17-2-64,17-2-65,17-2-66,17-2-67,17-2-68,17-2-69,17-2-76,17-2-77,17-2-78,17-2-79,17-2-80,17-2-81,17-2-82","la":37.581073,"lo":127.01105},{"n":"낙산공영주차장","d":"창신3동","k":"노외","a":"공영","b":47,"t":"전일 48","l":"낙산5길","x":"종로종합사회복지관옆","al":null,"bl":"","la":37.577464,"lo":127.012032},{"n":"창삼공영","d":"창신3동","k":"노외","a":"구획제","b":31,"t":"전일 26·야간 2","l":"창신6나길","x":null,"al":null,"bl":"창삼공영주차장-23,창삼공영주차장-24,창삼공영주차장-25,창삼공영주차장-26,창삼공영주차장-27,창삼공영주차장-28,창삼공영주차장-29,창삼공영주차장-30,창삼공영주차장-31,창삼공영주차장-32,창삼공영주차장-33,창삼공영주차장-34,창삼공영주차장-35,창삼공영주차장-36,창삼공영주차장-37,창삼공영주차장-38,창삼공영주차장-39,창삼공영주차장-40,창삼공영주차장-41,창삼공영주차장-42,창삼공영주차장-43,창삼공영주차장-44,창삼공영주차장-45,창삼공영주차장-46,창삼공영주차장-47,창삼공영주차장-48,창삼공영주차장-49,창삼공영주차장-50,창삼공영주차장-51,창삼공영주차장-52,창삼공영주차장-53","la":37.575978,"lo":127.012455},{"n":"창삼공영 상단(1~22)구간제","d":"창신3동","k":"노외","a":"공영","b":19,"t":"전일 20","l":"창신6나길","x":"창삼공영 상단 구간제 운영(23년 상반기 부터)","al":null,"bl":"","la":37.576091,"lo":127.012491},{"n":"창신고개공영주차장","d":"창신3동","k":"노외","a":"구획제","b":26,"t":"전일 25","l":"지봉로13길","x":null,"al":null,"bl":"창신고개공영주차장(1),창신고개공영주차장(2),창신고개공영주차장(3),창신고개공영주차장(4),창신고개공영주차장(5),창신고개공영주차장(6),창신고개공영주차장(7),창신고개공영주차장(8),창신고개공영주차장(9),창신고개공영주차장(10),창신고개공영주차장(11),창신고개공영주차장(12),창신고개공영주차장(13),창신고개공영주차장(14),창신고개공영주차장(15),창신고개공영주차장(16),창신고개공영주차장(17),창신고개공영주차장(18),창신고개공영주차장(19),창신고개공영주차장(20),창신고개공영주차장(21),창신고개공영주차장(22),창신고개공영주차장(23),창신고개공영주차장(24),창신고개공영주차장(25),창신고개공영주차장-(26)","la":37.577707,"lo":127.01331},{"n":"18-1 구간","d":"숭인1동","k":"노상","a":"구획제","b":24,"t":"전일 23·주간 1","l":"낙산길","x":null,"al":"18-1구역","bl":"18-1-3,18-1-4,18-1-5,18-1-6,18-1-7,18-1-8,18-1-9,18-1-10,18-1-11,18-1-12,18-1-13,18-1-14,18-1-15,18-1-16,18-1-17,18-1-18,18-1-19,18-1-20,18-1-21,18-1-22,18-1-23,18-1-24,18-1-25,18-1-26","la":37.58112,"lo":127.016891},{"n":"18-2 구간","d":"숭인1동","k":"노상","a":"구획제","b":5,"t":"전일 5","l":"종로63가길 7-3","x":null,"al":"18-2구역","bl":"18-2-1,18-2-2,18-2-3,18-2-4,18-2-5","la":37.574745,"lo":127.019007},{"n":"18-3 구간","d":"숭인1동","k":"노상","a":"구획제","b":3,"t":"전일 3","l":"지봉로8길","x":null,"al":"18-3구역","bl":"18-3-1,18-3-2,18-3-3","la":37.575535,"lo":127.016548},{"n":"18-4 구간","d":"숭인1동","k":"노상","a":"구획제","b":8,"t":"전일 6·주간 2·야간 1","l":"숭인동 9-13","x":null,"al":"18-4구역","bl":"18-4-1,18-4-2,18-4-3,18-4-4,18-4-5,18-4-6,18-4-7,18-4-9","la":37.579175,"lo":127.015478},{"n":"숭인공영","d":"숭인1동","k":"노외","a":"공영","b":95,"t":"전일 95·주간 1·야간 1","l":"지봉로12나길","x":"구획조정에 따른 1구획 증가","al":null,"bl":"","la":37.577391,"lo":127.016851},{"n":"19-3 구간","d":"숭인2동","k":"노상","a":"구획제","b":4,"t":"전일 4","l":"숭인동2길","x":null,"al":"19-3구역","bl":"19-3-14,19-3-15,19-3-16,19-3-17","la":37.577914,"lo":127.020165},{"n":"19-9 구간","d":"숭인2동","k":"노상","a":"구획제","b":6,"t":"전일 4·주간 2","l":"난계로25길","x":null,"al":"19-9구역","bl":"19-9-1,19-9-2,19-9-3,19-9-4,19-9-5,19-9-6","la":37.572381,"lo":127.022529},{"n":"19-10 구간","d":"숭인2동","k":"노상","a":"구획제","b":20,"t":"전일 18·주간 2·야간 2","l":"종로67길","x":null,"al":"19-10구역","bl":"19-10-1,19-10-2,19-10-3,19-10-4,19-10-5,19-10-6,19-10-7,19-10-8,19-10-9,19-10-10,19-10-11,19-10-12,19-10-13,19-10-14,19-10-15,19-10-17,19-10-18,19-10-19,19-10-20,19-10-21","la":37.575964,"lo":127.020839},{"n":"19-12 구간","d":"숭인2동","k":"노상","a":"구획제","b":4,"t":"전일 3·주간 1·야간 1","l":"종로63가길","x":null,"al":"19-12구역","bl":"19-12-1,19-12-2,19-12-3,19-12-4","la":37.577166,"lo":127.018667},{"n":"동묘공영주차장","d":"숭인2동","k":"노외","a":"공영","b":23,"t":"전일 24","l":"종로62길","x":"동묘공원옆","al":null,"bl":"","la":37.573346,"lo":127.018991},{"n":"숭인도담공영주차장(지상)","d":"숭인2동","k":"노외","a":"구획제","b":15,"t":"전일 13·주간 1·야간 1 (미표기 1)","l":"숭인동길","x":null,"al":null,"bl":"숭인도담(지상)-1,숭인도담(지상)-2,숭인도담(지상)-3,숭인도담(지상)-4,숭인도담(지상)-5,숭인도담(지상)-6,숭인도담(지상)-7,숭인도담(지상)-8,숭인도담(지상)-9,숭인도담(지상)-10,숭인도담(지상)-12,숭인도담(지상)-13,숭인도담(지상)-14,숭인도담(지상)-15,숭인도담(지상)-16","la":37.578366,"lo":127.021583},{"n":"지하 숭인도담공영주차장","d":"숭인2동","k":"노외","a":"공영","b":42,"t":"전일 40·주간 2·야간 2","l":"숭인동길","x":"숭인도담공영주차장 지하주차장 2026년 하반기 주차신청 시 주차구획수 44에서 42로 배정구획수 변경함 (사유 : 전기차 충전구획, 경차 구획 등)(2026.9.1.)","al":null,"bl":"","la":37.578488,"lo":127.021541},{"n":"방송대공영(지상)","d":"협력주차장","k":"노외","a":"공영","b":40,"t":"전일 39·주간 1·야간 1","l":"이화장길","x":"방송통신대학교 지상주차장","al":null,"bl":"","la":37.579,"lo":127.003965},{"n":"방송대공영(지하)","d":"협력주차장","k":"노외","a":"공영","b":31,"t":"전일 31·주간 1·야간 1","l":"대학로","x":"방통대 지하주차장","al":null,"bl":"","la":37.579652,"lo":127.003113},{"n":"방송대야간전용","d":"협력주차장","k":"노외","a":"구간제","b":30,"t":"야간 29","l":"대학로","x":"방송통신대학교 지하주차장","al":null,"bl":"","la":37.579584,"lo":127.003119},{"n":"서울디자인센터(야간)","d":"협력주차장","k":"노외","a":"구간제","b":10,"t":"야간 10","l":"율곡로","x":"종로6가70-6 외 2필지 (상층, 하층 중 하층)","al":null,"bl":"","la":37.572881,"lo":127.008558},{"n":"홍익대(할인불가)","d":"협력주차장","k":"노외","a":"공영","b":30,"t":"전일 30","l":"율곡로16길","x":"※ 주의 : 주차요금 할인 불가 및 반일제(주간,야간)신청불가","al":null,"bl":"","la":37.576548,"lo":127.000954}];
+  const BAY_LL = {"1-4-1":"37.585779,126.971650","1-4-2":"37.585757,126.971627","1-4-3":"37.585809,126.971669","2-1-2":"37.582060,126.963971","2-1-3":"37.582050,126.963996","2-1-4":"37.582040,126.964021","2-1-5":"37.582029,126.964046","2-1-7":"37.582126,126.964250","2-1-11":"37.581966,126.964478","2-1-12":"37.581959,126.964505","2-1-13":"37.581953,126.964532","2-1-14":"37.581946,126.964559","2-1-15":"37.581939,126.964586","2-1-16":"37.581924,126.964675","2-1-20":"37.582171,126.964067","2-1-21":"37.582165,126.964093","2-1-22":"37.582158,126.964121","2-1-23":"37.582121,126.964290","2-1-24":"37.582115,126.964317","2-1-25":"37.582109,126.964344","2-1-26":"37.582102,126.964372","2-1-27":"37.582096,126.964398","2-1-28":"37.582091,126.964425","2-1-29":"37.582085,126.964452","2-1-30":"37.582043,126.964623","2-1-31":"37.582036,126.964652","2-1-32":"37.582077,126.964887","2-1-33":"37.582116,126.964914","2-1-34":"37.582156,126.964942","2-1-35":"37.582195,126.964969","2-1-40":"37.582532,126.964912","2-1-41":"37.582491,126.964969","2-1-42":"37.582503,126.965054","2-1-43":"37.582514,126.965110","2-1-44":"37.582514,126.965172","2-1-45":"37.582507,126.965235","2-1-46":"37.582510,126.965305","2-1-47":"37.582492,126.965396","2-1-48":"37.582462,126.965458","2-1-49":"37.582456,126.965509","2-1-50":"37.582444,126.965566","2-1-51":"37.582411,126.965611","2-1-52":"37.582397,126.965688","2-1-53":"37.582363,126.965778","2-1-54":"37.582276,126.965957","2-1-55":"37.582183,126.966065","2-1-56":"37.582157,126.966111","2-1-57":"37.582052,126.966294","2-1-58":"37.582014,126.966387","2-1-59":"37.581944,126.966479","2-1-62":"37.582418,126.965253","2-1-63":"37.582416,126.965311","2-1-64":"37.582412,126.965369","2-1-66":"37.582189,126.964195","2-1-67":"37.582208,126.964220","2-1-68":"37.582194,126.964236","2-1-69":"37.582172,126.964227","2-1-70":"37.582029,126.964682","2-1-71":"37.581216,126.966301","2-1-72":"37.582309,126.965889","2-4-3":"37.578263,126.969261","2-4-4":"37.578285,126.969227","2-4-5":"37.578359,126.969182","2-4-8":"37.578751,126.968873","2-4-9":"37.578812,126.968853","2-4-11":"37.579019,126.968757","2-4-18":"37.579668,126.968666","2-4-19":"37.579724,126.968655","2-4-20":"37.579828,126.968635","2-4-21":"37.579862,126.968632","2-4-25":"37.580114,126.968581","2-4-26":"37.580188,126.968584","2-4-27":"37.580269,126.968581","2-4-35":"37.580740,126.968527","2-4-36":"37.580855,126.968513","2-4-37":"37.580925,126.968502","2-4-51":"37.582233,126.967895","2-4-52":"37.582184,126.967929","2-4-53":"37.582134,126.967966","2-4-54":"37.582082,126.968020","2-4-55":"37.582026,126.968065","2-4-60":"37.581727,126.968292","2-4-61":"37.581700,126.968323","2-4-62":"37.581612,126.968365","2-4-63":"37.581528,126.968411","2-4-65":"37.581186,126.968558","2-4-66":"37.581139,126.968564","2-4-67":"37.581100,126.968572","2-4-68":"37.581022,126.968586","2-4-69":"37.580952,126.968598","2-4-75":"37.580163,126.968717","2-4-76":"37.580107,126.968723","2-4-79":"37.580013,126.968731","2-4-80":"37.579956,126.968743","2-4-81":"37.579913,126.968751","2-4-82":"37.579868,126.968762","2-4-83":"37.579823,126.968768","2-4-84":"37.579767,126.968774","2-4-85":"37.579727,126.968782","2-4-86":"37.579677,126.968785","2-4-89":"37.579254,126.968862","2-4-90":"37.579172,126.968867","2-4-91":"37.579035,126.968884","2-4-95":"37.578812,126.968975","2-4-96":"37.578756,126.969003","2-4-97":"37.578693,126.969037","2-4-98":"37.578623,126.969111","2-4-99":"37.578587,126.969148","2-4-100":"37.578546,126.969179","2-4-101":"37.578501,126.969205","2-4-102":"37.578436,126.969264","2-4-103":"37.578386,126.969306","2-4-104":"37.578296,126.969357","2-6-1":"37.583330,126.971017","2-6-2":"37.583303,126.971017","2-7-1":"37.583444,126.972442","2-7-2":"37.583399,126.972445","2-7-3":"37.583361,126.972442","2-7-4":"37.583312,126.972443","2-7-5":"37.583271,126.972442","2-7-6":"37.583223,126.972442","2-7-7":"37.583132,126.972438","2-7-8":"37.583065,126.972440","2-7-9":"37.583000,126.972441","2-7-10":"37.582932,126.972441","2-7-11":"37.582883,126.972443","2-8-2":"37.580669,126.972507","2-8-3":"37.580682,126.972453","2-8-4":"37.580687,126.972393","2-8-5":"37.580705,126.972348","2-8-6":"37.581213,126.971912","2-8-7":"37.581258,126.971890","2-8-8":"37.581303,126.971856","2-8-9":"37.581348,126.971833","2-8-10":"37.581402,126.971799","2-8-11":"37.581447,126.971776","2-8-12":"37.580658,126.972342","2-11-5":"37.579616,126.972137","2-12-1":"37.580087,126.973305","2-12-2":"37.580114,126.973294","2-12-3":"37.580138,126.973291","2-13-1":"37.580101,126.973155","2-13-2":"37.580133,126.973090","2-13-3":"37.580167,126.973013","2-14-1":"37.582948,126.971753","2-14-2":"37.582937,126.971722","2-14-3":"37.582933,126.971685","2-14-4":"37.582933,126.971651","유휴지 옥인1-1":"37.582432,126.966944","유휴지 옥인1-2":"37.582454,126.966905","유휴지 옥인1-3":"37.582479,126.966874","유휴지 옥인1-4":"37.582503,126.966848","유휴지 옥인2-1":"37.581751,126.967607","유휴지 옥인2-2":"37.581751,126.967607","유휴지 옥인2-3":"37.581751,126.967607","유휴지 옥인2-4":"37.581751,126.967607","3-1-2":"37.578062,126.968605","3-1-3":"37.578057,126.968523","3-1-4":"37.578060,126.968559","3-1-5":"37.578154,126.968622","3-1-6":"37.578154,126.968582","3-1-7":"37.578156,126.968545","3-1-8":"37.578150,126.968508","3-1-9":"37.578118,126.968511","3-1-10":"37.578091,126.968523","3-2-2":"37.576467,126.969109","3-2-3":"37.576533,126.969120","3-2-4":"37.576589,126.969140","3-2-5":"37.576645,126.969154","3-2-6":"37.576693,126.969160","3-2-7":"37.576742,126.969177","3-2-8":"37.576812,126.969185","3-2-9":"37.576877,126.969197","3-2-10":"37.576952,126.969202","3-2-15":"37.577368,126.969298","3-2-16":"37.577553,126.969335","3-2-17":"37.577605,126.969358","3-2-18":"37.577742,126.969366","3-2-19":"37.577794,126.969377","3-2-20":"37.577848,126.969377","3-2-21":"37.577909,126.969369","3-2-22":"37.577988,126.969377","3-2-26":"37.578033,126.969508","3-2-27":"37.577956,126.969519","3-2-33":"37.577501,126.969446","3-2-34":"37.577418,126.969420","3-2-43":"37.576819,126.969282","3-2-44":"37.576762,126.969265","3-2-45":"37.576708,126.969251","3-2-46":"37.576652,126.969245","3-2-47":"37.576591,126.969236","3-2-48":"37.576530,126.969214","3-2-49":"37.576472,126.969208","3-3-5":"37.573087,126.973636","3-3-7":"37.573018,126.973687","3-3-8":"37.572959,126.973721","3-3-9":"37.572903,126.973752","3-3-10":"37.572862,126.973777","3-3-11":"37.572826,126.973800","3-3-12":"37.572770,126.973831","3-3-14":"37.572686,126.973885","3-3-16":"37.572477,126.973990","3-4-2":"37.572584,126.968349","3-4-3":"37.572523,126.968429","3-4-4":"37.572397,126.968587","3-4-5":"37.572359,126.968709","3-4-7":"37.572287,126.968899","3-4-8":"37.572275,126.968989","3-4-9":"37.572264,126.969117","3-4-15":"37.572516,126.969199","3-4-18":"37.572685,126.968819","3-4-30":"37.571114,126.971998","3-4-31":"37.573032,126.967630","3-4-32":"37.573068,126.967574","3-4-33":"37.573115,126.967540","3-4-35":"37.573287,126.967345","3-4-36":"37.573265,126.967373","3-4-37":"37.573238,126.967412","3-4-38":"37.573191,126.967441","3-4-39":"37.573164,126.967415","3-4-40":"37.573148,126.967370","3-6-4":"37.572880,126.965327","3-6-5":"37.572873,126.965284","3-8-1":"37.575476,126.966166","3-8-2":"37.575467,126.966187","3-8-3":"37.575458,126.966209","3-8-4":"37.575450,126.966233","3-10-4":"37.577736,126.970951","3-10-5":"37.577675,126.971090","3-11-5":"37.570826,126.974848","3-11-6":"37.570799,126.974873","3-11-7":"37.570763,126.974899","3-12-2":"37.577420,126.968908","3-12-3":"37.577445,126.968879","3-12-4":"37.577476,126.968846","3-12-5":"37.577501,126.968814","3-14-8":"37.572202,126.973925","3-14-14":"37.572159,126.973776","3-14-15":"37.572166,126.973807","3-14-16":"37.572166,126.973925","3-14-17":"37.572126,126.973930","3-14-18":"37.572096,126.973936","3-14-19":"37.572031,126.973939","3-14-20":"37.571999,126.973942","3-14-21":"37.571948,126.973950","3-14-22":"37.571916,126.973956","3-14-23":"37.571855,126.973959","3-14-24":"37.571831,126.973959","3-16-1":"37.577295,126.972429","3-17-1":"37.573868,126.964591","3-17-2":"37.573886,126.964546","3-17-3":"37.573904,126.964489","3-17-4":"37.573931,126.964444","3-17-5":"37.573949,126.964399","3-17-6":"37.573967,126.964354","3-17-7":"37.573994,126.964297","4-2-1":"37.585604,126.983697","4-2-2":"37.585613,126.983742","4-3-23":"37.578143,126.983549","4-3-24":"37.578096,126.983562","4-3-25":"37.578056,126.983574","4-3-27":"37.577878,126.983648","4-3-28":"37.577853,126.983665","4-3-29":"37.577814,126.983682","4-4-1":"37.582503,126.980398","4-4-2":"37.582458,126.980401","4-4-3":"37.582419,126.980395","4-4-4":"37.582373,126.980397","4-4-5":"37.582331,126.980399","4-4-6":"37.582284,126.980406","4-4-7":"37.582239,126.980391","4-4-8":"37.582195,126.980384","4-4-9":"37.582161,126.980380","4-4-10":"37.582106,126.980366","4-5-1":"37.583875,126.981076","4-5-2":"37.583877,126.981019","4-5-3":"37.583880,126.980961","4-5-4":"37.583883,126.980905","4-5-5":"37.583894,126.980724","4-5-6":"37.583889,126.980665","4-5-11":"37.583874,126.981132","4-5-12":"37.583909,126.980198","4-5-13":"37.583912,126.980141","4-5-14":"37.583909,126.979991","4-5-15":"37.583908,126.979934","4-5-16":"37.583906,126.979878","4-5-17":"37.583873,126.981189","4-5-18":"37.583872,126.981245","4-7-2":"37.577411,126.985176","4-7-3":"37.577407,126.985119","4-7-4":"37.577412,126.985026","4-7-5":"37.577400,126.984961","4-7-6":"37.577378,126.984848","4-7-7":"37.577373,126.984794","4-9-1":"37.586733,126.984480","4-9-2":"37.586712,126.984526","4-9-3":"37.586693,126.984556","4-9-4":"37.586676,126.984601","4-9-5":"37.586670,126.984639","4-9-6":"37.586660,126.984683","4-9-7":"37.586652,126.984716","4-9-8":"37.586639,126.984747","4-9-9":"37.586627,126.984766","4-9-10":"37.586615,126.984792","4-9-11":"37.586601,126.984812","4-9-12":"37.586588,126.984841","4-9-13":"37.586579,126.984866","4-9-14":"37.586570,126.984894","4-9-15":"37.586553,126.984924","4-9-16":"37.586547,126.984949","4-9-17":"37.586530,126.984961","4-9-18":"37.586512,126.984990","4-9-19":"37.586495,126.985025","4-10-4":"37.579585,126.983882","4-11-1":"37.588633,126.982247","4-11-2":"37.588624,126.982215","4-11-3":"37.588606,126.982190","4-11-4":"37.588593,126.982167","4-11-5":"37.588575,126.982131","4-11-6":"37.588545,126.982091","4-11-7":"37.588514,126.982057","4-11-8":"37.588482,126.982014","4-11-10":"37.588460,126.981995","4-14-2":"37.587441,126.983619","4-14-3":"37.587417,126.983634","4-14-4":"37.587352,126.983671","4-14-5":"37.587284,126.983688","4-14-6":"37.587244,126.983704","4-14-7":"37.587189,126.983699","4-14-8":"37.587128,126.983690","4-14-9":"37.587065,126.983678","4-15-3":"37.585937,126.983751","4-15-4":"37.585993,126.983719","4-15-5":"37.586049,126.983690","4-16-1":"37.586764,126.984098","4-16-2":"37.586742,126.984036","4-16-3":"37.586733,126.983968","4-16-4":"37.586719,126.983892","4-16-5":"37.586710,126.983832","4-17-1":"37.588202,126.981519","4-17-2":"37.588220,126.981593","삼청동주민센터공영(1)":"37.584978,126.981921","삼청동주민센터공영(2)":"37.584975,126.981893","삼청동주민센터공영(3)":"37.584973,126.981870","삼청동주민센터공영(4)":"37.584965,126.981831","삼청동주민센터공영(5)":"37.584945,126.981828","삼청동주민센터공영(6)":"37.584927,126.981828","삼청동주민센터공영(7)":"37.584907,126.981827","삼청동주민센터공영(8)":"37.584888,126.981875","삼청제3공영주차장-1":"37.584493,126.980541","삼청제3공영주차장-2":"37.584520,126.980529","삼청제3공영주차장-3":"37.584543,126.980532","삼청제3공영주차장-4":"37.584565,126.980529","5-1-3":"37.593933,126.963934","5-1-4":"37.593888,126.963947","5-1-5":"37.593845,126.963962","5-1-6":"37.593801,126.963978","5-1-8":"37.593711,126.963997","5-1-9":"37.593667,126.964004","5-1-10":"37.593569,126.964077","5-1-12":"37.593513,126.964097","5-1-13":"37.593479,126.964100","5-1-14":"37.593438,126.964103","5-1-15":"37.593386,126.964128","5-1-16":"37.593350,126.964134","5-2-2":"37.593517,126.963698","5-2-3":"37.593573,126.963681","5-2-4":"37.593643,126.963673","5-2-5":"37.593711,126.963664","5-2-6":"37.593776,126.963658","5-2-7":"37.593821,126.963650","5-2-8":"37.593868,126.963644","5-2-9":"37.593920,126.963627","5-2-10":"37.593961,126.963624","5-3-1":"37.600719,126.959644","5-3-2":"37.600706,126.959836","5-3-3":"37.600730,126.959955","5-3-4":"37.600688,126.960300","5-3-5":"37.600674,126.960348","5-3-6":"37.600659,126.960411","5-3-7":"37.600650,126.960479","5-3-9":"37.600541,126.960746","5-3-10":"37.600525,126.960793","5-3-11":"37.600506,126.960848","5-3-12":"37.600490,126.960903","5-3-13":"37.600470,126.960953","5-3-14":"37.600455,126.961004","5-3-15":"37.600423,126.961111","5-3-16":"37.600404,126.961164","5-3-17":"37.600386,126.961222","5-3-18":"37.600294,126.961522","5-3-19":"37.600277,126.961576","5-3-20":"37.600259,126.961634","5-3-21":"37.600238,126.961685","5-3-22":"37.600223,126.961738","5-3-23":"37.600204,126.961790","5-3-24":"37.600186,126.961843","5-3-25":"37.600174,126.961893","5-3-26":"37.600152,126.961949","5-3-27":"37.600062,126.962322","5-3-28":"37.600071,126.962370","5-3-29":"37.600078,126.962418","5-3-30":"37.600101,126.962489","5-3-31":"37.600123,126.962543","5-3-32":"37.600150,126.962599","5-3-33":"37.600195,126.962633","5-3-34":"37.600254,126.962676","5-3-35":"37.600312,126.962710","5-3-36":"37.600369,126.962721","5-3-37":"37.600427,126.962724","5-3-38":"37.600486,126.962695","5-3-40":"37.602455,126.961953","5-3-41":"37.602476,126.961968","5-3-42":"37.602511,126.961977","5-3-43":"37.602539,126.961991","5-3-44":"37.602568,126.961994","5-3-45":"37.602595,126.961999","5-3-46":"37.602620,126.962005","5-3-47":"37.602647,126.962011","5-3-48":"37.602675,126.962015","5-3-49":"37.602702,126.962013","5-3-50":"37.602728,126.962011","5-3-52":"37.599712,126.963159","5-3-53":"37.599657,126.963166","5-3-54":"37.599601,126.963174","5-3-55":"37.599551,126.963183","5-3-56":"37.599497,126.963174","5-3-57":"37.599432,126.963157","5-3-58":"37.599396,126.963143","5-3-59":"37.599364,126.963135","5-3-60":"37.599337,126.963126","5-3-61":"37.602702,126.961902","5-3-62":"37.602678,126.961880","5-3-63":"37.602650,126.961863","5-3-64":"37.602627,126.961841","5-3-65":"37.602598,126.961828","5-3-66":"37.602567,126.961813","5-3-67":"37.602543,126.961793","5-3-68":"37.602518,126.961769","5-3-69":"37.602727,126.961799","5-3-70":"37.602694,126.961774","5-3-71":"37.602665,126.961759","5-3-72":"37.602634,126.961742","5-3-73":"37.602603,126.961724","5-4-9":"37.591244,126.963207","5-4-10":"37.591190,126.963153","5-4-14":"37.591046,126.963011","5-4-15":"37.590994,126.962955","5-4-16":"37.590956,126.962924","5-4-17":"37.590915,126.962884","5-4-18":"37.590884,126.962859","5-4-21":"37.590613,126.962714","5-4-22":"37.590557,126.962681","5-5-11":"37.603493,126.957538","5-5-12":"37.603552,126.957550","5-5-13":"37.603624,126.957561","5-5-14":"37.603687,126.957558","5-5-15":"37.603789,126.957629","5-6-1":"37.593177,126.965728","5-6-2":"37.593220,126.965753","5-6-3":"37.593256,126.965779","5-6-4":"37.593283,126.965813","5-6-5":"37.593306,126.965844","5-6-6":"37.593324,126.965872","5-8-3":"37.594854,126.969699","5-8-4":"37.594809,126.969671","5-8-5":"37.594782,126.969645","5-8-6":"37.594740,126.969605","5-8-7":"37.594699,126.969580","5-8-8":"37.594622,126.969450","5-8-9":"37.594600,126.969444","5-8-10":"37.594557,126.969407","5-8-12":"37.594296,126.968861","5-8-13":"37.594278,126.968839","5-8-14":"37.594246,126.968799","5-8-15":"37.594154,126.968516","5-8-16":"37.594151,126.968479","5-8-17":"37.594131,126.968451","5-8-18":"37.594113,126.968408","5-8-19":"37.594097,126.968323","5-8-21":"37.594496,126.968448","5-8-22":"37.594464,126.968388","5-8-23":"37.594419,126.968323","5-8-24":"37.594404,126.968281","5-9-1":"37.594198,126.966353","5-9-2":"37.594230,126.966376","6-2-1":"37.612510,126.958128","6-2-2":"37.612535,126.958173","6-2-3":"37.612553,126.958213","6-5-7":"37.605933,126.964158","6-5-8":"37.605960,126.964113","6-5-9":"37.605989,126.964069","6-5-10":"37.606020,126.964024","6-5-11":"37.606052,126.963978","6-5-12":"37.606085,126.963930","6-5-13":"37.606119,126.963880","6-5-14":"37.606154,126.963829","6-5-16":"37.606431,126.963496","6-5-17":"37.606445,126.963429","6-5-18":"37.606450,126.963369","6-5-19":"37.606458,126.963250","6-5-20":"37.606465,126.963179","6-5-22":"37.606545,126.962931","6-5-23":"37.606581,126.962881","6-5-24":"37.606654,126.962778","6-5-25":"37.606741,126.962666","6-5-26":"37.606778,126.962617","6-5-27":"37.606816,126.962565","6-5-28":"37.606912,126.962477","6-5-40":"37.605906,126.962604","6-5-41":"37.605953,126.962585","6-5-42":"37.606003,126.962565","6-5-45":"37.606156,126.962495","6-5-47":"37.606292,126.962402","6-5-48":"37.606339,126.962370","6-5-49":"37.606463,126.962285","6-6-12":"37.608624,126.963389","6-6-13":"37.608659,126.963424","6-6-15":"37.608989,126.963696","6-6-16":"37.609041,126.963744","6-6-18":"37.609280,126.963937","6-6-19":"37.609327,126.963971","6-6-20":"37.609375,126.964002","6-6-22":"37.609598,126.964228","6-6-23":"37.609663,126.964248","6-6-24":"37.609715,126.964257","6-6-29":"37.610244,126.964282","6-6-30":"37.610490,126.964287","6-6-32":"37.610841,126.964046","6-6-33":"37.610879,126.964004","6-6-34":"37.610926,126.963959","6-6-35":"37.610990,126.963896","6-6-36":"37.611028,126.963868","6-6-37":"37.609118,126.963807","6-6-38":"37.609084,126.963778","6-7-1":"37.605430,126.967372","6-7-2":"37.605448,126.967316","6-7-3":"37.605457,126.967248","6-8-1":"37.615311,126.960978","6-8-2":"37.615345,126.961006","6-9-0":"37.614239,126.967647","6-9-1":"37.614263,126.967681","6-9-2":"37.614270,126.967726","6-9-3":"37.611195,126.966538","6-9-10":"37.607744,126.965608","6-9-11":"37.607688,126.965634","6-9-12":"37.607647,126.965656","6-9-13":"37.607598,126.965679","6-9-14":"37.607548,126.965702","6-9-16":"37.607490,126.965733","6-9-17":"37.607442,126.965753","6-9-19":"37.607395,126.965900","6-9-20":"37.607348,126.965920","6-9-21":"37.607305,126.965951","6-9-22":"37.608159,126.965967","6-9-24":"37.608093,126.965950","6-9-25":"37.608024,126.965917","6-9-26":"37.607983,126.965849","6-9-38":"37.609713,126.966278","6-9-39":"37.609769,126.966309","6-9-40":"37.609830,126.966338","6-9-41":"37.609884,126.966360","6-9-42":"37.609945,126.966363","6-10-1":"37.604512,126.965652","6-10-2":"37.604476,126.965683","6-10-3":"37.604444,126.965748","6-11-1":"37.609753,126.971847","6-11-2":"37.609775,126.971816","6-11-3":"37.609816,126.971760","6-11-4":"37.609852,126.971717","6-11-5":"37.609883,126.971669","6-11-6":"37.609926,126.971621","6-11-7":"37.609973,126.971556","6-11-8":"37.610016,126.971508","6-11-9":"37.610052,126.971457","6-11-10":"37.610097,126.971414","6-11-11":"37.610142,126.971369","6-11-12":"37.610187,126.971326","6-11-13":"37.610226,126.971284","6-11-14":"37.610268,126.971239","6-11-15":"37.610302,126.971202","6-11-16":"37.610705,126.970774","6-11-17":"37.610762,126.970712","6-11-18":"37.610804,126.970669","6-11-19":"37.610881,126.970581","6-11-20":"37.610931,126.970528","6-11-21":"37.610985,126.970468","6-11-22":"37.611077,126.970358","6-11-24":"37.611487,126.969556","6-11-25":"37.611435,126.969599","6-11-26":"37.610338,126.971156","6-11-37":"37.612962,126.972583","6-11-38":"37.612988,126.972537","6-12-1":"37.616328,126.974646","6-12-2":"37.616353,126.974722","6-12-3":"37.616373,126.974784","6-13-2":"37.615157,126.975308","6-13-3":"37.615114,126.975348","6-13-4":"37.614425,126.975269","6-13-5":"37.614495,126.975292","6-13-6":"37.614554,126.975312","6-13-7":"37.614608,126.975326","6-13-8":"37.614666,126.975348","6-13-9":"37.614738,126.975368","6-13-10":"37.614801,126.975382","6-13-11":"37.614858,126.975394","6-14-2":"37.607880,126.972750","6-14-3":"37.607905,126.972772","6-14-4":"37.607929,126.972791","6-14-5":"37.607955,126.972815","6-14-6":"37.607982,126.972834","6-14-7":"37.608006,126.972854","6-14-8":"37.608033,126.972872","6-15-1":"37.608832,126.974523","6-15-2":"37.608816,126.974572","6-15-3":"37.608796,126.974620","6-15-4":"37.608774,126.974668","6-15-5":"37.609044,126.976570","6-15-6":"37.609035,126.976517","6-15-7":"37.608997,126.976412","6-17-1":"37.610632,126.974741","6-17-2":"37.610603,126.974769","6-17-3":"37.610580,126.974823","6-17-4":"37.610589,126.974854","6-17-5":"37.610605,126.974882","6-17-6":"37.610625,126.974922","6-17-7":"37.610648,126.974959","6-17-8":"37.610657,126.974987","6-17-9":"37.610668,126.975021","6-18-7":"37.610747,126.975188","6-18-8":"37.610783,126.975157","6-18-9":"37.610878,126.975058","6-18-10":"37.610914,126.975024","6-18-11":"37.611010,126.974979","6-18-12":"37.611044,126.974962","6-18-13":"37.611182,126.974964","6-18-14":"37.611231,126.974967","6-18-19":"37.611540,126.974995","6-18-20":"37.611598,126.974993","6-18-21":"37.611715,126.974993","6-18-22":"37.611797,126.975001","6-18-23":"37.611851,126.975004","6-18-24":"37.612497,126.975168","6-18-25":"37.612445,126.975253","6-18-26":"37.612362,126.975442","6-18-27":"37.612337,126.975508","6-18-28":"37.612315,126.975593","6-18-29":"37.612263,126.976193","6-18-30":"37.612299,126.976264","6-18-33":"37.612885,126.976649","6-18-34":"37.612961,126.976824","6-18-37":"37.613421,126.977832","6-18-38":"37.613432,126.977900","6-18-39":"37.612333,126.976315","6-18-40":"37.611563,126.977660","6-18-41":"37.611601,126.977682","6-18-42":"37.611637,126.977694","6-18-51":"37.612565,126.976455","6-18-52":"37.612587,126.976479","6-18-53":"37.612607,126.976507","6-19-1":"37.610485,126.974245","6-19-2":"37.610528,126.974257","6-19-3":"37.610679,126.974325","6-19-4":"37.610720,126.974344","6-19-5":"37.610758,126.974367","6-19-6":"37.610796,126.974381","6-19-7":"37.610830,126.974393","6-19-8":"37.610866,126.974401","6-19-9":"37.610913,126.974407","6-19-10":"37.611233,126.974290","6-21-1":"37.606844,126.956964","6-21-2":"37.606872,126.956630","6-21-3":"37.606851,126.956890","6-22-1":"37.609318,126.963034","6-22-2":"37.609395,126.963079","6-22-3":"37.609462,126.963121","6-22-4":"37.609527,126.963147","6-22-5":"37.610095,126.963350","6-22-6":"37.610061,126.963348","6-22-7":"37.610010,126.963348","6-25-1":"37.614516,126.955847","6-25-2":"37.614525,126.955757","6-26-5":"37.611227,126.957076","6-26-6":"37.611235,126.957182","6-26-7":"37.611257,126.957247","6-26-8":"37.611272,126.957325","6-26-9":"37.611281,126.957384","6-26-10":"37.611299,126.957438","6-26-13":"37.611426,126.957582","6-26-14":"37.611475,126.957638","6-26-15":"37.611534,126.957692","6-26-16":"37.612837,126.956508","6-26-17":"37.612882,126.956483","6-26-18":"37.612912,126.956454","6-26-19":"37.612948,126.956437","6-26-20":"37.613305,126.956352","6-26-21":"37.613020,126.956409","6-26-22":"37.612986,126.956420","6-26-23":"37.613144,126.956431","6-26-24":"37.613192,126.956420","6-26-25":"37.613235,126.956400","6-26-26":"37.613278,126.956380","6-26-27":"37.613354,126.956335","6-27-1":"37.610596,126.967679","6-27-2":"37.610628,126.967671","6-27-3":"37.610646,126.967659","6-27-4":"37.610675,126.967645","6-27-5":"37.610705,126.967625","6-27-6":"37.610729,126.967606","6-27-7":"37.610763,126.967583","평창 해누리주차장-1":"37.612547,126.974887","평창 해누리주차장-2":"37.612547,126.974887","평창빛들주차장-1":"37.602828,126.968095","평창빛들주차장-2":"37.602828,126.968095","평창빛들주차장-3":"37.602828,126.968095","평창빛들주차장-4":"37.602828,126.968095","평창빛들주차장-5":"37.602828,126.968095","평창빛들주차장-6":"37.602828,126.968095","평창빛들주차장-7":"37.602828,126.968095","평창빛들주차장-8":"37.602828,126.968095","평창빛들주차장-9":"37.602828,126.968095","8-4-1":"37.576386,126.961940","8-4-2":"37.576353,126.961940","8-4-3":"37.576298,126.961935","8-4-4":"37.576242,126.961938","8-4-5":"37.576204,126.961932","8-4-8":"37.576046,126.961918","8-4-9":"37.575997,126.961918","8-4-10":"37.575949,126.961918","8-4-11":"37.575884,126.961910","8-4-12":"37.575846,126.961915","8-4-13":"37.575778,126.961915","8-4-14":"37.575722,126.961927","8-4-17":"37.575584,126.961938","8-4-18":"37.575539,126.961938","8-4-19":"37.575485,126.961932","8-4-22":"37.575301,126.961853","8-4-23":"37.575244,126.961814","8-4-24":"37.575197,126.961797","8-4-25":"37.575138,126.961783","8-4-27":"37.574987,126.961797","8-4-36":"37.574708,126.961738","8-4-37":"37.574674,126.961692","8-4-38":"37.574654,126.961658","8-4-45":"37.574314,126.961973","8-4-46":"37.574044,126.961967","8-4-47":"37.573999,126.962007","8-4-48":"37.573965,126.962038","8-4-49":"37.573927,126.962089","8-4-61":"37.574929,126.962388","8-4-64":"37.575341,126.962397","8-4-66":"37.575267,126.962394","8-4-73":"37.574351,126.962759","8-4-80":"37.575049,126.962991","8-4-84":"37.574838,126.962406","8-4-86":"37.576625,126.962085","8-4-87":"37.576661,126.962116","8-4-88":"37.576690,126.962136","8-4-89":"37.576729,126.962170","8-4-90":"37.576778,126.962201","8-4-91":"37.576832,126.962246","8-4-92":"37.576893,126.962300","8-4-93":"37.576954,126.962351","8-4-94":"37.576995,126.962379","8-8-3":"37.575321,126.963370","8-8-4":"37.575276,126.963407","8-12-1":"37.571655,126.964965","8-12-2":"37.571583,126.964985","8-12-3":"37.571511,126.965002","8-12-4":"37.571439,126.965047","8-12-5":"37.571376,126.965081","8-12-6":"37.571310,126.965118","8-12-7":"37.571256,126.965152","8-12-8":"37.571204,126.965192","8-12-9":"37.571144,126.965234","8-14-1":"37.573492,126.963844","8-14-4":"37.573384,126.963629","8-14-5":"37.573373,126.963561","8-14-6":"37.573623,126.963815","8-14-7":"37.573659,126.963855","8-14-9":"37.573353,126.963038","8-14-10":"37.573375,126.962998","8-18-1":"37.577242,126.961773","8-18-2":"37.577269,126.961827","8-18-3":"37.579083,126.962024","8-18-4":"37.579116,126.962027","8-18-5":"37.579155,126.962027","8-18-6":"37.579191,126.962027","8-18-7":"37.579222,126.962021","8-18-8":"37.579258,126.962004","8-18-9":"37.579292,126.961987","행촌공영주차장(1)":"37.575314,126.963073","행촌공영주차장(2)":"37.575314,126.963073","행촌공영주차장(3)":"37.575314,126.963073","행촌공영주차장(4)":"37.575314,126.963073","행촌공영주차장(5)":"37.575314,126.963073","행촌공영주차장(6)":"37.575314,126.963073","행촌공영주차장(7)":"37.575314,126.963073","행촌공영주차장(8)":"37.575314,126.963073","행촌공영주차장(9)":"37.575314,126.963073","행촌공영주차장(10)":"37.575314,126.963073","행촌공영주차장(11)":"37.575314,126.963073","9-2-2":"37.580002,126.989279","9-2-3":"37.580023,126.989280","9-2-4":"37.580027,126.989265","9-2-5":"37.580061,126.989270","9-2-6":"37.580085,126.989280","9-2-7":"37.580099,126.989279","9-2-8":"37.580127,126.989281","9-2-9":"37.580148,126.989282","9-2-10":"37.580168,126.989282","9-2-11":"37.580189,126.989283","9-2-12":"37.580210,126.989284","9-2-13":"37.580231,126.989284","9-2-14":"37.580252,126.989284","9-2-15":"37.580272,126.989285","9-2-16":"37.580293,126.989285","9-2-17":"37.580314,126.989286","9-2-18":"37.580335,126.989286","9-2-19":"37.580355,126.989287","9-2-20":"37.580376,126.989288","9-2-21":"37.580397,126.989289","9-2-22":"37.580418,126.989289","9-2-23":"37.580438,126.989289","9-2-24":"37.580459,126.989290","9-2-25":"37.580480,126.989290","9-2-26":"37.580501,126.989290","9-2-27":"37.580522,126.989291","9-2-28":"37.580542,126.989291","9-2-29":"37.580563,126.989292","9-2-30":"37.580584,126.989292","9-2-31":"37.580605,126.989293","9-2-32":"37.580626,126.989294","9-2-33":"37.580647,126.989296","9-2-34":"37.580668,126.989297","9-2-35":"37.580689,126.989298","9-2-36":"37.580709,126.989299","9-2-37":"37.580730,126.989300","9-2-38":"37.580751,126.989301","9-2-39":"37.580771,126.989302","9-2-40":"37.580792,126.989303","9-2-41":"37.580813,126.989304","9-2-42":"37.580834,126.989305","9-2-52":"37.579350,126.989300","9-2-53":"37.579293,126.989294","9-2-54":"37.579229,126.989296","9-2-55":"37.579136,126.989305","9-2-56":"37.579105,126.989308","9-2-57":"37.579056,126.989302","9-2-58":"37.579018,126.989295","9-2-59":"37.578966,126.989255","9-2-60":"37.578914,126.989253","9-2-63":"37.580631,126.989180","9-2-64":"37.580559,126.989183","9-2-66":"37.580277,126.989188","9-2-71":"37.582427,126.989433","9-2-72":"37.582695,126.989282","9-2-73":"37.582547,126.989322","9-2-75":"37.582499,126.989401","9-2-78":"37.582049,126.989474","9-2-79":"37.582120,126.989488","9-2-80":"37.581007,126.989324","9-2-81":"37.580971,126.989321","9-2-82":"37.582350,126.989463","9-2-83":"37.582156,126.989494","9-2-84":"37.581167,126.989352","9-2-85":"37.581908,126.989417","9-2-86":"37.580883,126.989304","9-2-88":"37.581100,126.989338","9-3-8":"37.583194,126.986165","9-3-9":"37.583205,126.986108","9-3-10":"37.583208,126.986041","9-3-11":"37.583212,126.985995","9-3-12":"37.583223,126.985933","9-3-13":"37.583232,126.985871","9-3-14":"37.583241,126.985791","9-3-18":"37.583068,126.987863","9-4-1":"37.582730,126.989513","9-4-2":"37.582676,126.989550","9-4-3":"37.582645,126.989545","9-4-4":"37.582634,126.989511","9-4-5":"37.582627,126.989482","9-4-6":"37.582692,126.989366","9-4-7":"37.582663,126.989372","9-4-8":"37.582636,126.989395","9-4-9":"37.582616,126.989420","9-5-19":"37.578741,126.984731","9-5-20":"37.578748,126.984782","9-5-21":"37.578727,126.984609","9-6-1":"37.584254,126.984437","9-6-2":"37.584227,126.984479","9-6-4":"37.584180,126.984610","9-6-5":"37.584164,126.984669","9-6-6":"37.584150,126.984729","9-6-7":"37.584136,126.984789","9-6-9":"37.584096,126.984969","9-7-1":"37.583088,126.989167","9-7-2":"37.583110,126.989167","9-7-3":"37.583130,126.989169","9-7-4":"37.583098,126.989140","9-8-1":"37.583110,126.989261","9-8-2":"37.583094,126.989266","9-8-3":"37.583140,126.989245","9-9-11":"37.581107,126.985140","9-9-12":"37.581153,126.985135","9-9-14":"37.581428,126.985144","9-9-21":"37.581893,126.985118","9-9-22":"37.582214,126.985127","9-9-23":"37.582316,126.985133","9-9-24":"37.582377,126.985132","9-9-25":"37.582422,126.985132","9-9-26":"37.582467,126.985135","9-9-27":"37.582665,126.985140","9-9-28":"37.582710,126.985141","9-9-30":"37.583057,126.985149","9-9-31":"37.583102,126.985151","9-9-34":"37.583530,126.985159","9-9-35":"37.583575,126.985160","9-9-39":"37.583755,126.985165","9-9-40":"37.583910,126.985180","9-9-41":"37.584283,126.985178","9-9-42":"37.584328,126.985179","9-9-43":"37.584373,126.985180","9-9-44":"37.584418,126.985182","9-9-45":"37.584463,126.985183","9-9-46":"37.584935,126.985239","9-9-47":"37.584973,126.985239","9-9-48":"37.585258,126.985338","9-9-49":"37.585296,126.985359","9-9-50":"37.585402,126.985397","9-9-53":"37.585739,126.985555","9-9-54":"37.585772,126.985569","9-9-55":"37.585808,126.985419","9-9-56":"37.585777,126.985411","9-9-57":"37.585724,126.985386","9-9-58":"37.585686,126.985375","9-9-59":"37.585410,126.985251","9-9-60":"37.585349,126.985239","9-9-61":"37.585300,126.985219","9-9-62":"37.585259,126.985202","9-9-63":"37.585179,126.985161","9-9-64":"37.585142,126.985154","9-9-65":"37.585103,126.985144","9-9-66":"37.585059,126.985133","9-9-67":"37.584712,126.985067","9-9-68":"37.584662,126.985066","9-9-69":"37.584617,126.985063","9-9-71":"37.584291,126.985044","9-9-72":"37.584246,126.985043","9-9-73":"37.584201,126.985043","9-9-75":"37.583895,126.985034","9-9-76":"37.583841,126.985038","9-9-77":"37.583795,126.985040","9-9-78":"37.583759,126.985044","9-9-79":"37.583519,126.985032","9-9-80":"37.583461,126.985028","9-9-87":"37.582701,126.985002","9-9-88":"37.582386,126.985016","9-9-91":"37.582180,126.984994","9-9-92":"37.581690,126.984980","9-9-93":"37.581645,126.984978","9-9-95":"37.581165,126.984963","9-9-96":"37.581317,126.984968","9-9-97":"37.581272,126.984967","9-9-98":"37.581226,126.984966","9-9-99":"37.581124,126.984963","9-9-115":"37.585846,126.985429","9-9-116":"37.585637,126.985361","9-9-117":"37.585453,126.985265","9-9-118":"37.583554,126.985056","9-9-119":"37.581848,126.985116","9-9-121":"37.581747,126.984989","9-10-1":"37.577437,126.986826","9-10-2":"37.577481,126.986818","9-10-3":"37.577526,126.986810","9-10-4":"37.577714,126.986794","9-10-5":"37.577777,126.986797","9-10-6":"37.577824,126.986800","9-10-7":"37.577869,126.986800","9-10-8":"37.577935,126.986803","9-10-9":"37.578000,126.986803","9-10-10":"37.578059,126.986797","9-10-11":"37.578106,126.986808","9-10-12":"37.578171,126.986817","9-10-13":"37.578489,126.986786","9-10-14":"37.578552,126.986783","9-10-15":"37.578617,126.986786","9-10-16":"37.578678,126.986789","9-10-17":"37.578737,126.986783","9-10-18":"37.578793,126.986786","9-10-19":"37.578847,126.986786","9-10-20":"37.578921,126.986786","10-1-1":"37.573515,126.987808","10-1-2":"37.573473,126.987831","10-1-3":"37.573423,126.987859","10-1-4":"37.573371,126.987882","10-1-5":"37.573315,126.987913","10-1-6":"37.573256,126.987933","10-1-7":"37.573209,126.987958","10-1-8":"37.573180,126.987981","10-1-9":"37.573137,126.987995","10-1-10":"37.573092,126.988009","10-1-11":"37.573047,126.988021","10-1-12":"37.573011,126.988026","10-1-13":"37.572948,126.988026","10-1-14":"37.572891,126.988029","10-1-15":"37.572828,126.988023","10-1-16":"37.572792,126.988021","10-1-17":"37.572750,126.988021","10-1-18":"37.572689,126.988015","10-4-5":"37.573392,126.996873","10-4-6":"37.573403,126.996912","10-4-7":"37.573399,126.996944","10-4-8":"37.573394,126.996983","10-4-9":"37.573406,126.997014","10-4-10":"37.573403,126.997037","10-4-11":"37.573403,126.997068","10-4-12":"37.573401,126.997096","10-4-13":"37.573401,126.997122","10-4-17":"37.573347,126.996813","10-4-18":"37.573356,126.996777","10-4-19":"37.573363,126.996740","10-4-20":"37.573374,126.996709","10-4-21":"37.573383,126.996672","10-4-22":"37.573397,126.996646","10-4-24":"37.573340,126.996666","10-4-25":"37.573336,126.996695","10-4-26":"37.573334,126.996729","10-4-49":"37.573365,126.996615","10-5-19":"37.574794,126.991336","10-6-1":"37.574003,126.996431","10-6-2":"37.574057,126.996426","10-6-3":"37.574090,126.996412","10-6-4":"37.574090,126.996547","10-8-1":"37.569670,126.981210","10-8-2":"37.569685,126.981286","10-8-3":"37.569690,126.981354","10-15-1":"37.571731,126.985720","10-15-2":"37.571733,126.985754","10-15-3":"37.571745,126.985788","10-17-1":"37.573876,126.997215","10-17-2":"37.573883,126.997255","10-17-3":"37.573890,126.997294","11-1-1":"37.575937,127.002737","11-1-2":"37.575913,127.002745","11-1-3":"37.575823,127.002771","11-1-4":"37.575746,127.002790","11-1-5":"37.575622,127.002824","11-1-6":"37.575554,127.002847","11-1-7":"37.575223,127.002972","11-1-8":"37.575023,127.003048","11-1-9":"37.574969,127.003073","11-1-10":"37.574922,127.003093","11-1-11":"37.574849,127.003116","11-1-12":"37.574771,127.003150","11-1-13":"37.574678,127.003175","11-1-14":"37.574622,127.003201","11-1-15":"37.574496,127.003266","11-1-16":"37.574435,127.003308","11-1-17":"37.574343,127.003365","11-1-22":"37.574394,127.003396","11-1-23":"37.574460,127.003368","11-1-24":"37.574509,127.003334","11-1-25":"37.574626,127.003274","11-1-26":"37.574690,127.003243","11-1-27":"37.574739,127.003223","11-1-28":"37.574791,127.003204","11-1-29":"37.574944,127.003158","11-1-30":"37.575041,127.003124","11-1-31":"37.575244,127.003051","11-1-33":"37.575534,127.002957","11-1-34":"37.575717,127.002884","11-1-35":"37.575825,127.002861","11-1-36":"37.575917,127.002816","11-1-37":"37.575989,127.002802","11-2-7":"37.575532,127.007177","11-2-8":"37.575577,127.007166","11-2-12":"37.575847,127.007109","11-2-13":"37.575832,127.007076","11-2-14":"37.575881,127.007063","11-2-15":"37.575929,127.007050","11-4-2":"37.574827,127.000483","11-4-3":"37.574820,127.000430","11-4-7":"37.574784,127.000215","11-4-8":"37.574784,127.000159","11-4-9":"37.574766,127.000102","11-4-10":"37.574766,127.000046","11-4-11":"37.574757,126.999978","11-4-12":"37.574753,126.999923","11-4-16":"37.574883,127.000940","11-4-17":"37.574892,127.000997","11-5-3":"37.573397,126.999129","11-5-4":"37.573397,126.999061","11-5-5":"37.573406,126.998982","11-5-6":"37.573415,126.998925","11-5-7":"37.573415,126.998857","11-5-11":"37.573280,126.998812","11-5-12":"37.573270,126.998891","11-5-13":"37.573252,126.998959","11-5-14":"37.573253,126.999016","11-5-15":"37.573243,126.999084","11-5-16":"37.573243,126.999151","11-5-17":"37.573244,126.999219","11-5-18":"37.573234,126.999287","11-5-19":"37.573225,126.999366","11-6-1":"37.571417,127.006321","11-6-2":"37.571463,127.006307","11-6-5":"37.571694,127.006192","11-6-7":"37.571840,127.006085","11-6-9":"37.571936,127.005984","11-6-11":"37.571964,127.005943","11-6-12":"37.571991,127.005909","11-6-15":"37.572162,127.005649","11-6-16":"37.572180,127.005626","11-6-17":"37.572198,127.005592","11-6-18":"37.572207,127.005559","11-6-19":"37.572270,127.005457","11-6-20":"37.572288,127.005434","11-6-21":"37.572297,127.005400","11-6-22":"37.572305,127.005365","11-6-25":"37.572352,127.005298","11-6-28":"37.571442,127.006226","11-6-29":"37.571496,127.006204","11-6-30":"37.571541,127.006181","11-6-44":"37.572261,127.005133","11-6-45":"37.572297,127.005062","11-6-48":"37.572428,127.004913","11-6-49":"37.572453,127.004865","11-6-61":"37.572412,127.004873","11-6-66":"37.572370,127.005230","11-6-67":"37.572388,127.005208","11-6-68":"37.572406,127.005185","11-6-69":"37.572424,127.005151","11-6-70":"37.572442,127.005128","11-6-71":"37.572405,127.004950","11-6-72":"37.572261,127.005479","11-8-10":"37.572946,127.006158","11-8-11":"37.572910,127.006181","11-8-14":"37.572703,127.006272","11-8-15":"37.572676,127.006283","11-8-16":"37.572649,127.006306","11-8-17":"37.572622,127.006317","11-8-18":"37.572595,127.006328","11-8-19":"37.572568,127.006340","11-8-20":"37.572541,127.006351","11-8-21":"37.572514,127.006362","11-8-22":"37.572487,127.006374","11-8-23":"37.572460,127.006385","11-8-24":"37.572433,127.006396","11-8-25":"37.572406,127.006419","11-8-26":"37.572379,127.006430","11-8-27":"37.572279,127.006475","11-8-28":"37.572252,127.006487","11-8-29":"37.572225,127.006498","11-8-30":"37.572198,127.006509","11-8-31":"37.572171,127.006521","11-8-32":"37.572054,127.006555","11-8-33":"37.572009,127.006566","11-8-34":"37.571955,127.006577","11-8-35":"37.571610,127.006603","11-8-36":"37.571568,127.006611","11-8-37":"37.571523,127.006611","11-8-38":"37.571478,127.006611","11-8-39":"37.571432,127.006611","11-8-40":"37.572389,127.006560","11-8-43":"37.572570,127.006479","11-8-44":"37.572496,127.006498","11-8-45":"37.572442,127.006521","11-8-46":"37.572343,127.006581","11-8-48":"37.572200,127.006648","11-8-49":"37.572128,127.006665","11-8-50":"37.571974,127.006696","11-8-51":"37.571921,127.006699","11-8-52":"37.571732,127.006722","11-8-53":"37.571668,127.006720","11-8-54":"37.571585,127.006722","11-8-55":"37.571528,127.006726","11-8-56":"37.571463,127.006732","11-8-57":"37.571410,127.006735","11-8-58":"37.571910,127.006577","11-8-59":"37.571856,127.006577","11-8-60":"37.574013,127.003677","12-2-4":"37.576730,127.006928","12-2-5":"37.576703,127.006860","12-2-6":"37.576676,127.006793","12-3-1":"37.577091,126.999768","12-3-2":"37.577115,126.999652","12-3-3":"37.577140,126.999587","12-3-5":"37.577055,126.999819","12-3-6":"37.577102,126.999706","12-3-7":"37.577028,126.999864","12-3-8":"37.577010,126.999921","12-3-9":"37.576992,126.999989","12-3-10":"37.576962,127.000065","12-3-13":"37.576893,127.000283","12-3-16":"37.576875,127.000351","12-4-12":"37.580985,127.003363","12-4-13":"37.581091,127.003351","12-4-14":"37.581163,127.003351","12-4-15":"37.581226,127.003351","12-4-16":"37.581461,127.003363","12-4-17":"37.581515,127.003362","12-4-18":"37.581569,127.003363","12-8-2":"37.577008,127.007419","12-8-3":"37.577046,127.007401","12-8-4":"37.577091,127.007377","12-8-5":"37.576950,127.007380","12-8-6":"37.576993,127.007361","12-8-7":"37.577036,127.007342","12-8-17":"37.577730,127.006985","12-8-20":"37.577784,127.007079","12-8-21":"37.577737,127.007063","12-8-22":"37.577693,127.007049","12-8-23":"37.577832,127.007091","12-8-27":"37.578118,127.007155","12-8-28":"37.578145,127.007098","12-8-29":"37.578091,127.007087","12-8-30":"37.578046,127.007076","12-8-31":"37.577992,127.007053","12-8-32":"37.577938,127.007042","12-9-3":"37.583254,127.004223","12-9-7":"37.583742,127.004974","12-9-10":"37.583377,127.003580","12-9-11":"37.583391,127.003614","12-9-12":"37.583402,127.003648","12-9-13":"37.583425,127.003671","12-12-1":"37.577640,127.006000","12-12-2":"37.577685,127.006023","12-12-3":"37.577605,127.005837","12-12-4":"37.577600,127.005986","12-12-5":"37.577716,127.005877","12-12-6":"37.577848,127.005942","12-12-11":"37.578332,127.005779","12-12-12":"37.578388,127.005856","12-14-4":"37.578890,127.000584","12-14-5":"37.578939,127.000643","12-14-7":"37.579035,127.000756","12-14-8":"37.579139,127.000885","12-14-13":"37.579064,127.001313","12-18-1":"37.580401,127.008473","12-18-2":"37.580361,127.008468","12-18-3":"37.580293,127.008499","12-18-4":"37.580257,127.008491","12-18-5":"37.580201,127.008474","12-18-6":"37.580154,127.008460","12-18-7":"37.580104,127.008440","12-18-8":"37.580052,127.008420","12-18-9":"37.579996,127.008400","12-18-10":"37.579944,127.008383","12-18-11":"37.579893,127.008361","12-18-12":"37.579843,127.008341","12-18-13":"37.579793,127.008324","12-18-14":"37.579751,127.008301","12-18-15":"37.579609,127.008270","12-18-16":"37.579573,127.008230","12-18-17":"37.579534,127.008196","12-18-18":"37.579483,127.008148","12-18-19":"37.579431,127.008106","12-18-20":"37.579377,127.008069","12-18-21":"37.579329,127.008035","12-18-22":"37.579275,127.007998","12-18-23":"37.579233,127.007990","12-18-24":"37.579082,127.007964","12-18-25":"37.579028,127.007953","13-1-1":"37.585666,126.998593","13-1-2":"37.585712,126.998565","13-1-3":"37.585752,126.998535","13-1-4":"37.585793,126.998509","13-1-5":"37.585835,126.998484","13-1-6":"37.585881,126.998457","13-1-7":"37.585925,126.998427","13-1-8":"37.585972,126.998399","13-1-10":"37.586212,126.998324","13-2-26":"37.589435,127.000312","13-2-27":"37.589451,127.000380","13-3-1":"37.589675,126.998331","13-3-4":"37.589532,126.998921","13-3-34":"37.588930,126.997716","13-3-35":"37.588927,126.997753","13-3-37":"37.588139,126.998315","13-3-40":"37.588083,126.998328","13-6-1":"37.588445,127.003016","13-6-2":"37.588442,127.003082","13-6-3":"37.588434,127.003149","13-6-4":"37.588422,127.003212","13-6-5":"37.588410,127.003275","13-6-6":"37.588394,127.003334","13-6-7":"37.588436,127.003388","13-6-8":"37.588468,127.003402","13-6-9":"37.586977,127.002007","13-6-10":"37.586740,127.001817","13-6-11":"37.586700,127.001789","13-6-12":"37.586666,127.001755","13-7-1":"37.582744,126.999137","13-7-2":"37.582720,126.999176","13-7-3":"37.582690,126.999222","13-7-4":"37.582614,126.999315","13-7-5":"37.582589,126.999346","13-7-6":"37.582548,126.999391","13-7-7":"37.582517,126.999434","13-7-8":"37.582485,126.999471","13-7-9":"37.582386,126.999592","13-7-10":"37.582359,126.999626","13-7-11":"37.582278,126.999759","13-7-12":"37.582258,126.999802","13-7-39":"37.581839,126.998042","14-1-11":"37.584661,126.995786","14-1-12":"37.584671,126.995764","14-1-13":"37.584683,126.995741","14-1-14":"37.584694,126.995720","14-1-15":"37.584705,126.995697","14-1-16":"37.584716,126.995674","14-1-17":"37.584728,126.995651","14-1-18":"37.584740,126.995628","14-1-19":"37.584751,126.995606","14-1-20":"37.584764,126.995583","14-1-21":"37.584778,126.995562","14-1-22":"37.584790,126.995541","14-1-23":"37.584803,126.995520","14-1-24":"37.584816,126.995499","14-1-25":"37.584830,126.995479","14-1-26":"37.584846,126.995460","14-1-27":"37.584859,126.995439","14-1-33":"37.584987,126.995265","14-1-35":"37.585046,126.995206","14-1-36":"37.585083,126.995180","14-1-39":"37.585253,126.995079","14-1-40":"37.585284,126.995072","14-1-41":"37.585305,126.995061","14-1-42":"37.585326,126.995050","14-1-43":"37.585346,126.995039","14-1-44":"37.585365,126.995029","14-1-45":"37.585384,126.995019","14-1-46":"37.585402,126.995009","14-1-47":"37.585421,126.994998","14-1-48":"37.585439,126.994989","14-1-49":"37.585455,126.994979","14-1-51":"37.585570,126.994911","14-1-52":"37.585591,126.994902","14-1-53":"37.585610,126.994894","14-1-54":"37.585631,126.994886","14-1-55":"37.585650,126.994881","14-1-56":"37.585670,126.994876","14-1-57":"37.585695,126.994854","14-1-58":"37.585709,126.994837","14-1-59":"37.585724,126.994821","14-1-60":"37.585740,126.994803","14-1-61":"37.585755,126.994786","14-1-62":"37.585772,126.994769","14-1-63":"37.585789,126.994753","14-1-64":"37.585807,126.994737","14-1-65":"37.585824,126.994723","14-1-66":"37.585842,126.994708","14-1-67":"37.585858,126.994694","14-1-68":"37.585874,126.994681","14-1-69":"37.585891,126.994669","14-1-70":"37.585913,126.994657","14-1-71":"37.585931,126.994649","14-1-72":"37.585951,126.994641","14-1-73":"37.585971,126.994633","14-1-74":"37.585991,126.994625","14-1-75":"37.586011,126.994614","14-1-76":"37.586030,126.994604","14-1-77":"37.586049,126.994593","14-1-78":"37.586067,126.994583","14-1-79":"37.586084,126.994571","14-1-80":"37.586103,126.994559","14-1-81":"37.586120,126.994546","14-1-82":"37.586136,126.994532","14-1-83":"37.586153,126.994520","14-1-84":"37.586171,126.994505","14-1-87":"37.586308,126.994348","14-1-88":"37.586348,126.994322","14-1-89":"37.586388,126.994295","14-1-90":"37.586428,126.994267","14-1-91":"37.586468,126.994240","14-1-92":"37.586508,126.994212","14-1-93":"37.586547,126.994187","14-1-95":"37.586852,126.994008","14-1-96":"37.586893,126.993981","14-1-97":"37.586934,126.993954","14-1-98":"37.586974,126.993928","14-1-99":"37.587015,126.993903","14-1-100":"37.587055,126.993878","14-1-101":"37.587096,126.993853","14-1-102":"37.587136,126.993822","14-1-103":"37.587171,126.993788","14-1-104":"37.587204,126.993744","14-1-105":"37.587229,126.993696","14-1-106":"37.587246,126.993640","14-1-107":"37.587257,126.993585","14-1-108":"37.587265,126.993529","14-1-109":"37.587215,126.993203","14-1-110":"37.587201,126.993150","14-1-111":"37.587180,126.993087","14-1-112":"37.587157,126.993026","14-1-113":"37.587134,126.992955","14-1-114":"37.587121,126.992876","14-1-115":"37.587125,126.992798","14-1-116":"37.587144,126.992707","14-1-121":"37.587125,126.992167","14-1-122":"37.587093,126.992090","14-1-123":"37.587079,126.992041","14-1-124":"37.587057,126.991977","14-2-7":"37.590972,126.995337","14-2-8":"37.590950,126.995425","14-2-9":"37.590937,126.995506","14-2-10":"37.590918,126.995604","14-2-11":"37.590874,126.995706","14-5-1":"37.583497,126.996241","14-5-2":"37.583479,126.996264","14-5-3":"37.583452,126.996275","14-5-4":"37.583531,126.996241","14-6-1":"37.584540,126.997934","14-6-2":"37.584526,126.997951","14-6-3":"37.584515,126.997968","14-6-4":"37.584501,126.997988","14-6-5":"37.584490,126.997999","14-6-6":"37.584474,126.998019","14-6-7":"37.584461,126.998039","14-6-8":"37.584447,126.998050","14-6-9":"37.584429,126.998067","14-6-10":"37.584398,126.997956","14-6-11":"37.584409,126.997937","14-6-12":"37.584427,126.997922","14-6-13":"37.584445,126.997894","14-6-14":"37.584463,126.997874","14-6-15":"37.584483,126.997852","14-6-16":"37.584495,126.997829","15-4-4":"37.571412,127.010853","15-4-5":"37.571362,127.010841","15-4-6":"37.571317,127.010827","15-4-7":"37.571279,127.010822","15-5-1":"37.570925,127.012595","15-5-2":"37.570844,127.012590","16-1-1":"37.577138,127.011823","16-1-2":"37.577186,127.011729","16-1-7":"37.577493,127.011360","16-1-8":"37.577568,127.011293","16-1-9":"37.577604,127.011260","16-1-10":"37.577642,127.011226","16-1-13":"37.577854,127.011020","16-1-14":"37.577890,127.010985","16-1-15":"37.577926,127.010950","16-1-21":"37.578335,127.010532","16-1-22":"37.578368,127.010500","16-1-23":"37.578622,127.010279","16-1-24":"37.578673,127.010231","16-1-27":"37.578775,127.010134","16-1-28":"37.578811,127.010099","16-1-29":"37.578903,127.010011","16-1-32":"37.579122,127.009804","16-1-33":"37.579158,127.009769","16-1-34":"37.579218,127.009712","16-1-35":"37.579254,127.009678","16-2-1":"37.578985,127.009147","16-2-2":"37.578962,127.009088","16-2-6":"37.578870,127.008881","16-2-17":"37.577829,127.009045","16-2-19":"37.577379,127.009125","16-2-20":"37.577316,127.009125","16-2-21":"37.577262,127.009136","16-2-22":"37.577217,127.009136","16-2-23":"37.577172,127.009147","16-2-24":"37.575649,127.009113","16-2-25":"37.575613,127.009113","16-2-26":"37.575586,127.009113","16-3-1":"37.580202,127.010533","16-3-4":"37.580082,127.010597","16-3-5":"37.580037,127.010608","16-3-6":"37.579983,127.010631","16-3-7":"37.579938,127.010653","16-3-8":"37.579884,127.010676","16-3-9":"37.579829,127.010698","16-3-10":"37.579775,127.010721","16-3-11":"37.579721,127.010744","16-3-12":"37.579667,127.010766","16-3-13":"37.579613,127.010789","16-3-14":"37.579559,127.010812","16-4-18":"37.577874,127.011748","16-5-1":"37.572984,127.009186","16-5-2":"37.573034,127.009197","16-5-3":"37.573081,127.009209","16-5-4":"37.573128,127.009212","16-5-5":"37.573173,127.009212","16-5-6":"37.573216,127.009209","16-5-7":"37.573254,127.009206","16-5-8":"37.573308,127.009206","16-5-9":"37.573353,127.009200","16-5-10":"37.573405,127.009200","16-5-11":"37.573471,127.009200","16-5-12":"37.573518,127.009186","16-5-13":"37.573563,127.009181","16-5-14":"37.573601,127.009178","16-5-15":"37.573644,127.009172","16-5-16":"37.573696,127.009172","16-5-17":"37.573748,127.009175","16-5-18":"37.573795,127.009175","16-5-21":"37.573923,127.009195","16-5-22":"37.573964,127.009200","16-5-23":"37.574016,127.009203","16-5-24":"37.574070,127.009212","16-5-27":"37.574374,127.009243","16-5-28":"37.574419,127.009243","16-5-29":"37.574466,127.009246","16-5-30":"37.574502,127.009240","16-5-31":"37.574556,127.009243","16-5-32":"37.574601,127.009246","16-5-33":"37.574644,127.009240","16-5-34":"37.574694,127.009232","16-5-35":"37.574746,127.009232","16-5-36":"37.574795,127.009226","16-5-37":"37.574840,127.009220","16-5-38":"37.574892,127.009212","16-5-39":"37.574941,127.009195","16-5-40":"37.574998,127.009181","16-5-41":"37.575052,127.009161","16-5-42":"37.575108,127.009144","16-5-43":"37.575167,127.009138","16-5-44":"37.575230,127.009127","16-5-45":"37.575288,127.009121","16-5-46":"37.572935,127.009169","16-5-47":"37.572889,127.009169","16-5-48":"37.572844,127.009158","16-5-49":"37.572786,127.009149","16-5-50":"37.572739,127.009155","16-5-51":"37.572700,127.009169","16-5-52":"37.572662,127.009189","16-5-53":"37.572619,127.009214","16-6-20":"37.579989,127.010146","16-6-21":"37.579960,127.010132","16-6-22":"37.579915,127.010115","16-6-23":"37.579863,127.010104","16-6-24":"37.579758,127.009929","16-6-25":"37.579757,127.009895","16-6-26":"37.579757,127.009849","16-6-27":"37.579757,127.009793","16-6-28":"37.579767,127.009747","16-6-29":"37.579767,127.009702","16-6-30":"37.579766,127.009657","16-6-31":"37.579766,127.009623","16-6-32":"37.579766,127.009576","16-6-33":"37.579767,127.009544","16-6-34":"37.579767,127.009487","16-7-1":"37.576734,127.008847","16-7-2":"37.576689,127.008847","16-7-3":"37.576640,127.008847","16-8-1":"37.576527,127.008887","16-8-2":"37.576451,127.008912","16-9-1":"37.580253,127.008932","16-9-2":"37.580215,127.008921","16-9-3":"37.580165,127.008915","16-9-4":"37.580025,127.008887","16-9-5":"37.579985,127.008884","16-9-6":"37.579933,127.008879","16-9-7":"37.579886,127.008850","16-9-8":"37.579834,127.008819","16-9-9":"37.579669,127.008720","16-9-10":"37.579620,127.008737","17-1-1":"37.576146,127.012665","17-1-2":"37.576224,127.012653","17-1-3":"37.576269,127.012647","17-1-4":"37.576315,127.012643","17-1-5":"37.576360,127.012640","17-1-6":"37.576406,127.012635","17-1-8":"37.576616,127.012597","17-1-9":"37.576659,127.012577","17-1-10":"37.576701,127.012557","17-1-11":"37.576743,127.012537","17-1-12":"37.576786,127.012517","17-1-13":"37.577096,127.012400","17-1-14":"37.577131,127.012436","17-1-15":"37.577228,127.012535","17-1-16":"37.577263,127.012571","17-1-17":"37.577299,127.012607","17-1-18":"37.577874,127.011830","17-1-19":"37.577910,127.011796","17-1-20":"37.577946,127.011762","17-1-21":"37.577982,127.011728","17-1-22":"37.578018,127.011694","17-1-23":"37.578046,127.011649","17-1-24":"37.578073,127.011615","17-1-28":"37.577385,127.011977","17-1-29":"37.577408,127.012008","17-1-30":"37.577432,127.012051","17-1-31":"37.577453,127.012088","17-1-32":"37.577478,127.012116","17-1-33":"37.577500,127.012153","17-2-52":"37.581600,127.011826","17-2-53":"37.581592,127.011773","17-2-60":"37.581384,127.011319","17-2-61":"37.581353,127.011279","17-2-62":"37.581321,127.011240","17-2-63":"37.581288,127.011202","17-2-64":"37.581254,127.011164","17-2-65":"37.581221,127.011125","17-2-66":"37.581188,127.011088","17-2-67":"37.581153,127.011052","17-2-68":"37.581118,127.011017","17-2-69":"37.581081,127.010983","17-2-76":"37.580811,127.010776","17-2-77":"37.580772,127.010749","17-2-78":"37.580732,127.010721","17-2-79":"37.580685,127.010698","17-2-80":"37.580649,127.010676","17-2-81":"37.580611,127.010648","17-2-82":"37.580573,127.010622","창삼공영주차장-23":"37.575865,127.012653","창삼공영주차장-24":"37.575862,127.012617","창삼공영주차장-25":"37.575862,127.012577","창삼공영주차장-26":"37.575862,127.012540","창삼공영주차장-27":"37.575865,127.012495","창삼공영주차장-28":"37.575865,127.012458","창삼공영주차장-29":"37.575865,127.012424","창삼공영주차장-30":"37.575862,127.012379","창삼공영주차장-31":"37.575858,127.012348","창삼공영주차장-32":"37.575851,127.012314","창삼공영주차장-33":"37.575851,127.012280","창삼공영주차장-34":"37.575853,127.012243","창삼공영주차장-35":"37.575853,127.012206","창삼공영주차장-36":"37.575853,127.012167","창삼공영주차장-37":"37.575851,127.012133","창삼공영주차장-38":"37.575696,127.012169","창삼공영주차장-39":"37.575694,127.012206","창삼공영주차장-40":"37.575694,127.012246","창삼공영주차장-41":"37.575694,127.012283","창삼공영주차장-42":"37.575694,127.012314","창삼공영주차장-43":"37.575694,127.012351","창삼공영주차장-44":"37.575696,127.012390","창삼공영주차장-45":"37.575694,127.012427","창삼공영주차장-46":"37.575696,127.012461","창삼공영주차장-47":"37.575696,127.012501","창삼공영주차장-48":"37.575698,127.012532","창삼공영주차장-49":"37.575694,127.012568","창삼공영주차장-50":"37.575694,127.012605","창삼공영주차장-51":"37.575694,127.012642","창삼공영주차장-52":"37.575691,127.012676","창삼공영주차장-53":"37.575691,127.012710","창신고개공영주차장(1)":"37.577707,127.013310","창신고개공영주차장(2)":"37.577707,127.013310","창신고개공영주차장(3)":"37.577707,127.013310","창신고개공영주차장(4)":"37.577707,127.013310","창신고개공영주차장(5)":"37.577707,127.013310","창신고개공영주차장(6)":"37.577707,127.013310","창신고개공영주차장(7)":"37.577707,127.013310","창신고개공영주차장(8)":"37.577707,127.013310","창신고개공영주차장(9)":"37.577707,127.013310","창신고개공영주차장(10)":"37.577707,127.013310","창신고개공영주차장(11)":"37.577707,127.013310","창신고개공영주차장(12)":"37.577707,127.013310","창신고개공영주차장(13)":"37.577707,127.013310","창신고개공영주차장(14)":"37.577707,127.013310","창신고개공영주차장(15)":"37.577707,127.013310","창신고개공영주차장(16)":"37.577707,127.013310","창신고개공영주차장(17)":"37.577707,127.013310","창신고개공영주차장(18)":"37.577707,127.013310","창신고개공영주차장(19)":"37.577707,127.013310","창신고개공영주차장(20)":"37.577707,127.013310","창신고개공영주차장(21)":"37.577707,127.013310","창신고개공영주차장(22)":"37.577707,127.013310","창신고개공영주차장(23)":"37.577707,127.013310","창신고개공영주차장(24)":"37.577707,127.013310","창신고개공영주차장(25)":"37.577707,127.013310","창신고개공영주차장-(26)":"37.577707,127.013310","18-1-3":"37.580566,127.017074","18-1-4":"37.580605,127.017047","18-1-5":"37.580645,127.017019","18-1-6":"37.580685,127.016992","18-1-7":"37.580726,127.016967","18-1-8":"37.580770,127.016947","18-1-9":"37.580815,127.016932","18-1-10":"37.580860,127.016922","18-1-11":"37.580907,127.016916","18-1-12":"37.580952,127.016911","18-1-13":"37.581042,127.016900","18-1-14":"37.581088,127.016895","18-1-15":"37.581134,127.016890","18-1-16":"37.581179,127.016884","18-1-17":"37.581223,127.016878","18-1-18":"37.581268,127.016874","18-1-19":"37.581403,127.016858","18-1-20":"37.581447,127.016847","18-1-21":"37.581491,127.016834","18-1-22":"37.581535,127.016818","18-1-23":"37.581576,127.016791","18-1-24":"37.581615,127.016763","18-1-25":"37.581652,127.016730","18-1-26":"37.581685,127.016693","18-2-1":"37.574720,127.018928","18-2-2":"37.574738,127.018973","18-2-3":"37.574747,127.019007","18-2-4":"37.574756,127.019041","18-2-5":"37.574765,127.019086","18-3-1":"37.575529,127.016523","18-3-2":"37.575540,127.016551","18-3-3":"37.575536,127.016570","18-4-1":"37.578964,127.015481","18-4-2":"37.579029,127.015479","18-4-3":"37.579090,127.015484","18-4-4":"37.579146,127.015481","18-4-5":"37.579198,127.015476","18-4-6":"37.579259,127.015476","18-4-7":"37.579313,127.015473","18-4-9":"37.579399,127.015473","19-3-14":"37.577954,127.020140","19-3-15":"37.577927,127.020151","19-3-16":"37.577900,127.020174","19-3-17":"37.577873,127.020196","19-9-1":"37.572449,127.022549","19-9-2":"37.572422,127.022538","19-9-3":"37.572395,127.022538","19-9-4":"37.572368,127.022527","19-9-5":"37.572341,127.022516","19-9-6":"37.572314,127.022504","19-10-1":"37.575309,127.020909","19-10-2":"37.575377,127.020903","19-10-3":"37.575456,127.020866","19-10-4":"37.575537,127.020824","19-10-5":"37.575598,127.020770","19-10-6":"37.575650,127.020736","19-10-7":"37.575722,127.020702","19-10-8":"37.575807,127.020674","19-10-9":"37.575857,127.020648","19-10-10":"37.575902,127.020631","19-10-11":"37.575965,127.020598","19-10-12":"37.576033,127.020560","19-10-13":"37.576072,127.020563","19-10-14":"37.576110,127.020562","19-10-15":"37.576304,127.020499","19-10-17":"37.576557,127.021599","19-10-18":"37.576561,127.021535","19-10-19":"37.576581,127.021460","19-10-20":"37.576625,127.021220","19-10-21":"37.576249,127.020516","19-12-1":"37.577209,127.018679","19-12-2":"37.577179,127.018673","19-12-3":"37.577150,127.018662","19-12-4":"37.577125,127.018654","숭인도담(지상)-1":"37.578366,127.021583","숭인도담(지상)-2":"37.578366,127.021583","숭인도담(지상)-3":"37.578366,127.021583","숭인도담(지상)-4":"37.578366,127.021583","숭인도담(지상)-5":"37.578366,127.021583","숭인도담(지상)-6":"37.578366,127.021583","숭인도담(지상)-7":"37.578366,127.021583","숭인도담(지상)-8":"37.578366,127.021583","숭인도담(지상)-9":"37.578366,127.021583","숭인도담(지상)-10":"37.578366,127.021583","숭인도담(지상)-12":"37.578366,127.021583","숭인도담(지상)-13":"37.578366,127.021583","숭인도담(지상)-14":"37.578269,127.021402","숭인도담(지상)-15":"37.578262,127.021351","숭인도담(지상)-16":"37.578258,127.021309"};
+  const DONG_ORDER = ['청운효자동', '사직동', '삼청동', '부암동', '평창동', '무악동', '교남동', '가회동', '1~4가동', '5~6가동', '이화동', '혜화동', '창신1동', '창신2동', '창신3동', '숭인1동', '숭인2동', '협력주차장'];
+  const ZONE_NUM = ZONES.map(z => {
+    const m = /^(\d+)-(\d+)/.exec(z.n);
+    return m ? [parseInt(m[1], 10), parseInt(m[2], 10)] : null;
+  });
+  const ZONE_COLL = (typeof Intl !== 'undefined' && Intl.Collator)
+    ? new Intl.Collator('ko', { numeric: true })
+    : null;
+  const ZONE_ORDER = ZONES.map((_, i) => i).sort((a, b) => {
+    const na = ZONE_NUM[a], nb = ZONE_NUM[b];
+    if (na && nb) return na[0] - nb[0] || na[1] - nb[1];
+    if (na) return -1;
+    if (nb) return 1;
+    return ZONE_COLL ? ZONE_COLL.compare(ZONES[a].n, ZONES[b].n) : ZONES[a].n.localeCompare(ZONES[b].n);
+  });
+  const ZONE_TEXT = ZONES.map(z => [z.n, z.al || '', z.d, z.k, z.a, z.l, z.x || ''].join(' ').toLowerCase());
+  const ZONE_BAYS = ZONES.map(z => z.bl ? z.bl.split(',') : []);
+  let zoneDong = 'ALL';
+  let zoneKind = 'ALL';
+  let zoneQuery = '';
+  let zoneAutoOpen = new Set();
+  let lastBayTok = '';
+  const zoneOpen = new Set();
+
+  const zoneListEl = document.getElementById('zone-list');
+  const zoneCountEl = document.getElementById('zone-count');
+  const zoneSearchEl = document.getElementById('zone-search');
+  const dongChipsEl = document.getElementById('dong-chips');
+  const kindChipsEl = document.getElementById('kind-chips');
+
+  (function buildDongChips() {
+    const counts = {};
+    ZONES.forEach(z => { counts[z.d] = (counts[z.d] || 0) + 1; });
+    const dongs = DONG_ORDER.filter(d => counts[d]);
+    Object.keys(counts).forEach(d => { if (dongs.indexOf(d) === -1) dongs.push(d); });
+    const chips = ['<button type="button" class="chip selected" data-dong="ALL">전체</button>']
+      .concat(dongs.map(d => `<button type="button" class="chip" data-dong="${escapeHtml(d)}">${escapeHtml(d)}</button>`));
+    dongChipsEl.innerHTML = chips.join('');
+    dongChipsEl.querySelectorAll('.chip').forEach(ch => {
+      ch.addEventListener('click', () => {
+        dongChipsEl.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
+        ch.classList.add('selected');
+        zoneDong = ch.dataset.dong;
+        renderZones(true);
+      });
+    });
+  })();
+
+  (function buildKindChips() {
+    kindChipsEl.innerHTML = [['ALL', '전체'], ['노상', '노상'], ['노외', '노외']]
+      .map(pair => `<button type="button" class="chip${pair[0] === 'ALL' ? ' selected' : ''}" data-kind="${pair[0]}">${pair[1]}<span class="chip-n"></span></button>`)
+      .join('');
+    kindChipsEl.querySelectorAll('.chip').forEach(ch => {
+      ch.addEventListener('click', () => {
+        zoneKind = ch.dataset.kind;
+        kindChipsEl.querySelectorAll('.chip').forEach(c => c.classList.toggle('selected', c === ch));
+        renderZones(true);
+      });
+    });
+  })();
+
+  function zoneDetailHtml(i, bayTok) {
+    const z = ZONES[i];
+    const bays = ZONE_BAYS[i];
+    const kindCls = z.k === '노상' ? 'zk-on' : 'zk-off';
+    let html = `<div class="zone-detail" id="zone-detail-${i}">
+        <div class="zd-info">
+          <div class="zd-line"><span class="zd-k">위치</span><span class="zd-v">${escapeHtml(z.l || '')}</span></div>
+          <div class="zd-line"><span class="zd-k">시간대</span><span class="zd-v">${escapeHtml(z.t)}</span></div>
+          <div class="zd-line"><span class="zd-k">구분</span><span class="zd-v"><span class="${kindCls}">${escapeHtml(z.k)}</span> · ${escapeHtml(z.a)} · ${z.b}면</span></div>
+          ${z.x ? `<div class="zd-line"><span class="zd-k">비고</span><span class="zd-v">${escapeHtml(z.x)}</span></div>` : ''}
+        </div>
+        <div class="zd-actions">
+          <button type="button" class="zd-btn zd-btn-key" data-map-zone="${i}">지도·길찾기</button>
+        </div>`;
+    if (bays.length) {
+      html += `<div class="zd-bays-head">개별 구획번호 <b>${bays.length}개</b></div>
+        <div class="zone-grid">${bays.map(b => {
+          let cls = 'bay-btn';
+          if (bayTok && b.indexOf(bayTok) === 0) cls += b === bayTok ? ' bay-hit bay-exact' : ' bay-hit';
+          return `<div class="bay-cell"><button type="button" class="${cls}" data-bay="${escapeHtml(b)}" data-zi="${i}">${escapeHtml(b)}</button><button type="button" class="bay-map-btn" data-map-bay="${escapeHtml(b)}" data-zi="${i}" aria-label="${escapeHtml(b)} 지도·길찾기">지도</button></div>`;
+        }).join('')}</div>
+        <p class="zd-hint">구획번호를 누르면 해당 구획 위치가 지도에 표시됩니다.</p>`;
+    } else {
+      html += `<p class="zd-hint">개별 구획번호 목록은 제공되지 않습니다. 위치·면수는 구간 단위 기준입니다.</p>`;
+    }
+    return html + '</div>';
+  }
+
+  function zoneRowHtml(i, open, bayTok) {
+    const z = ZONES[i];
+    const kindCls = z.k === '노상' ? 'zk-on' : 'zk-off';
+    return `<div class="zone-item${open ? ' open' : ''}" data-zi="${i}">
+        <div class="zone-row">
+          <button type="button" class="zone-open" data-toggle-zone="${i}" aria-expanded="${open ? 'true' : 'false'}"${open ? ` aria-controls="zone-detail-${i}"` : ''}>
+            <span class="zone-name">${escapeHtml(z.n)}</span>
+            <span class="zone-meta">${escapeHtml(z.d)} · <span class="${kindCls}">${escapeHtml(z.k)}</span> · ${z.b}면</span>
+          </button>
+          <button type="button" class="zone-map-btn" data-map-zone="${i}" aria-label="${escapeHtml(z.n)} 지도·길찾기">지도</button>
+        </div>
+        ${open ? zoneDetailHtml(i, bayTok) : ''}
+      </div>`;
+  }
+
+  function zoneTokenMatch(i, tok) {
+    const z = ZONES[i];
+    if (/^\d+-\d+$/.test(tok)) {
+      if (z.n === tok || z.n === tok + ' 구간') return true;
+      return ZONE_BAYS[i].some(b => b === tok || b.indexOf(tok + '-') === 0);
+    }
+    if (/^\d+-\d+-\d+$/.test(tok)) {
+      return ZONE_BAYS[i].some(b => b.indexOf(tok) === 0);
+    }
+    return ZONE_TEXT[i].indexOf(tok) !== -1;
+  }
+
+  function renderZones(reset) {
+    const toks = zoneQuery.split(/\s+/).filter(Boolean);
+    const bayTok = toks.find(t => /^\d+-\d+-\d+$/.test(t)) || '';
+    if (reset && zoneAutoOpen.size) {
+      zoneAutoOpen.forEach(i => zoneOpen.delete(i));
+      zoneAutoOpen = new Set();
+    }
+    const matched = [];
+    const counts = { ALL: 0, '노상': 0, '노외': 0 };
+    for (let k = 0; k < ZONE_ORDER.length; k++) {
+      const i = ZONE_ORDER[k];
+      const z = ZONES[i];
+      if (zoneDong !== 'ALL' && z.d !== zoneDong) continue;
+      let ok = true;
+      for (let t = 0; t < toks.length; t++) {
+        if (!zoneTokenMatch(i, toks[t])) { ok = false; break; }
+      }
+      if (!ok) continue;
+      counts.ALL++;
+      if (counts[z.k] != null) counts[z.k]++;
+      if (zoneKind !== 'ALL' && z.k !== zoneKind) continue;
+      matched.push(i);
+    }
+    if (reset && bayTok) {
+      matched.forEach(i => {
+        if (!zoneOpen.has(i)) { zoneOpen.add(i); zoneAutoOpen.add(i); }
+      });
+    }
+    kindChipsEl.querySelectorAll('.chip').forEach(ch => {
+      const n = ch.querySelector('.chip-n');
+      if (n) n.textContent = String(counts[ch.dataset.kind] || 0);
+    });
+    zoneCountEl.textContent = `검색 결과 ${matched.length}개 구간`;
+    if (!matched.length) {
+      zoneListEl.innerHTML = '<div class="empty">조건에 맞는 구간이 없습니다.<br>동·구분을 바꾸거나 다른 검색어로 찾아보세요.</div>';
+      lastBayTok = bayTok;
+      return;
+    }
+    zoneListEl.innerHTML = matched.map(i => zoneRowHtml(i, zoneOpen.has(i), bayTok)).join('');
+    if (bayTok && bayTok !== lastBayTok) {
+      const exact = zoneListEl.querySelector('.bay-exact');
+      if (exact) exact.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    lastBayTok = bayTok;
+  }
+
+  function toggleZone(i) {
+    const willOpen = !zoneOpen.has(i);
+    if (willOpen) zoneOpen.add(i); else zoneOpen.delete(i);
+    if (zoneAutoOpen.has(i)) zoneAutoOpen.delete(i);
+    renderZones(false);
+    if (willOpen) {
+      const el = zoneListEl.querySelector(`.zone-item[data-zi="${i}"]`);
+      if (el) {
+        const r = el.getBoundingClientRect();
+        if (r.top < 0 || r.bottom > window.innerHeight) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    }
+  }
+
+
+  zoneSearchEl.addEventListener('input', () => {
+    zoneQuery = (zoneSearchEl.value || '').trim().toLowerCase();
+    renderZones(true);
+  });
+
+  zoneListEl.addEventListener('click', e => {
+    const mapBayBtn = e.target.closest('[data-map-bay]');
+    if (mapBayBtn) {
+      selectBayOnMap(+mapBayBtn.dataset.zi, mapBayBtn.dataset.mapBay);
+      return;
+    }
+    const mapZoneBtn = e.target.closest('[data-map-zone]');
+    if (mapZoneBtn) {
+      selectZoneOnMap(+mapZoneBtn.dataset.mapZone);
+      return;
+    }
+    const bayBtn = e.target.closest('[data-bay]');
+    if (bayBtn) {
+      selectBayOnMap(+bayBtn.dataset.zi, bayBtn.dataset.bay);
+      return;
+    }
+    const toggleBtn = e.target.closest('[data-toggle-zone]');
+    if (toggleBtn) {
+      toggleZone(+toggleBtn.dataset.toggleZone);
+      return;
+    }
+  });
+
+  // ---- 지도·길찾기 (앱 내 지도 핀 + 카카오맵) ----
+  const mapCardEl = document.getElementById('map-card');
+  const mapNameEl = document.getElementById('map-name');
+  const mapSubEl = document.getElementById('map-sub');
+  const mapLocEl = document.getElementById('map-loc');
+  const mapFrameEl = document.getElementById('map-frame');
+  const mapLinksEl = document.getElementById('map-links');
+  let activeLinkIdx = 0;
+  let mapSel = null;
+
+  function to6(v) { return Number(v).toFixed(6); }
+
+  function bayLatLng(bay) {
+    const s = BAY_LL[bay];
+    if (!s) return null;
+    const p = s.split(',');
+    const lat = parseFloat(p[0]);
+    const lng = parseFloat(p[1]);
+    if (!isFinite(lat) || !isFinite(lng)) return null;
+    return { lat: lat, lng: lng };
+  }
+
+  function mapEmbedUrl(lat, lng, zoom) {
+    const z = Math.max(12, Math.min(19, zoom || 16));
+    const spanLng = 400 * 360 / (256 * Math.pow(2, z));
+    const spanLat = spanLng * Math.cos(lat * Math.PI / 180);
+    const w = (lng - spanLng / 2).toFixed(6), e = (lng + spanLng / 2).toFixed(6);
+    const s = (lat - spanLat / 2).toFixed(6), n = (lat + spanLat / 2).toFixed(6);
+    return `https://www.openstreetmap.org/export/embed.html?bbox=${w}%2C${s}%2C${e}%2C${n}&layer=mapnik&marker=${lat}%2C${lng}`;
+  }
+
+  function applyMapTarget(t, scroll) {
+    if (!t || !isFinite(t.lat) || !isFinite(t.lng)) return;
+    mapSel = t;
+    const lat = to6(t.lat), lng = to6(t.lng);
+    mapFrameEl.setAttribute('src', mapEmbedUrl(lat, lng, t.zoom));
+    if (typeof t.zoneIdx === 'number' && mapLinksEl) {
+      let matched = false;
+      mapLinksEl.querySelectorAll('a[data-zroute]').forEach(a => {
+        const hit = Number(a.dataset.zroute) === t.zoneIdx;
+        a.hidden = !hit;
+        if (hit) matched = true;
+      });
+      const gen = document.getElementById('map-generic');
+      if (gen) gen.hidden = matched;
+      activeLinkIdx = t.zoneIdx;
+    }
+    mapNameEl.textContent = t.name;
+    mapSubEl.textContent = t.sub;
+    mapLocEl.textContent = t.loc || '';
+    mapLocEl.hidden = !t.loc;
+    if (scroll) mapCardEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function selectZoneOnMap(i, scroll) {
+    const z = ZONES[i];
+    if (!z || z.la == null || z.lo == null) return;
+    applyMapTarget({
+      zoneIdx: i,
+      name: z.n,
+      sub: `${z.d} · ${z.k} · ${z.a} · ${z.b}면`,
+      loc: z.l,
+      lat: z.la,
+      lng: z.lo,
+      zoom: 16,
+      fill: z.l ? `${z.n} · ${z.l}` : z.n
+    }, scroll !== false);
+  }
+
+  function selectBayOnMap(i, bay) {
+    const z = ZONES[i];
+    if (!z) return;
+    const ll = bayLatLng(bay) || (z.la != null ? { lat: z.la, lng: z.lo } : null);
+    if (!ll) return;
+    applyMapTarget({
+      zoneIdx: i,
+      name: bay,
+      sub: `${z.n} · ${z.d} · ${z.k}`,
+      loc: z.l,
+      lat: ll.lat,
+      lng: ll.lng,
+      zoom: 18,
+      fill: z.l ? `${bay} · ${z.l}` : bay
+    }, true);
+  }
+
+
+
+  (function initMap() {
+    let idx = 0;
+    for (let i = 0; i < ZONES.length; i++) {
+      if (ZONES[i].n === '2-4 구간') { idx = i; break; }
+    }
+    selectZoneOnMap(idx, false);
+  })();
+
+  renderZones(true);
+
+})();
+</script>
+</body>
+</html>
