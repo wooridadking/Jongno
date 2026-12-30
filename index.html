@@ -791,8 +791,8 @@
   .duty-tag-day { background: var(--blue-bg); color: var(--blue); }
   .duty-tag-night { background: var(--amber-bg); color: var(--text); }
   .duty-tag .duty-lbl { font-weight: 700; }
+  .duty-tag .duty-time { font-weight: 600; }
   .zone-open .duty-tags { flex-basis: 100%; margin-top: 3px; }
-  .map-duty { margin-top: -4px; }
 </style>
 </head>
 <body>
@@ -811,8 +811,8 @@
     <div class="duty-banner" id="duty-banner" aria-label="오늘 날짜와 관리조 근무자">
       <div class="duty-date" id="duty-date">📅 2026년 12월 30일 (수)</div>
       <div class="duty-tags">
-        <span class="duty-tag duty-tag-day"><span class="duty-lbl">주간</span> <span id="duty-day">이○○ · 김○○</span></span>
-        <span class="duty-tag duty-tag-night"><span class="duty-lbl">야간</span> <span id="duty-night">김○○ · 곽○○</span></span>
+        <span class="duty-tag duty-tag-day"><span class="duty-lbl">주간</span><span class="duty-time">(<span id="duty-day-time">08:00~20:00</span>)</span><span id="duty-day">이○○ · 김○○</span></span>
+        <span class="duty-tag duty-tag-night"><span class="duty-lbl">야간</span><span class="duty-time">(<span id="duty-night-time">20:00~08:00</span>)</span><span id="duty-night">김○○ · 곽○○</span></span>
       </div>
     </div>
   </header>
@@ -831,7 +831,6 @@
         <div class="map-sub" id="map-sub">청운효자동 · 노상 · 구획제 · 53면</div>
         <div class="map-loc" id="map-loc">필운대로</div>
       </div>
-      <div class="duty-tags map-duty" id="map-duty" aria-label="오늘 관리조 근무자"></div>
       <iframe id="map-frame" class="map-frame" src="https://www.openstreetmap.org/export/embed.html?bbox=126.964424%2C37.576568%2C126.973007%2C37.583372&amp;layer=mapnik&amp;marker=37.579970%2C126.968715" title="선택한 구간·구획 위치 지도"></iframe>
       <div class="map-links" id="map-links">
         <a class="map-link map-link-primary" id="map-generic" href="https://map.kakao.com/" hidden>카카오맵 열기</a>
@@ -1050,7 +1049,7 @@
 
 <script>
   // ▼▼ 오늘 날짜·관리조 근무자 (매일 이 줄만 바꾸면 됩니다) ▼▼
-  const DUTY_INFO = { dateLabel: '2026년 12월 30일 (수)', dayShift: '이○○ · 김○○', nightShift: '김○○ · 곽○○' };
+  const DUTY_INFO = { dateLabel: '2026년 12월 30일 (수)', dayTime: '08:00~20:00', nightTime: '20:00~08:00', dayShift: '이○○ · 김○○', nightShift: '김○○ · 곽○○' };
   // ▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲
 (function() {
   // Tabs
@@ -1070,19 +1069,24 @@
   }
 
   // ---- 오늘 날짜·관리조 근무자 표시 ----
-  function dutyTagsHtml() {
-    return `<span class="duty-tag duty-tag-day"><span class="duty-lbl">주간</span> ${escapeHtml(DUTY_INFO.dayShift)}</span>`
-      + `<span class="duty-tag duty-tag-night"><span class="duty-lbl">야간</span> ${escapeHtml(DUTY_INFO.nightShift)}</span>`;
+  // compact=true 이면 구간 행용 짧은 표기: 주간 08~20 이○○·김○○
+  function dutyTagsHtml(compact) {
+    const shortRange = t => String(t || '').replace(/:00/g, '');
+    const tight = s => String(s || '').replace(/\s*·\s*/g, '·');
+    const dayT = compact ? shortRange(DUTY_INFO.dayTime) : DUTY_INFO.dayTime;
+    const nightT = compact ? shortRange(DUTY_INFO.nightTime) : DUTY_INFO.nightTime;
+    const dayS = compact ? tight(DUTY_INFO.dayShift) : DUTY_INFO.dayShift;
+    const nightS = compact ? tight(DUTY_INFO.nightShift) : DUTY_INFO.nightShift;
+    return `<span class="duty-tag duty-tag-day"><span class="duty-lbl">주간</span> ${escapeHtml(dayT)} ${escapeHtml(dayS)}</span>`
+      + `<span class="duty-tag duty-tag-night"><span class="duty-lbl">야간</span> ${escapeHtml(nightT)} ${escapeHtml(nightS)}</span>`;
   }
   (function initDuty() {
-    const dateEl = document.getElementById('duty-date');
-    const dayEl = document.getElementById('duty-day');
-    const nightEl = document.getElementById('duty-night');
-    const mapDutyEl = document.getElementById('map-duty');
-    if (dateEl) dateEl.textContent = '📅 ' + DUTY_INFO.dateLabel;
-    if (dayEl) dayEl.textContent = DUTY_INFO.dayShift;
-    if (nightEl) nightEl.textContent = DUTY_INFO.nightShift;
-    if (mapDutyEl) mapDutyEl.innerHTML = dutyTagsHtml();
+    const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    set('duty-date', '📅 ' + DUTY_INFO.dateLabel);
+    set('duty-day-time', DUTY_INFO.dayTime);
+    set('duty-night-time', DUTY_INFO.nightTime);
+    set('duty-day', DUTY_INFO.dayShift);
+    set('duty-night', DUTY_INFO.nightShift);
   })();
 
   // ---- 종로구 전체 구간 검색 (구간·구획 탭) ----
@@ -1185,7 +1189,7 @@
           <button type="button" class="zone-open" data-toggle-zone="${i}" aria-expanded="${open ? 'true' : 'false'}"${open ? ` aria-controls="zone-detail-${i}"` : ''}>
             <span class="zone-name">${escapeHtml(z.n)}</span>
             <span class="zone-meta">${escapeHtml(z.d)} · <span class="${kindCls}">${escapeHtml(z.k)}</span> · ${z.b}면</span>
-            <span class="duty-tags zone-duty">${dutyTagsHtml()}</span>
+            <span class="duty-tags zone-duty">${dutyTagsHtml(true)}</span>
           </button>
           <button type="button" class="zone-map-btn" data-map-zone="${i}" aria-label="${escapeHtml(z.n)} 지도·길찾기">지도</button>
         </div>
