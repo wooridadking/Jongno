@@ -111,7 +111,7 @@
     align-items: center;
     text-align: center;
     gap: 10px;
-    padding: 18px 20px 17px;
+    padding: 18px 20px 40px;
     border-radius: 22px;
     background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%);
     color: #FFFFFF;
@@ -178,11 +178,33 @@
     line-height: 1.4;
     text-align: center;
   }
+  /* 딥 네이비 배너 우측 하단 — 누적 방문자 조회수 배지 */
+  .brand-views {
+    position: absolute;
+    right: 14px;
+    bottom: 12px;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.45;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .brand-views[hidden] { display: none; }
+  .brand-views strong { font-weight: 900; }
   @media (prefers-color-scheme: dark) {
     .brand-card { box-shadow: none; border: 1px solid rgba(147, 197, 253, 0.28); }
   }
   @media (max-width: 360px) {
-    .brand-card { padding: 16px 16px 15px; }
+    .brand-card { padding: 16px 16px 38px; }
     .brand-title { font-size: 24px; }
   }
   .quote-banner {
@@ -216,13 +238,27 @@
   @media (prefers-color-scheme: dark) {
     .quote-text { color: #F9FAFB; }
   }
+  /* 현장 전달사항과 구간·구획 탭 바 사이 구분선 */
+  .tabs-divider {
+    height: 2px;
+    margin: 4px 2px -4px;
+    border-radius: 999px;
+    background: #CBD5E1;
+  }
+  @media (prefers-color-scheme: dark) {
+    .tabs-divider { background: rgba(148, 163, 184, 0.35); }
+  }
   .tabs {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 4px;
-    background: var(--card);
+    background: #E8EEF5;
+    border: 1.5px solid #CBD5E1;
     padding: 6px;
     border-radius: 20px;
+  }
+  @media (prefers-color-scheme: dark) {
+    .tabs { background: #1E293B; border-color: rgba(148, 163, 184, 0.35); }
   }
   .tab-btn {
     appearance: none;
@@ -688,31 +724,66 @@
     color: var(--quiet);
     white-space: nowrap;
   }
+  /* 동·구분 필터: 라벨은 굵고 진하게, 동 칩은 가로 스크롤 없이 한 화면 격자로 */
   .filter-line {
     display: flex;
-    align-items: center;
-    gap: 8px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 7px;
     min-width: 0;
+  }
+  .filter-line + .filter-line {
+    margin-top: 2px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(128, 128, 128, 0.24);
   }
   .filter-label {
-    flex: 0 0 auto;
-    width: 30px;
-    font-size: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+    color: #111827;
+  }
+  @media (prefers-color-scheme: dark) {
+    .filter-label { color: #F9FAFB; }
+  }
+  .filter-line .chips { gap: 6px; }
+  .filter-line .chips .chip {
+    min-height: 40px;
+    padding: 0 13px;
+    font-size: 13px;
     font-weight: 700;
-    color: var(--quiet);
+    border-radius: 11px;
   }
   .dong-chips {
-    display: flex;
-    gap: 8px;
-    overflow-x: auto;
-    padding-bottom: 2px;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
     min-width: 0;
-    flex: 1 1 auto;
+    overflow: visible;
+    padding-bottom: 0;
   }
-  .dong-chips::-webkit-scrollbar { display: none; }
-  .dong-chips .chip { flex: 0 0 auto; white-space: nowrap; }
+  .dong-chips .chip {
+    width: 100%;
+    min-width: 0;
+    min-height: 40px;
+    padding: 0 2px;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+    border-radius: 11px;
+  }
+  @media (max-width: 344px) {
+    .dong-chips { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .dong-chips .chip { font-size: 12px; }
+  }
+  @media (min-width: 620px) {
+    .dong-chips { grid-template-columns: repeat(auto-fill, minmax(108px, 1fr)); }
+  }
   .chip-n {
     margin-left: 4px;
     font-size: 12px;
@@ -1193,7 +1264,6 @@
   .duty-tag-sm { font-size: 11.5px; padding: 1px 8px; }
   .duty-tag-sit { background: var(--fill); color: var(--text); }
   .duty-tag-support { background: var(--amber-bg); color: var(--amber); }
-  .duty-tag-jan { background: var(--red-bg); color: var(--red); }
   /* 근무 영역 구분 박스: 관리A조(파랑) · 상황실(에메랄드) */
   .duty-group {
     display: flex;
@@ -1243,13 +1313,13 @@
     }
   }
 
-  /* ---- 필수 순찰구역 선명한 적색 강조 (#DC2626 · #FEF2F2 · #EF4444) ---- */
-  .duty-pk-must { color: #DC2626; font-weight: 800; }
-  .duty-pv-must { color: #DC2626; font-weight: 800; }
+  /* ---- 필수 순찰구역 선명한 녹색 강조 (#15803D · #F0FDF4 · #22C55E) ---- */
+  .duty-pk-must { color: #15803D; font-weight: 800; }
+  .duty-pv-must { color: #15803D; font-weight: 800; }
   .duty-pv-must .patrol-item {
-    color: #DC2626;
-    background: #FEF2F2;
-    border-color: #EF4444;
+    color: #15803D;
+    background: #F0FDF4;
+    border-color: #22C55E;
     font-weight: 800;
   }
   .duty-pv-must .patrol-item.is-done {
@@ -1258,8 +1328,8 @@
     border-color: transparent;
   }
   @media (prefers-color-scheme: dark) {
-    .duty-pk-must, .duty-pv-must { color: #F87171; }
-    .duty-pv-must .patrol-item { color: #FCA5A5; background: rgba(220, 38, 38, 0.22); border-color: rgba(239, 68, 68, 0.6); }
+    .duty-pk-must, .duty-pv-must { color: #4ADE80; }
+    .duty-pv-must .patrol-item { color: #4ADE80; background: rgba(34, 197, 94, 0.20); border-color: rgba(74, 222, 128, 0.65); }
     .duty-pv-must .patrol-item.is-done { color: var(--quiet); background: var(--fill); border-color: transparent; }
   }
 
@@ -1497,6 +1567,7 @@
       </div>
       <h1 class="brand-title">종로 거주자부정주차관리</h1>
       <p class="brand-sub">구간 조회 · 동파방지 · 근무상세 · 주민 안내</p>
+      <span class="brand-views" id="visitBadge" hidden aria-label="누적 방문자 수">👁 누적 <strong id="visitNum">0</strong>회</span>
     </div>
     <div class="quote-banner" id="quote-banner" role="note" aria-label="오늘의 명언">
       <span class="quote-label">💬 오늘의 명언</span>
@@ -1588,9 +1659,10 @@
     </div>
   </header>
 
+  <div class="tabs-divider" aria-hidden="true"></div>
   <nav class="tabs" role="tablist">
     <button class="tab-btn active" data-tab="zones" type="button">구간·구획</button>
-    <button class="tab-btn" data-tab="freeze" type="button"><span class="freeze-blink">동파방지<wbr>체크 주차장</span></button>
+    <button class="tab-btn" data-tab="freeze" type="button"><span class="freeze-blink">주차장<wbr>동파방지체크</span></button>
     <button class="tab-btn" data-tab="duty" type="button">관리조 근무상세내역</button>
     <button class="tab-btn" data-tab="guide" type="button">공단 안내</button>
   </nav>
@@ -1822,7 +1894,7 @@
   <!-- 4. 동파방지 -->
   <section id="panel-freeze" class="panel">
     <div class="card">
-      <h2 class="card-title card-title-freeze"><span class="freeze-blink">❄️ 동파방지체크 주차장</span></h2>
+      <h2 class="card-title card-title-freeze"><span class="freeze-blink">❄️ 주차장동파방지체크</span></h2>
       <p class="card-sub">종로구시설관리공단 공영주차장 13곳의 겨울철 동파방지 방법·조치방법·위치·점검사항·복구 기준입니다.</p>
       <input id="freeze-search" class="input" type="search" placeholder="주차장명·주소·방법·위치·장비명 (예: 창신소담, 히팅판넬, 퇴수)" autocomplete="off">
       <div class="filter-row">
@@ -1838,7 +1910,7 @@
   <section id="panel-duty" class="panel">
     <div class="card">
       <h2 class="card-title">📋 관리조 근무상세내역 (2026년 12월 · 2027년 1월)</h2>
-      <p class="card-sub">2026년 12월·2027년 1월 관리A조 편성·근무시간·근무내용과 주간·야간 순찰구역, 12월 1일~1월 31일 일자별 근무표입니다. 2027년 1월 순찰구역 동선표는 확정 시 반영합니다. 1/1~1/3 휴무일 조정·1/1 지원근무·1/12 이○○ 휴무를 반영했습니다. 공개 페이지이므로 근무자 성명은 성만 표시(○○)합니다.</p>
+      <p class="card-sub">2026년 12월·2027년 1월 관리A조 편성·근무시간·근무내용과 주간·야간 순찰구역, 12월 1일~1월 31일 일자별 근무표입니다. 2027년 1월 순찰구역 동선표는 확정 시 반영합니다. 1/1~1/3 휴무일 조정·1/1 지원근무·1/1 신정 편성을 반영했습니다. 공개 페이지이므로 근무자 성명은 성만 표시(○○)합니다.</p>
       <input id="dd-search" class="input" type="search" placeholder="근무자 성·순찰구역·업무 검색 (예: 김○○, 창신소담, 집수정)" autocomplete="off">
       <div class="dd-chips" id="dd-chips" role="group" aria-label="보기 선택">
         <button type="button" class="chip selected" data-cat="ALL">전체</button>
@@ -1896,7 +1968,7 @@
     '2026-12-29': { day: '김○○ · 곽○○', night: '강○○', dayExtra: '옥인2 · 유휴지1 · 유휴지2', nightMust: '창일 · 도담', nightExtra: '명1' },
     '2026-12-30': { day: '이○○ · 김○○', night: '김○○ · 곽○○', dayExtra: '국제 · 선비재', nightMust: '창일 · 무계원 · 이화', nightExtra: '효자 · 비봉 · 명3 · 교남 · 해누리' },
     '2026-12-31': { day: '노○○', night: '이○○ · 김○○', dayExtra: '', nightMust: '창일 · 무계원 · 도담', nightExtra: '신문로 · 동묘 · 숭인 · 빛뜰 · 누상' },
-    '2027-01-01': { day: '강○○ · 라○○', night: '노○○ · 김○○' },
+    '2027-01-01': { day: '강○○', night: '노○○ · 김○○' },
     '2027-01-02': { day: '곽○○ · 신규', night: '강○○ · 라○○' },
     '2027-01-03': { day: '김○○ · 이○○', night: '곽○○ · 신규' },
     '2027-01-04': { day: '노○○ · 김○○', night: '김○○ · 이○○' },
@@ -1928,7 +2000,7 @@
     '2027-01-30': { day: '곽○○ · 신규', night: '강○○ · 라○○' },
     '2027-01-31': { day: '김○○ · 이○○', night: '곽○○ · 신규' }
   };
-  // 상황실: 주야비휴(주간 08:00~20:00 / 야간 20:00~08:00) · 주간(시간대별) — 2027년 1월 세부현황표 확정 반영 · 12/28~1/3 휴무일 조정 · 1/1 지원근무(정○○ 09~18) · 1/12 이○○ 휴무(10~19 결근)
+  // 상황실: 주야비휴(주간 08:00~20:00 / 야간 20:00~08:00) · 주간(시간대별) — 2027년 1월 세부현황표 확정 반영 · 12/28~1/3 휴무일 조정 · 1/1 지원근무(정○○ 09~18) · 1/1 상황실(주간) 이○○(10~19) 추가
   // sd/sn: 상황실 주야비휴 주간/야간 근무자(마스킹) · sc: 상황실(주간) 근무자와 시간대 · sup: 지원근무(지원 배지 표시)
   const DUTY_SITUATION = {
     '2026-12-01': { sd: '임○○', sn: '이○○', sc: ['이○○(12~21)'] },
@@ -1962,7 +2034,7 @@
     '2026-12-29': { sd: '임○○', sn: '이○○ · 조○○', sc: ['이○○(12~21)'] },
     '2026-12-30': { sd: '이○○', sn: '임○○', sc: ['김○○(08~17)'] },
     '2026-12-31': { sd: '정○○', sn: '이○○', sc: ['김○○(08~17)', '김○○(09~18)'] },
-    '2027-01-01': { sd: '이○○', sn: '정○○', sc: ['김○○(08~17)', '조○○(12~21)'], sup: { sd: '정○○(09~18)' } },
+    '2027-01-01': { sd: '이○○', sn: '정○○', sc: ['김○○(08~17)', '이○○(10~19)', '조○○(12~21)'], sup: { sd: '정○○(09~18)' } },
     '2027-01-02': { sd: '임○○', sn: '이○○', sc: ['김○○(08~17)', '이○○(10~19)', '조○○(12~21)'] },
     '2027-01-03': { sd: '이○○', sn: '임○○', sc: ['김○○(08~17)', '이○○(10~19)', '조○○(12~21)'] },
     '2027-01-04': { sd: '정○○', sn: '이○○', sc: ['이○○(10~19)', '조○○(12~21)'] },
@@ -1973,7 +2045,7 @@
     '2027-01-09': { sd: '이○○', sn: '정○○', sc: ['김○○(08~17)', '이○○(10~19)', '조○○(12~21)'] },
     '2027-01-10': { sd: '임○○', sn: '이○○', sc: ['김○○(08~17)', '이○○(10~19)', '조○○(12~21)'] },
     '2027-01-11': { sd: '이○○', sn: '임○○', sc: ['이○○(10~19)', '조○○(12~21)'] },
-    '2027-01-12': { sd: '정○○', sn: '이○○', sc: ['이○○(10~19)'], jan: '※ 1/12 이○○ 휴무 — 10~19 근무 없음' },
+    '2027-01-12': { sd: '정○○', sn: '이○○', sc: ['이○○(10~19)'] },
     '2027-01-13': { sd: '이○○', sn: '정○○', sc: ['김○○(08~17)', '이○○(10~19)'] },
     '2027-01-14': { sd: '임○○', sn: '이○○', sc: ['김○○(08~17)', '조○○(12~21)'] },
     '2027-01-15': { sd: '이○○', sn: '임○○', sc: ['김○○(08~17)', '조○○(12~21)'] },
@@ -2207,7 +2279,6 @@
       if (st) {
         let tags = sit.sc.map(t => `<span class="duty-tag duty-tag-sit">${escapeHtml(t)}</span>`).join('');
         if (sit.sup && sit.sup.sd) tags += `<span class="duty-tag duty-tag-support">지원 ${escapeHtml(sit.sup.sd)}</span>`;
-        if (sit.jan) tags += `<span class="duty-tag duty-tag-jan">${escapeHtml(sit.jan)}</span>`;
         st.innerHTML = tags;
       }
     } else {
@@ -2741,9 +2812,8 @@
         </div>
         <div class="dd-block">
           <div class="dd-block-title">2027년 1월 근무일 조정 · 휴무</div>
-          <div class="dd-line"><span class="dd-k">12/28~1/3</span><span class="dd-v">휴무일 조정 반영 — 상황실(주간) 12/28 김○○(08~17)·이○○(12~21), 12/31 김○○(08~17)·김○○(09~18), 1/1 김○○(08~17)·조○○(12~21), 1/2·3 김○○(08~17)·이○○(10~19)·조○○(12~21)</span></div>
-          <div class="dd-line"><span class="dd-k">1/1 신정</span><span class="dd-v">상황실 지원근무 정○○(09~18) — 상황실 주야비휴 주간 정○○</span></div>
-          <div class="dd-line"><span class="dd-k">1/12(화)</span><span class="dd-v">이○○ 휴무 — 10~19 근무 없음</span></div>
+          <div class="dd-line"><span class="dd-k">12/28~1/3</span><span class="dd-v">휴무일 조정 반영 — 상황실(주간) 12/28 김○○(08~17)·이○○(12~21), 12/31 김○○(08~17)·김○○(09~18), 1/1 김○○(08~17)·이○○(10~19)·조○○(12~21), 1/2·3 김○○(08~17)·이○○(10~19)·조○○(12~21)</span></div>
+          <div class="dd-line"><span class="dd-k">1/1 신정</span><span class="dd-v">관리A조 주간 강○○(1명) · 상황실 주야비휴 주간 이○○·야간 정○○ · 지원근무 정○○(09~18)</span></div>
         </div>
         <div class="dd-block">
           <div class="dd-block-title">근무내용</div>
@@ -2751,7 +2821,7 @@
         </div>
         <div class="dd-block">
           <div class="dd-block-title">순찰구역</div>
-          <div class="dd-note">${DUTY_PATROL_NOTE} 1월 일자별 근무표에는 관리A조 주간·야간 조 편성만 표시합니다. 12/28~1/3 휴무일 조정 · 1/1 상황실 지원근무(정○○ 09~18) · 1/12 이○○ 휴무(10~19 없음) 반영</div>
+          <div class="dd-note">${DUTY_PATROL_NOTE} 1월 일자별 근무표에는 관리A조 주간·야간 조 편성만 표시합니다. 12/28~1/3 휴무일 조정 · 1/1 상황실 지원근무(정○○ 09~18) 반영</div>
         </div>
       </section>`);
 
@@ -3071,6 +3141,35 @@
     if (ev.key === 'Enter') { ev.preventDefault(); submit(); }
   });
   load(false);
+})();
+
+/* ---------- 방문자 누적 조회수 (딥 네이비 배너 우측 하단 배지) ----------
+   공개 배포 주소(https://wooridadking.github.io/Jongno/)에서만 동작합니다.
+   - 공기업 가이드(wooridadking-public-job-guide)와 섞이지 않도록 전용 네임스페이스 사용
+   - 탭(세션)당 1회만 +1(hit), 같은 세션에서 다시 열면 현재 값만 읽습니다(get).
+   - 네트워크가 막힌 곳(피클 미니앱 샌드박스·오프라인)에서는 조용히 숨겨 둡니다. ── */
+const VISIT_API = "https://abacus.jasoncameron.dev/";
+const VISIT_NS = "wooridadking-jongno";
+const VISIT_KEY = "pageviews";
+(function initVisitCounter() {
+  const box = document.getElementById("visitBadge");
+  const num = document.getElementById("visitNum");
+  if (!box || !num) return;
+  if (location.protocol !== "https:" && location.protocol !== "http:") return;
+  if (location.hostname !== "wooridadking.github.io") return;
+  if (typeof fetch !== "function") return;
+  let counted = false;
+  try { counted = sessionStorage.getItem("jongno_visit_counted") === "1"; } catch (e) {}
+  fetch(VISIT_API + (counted ? "get/" : "hit/") + VISIT_NS + "/" + VISIT_KEY, { cache: "no-store" })
+    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function (data) {
+      const v = Number(data && data.value);
+      if (!isFinite(v) || v < 0) return;
+      num.textContent = Math.round(v).toLocaleString("ko-KR");
+      box.hidden = false;
+      try { sessionStorage.setItem("jongno_visit_counted", "1"); } catch (e) {}
+    })
+    .catch(function () {});
 })();
 </script>
 </body>
