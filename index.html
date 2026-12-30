@@ -1616,15 +1616,12 @@
   <section id="panel-duty" class="panel">
     <div class="card">
       <h2 class="card-title">📋 관리조 근무상세내역 (2026년 12월)</h2>
-      <p class="card-sub">종로구시설관리공단 주차사업부의 12월 관리A조·통합상황실·외곽·방송통신대·공영주차장 근무 편성과 상세 내역입니다. 공개 페이지이므로 근무자 성명은 성만 표시(○○)합니다.</p>
-      <input id="dd-search" class="input" type="search" placeholder="근무자 성·근무지·순찰구역·업무 검색 (예: 김○○, 세운상가, 창신소담, 집수정)" autocomplete="off">
-      <div class="dd-chips" id="dd-chips" role="group" aria-label="근무조 선택">
+      <p class="card-sub">2026년 12월 관리A조 편성·근무시간·근무내용과 주간·야간 순찰구역, 12월 1~31일 일자별 근무표입니다. 공개 페이지이므로 근무자 성명은 성만 표시(○○)합니다.</p>
+      <input id="dd-search" class="input" type="search" placeholder="근무자 성·순찰구역·업무 검색 (예: 김○○, 창신소담, 집수정)" autocomplete="off">
+      <div class="dd-chips" id="dd-chips" role="group" aria-label="보기 선택">
         <button type="button" class="chip selected" data-cat="ALL">전체</button>
-        <button type="button" class="chip" data-cat="a">관리A조</button>
-        <button type="button" class="chip" data-cat="sit">상황실</button>
-        <button type="button" class="chip" data-cat="outer">외곽·시설물</button>
-        <button type="button" class="chip" data-cat="bcast">방송통신대</button>
-        <button type="button" class="chip" data-cat="park">공영주차장</button>
+        <button type="button" class="chip" data-cat="info">상세·순찰구역</button>
+        <button type="button" class="chip" data-cat="day">일자별 근무표</button>
       </div>
       <div class="dd-count-row"><span class="zone-result-count" id="dd-count"></span></div>
     </div>
@@ -1678,7 +1675,7 @@
     '2026-12-30': { day: '이○○ · 김○○', night: '김○○ · 곽○○', dayExtra: '국제 · 선비재', nightMust: '창일 · 무계원 · 이화', nightExtra: '효자 · 비봉 · 명3 · 교남 · 해누리' },
     '2026-12-31': { day: '노○○', night: '이○○ · 김○○', dayExtra: '', nightMust: '창일 · 무계원 · 도담', nightExtra: '신문로 · 동묘 · 숭인 · 빛뜰 · 누상' }
   };
-  // 상황실: 주야비휴(주간 08:00~20:00 / 야간 20:00~08:00) · 주간(시간대별) — 12/21~31 변경표 반영(24·28 주간 이윤기·조영덕, 25·29 야간 이윤기·조영덕)
+  // 상황실: 주야비휴(주간 08:00~20:00 / 야간 20:00~08:00) · 주간(시간대별) — 12/21~31 변경표 반영(24·28 주간 이○○·조○○, 25·29 야간 이○○·조○○)
   // sd/sn: 상황실 주야비휴 주간/야간 근무자(마스킹) · sc: 상황실(주간) 근무자와 시간대
   const DUTY_SITUATION = {
     '2026-12-01': { sd: '임○○', sn: '이○○', sc: ['이○○(12~21)'] },
@@ -2237,7 +2234,7 @@
 
   renderFreeze();
 
-  // ---- 관리조 근무상세내역 탭 (2026년 12월) ----
+  // ---- 관리조 근무상세내역 탭 (2026년 12월 · 관리A조 전용) ----
   const DD_DUTIES_A = [
     '주차장 환경정비(쓰레기, 적치물 등)',
     '공영 및 거주자주차장 취약시설 점검',
@@ -2252,143 +2249,6 @@
     '이동식 단속 카메라 차량관리(세차 등)',
     '공영 및 거주자주차장 지원 근무 등',
     '기타 주차사업부 공동업무 지원(제설·예초·물청소 등)'
-  ];
-  const DD_SIT_BLOCKS = [
-    {
-      who: '통합상황실(주간) 이○○',
-      when: '금~화 (수·목 휴무) · 12:00~21:00',
-      duties: ['견인차량보관소 운영·관리 업무, 수입금 관리 업무'],
-      sub: '[거주자 통합상황실 지원 업무]',
-      subs: [
-        '통합관제상황실 운영·관리 업무',
-        '통합관제시스템(차단기, VPN, CCTV 등) A/S 신청 등',
-        '신규직원(상황실) 업무인수·인계 등 업무교육 실시',
-        '주차장 단속관련 민원처리 업무',
-        '각종 주차장 업무지원',
-        '홍보용 게시판 자료 관리',
-        '통합관제 상황실 근무자 초과근무 및 휴가 신청 담당'
-      ]
-    },
-    {
-      who: '통합상황실(주야비휴) 임○○·이○○·정○○·이○○',
-      when: '월~일 (주·야간근무) · 08:00~20:00 / 20:00~익일 08:00',
-      same: '위 관리A조 근무내용 13개 항목과 동일'
-    },
-    {
-      who: '통합상황실(주간) 김○○',
-      when: '수~일 (월·화 휴무) · 08:00~17:00',
-      same: '위 관리A조 근무내용 13개 항목과 동일',
-      extra: '공석(수~일, 월·화 휴무 · 10:00~19:00)도 같은 근무내용'
-    }
-  ];
-  const DD_JO = [
-    { g: '관리A조', n: 6, t: '08:00~익일 08:00', jo: '1조 곽○○·김○○ / 2조 김○○·이○○ / 3조 노○○ / 4조 강○○', w: '주야비휴' },
-    { g: '통합상황실', n: 4, t: '08:00~익일 08:00', jo: '1조 임○○ / 2조 이○○ / 3조 정○○ / 4조 이○○', w: '주야비휴' },
-    { g: '방송대', n: 4, t: '08:00~익일 08:00', jo: '1조 이○○ / 2조 라○○ / 3조 김○○ / 4조 윤○○', w: '주야비휴' },
-    { g: '관리B조', n: 0, t: '11:00~20:00', jo: '-', w: '월·화 휴무' },
-    { g: '시설관리조', n: 2, t: '09:00~18:00', jo: '박○○, 전○○', w: '토·일 휴무' },
-    { g: '통합상황실(주간)', n: 2, t: '08:00~17:00 / 10:00~19:00 / 12:00~21:00', jo: '08~17 김○○(월·화 휴무) / 10~19 공석(월·화 휴무) / 12~21 이○○(수·목 휴무)', w: '월·화 / 수·목 휴무' },
-    { g: '방통대(외곽)', n: 0, t: '10:00~19:00 / 11:00~20:00 / 12:00~21:00', jo: '-', w: '수·목 / 월·화 / 화·수 휴무' },
-    { g: '신교 외곽', n: 0, t: '08:30~17:30', jo: '-', w: '월·화 휴무' },
-    { g: '옥인제1 외곽', n: 0, t: '10:00~19:00', jo: '-', w: '수·목 휴무' },
-    { g: '삼청제1 외곽', n: 0, t: '09:00~18:00', jo: '-', w: '월·화 휴무' },
-    { g: '창신소담 외곽', n: 0, t: '09:00~18:00', jo: '-', w: '월·화 휴무' },
-    { g: '환경관리 와룡', n: 4, t: '09:00~18:00', jo: '오○○, 이○○, 김○○, 박○○', w: '토·일 휴무' },
-    { g: '환경관리 숭인도담', n: 3, t: '09:00~18:00', jo: '이○○, 조○○, 남○○', w: '토·일 휴무' },
-    { g: '시급제 방통대 외곽', n: 0, t: '10:30~18:00', jo: '-', w: '토·일 근무' },
-    { g: '시급제 신교 외곽', n: 1, t: '10:30~18:00', jo: '조○○', w: '토·일 근무' }
-  ];
-  const DD_MOVES = [
-    '이○○ : 통합상황실(주간) → 통합상황실',
-    '김○○ : 관리A조 → 통합상황실(주간)',
-    '위○○ : 관리A조 → 세운상가(공영)',
-    '이○○ : 미화조(와룡) → 미화조(도담)',
-    '오○○ : 미화조(도담) → 미화조(와룡)',
-    '이○○ : 미화조(도담) → 미화조(와룡)',
-    '김○○ : 미화조(옥인) → 미화조(와룡)',
-    '남○○ : 미화조(옥인) → 미화조(도담)'
-  ];
-  const DD_OUTER = [
-    { n: '삼청제1 외곽', p: '최○○', t: '09:00~18:00 (수~일, 월·화 휴무)', d: '23(수)~27(일) · 30(수)~31(목)' },
-    { n: '방통대 외곽', p: '유○○', t: '11:00~20:00 (수~일, 월·화 휴무)', d: '23(수)~27(일) · 30(수)~31(목)' },
-    { n: '신교 외곽', p: '오○○', t: '09:00~18:00 (수~일, 월·화 휴무)', d: '23(수)~27(일) · 30(수)~31(목)' },
-    { n: '신교 외곽(주말)', p: '조○○', t: '10:30~18:00 (토·일)', d: '26(토)~27(일)' },
-    { n: '옥인제1 외곽', p: '미배치', t: '0명', d: '12/21~31 배치 없음' },
-    { n: '시설물관리조', p: '박○○ · 전○○', t: '09:00~18:00 (월~금, 토·일 휴무)', d: '21~24 · 28~31 (25~27 휴무)' }
-  ];
-  const DD_BCAST = {
-    '2026-12-21': ['이○○', '윤○○'],
-    '2026-12-22': ['라○○', '이○○'],
-    '2026-12-23': ['김○○', '라○○'],
-    '2026-12-24': ['윤○○', '김○○'],
-    '2026-12-25': ['이○○', '윤○○'],
-    '2026-12-26': ['라○○', '이○○'],
-    '2026-12-27': ['김○○', '라○○'],
-    '2026-12-28': ['윤○○', '김○○'],
-    '2026-12-29': ['이○○', '윤○○'],
-    '2026-12-30': ['라○○', '이○○'],
-    '2026-12-31': ['김○○', '라○○']
-  };
-  const DD_PARK = [
-    {
-      n: '세운상가', cap: '4명', hours: '월~금 09:00~19:00 · 토 08:30~15:00 · 12/25(성탄절)·12/27(일) 휴무',
-      zone: '1구역(기존 AB, 주46시간) 원○○·김○○ / 2구역(기존 CD, 주46시간) 김○○·위○○',
-      days: [
-        ['12/21(월)~24(목)', '1구역 원○○ 09:00~18:00 · 김○○ 10:00~19:00 / 2구역 김○○ 09:00~18:00 · 위○○ 10:00~19:00'],
-        ['12/26(토)', '전원 08:30~15:00'],
-        ['12/28(월)~31(목)', '1구역 원○○ 10:00~19:00 · 김○○ 09:00~18:00 / 2구역 김○○ 10:00~19:00 · 위○○ 09:00~18:00']
-      ]
-    },
-    {
-      n: '낙원상가밑', cap: '2명', hours: '09:00~21:00 · 주43시간',
-      zone: '고○○ · 박○○',
-      days: [
-        ['12/21(월)·22(화)', '고○○ · 박○○'],
-        ['12/23(수)', '박○○ (고○○ 휴무)'],
-        ['12/24(목)', '고○○ (박○○ 휴무)'],
-        ['12/25(금 성탄절)~27(일)', '고○○ · 박○○'],
-        ['12/28(월)·29(화)', '박○○ · 고○○'],
-        ['12/30(수)', '고○○ (박○○ 휴무)'],
-        ['12/31(목)', '박○○ (고○○ 휴무)']
-      ]
-    },
-    {
-      n: '대학로8가길', cap: '2명', hours: '10:00~21:00 · 주42시간',
-      zone: '오○○ · 김○○',
-      days: [
-        ['12/21(월)', '오○○ (김○○ 휴무)'],
-        ['12/22(화)', '김○○ (오○○ 휴무)'],
-        ['12/23(수)~27(일)', '오○○ · 김○○'],
-        ['12/28(월)', '김○○ (오○○ 휴무)'],
-        ['12/29(화)', '오○○ (김○○ 휴무)'],
-        ['12/30(수)·31(목)', '김○○ · 오○○']
-      ]
-    },
-    {
-      n: '원서공원', cap: '2명', hours: '09:00~19:00 · 주43시간',
-      zone: '허○○ · 김○○',
-      days: [
-        ['12/21(월)·22(화)·25(금 성탄절)', '허○○ 09:00~15:30(6h) · 김○○ 12:30~19:00(6h)'],
-        ['12/23(수)', '허○○ 09:00~19:00(9h) (김○○ 휴무)'],
-        ['12/24(목)', '김○○ 09:00~19:00(9h) (허○○ 휴무)'],
-        ['12/26(토)·27(일)', '허○○ 09:00~18:00(8h) · 김○○ 10:00~19:00(8h)'],
-        ['12/28(월)·29(화)', '김○○ 09:00~15:30(6h) · 허○○ 12:30~19:00(6h)'],
-        ['12/30(수)', '김○○ 09:00~19:00(9h) (허○○ 휴무)'],
-        ['12/31(목)', '허○○ 09:00~19:00(9h) (김○○ 휴무)']
-      ]
-    },
-    {
-      n: '서인사마당', cap: '2명', hours: '24시간 · 주43시간 · 12/23 신규 입사(지○○·김○○)',
-      zone: '지○○ · 김○○',
-      days: [
-        ['12/21(월)·22(화)', '신규 입사 전'],
-        ['12/23(수)·24(목)·25(금 성탄절)', '지○○ 09:00~15:30(6h) · 김○○ 14:30~21:00(6h)'],
-        ['12/26(토)·27(일)', '지○○ 08:30~16:00(7h) · 김○○ 13:30~21:00(7h)'],
-        ['12/28(월)', '지○○ 09:00~21:00(11h) (김○○ 휴무)'],
-        ['12/29(화)', '김○○ 09:00~21:00(11h) (지○○ 휴무)'],
-        ['12/30(수)·31(목)', '지○○ 09:00~15:30(6h) · 김○○ 14:30~21:00(6h)']
-      ]
-    }
   ];
 
   const ddListEl = document.getElementById('dd-list');
@@ -2417,12 +2277,13 @@
     return '<ul class="dd-duties">' + items.map(x => '<li>' + escapeHtml(x) + '</li>').join('') + '</ul>';
   }
   if (ddListEl && ddChipsEl && ddSearchEl && ddCountEl) {
-    ddPush('a', `<section class="dd-card">
+    ddPush('info', `<section class="dd-card">
         <div class="dd-card-head">
           <h3 class="dd-card-title">🚗 관리A조 근무 상세 내역 <span class="duty-tag duty-tag-team duty-tag-sm">주야비휴 · 6명</span></h3>
-          <div class="dd-card-meta">2026년 12월 관리A조 조 편성·근무시간·근무내용</div>
+          <div class="dd-card-meta">2026년 12월 관리A조 조 편성·근무시간·근무내용·순찰구역</div>
         </div>
         <div class="dd-block">
+          <div class="dd-block-title">조 편성</div>
           <div class="dd-line"><span class="dd-k">1조</span><span class="dd-v">곽○○ · 김○○</span></div>
           <div class="dd-line"><span class="dd-k">2조</span><span class="dd-v">김○○ · 이○○</span></div>
           <div class="dd-line"><span class="dd-k">3조</span><span class="dd-v">노○○</span></div>
@@ -2433,42 +2294,24 @@
           <div class="dd-block-title">근무내용</div>
           ${ddDutyList(DD_DUTIES_A)}
         </div>
-      </section>`);
-
-    ddPush('sit', `<section class="dd-card">
-        <div class="dd-card-head">
-          <h3 class="dd-card-title">📞 통합상황실 근무 상세 내역</h3>
-          <div class="dd-card-meta">2026년 12월 통합상황실(주간·주야비휴) 근무시간·근무내용</div>
-        </div>
-        ${DD_SIT_BLOCKS.map(b => `<div class="dd-block">
-            <div class="dd-block-title">${escapeHtml(b.who)}</div>
-            <div class="dd-note">${escapeHtml(b.when)}</div>
-            ${b.duties ? ddDutyList(b.duties) : ''}
-            ${b.sub ? `<div class="dd-sub-title">${escapeHtml(b.sub)}</div>${ddDutyList(b.subs)}` : ''}
-            ${b.same ? `<div class="dd-note">근무내용: ${escapeHtml(b.same)}</div>` : ''}
-            ${b.extra ? `<div class="dd-note">${escapeHtml(b.extra)}</div>` : ''}
-          </div>`).join('')}
-      </section>`);
-
-    ddPush(['a', 'sit', 'outer', 'bcast'], `<section class="dd-card">
-        <div class="dd-card-head">
-          <h3 class="dd-card-title">🗂️ 거주자주차장·방송통신대주차장 12월 조 편성</h3>
-          <div class="dd-card-meta">12월 근무명령(2026.12. 기준) · 1조~4조 편성 및 근무시간·근무일자</div>
-        </div>
-        ${DD_JO.map((j, i) => `<div class="dd-jo${i === 0 ? ' dd-first' : ''}">
-            <div class="dd-jo-head"><span class="dd-jo-name">${escapeHtml(j.g)}</span><span class="duty-tag duty-tag-team duty-tag-sm">${j.n}명</span><span class="dd-jo-when">${escapeHtml(j.w)}</span></div>
-            <div class="dd-line"><span class="dd-k">근무시간</span><span class="dd-v">${escapeHtml(j.t)}</span></div>
-            <div class="dd-line"><span class="dd-k">조 편성</span><span class="dd-v">${escapeHtml(j.jo)}</span></div>
-          </div>`).join('')}
         <div class="dd-block">
-          <div class="dd-block-title">전월 대비 변경사항 · 근무지 이동</div>
-          ${ddDutyList(DD_MOVES)}
+          <div class="dd-block-title">순찰구역</div>
+          <div class="dd-shift">
+            <span class="duty-tag duty-tag-day"><span class="duty-lbl">주간</span><span class="duty-time">(08:00~20:00)</span></span>
+            ${patrolHtml({ must: DUTY_INFO.dayMust })}
+            <div class="dd-note">추가 방문지는 날짜별로 달라 아래 일자별 근무표에 표시합니다.</div>
+          </div>
+          <div class="dd-shift">
+            <span class="duty-tag duty-tag-night"><span class="duty-lbl">야간</span><span class="duty-time">(20:00~08:00)</span></span>
+            ${patrolHtml({ fixed: DUTY_INFO.nightFixed })}
+            <div class="dd-note">필수·추가 방문지는 날짜별로 달라 아래 일자별 근무표에 표시합니다.</div>
+          </div>
         </div>
       </section>`);
 
     Object.keys(DUTY_CALENDAR).sort().forEach(iso => {
       const rec = DUTY_CALENDAR[iso];
-      ddPush('a', `<section class="dd-card dd-day">
+      ddPush('day', `<section class="dd-card dd-day">
           <div class="dd-card-head">
             <h3 class="dd-card-title">${escapeHtml(ddDateLabel(iso))} <span class="duty-tag duty-tag-team duty-tag-sm">관리A조</span></h3>
           </div>
@@ -2479,68 +2322,6 @@
           <div class="dd-shift">
             <span class="duty-tag duty-tag-night"><span class="duty-lbl">야간</span><span class="duty-time">(20:00~08:00)</span><span>${escapeHtml(rec.night)}</span></span>
             ${patrolHtml({ fixed: DUTY_INFO.nightFixed, must: rec.nightMust, extra: rec.nightExtra || '없음' })}
-          </div>
-        </section>`);
-    });
-
-    ddPush('sit', `<section class="dd-card">
-        <div class="dd-card-head">
-          <h3 class="dd-card-title">📅 통합상황실 12월 일자별 근무자</h3>
-          <div class="dd-card-meta">주야비휴 주간 08:00~20:00 / 야간 20:00~08:00 · 상황실(주간)은 시간대별 근무</div>
-        </div>
-        ${Object.keys(DUTY_SITUATION).sort().map((iso, i) => {
-          const s = DUTY_SITUATION[iso];
-          return `<div class="dd-mini${i === 0 ? ' dd-first' : ''}">
-              <div class="dd-mini-date">${escapeHtml(ddDateLabel(iso))}</div>
-              <div class="dd-mini-tags">
-                <span class="duty-tag duty-tag-day"><span class="duty-lbl">주야비휴 주간</span><span>${escapeHtml(s.sd)}</span></span>
-                <span class="duty-tag duty-tag-night"><span class="duty-lbl">주야비휴 야간</span><span>${escapeHtml(s.sn)}</span></span>
-                ${s.sc.map(t => `<span class="duty-tag duty-tag-sit"><span class="duty-lbl">주간</span><span>${escapeHtml(t)}</span></span>`).join('')}
-              </div>
-            </div>`;
-        }).join('')}
-      </section>`);
-
-    ddPush('outer', `<section class="dd-card">
-        <div class="dd-card-head">
-          <h3 class="dd-card-title">🧹 외곽·시설물관리조 (12/21~12/31 변경현황)</h3>
-          <div class="dd-card-meta">12월 22일 기준 거주자 근무명령 변경현황</div>
-        </div>
-        ${DD_OUTER.map(o => `<div class="dd-block">
-            <div class="dd-block-title">${escapeHtml(o.n)} <span class="duty-tag duty-tag-team duty-tag-sm">${escapeHtml(o.p)}</span></div>
-            <div class="dd-line"><span class="dd-k">근무시간</span><span class="dd-v">${escapeHtml(o.t)}</span></div>
-            <div class="dd-line"><span class="dd-k">근무일</span><span class="dd-v">${escapeHtml(o.d)}</span></div>
-          </div>`).join('')}
-      </section>`);
-
-    ddPush('bcast', `<section class="dd-card">
-        <div class="dd-card-head">
-          <h3 class="dd-card-title">📡 방송통신대 주야비휴 (12/21~12/31)</h3>
-          <div class="dd-card-meta">주간 08:00~20:00 / 야간 20:00~익일 08:00 · 4명 순환</div>
-        </div>
-        ${Object.keys(DD_BCAST).sort().map((iso, i) => `<div class="dd-mini${i === 0 ? ' dd-first' : ''}">
-            <div class="dd-mini-date">${escapeHtml(ddDateLabel(iso))}</div>
-            <div class="dd-mini-tags">
-              <span class="duty-tag duty-tag-day"><span class="duty-lbl">주간</span><span>${escapeHtml(DD_BCAST[iso][0])}</span></span>
-              <span class="duty-tag duty-tag-night"><span class="duty-lbl">야간</span><span>${escapeHtml(DD_BCAST[iso][1])}</span></span>
-            </div>
-          </div>`).join('')}
-      </section>`);
-
-    DD_PARK.forEach(p => {
-      ddPush('park', `<section class="dd-card">
-          <div class="dd-card-head">
-            <h3 class="dd-card-title">🅿️ ${escapeHtml(p.n)} <span class="duty-tag duty-tag-team duty-tag-sm">${escapeHtml(p.cap)}</span></h3>
-            <div class="dd-card-meta">${escapeHtml(p.hours)}</div>
-          </div>
-          <div class="dd-block">
-            <div class="dd-line"><span class="dd-k">구역</span><span class="dd-v">${escapeHtml(p.zone)}</span></div>
-          </div>
-          <div class="dd-block">
-            ${p.days.map((d, i) => `<div class="dd-row${i === 0 ? ' dd-first' : ''}">
-                <div class="dd-row-k">${escapeHtml(d[0])}</div>
-                <div class="dd-row-v">${escapeHtml(d[1])}</div>
-              </div>`).join('')}
           </div>
         </section>`);
     });
@@ -2573,7 +2354,7 @@
     });
     ddCountEl.textContent = '근무내역 ' + out.length + '건';
     ddListEl.innerHTML = out.length ? out.map(c => c.html).join('')
-      : '<div class="card"><div class="empty">조건에 맞는 관리조 근무 내역이 없습니다.<br>다른 검색어(예: 김○○, 세운상가, 창신소담)나 근무조 칩을 눌러 보세요.</div></div>';
+      : '<div class="card"><div class="empty">조건에 맞는 관리A조 근무 내역이 없습니다.<br>다른 검색어(예: 김○○, 창신소담, 집수정)나 보기 칩을 눌러 보세요.</div></div>';
   }
 
 })();
