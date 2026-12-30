@@ -983,10 +983,10 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 2px;
+    gap: 3px;
     width: 100%;
     min-width: 0;
-    min-height: 41px;
+    min-height: 46px;
     padding: 5px 3px;
     font-size: 12px;
     font-weight: 800;
@@ -1005,17 +1005,18 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 22px;
-    height: 14px;
-    padding: 0 5px;
+    min-width: 26px;
+    height: 19px;
+    padding: 2px 7px;
     border-radius: 999px;
     background: #DBEAFE;
     color: #1D4ED8;
-    font-size: 9.5px;
-    font-weight: 800;
+    font-size: 12.5px;
+    font-weight: 900;
     line-height: 1;
-    letter-spacing: 0;
+    letter-spacing: -0.2px;
     font-variant-numeric: tabular-nums;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.10);
   }
   /* 권역 컬러: 서북권(1~6) 에메랄드 / 도심권(8~12) 로열블루 / 동부권(13~19) 인디고 */
   .dong-chips .chip.tone-nw { border-color: #86EFAC; }
@@ -1039,6 +1040,15 @@
   }
   .dong-chips .chip.selected .chip-num { background: #FDE047; color: #0F172A; }
   .dong-chips .chip.selected .chip-num.is-none { background: rgba(255, 255, 255, 0.35); color: #FFFFFF; }
+  /* 선택 연동 깜박임 — 동별찾기 선택 칩의 시작번호 배지 ↔ 지도 3D 핀(.is-on) 같은 주기 */
+  @keyframes startnum-sync-blink {
+    0%, 100% { opacity: 1; filter: drop-shadow(0 0 5px rgba(253, 224, 71, 0.95)); }
+    50% { opacity: 0.35; filter: drop-shadow(0 0 1px rgba(253, 224, 71, 0.25)); }
+  }
+  .dong-chips .chip.selected .chip-num:not(.is-none) {
+    animation: startnum-sync-blink 1.1s ease-in-out infinite;
+    will-change: opacity, filter;
+  }
   @media (max-width: 344px) {
     .dong-chips .chip-name { font-size: 11.5px; }
   }
@@ -1128,6 +1138,14 @@
     z-index: 3;
   }
   .dongmap-pin.is-on:active { transform: translate(-50%, calc(-50% + 1px)) scale(1.06); }
+  .dongmap-pin.is-on {
+    animation: startnum-sync-blink 1.1s ease-in-out infinite;
+    will-change: opacity, filter;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dongmap-pin.is-on,
+    .dong-chips .chip.selected .chip-num:not(.is-none) { animation: none; }
+  }
   @media (prefers-color-scheme: dark) {
     .dongmap-wrap { border-color: rgba(255, 255, 255, 0.14); }
   }
