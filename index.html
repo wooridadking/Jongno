@@ -835,6 +835,62 @@
   .duty-tag-night { background: var(--amber-bg); color: var(--text); }
   .duty-tag .duty-lbl { font-weight: 700; }
   .duty-tag .duty-time { font-weight: 600; }
+  .duty-nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .duty-nav-btn {
+    appearance: none;
+    border: 1px solid rgba(128, 128, 128, 0.28);
+    background: var(--fill);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 10px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .duty-nav-btn:active { transform: scale(0.96); }
+  .duty-date-input {
+    flex: 1 1 140px;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0 10px;
+    border: 1px solid rgba(128, 128, 128, 0.28);
+    border-radius: 12px;
+    background: var(--card);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    color-scheme: light dark;
+    cursor: pointer;
+  }
+  .duty-nav-today {
+    background: var(--key);
+    color: var(--on-key);
+    border-color: transparent;
+  }
+  .duty-shift[hidden], .duty-empty[hidden] { display: none; }
+  .duty-empty {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-top: 7px;
+    border-top: 1px solid rgba(128, 128, 128, 0.22);
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text);
+  }
+  .duty-empty-title { font-weight: 700; }
+  .duty-empty-sub { font-size: 12.5px; color: var(--quiet); }
+  .duty-empty-ref { font-size: 12.5px; color: var(--quiet); }
 </style>
 </head>
 <body>
@@ -850,12 +906,18 @@
       <span>종로 거주자부정주차관리</span>
     </h1>
     <p>종로구시설관리공단 기준 · 구간 조회 · 주민 안내</p>
-    <div class="duty-banner" id="duty-banner" aria-label="오늘 날짜와 관리A조 근무자·순찰구역">
+    <div class="duty-banner" id="duty-banner" aria-label="날짜별 관리A조 근무자·순찰구역">
       <div class="duty-head">
         <div class="duty-date" id="duty-date">📅 2026년 12월 30일 (수)</div>
         <span class="duty-tag duty-tag-team" id="duty-team">관리A조</span>
       </div>
-      <div class="duty-shift">
+      <div class="duty-nav" role="group" aria-label="보고 싶은 날짜 선택">
+        <button type="button" class="duty-nav-btn" id="duty-prev" aria-label="전날">◀</button>
+        <input type="date" class="duty-date-input" id="duty-date-input" value="2026-12-30" aria-label="날짜 선택">
+        <button type="button" class="duty-nav-btn" id="duty-next" aria-label="다음날">▶</button>
+        <button type="button" class="duty-nav-btn duty-nav-today" id="duty-today">오늘</button>
+      </div>
+      <div class="duty-shift" id="duty-day-shift">
         <span class="duty-tag duty-tag-day"><span class="duty-lbl">주간</span><span class="duty-time">(<span id="duty-day-time">08:00~20:00</span>)</span><span id="duty-day">이○○ · 김○○</span></span>
         <div class="duty-patrol" id="duty-day-patrol">
           <div class="duty-patrol-title">순찰구역</div>
@@ -863,7 +925,7 @@
           <div class="duty-patrol-line"><span class="duty-pk">추가</span><span class="duty-pv">국제 · 선비재</span></div>
         </div>
       </div>
-      <div class="duty-shift">
+      <div class="duty-shift" id="duty-night-shift">
         <span class="duty-tag duty-tag-night"><span class="duty-lbl">야간</span><span class="duty-time">(<span id="duty-night-time">20:00~08:00</span>)</span><span id="duty-night">김○○ · 곽○○</span></span>
         <div class="duty-patrol" id="duty-night-patrol">
           <div class="duty-patrol-title">순찰구역</div>
@@ -871,6 +933,11 @@
           <div class="duty-patrol-line"><span class="duty-pk">필수</span><span class="duty-pv">창일 · 무계원 · 이화</span></div>
           <div class="duty-patrol-line"><span class="duty-pk">추가</span><span class="duty-pv">효자 · 비봉 · 명3 · 교남 · 해누리</span></div>
         </div>
+      </div>
+      <div class="duty-empty" id="duty-empty" hidden>
+        <div class="duty-empty-title">해당 날짜의 확정 근무표가 아직 등록되지 않았습니다.</div>
+        <div class="duty-empty-sub" id="duty-empty-sub">등록된 근무표: 2026년 12월 1일 ~ 12월 31일</div>
+        <div class="duty-empty-ref" id="duty-empty-ref" hidden></div>
       </div>
     </div>
   </header>
@@ -1106,15 +1173,51 @@
 </div>
 
 <script>
-  // ▼▼ 오늘 날짜·관리조 근무자 (매일 이 줄만 바꾸면 됩니다) ▼▼
+  // ▼▼ 날짜별 관리A조 근무자·순찰구역 (2026년 12월 확정 근무표) ▼▼
   const DUTY_INFO = {
     team: '관리A조',
-    dateLabel: '2026년 12월 30일 (수)',
+    date: '2026-12-30',              // 처음 열릴 때 보여 줄 날짜(오늘)
     dayTime: '08:00~20:00', nightTime: '20:00~08:00',
-    dayShift: '이○○ · 김○○', nightShift: '김○○ · 곽○○',
-    dayPatrol: { must: '삼청1 · 신교 · 옥인1 · 서인사', extra: '국제 · 선비재' },
-    nightPatrol: { fixed: '창신소담', must: '창일 · 무계원 · 이화', extra: '효자 · 비봉 · 명3 · 교남 · 해누리' }
+    dayMust: '삼청1 · 신교 · 옥인1 · 서인사',   // 주간 공통 필수 4곳
+    nightFixed: '창신소담'                        // 야간 고정(매일 점검)
   };
+  // 12월 관리A조 주야비휴 + 12월 관리조 주간·야간 동선 운영 계획
+  // day/night: 근무자(성만 남기고 마스킹) · dayExtra: 주간 추가 방문지 · nightMust: 야간 필수 방문지 · nightExtra: 야간 추가 방문지 ('' = 추가 없음)
+  const DUTY_CALENDAR = {
+    '2026-12-01': { day: '김○○ · 곽○○', night: '강○○', dayExtra: '청2 · 창3 · 창신고개', nightMust: '창일 · 도담', nightExtra: '동묘 · 숭인' },
+    '2026-12-02': { day: '이○○ · 김○○', night: '김○○ · 곽○○', dayExtra: '사직 · 행촌 · 인왕산길', nightMust: '창일 · 무계원 · 이화', nightExtra: '낙산 · 비봉 · 교남 · 명3' },
+    '2026-12-03': { day: '노○○', night: '이○○ · 김○○', dayExtra: '', nightMust: '창일 · 무계원 · 도담', nightExtra: '누상 · 효자 · 신문로 · 와룡 · 명1' },
+    '2026-12-04': { day: '강○○', night: '노○○', dayExtra: '', nightMust: '창일 · 이화', nightExtra: '동묘 · 숭인' },
+    '2026-12-05': { day: '김○○ · 곽○○', night: '강○○', dayExtra: '백동 · 동숭', nightMust: '창일 · 도담', nightExtra: '낙산' },
+    '2026-12-06': { day: '이○○ · 김○○', night: '김○○ · 곽○○', dayExtra: '성대 상·하단', nightMust: '창일 · 무계원 · 이화', nightExtra: '비봉 · 교남 · 명3 · 명1' },
+    '2026-12-07': { day: '노○○', night: '이○○ · 김○○', dayExtra: '', nightMust: '창일 · 무계원 · 도담', nightExtra: '누상 · 효자 · 신문로 · 와룡 · 동묘' },
+    '2026-12-08': { day: '강○○', night: '노○○', dayExtra: '옥인2 · 유휴지1 · 유휴지2', nightMust: '창일 · 이화', nightExtra: '숭인 · 낙산' },
+    '2026-12-09': { day: '김○○ · 곽○○', night: '강○○', dayExtra: '삼청2 · 삼청주민센터', nightMust: '창일 · 도담', nightExtra: '홍지 · 부암' },
+    '2026-12-10': { day: '이○○ · 김○○', night: '김○○ · 곽○○', dayExtra: '국제 · 선비재', nightMust: '창일 · 무계원 · 이화', nightExtra: '비봉 · 교남 · 빛뜰 · 명1 · 해누리' },
+    '2026-12-11': { day: '노○○', night: '이○○ · 김○○', dayExtra: '', nightMust: '창일 · 무계원 · 도담', nightExtra: '누상 · 효자 · 신문로 · 동묘 · 와룡' },
+    '2026-12-12': { day: '강○○', night: '노○○', dayExtra: '청2 · 창3 · 창신고개', nightMust: '창일 · 이화', nightExtra: '숭인 · 낙산' },
+    '2026-12-13': { day: '김○○ · 곽○○', night: '강○○', dayExtra: '사직 · 행촌 · 인왕산길', nightMust: '창일 · 도담', nightExtra: '' },
+    '2026-12-14': { day: '이○○ · 김○○', night: '김○○ · 곽○○', dayExtra: '백동 · 동숭', nightMust: '창일 · 무계원 · 이화', nightExtra: '비봉 · 명3 · 와룡 · 교남 · 명1' },
+    '2026-12-15': { day: '노○○', night: '이○○ · 김○○', dayExtra: '', nightMust: '창일 · 무계원 · 도담', nightExtra: '효자 · 신문로 · 동묘 · 숭인 · 누상' },
+    '2026-12-16': { day: '강○○', night: '노○○', dayExtra: '삼청2 · 삼청주민센터', nightMust: '창일 · 이화', nightExtra: '낙산 · 부암' },
+    '2026-12-17': { day: '김○○ · 곽○○', night: '강○○', dayExtra: '성대 상·하단', nightMust: '창일 · 도담', nightExtra: '홍지 · 교남' },
+    '2026-12-18': { day: '이○○ · 김○○', night: '김○○ · 곽○○', dayExtra: '옥인2 · 유휴지1 · 유휴지2', nightMust: '창일 · 무계원 · 이화', nightExtra: '효자 · 비봉 · 명3 · 와룡 · 명1' },
+    '2026-12-19': { day: '노○○', night: '이○○ · 김○○', dayExtra: '국제 · 선비재', nightMust: '창일 · 무계원 · 도담', nightExtra: '신문로 · 동묘 · 숭인 · 누상 · 해누리' },
+    '2026-12-20': { day: '강○○', night: '노○○', dayExtra: '', nightMust: '창일 · 이화', nightExtra: '낙산' },
+    '2026-12-21': { day: '김○○ · 곽○○', night: '강○○', dayExtra: '청2 · 창3 · 창신고개', nightMust: '창일 · 도담', nightExtra: '빛뜰 · 와룡' },
+    '2026-12-22': { day: '이○○ · 김○○', night: '김○○ · 곽○○', dayExtra: '사직 · 행촌 · 인왕산길', nightMust: '창일 · 무계원 · 이화', nightExtra: '효자 · 비봉 · 명3 · 교남 · 명1' },
+    '2026-12-23': { day: '노○○', night: '이○○ · 김○○', dayExtra: '백동 · 동숭', nightMust: '창일 · 무계원 · 도담', nightExtra: '신문로 · 동묘 · 숭인 · 누상 · 부암' },
+    '2026-12-24': { day: '강○○', night: '노○○', dayExtra: '', nightMust: '창일 · 이화', nightExtra: '낙산 · 와룡' },
+    '2026-12-25': { day: '김○○ · 곽○○', night: '강○○', dayExtra: '삼청2 · 삼청주민센터', nightMust: '창일 · 도담', nightExtra: '' },
+    '2026-12-26': { day: '이○○ · 김○○', night: '김○○ · 곽○○', dayExtra: '성대 상·하단', nightMust: '창일 · 무계원 · 이화', nightExtra: '효자 · 비봉 · 명3 · 교남 · 명1' },
+    '2026-12-27': { day: '노○○', night: '이○○ · 김○○', dayExtra: '', nightMust: '창일 · 무계원 · 도담', nightExtra: '신문로 · 동묘 · 숭인 · 누상 · 홍지' },
+    '2026-12-28': { day: '강○○', night: '노○○', dayExtra: '', nightMust: '창일 · 이화', nightExtra: '낙산 · 와룡' },
+    '2026-12-29': { day: '김○○ · 곽○○', night: '강○○', dayExtra: '옥인2 · 유휴지1 · 유휴지2', nightMust: '창일 · 도담', nightExtra: '명1' },
+    '2026-12-30': { day: '이○○ · 김○○', night: '김○○ · 곽○○', dayExtra: '국제 · 선비재', nightMust: '창일 · 무계원 · 이화', nightExtra: '효자 · 비봉 · 명3 · 교남 · 해누리' },
+    '2026-12-31': { day: '노○○', night: '이○○ · 김○○', dayExtra: '', nightMust: '창일 · 무계원 · 도담', nightExtra: '신문로 · 동묘 · 숭인 · 빛뜰 · 누상' }
+  };
+  const DUTY_FIRST = '2026-12-01', DUTY_LAST = '2026-12-31';
+  const DUTY_CYCLE_DAY = ['김○○ · 곽○○', '이○○ · 김○○', '노○○', '강○○'];  // 12월 기준 4일 주기(야간은 하루 전 주간조)
   // ▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲
 (function() {
   // Tabs
@@ -1133,7 +1236,7 @@
     }[m]));
   }
 
-  // ---- 오늘 날짜·관리조 근무자 표시 ----
+  // ---- 날짜별 관리A조 근무자·순찰구역 표시 ----
   // 순찰구역: 고정/필수/추가는 있는 항목만 줄로 표시
   function patrolHtml(p) {
     if (!p) return '';
@@ -1142,18 +1245,83 @@
       .map(([k, label]) => `<div class="duty-patrol-line"><span class="duty-pk">${label}</span><span class="duty-pv">${escapeHtml(p[k])}</span></div>`);
     return rows.length ? `<div class="duty-patrol-title">순찰구역</div>` + rows.join('') : '';
   }
-  (function initDuty() {
+  function dutyIsoParts(iso) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+    if (!m) return null;
+    return [Number(m[1]), Number(m[2]), Number(m[3])];
+  }
+  function dutyUtc(iso) {
+    const p = dutyIsoParts(iso);
+    return p ? Date.UTC(p[0], p[1] - 1, p[2]) : NaN;
+  }
+  function dutyLabel(iso) {
+    const p = dutyIsoParts(iso);
+    if (!p) return iso;
+    const wd = ['일', '월', '화', '수', '목', '금', '토'][new Date(dutyUtc(iso)).getUTCDay()];
+    return p[0] + '년 ' + p[1] + '월 ' + p[2] + '일 (' + wd + ')';
+  }
+  function dutyShift(iso, delta) {
+    const t = dutyUtc(iso);
+    if (isNaN(t)) return iso;
+    return new Date(t + delta * 86400000).toISOString().slice(0, 10);
+  }
+  // 12월 1일부터 4일 주기로 보이는 주간/야간 조 (확정 전 참고용)
+  function dutyCycleRef(iso) {
+    const t = dutyUtc(iso);
+    if (isNaN(t)) return '';
+    const idx = Math.floor(((t - dutyUtc(DUTY_FIRST)) / 86400000) % 4 + 4) % 4;
+    return '참고(미확정) · 4일 주기로 보면 주간 ' + DUTY_CYCLE_DAY[idx] + ' / 야간 ' + DUTY_CYCLE_DAY[(idx + 3) % 4] + ' 차례';
+  }
+  let dutyCurrent = DUTY_INFO.date;
+  function renderDuty(iso) {
+    if (!dutyIsoParts(iso)) return;
+    dutyCurrent = iso;
     const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-    set('duty-date', '📅 ' + DUTY_INFO.dateLabel);
+    const input = document.getElementById('duty-date-input');
+    if (input && input.value !== iso) input.value = iso;
+    set('duty-date', '📅 ' + dutyLabel(iso));
     set('duty-team', DUTY_INFO.team);
+    const rec = DUTY_CALENDAR[iso];
+    const dayShiftEl = document.getElementById('duty-day-shift');
+    const nightShiftEl = document.getElementById('duty-night-shift');
+    const emptyEl = document.getElementById('duty-empty');
+    if (!rec) {
+      if (dayShiftEl) dayShiftEl.hidden = true;
+      if (nightShiftEl) nightShiftEl.hidden = true;
+      if (emptyEl) emptyEl.hidden = false;
+      set('duty-empty-sub', '등록된 근무표: 2026년 12월 1일 ~ 12월 31일');
+      const refEl = document.getElementById('duty-empty-ref');
+      if (refEl) {
+        const ref = iso >= '2027-01-01' ? dutyCycleRef(iso) : '';
+        refEl.textContent = ref;
+        refEl.hidden = !ref;
+      }
+      return;
+    }
+    if (dayShiftEl) dayShiftEl.hidden = false;
+    if (nightShiftEl) nightShiftEl.hidden = false;
+    if (emptyEl) emptyEl.hidden = true;
     set('duty-day-time', DUTY_INFO.dayTime);
     set('duty-night-time', DUTY_INFO.nightTime);
-    set('duty-day', DUTY_INFO.dayShift);
-    set('duty-night', DUTY_INFO.nightShift);
+    set('duty-day', rec.day);
+    set('duty-night', rec.night);
     const dp = document.getElementById('duty-day-patrol');
     const np = document.getElementById('duty-night-patrol');
-    if (dp) dp.innerHTML = patrolHtml(DUTY_INFO.dayPatrol);
-    if (np) np.innerHTML = patrolHtml(DUTY_INFO.nightPatrol);
+    if (dp) dp.innerHTML = patrolHtml({ must: DUTY_INFO.dayMust, extra: rec.dayExtra || '없음' });
+    if (np) np.innerHTML = patrolHtml({ fixed: DUTY_INFO.nightFixed, must: rec.nightMust, extra: rec.nightExtra || '없음' });
+  }
+  (function initDuty() {
+    const input = document.getElementById('duty-date-input');
+    const prev = document.getElementById('duty-prev');
+    const next = document.getElementById('duty-next');
+    const today = document.getElementById('duty-today');
+    renderDuty(dutyCurrent);
+    if (input) {
+      input.addEventListener('change', () => { if (dutyIsoParts(input.value)) renderDuty(input.value); });
+    }
+    if (prev) prev.addEventListener('click', () => renderDuty(dutyShift(dutyCurrent, -1)));
+    if (next) next.addEventListener('click', () => renderDuty(dutyShift(dutyCurrent, 1)));
+    if (today) today.addEventListener('click', () => renderDuty(DUTY_INFO.date));
   })();
 
   // ---- 종로구 전체 구간 검색 (구간·구획 탭) ----
