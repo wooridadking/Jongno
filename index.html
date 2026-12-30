@@ -2172,6 +2172,44 @@
     .notice-form { grid-template-columns: 78px minmax(0, 1fr) auto; gap: 4px; }
     .notice-form .notice-author, .notice-form .notice-content, .notice-submit { height: 32px; font-size: 12.5px; padding: 4px 6px; }
   }
+  /* 맨 아래 응원 푸터 */
+  .site-footer {
+    margin: 14px 0 18px;
+    padding: 14px 12px;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 14px;
+    text-align: center;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+  .site-footer-main {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.5;
+    color: var(--text);
+  }
+  .site-footer-sub {
+    margin: 5px 0 0;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    line-height: 1.45;
+    color: #64748B;
+  }
+  @media (prefers-color-scheme: dark) {
+    .site-footer {
+      background: var(--card);
+      border-color: rgba(226, 232, 240, 0.14);
+      box-shadow: none;
+    }
+    .site-footer-sub { color: #94A3B8; }
+  }
+  @media (max-width: 380px) {
+    .site-footer-main { font-size: 13px; }
+    .site-footer-sub { font-size: 11px; }
+  }
 
 </style>
 </head>
@@ -2579,6 +2617,12 @@
     </div>
     <div class="dd-list" id="dd-list"></div>
   </section>
+
+  <!-- 맨 아래 응원 푸터 -->
+  <footer class="site-footer" aria-label="응원 문구">
+    <p class="site-footer-main">🛡️ 오늘도 안전한 현장 근무, 응원합니다!</p>
+    <p class="site-footer-sub">종로 거주자부정주차관리 · 매일 00:00 자동 업데이트</p>
+  </footer>
 </div>
 
 <script>
