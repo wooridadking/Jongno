@@ -1280,6 +1280,76 @@
   .dd-jo-when { font-size: 12.5px; font-weight: 700; color: var(--quiet); }
   .dd-jo .dd-line { font-size: 13.5px; }
   .dd-first { border-top: 0; padding-top: 0; }
+  /* ---- 📢 현장 전달사항 (Google Sheets + Apps Script 연동) ---- */
+  .notice-card { gap: 10px; }
+  .notice-head { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; }
+  .notice-head .card-title { margin: 0; }
+  .notice-badge {
+    display: inline-flex; align-items: center; min-height: 24px; padding: 2px 9px;
+    border-radius: 999px; background: var(--green-bg); color: var(--green);
+    font-size: 12px; font-weight: 800; line-height: 1.3;
+  }
+  .notice-badge.local { background: var(--amber-bg); color: var(--amber); }
+  .notice-count { font-size: 12.5px; font-weight: 700; color: var(--quiet); }
+  .notice-refresh {
+    margin-left: auto; appearance: none; border: none; cursor: pointer;
+    background: var(--fill); color: var(--text); font-family: inherit;
+    font-size: 13.5px; font-weight: 800; border-radius: 999px; padding: 0 14px; min-height: 44px;
+  }
+  .notice-refresh:active { transform: scale(0.97); }
+  .notice-list { display: flex; flex-direction: column; gap: 8px; max-height: 320px; overflow-y: auto; }
+  .notice-empty { font-size: 13.5px; color: var(--quiet); padding: 10px 2px; line-height: 1.45; }
+  .notice-item { background: var(--fill); border-radius: 14px; padding: 11px 13px; display: flex; flex-direction: column; gap: 5px; }
+  .notice-item-top { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; }
+  .notice-item-author {
+    display: inline-flex; align-items: center; min-height: 24px; padding: 2px 9px;
+    border-radius: 999px; background: var(--blue-bg); color: var(--blue);
+    font-size: 12.5px; font-weight: 800; line-height: 1.3;
+  }
+  .notice-item-time { font-size: 12px; color: var(--quiet); font-weight: 600; }
+  .notice-item-del {
+    margin-left: auto; appearance: none; border: none; background: transparent;
+    color: var(--faint); font-family: inherit; font-size: 12.5px; font-weight: 700;
+    min-height: 44px; padding: 4px 10px; cursor: pointer; border-radius: 10px;
+  }
+  .notice-item-del.armed { background: var(--red-bg); color: var(--red); }
+  .notice-item-text { font-size: 15px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .notice-form { display: grid; grid-template-columns: 150px 1fr auto; gap: 8px; align-items: stretch; }
+  .notice-form .notice-author {
+    min-height: 44px; padding: 9px 12px; border-radius: 12px; border: none;
+    background: var(--fill); color: var(--text); font-family: inherit; font-size: 14.5px;
+    outline: none; min-width: 0; width: 100%;
+  }
+  .notice-form .notice-content {
+    min-height: 44px; max-height: 120px; padding: 10px 12px; border-radius: 12px; border: none;
+    background: var(--fill); color: var(--text); font-family: inherit; font-size: 14.5px;
+    line-height: 1.45; resize: vertical; outline: none; min-width: 0; width: 100%;
+  }
+  .notice-form .notice-author:focus, .notice-form .notice-content:focus { box-shadow: 0 0 0 2px var(--key); }
+  .notice-form .notice-author::placeholder, .notice-form .notice-content::placeholder { color: var(--faint); }
+  .notice-submit {
+    appearance: none; border: none; cursor: pointer; background: var(--key); color: var(--on-key);
+    font-family: inherit; font-size: 14.5px; font-weight: 800; border-radius: 12px;
+    padding: 0 16px; min-height: 44px; white-space: nowrap;
+  }
+  .notice-submit:active { transform: scale(0.97); }
+  .notice-submit:disabled { opacity: 0.45; cursor: default; }
+  .notice-msg { font-size: 12.5px; font-weight: 700; color: var(--quiet); line-height: 1.4; }
+  .notice-msg:empty { display: none; }
+  .notice-msg.error { color: var(--red); }
+  .notice-msg.ok { color: var(--green); }
+  .notice-local-note {
+    font-size: 12.5px; font-weight: 700; color: var(--amber); line-height: 1.5;
+    background: var(--amber-bg); border-radius: 12px; padding: 9px 12px;
+  }
+  .notice-local-note a { color: inherit; text-decoration: underline; }
+  @media (max-width: 560px) {
+    .notice-form { grid-template-columns: minmax(0, 1fr) auto; }
+    .notice-form .notice-author { grid-column: 1 / 2; grid-row: 1 / 2; }
+    .notice-form .notice-submit { grid-column: 2 / 3; grid-row: 1 / 3; }
+    .notice-form .notice-content { grid-column: 1 / 2; grid-row: 2 / 3; }
+  }
+
 </style>
 </head>
 <body>
@@ -1372,6 +1442,29 @@
     <button class="tab-btn" data-tab="duty" type="button">관리조 근무상세내역</button>
     <button class="tab-btn" data-tab="guide" type="button">공단 안내</button>
   </nav>
+
+  <!-- 📢 현장 전달사항 (Google Sheets + Apps Script 연동) -->
+  <section class="card notice-card" id="notice-card" aria-label="현장 전달사항">
+    <div class="notice-head">
+      <h2 class="card-title">📢 현장 전달사항</h2>
+      <span class="notice-badge" id="notice-badge">구글 시트 실시간 공유</span>
+      <span class="notice-count" id="notice-count"></span>
+      <button type="button" class="notice-refresh" id="notice-refresh">🔄 새로고침</button>
+    </div>
+    <div class="notice-local-note" id="notice-local-note" hidden>
+      ⚠️ 피클 미니앱에서는 외부 서버에 연결할 수 없어 <b>이 기기에만</b> 저장됩니다. 여러 명이 함께 보는 전달사항은
+      <a href="https://wooridadking.github.io/Jongno/">웹페이지(wooridadking.github.io/Jongno)</a>에서 입력해 주세요.
+    </div>
+    <div class="notice-list" id="notice-list" aria-live="polite">
+      <div class="notice-empty">전달사항을 불러오는 중…</div>
+    </div>
+    <div class="notice-form">
+      <input type="text" class="notice-author" id="notice-author" maxlength="30" placeholder="작성자 (예: 관리A조, 이○○)" aria-label="작성자" autocomplete="off">
+      <textarea class="notice-content" id="notice-content" maxlength="500" rows="2" placeholder="전달할 내용을 입력해 주세요." aria-label="전달사항 내용"></textarea>
+      <button type="button" class="notice-submit" id="notice-submit">등록</button>
+    </div>
+    <div class="notice-msg" id="notice-msg" role="status"></div>
+  </section>
 
   <!-- 1. 구간·구획 -->
   <section id="panel-zones" class="panel active">
@@ -2357,6 +2450,241 @@
       : '<div class="card"><div class="empty">조건에 맞는 관리A조 근무 내역이 없습니다.<br>다른 검색어(예: 김○○, 창신소담, 집수정)나 보기 칩을 눌러 보세요.</div></div>';
   }
 
+})();
+</script>
+<script>
+/* 📢 현장 전달사항 — Google Sheets + Apps Script 웹앱 연동 */
+(function() {
+  var NOTICE_API = 'https://script.google.com/macros/s/AKfycbzG07q-6ebW1Za4xOQ8BUuRsnKIt-jIE9rm89tYIhehNujavyLH3GMHM-UuwGnmd3Dw/exec';
+  var ALLOW_LOCAL_FALLBACK = false;  // 피클 미니앱: 외부 fetch 차단 → localStorage 대체
+  var LS_KEY = 'jongno-notices-local-v1';
+  var listEl = document.getElementById('notice-list');
+  var countEl = document.getElementById('notice-count');
+  var badgeEl = document.getElementById('notice-badge');
+  var noteEl = document.getElementById('notice-local-note');
+  var authorEl = document.getElementById('notice-author');
+  var contentEl = document.getElementById('notice-content');
+  var submitEl = document.getElementById('notice-submit');
+  var refreshEl = document.getElementById('notice-refresh');
+  var msgEl = document.getElementById('notice-msg');
+  if (!listEl || !submitEl) return;
+
+  var localMode = false;
+  var busy = false;
+  var items = [];
+  var armTimer = null;
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(m) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
+    });
+  }
+  function setMsg(text, cls) {
+    if (!msgEl) return;
+    msgEl.textContent = text || '';
+    msgEl.className = 'notice-msg' + (cls ? ' ' + cls : '');
+  }
+  function fmtTime(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return String(iso || '');
+    try {
+      var parts = new Intl.DateTimeFormat('ko-KR', {
+        timeZone: 'Asia/Seoul', year: 'numeric', month: 'numeric', day: 'numeric',
+        hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+      }).formatToParts(d);
+      var o = {};
+      parts.forEach(function(p) { o[p.type] = p.value; });
+      var np = {};
+      new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', year: 'numeric', month: 'numeric', day: 'numeric' })
+        .formatToParts(new Date()).forEach(function(p) { np[p.type] = p.value; });
+      var hm = o.hour + ':' + o.minute;
+      if (o.year === np.year && o.month === np.month && o.day === np.day) return '오늘 ' + hm;
+      return o.month + '월 ' + o.day + '일 ' + hm;
+    } catch (e) {
+      var t = new Date(d.getTime() + 9 * 3600000);
+      return String(t.getUTCMonth() + 1).padStart(2, '0') + '.' + String(t.getUTCDate()).padStart(2, '0') + ' ' +
+        String(t.getUTCHours()).padStart(2, '0') + ':' + String(t.getUTCMinutes()).padStart(2, '0');
+    }
+  }
+  function fetchJson(url, opts, timeoutMs) {
+    return new Promise(function(resolve, reject) {
+      var done = false;
+      var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+      var timer = setTimeout(function() {
+        if (ctrl) { try { ctrl.abort(); } catch (e) {} }
+        if (!done) { done = true; reject(new Error('timeout')); }
+      }, timeoutMs || 10000);
+      var o = {};
+      for (var k in (opts || {})) o[k] = opts[k];
+      o.cache = 'no-store';
+      if (ctrl) o.signal = ctrl.signal;
+      fetch(url, o).then(function(r) {
+        if (!r.ok) throw new Error('http_' + r.status);
+        return r.json();
+      }).then(function(j) {
+        if (done) return;
+        done = true; clearTimeout(timer); resolve(j);
+      }).catch(function(e) {
+        if (done) return;
+        done = true; clearTimeout(timer); reject(e);
+      });
+    });
+  }
+  function loadLocal() {
+    try {
+      var v = JSON.parse(localStorage.getItem(LS_KEY) || '[]');
+      return Array.isArray(v) ? v : [];
+    } catch (e) { return []; }
+  }
+  function saveLocal(list) {
+    try { localStorage.setItem(LS_KEY, JSON.stringify(list)); } catch (e) {}
+  }
+  function setMode(isLocal) {
+    localMode = !!isLocal;
+    if (noteEl) noteEl.hidden = !localMode;
+    if (badgeEl) {
+      badgeEl.textContent = localMode ? '이 기기에만 저장' : '구글 시트 실시간 공유';
+      badgeEl.classList.toggle('local', localMode);
+    }
+  }
+  function render() {
+    if (countEl) countEl.textContent = items.length ? '총 ' + items.length + '건' : '';
+    if (!items.length) {
+      listEl.innerHTML = '<div class="notice-empty">' +
+        (localMode
+          ? '이 기기에 저장된 전달사항이 없습니다. 아래에서 첫 전달사항을 남겨 주세요.'
+          : '등록된 전달사항이 없습니다. 아래에서 첫 전달사항을 남겨 주세요.') + '</div>';
+      return;
+    }
+    listEl.innerHTML = items.map(function(it) {
+      return '<div class="notice-item">'
+        + '<div class="notice-item-top">'
+        + '<span class="notice-item-author">' + esc(it.author || '현장') + '</span>'
+        + '<span class="notice-item-time">' + esc(fmtTime(it.created_at)) + '</span>'
+        + '<button type="button" class="notice-item-del" data-id="' + esc(it.id) + '">삭제</button>'
+        + '</div>'
+        + '<div class="notice-item-text">' + esc(it.content) + '</div>'
+        + '</div>';
+    }).join('');
+  }
+  function load(fromButton) {
+    if (ALLOW_LOCAL_FALLBACK && localMode && !fromButton) {
+      items = loadLocal();
+      render();
+      return;
+    }
+    if (fromButton) {
+      setMsg('불러오는 중…', '');
+    } else {
+      listEl.innerHTML = '<div class="notice-empty">전달사항을 불러오는 중…</div>';
+    }
+    fetchJson(NOTICE_API, { method: 'GET' }, 9000).then(function(j) {
+      if (!j || !j.ok) throw new Error((j && j.error) || 'server_error');
+      items = j.items || [];
+      setMode(false);
+      render();
+      if (fromButton) setMsg('새로고침 완료 · ' + items.length + '건', 'ok');
+    }).catch(function(e) {
+      if (ALLOW_LOCAL_FALLBACK) {
+        setMode(true);
+        items = loadLocal();
+        render();
+        setMsg('', '');
+      } else {
+        listEl.innerHTML = '<div class="notice-empty">전달사항을 불러오지 못했습니다. 잠시 후 🔄 새로고침을 눌러 주세요.</div>';
+        setMsg('불러오기 실패 — 인터넷 연결을 확인해 주세요.', 'error');
+      }
+    });
+  }
+  function submit() {
+    if (busy) return;
+    var author = (authorEl.value || '').trim();
+    var content = (contentEl.value || '').trim();
+    if (!content) { setMsg('전달할 내용을 입력해 주세요.', 'error'); contentEl.focus(); return; }
+    busy = true; submitEl.disabled = true;
+    setMsg('등록 중…', '');
+    if (ALLOW_LOCAL_FALLBACK && localMode) {
+      items.unshift({
+        id: 'L' + Date.now() + Math.floor(Math.random() * 1000),
+        created_at: new Date().toISOString(),
+        author: author || '현장',
+        content: content
+      });
+      saveLocal(items);
+      contentEl.value = '';
+      render();
+      setMsg('이 기기에 저장했습니다. (함께 공유하려면 웹페이지에서 입력)', 'ok');
+      busy = false; submitEl.disabled = false;
+      return;
+    }
+    fetchJson(NOTICE_API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'add', author: author, content: content })
+    }, 12000).then(function(j) {
+      if (!j || !j.ok) throw new Error((j && j.error) || 'server_error');
+      items = j.items || [];
+      contentEl.value = '';
+      render();
+      setMsg('등록했습니다. 구글 시트에 저장되어 함께 볼 수 있습니다.', 'ok');
+    }).catch(function(e) {
+      setMsg('등록하지 못했습니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.', 'error');
+    }).then(function() {
+      busy = false; submitEl.disabled = false;
+    });
+  }
+  function resetArmed() {
+    if (armTimer) { clearTimeout(armTimer); armTimer = null; }
+    listEl.querySelectorAll('.notice-item-del.armed').forEach(function(b) {
+      b.classList.remove('armed');
+      b.textContent = '삭제';
+    });
+  }
+  function doDelete(id) {
+    if (busy) return;
+    if (ALLOW_LOCAL_FALLBACK && localMode) {
+      items = items.filter(function(it) { return it.id !== id; });
+      saveLocal(items);
+      render();
+      setMsg('삭제했습니다.', 'ok');
+      return;
+    }
+    busy = true;
+    setMsg('삭제 중…', '');
+    fetchJson(NOTICE_API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'delete', id: id })
+    }, 12000).then(function(j) {
+      if (!j || !j.ok) throw new Error((j && j.error) || 'server_error');
+      items = j.items || [];
+      render();
+      setMsg('삭제했습니다.', 'ok');
+    }).catch(function(e) {
+      setMsg('삭제하지 못했습니다. 잠시 후 다시 시도해 주세요.', 'error');
+    }).then(function() { busy = false; });
+  }
+  listEl.addEventListener('click', function(ev) {
+    var btn = (ev.target && ev.target.closest) ? ev.target.closest('.notice-item-del') : null;
+    if (!btn) return;
+    var id = btn.getAttribute('data-id');
+    if (!id) return;
+    if (btn.classList.contains('armed')) {
+      resetArmed();
+      doDelete(id);
+      return;
+    }
+    resetArmed();
+    btn.classList.add('armed');
+    btn.textContent = '한 번 더 누르면 삭제';
+    armTimer = setTimeout(resetArmed, 4000);
+  });
+  submitEl.addEventListener('click', submit);
+  refreshEl.addEventListener('click', function() { load(true); });
+  contentEl.addEventListener('keydown', function(ev) {
+    if ((ev.ctrlKey || ev.metaKey) && ev.key === 'Enter') { ev.preventDefault(); submit(); }
+  });
+  load(false);
 })();
 </script>
 </body>
