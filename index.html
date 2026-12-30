@@ -126,6 +126,32 @@
     font-size: 14px;
     color: var(--quiet);
   }
+  .quote-banner {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 10px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 8px;
+    line-height: 1.5;
+  }
+  .quote-label {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--quiet);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .quote-text {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #111827;
+    letter-spacing: -0.01em;
+  }
+  @media (prefers-color-scheme: dark) {
+    .quote-text { color: #F9FAFB; }
+  }
   .tabs {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -952,6 +978,10 @@
       <span>종로 거주자부정주차관리</span>
     </h1>
     <p>종로구시설관리공단 기준 · 구간 조회 · 주민 안내</p>
+    <div class="quote-banner" id="quote-banner" role="note" aria-label="오늘의 명언">
+      <span class="quote-label">💬 오늘의 명언</span>
+      <span class="quote-text" id="quote-text">“작은 성실함이 매일 쌓여 가장 단단한 신뢰가 됩니다.”</span>
+    </div>
     <div class="duty-banner" id="duty-banner" aria-label="날짜별 관리A조 근무자·순찰구역">
       <div class="duty-head">
         <div class="duty-date" id="duty-date">📅 2026년 12월 30일 (수)</div>
@@ -1245,6 +1275,8 @@
   const DUTY_INFO = {
     team: '관리A조',
     date: '2026-12-30',              // 처음 열릴 때 보여 줄 날짜(오늘)
+    quote: '작은 성실함이 매일 쌓여 가장 단단한 신뢰가 됩니다.',  // 오늘의 명언 한 줄(매일 오전 6시 업데이트 때 교체)
+    quoteBy: '',                                                   // 필요하면 출처 (비우면 표시 안 함)
     dayTime: '08:00~20:00', nightTime: '20:00~08:00',
     dayMust: '삼청1 · 신교 · 옥인1 · 서인사',   // 주간 공통 필수 4곳
     nightFixed: '창신소담'                        // 야간 고정(매일 점검)
@@ -1437,6 +1469,10 @@
     const prev = document.getElementById('duty-prev');
     const next = document.getElementById('duty-next');
     const today = document.getElementById('duty-today');
+    const quoteEl = document.getElementById('quote-text');
+    if (quoteEl && DUTY_INFO.quote) {
+      quoteEl.textContent = '“' + DUTY_INFO.quote + '”' + (DUTY_INFO.quoteBy ? ' — ' + DUTY_INFO.quoteBy : '');
+    }
     renderDuty(dutyCurrent);
     if (input) {
       input.addEventListener('change', () => { if (dutyIsoParts(input.value)) renderDuty(input.value); });
