@@ -265,7 +265,7 @@
   @media (prefers-reduced-motion: reduce) {
     #quote-text { animation: none; }
   }
-  /* 딥 네이비 배너 하단 한 줄 — 미세먼지(왼쪽) + 오늘 날씨(가운데) + 누적 방문자 조회수(오른쪽, 테두리·배경 없이 작은 흰 글자) */
+  /* 딥 네이비 배너 하단 한 줄 — [미세먼지] · [날씨] · [누적 방문자 조회수] 세 요소를 가로 정중앙에 나란히 */
   .brand-foot {
     position: absolute;
     left: 14px;
@@ -274,10 +274,16 @@
     z-index: 1;
     display: flex;
     align-items: center;
-    justify-content: flex-end;
+    justify-content: center;
     gap: 10px;
     padding-top: 8px;
     pointer-events: none;
+  }
+  .brand-env {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
   }
   /* 오늘의 명언과 하단 정보 사이 — 가운데가 은은하게 빛나는 얇은 그라데이션 구분선 */
   .brand-foot::before {
@@ -332,7 +338,8 @@
   .brand-views[hidden] { display: none; }
   .brand-views strong { font-weight: 700; color: inherit; }
   @media (max-width: 360px) {
-    .brand-foot { left: 12px; right: 12px; gap: 6px; }
+    .brand-foot { left: 12px; right: 12px; gap: 8px; }
+    .brand-env { gap: 8px; }
     .brand-dust, .brand-weather { font-size: 11px; }
     .brand-views { font-size: 10.5px; }
   }
@@ -994,13 +1001,14 @@
     line-height: 1;
     border-radius: 9px;
     border: 1.5px solid #CBD5E1;
+    border-bottom-width: 3.5px;
     background: #FFFFFF;
     color: #334155;
     white-space: nowrap;
-    box-shadow: none;
-    transition: transform 120ms ease-out, background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out;
+    box-shadow: 0 2px 4px rgba(15, 23, 42, 0.10);
+    cursor: pointer;
+    transition: transform .08s ease, box-shadow .08s ease, border-bottom-width .08s ease, background-color .15s ease, border-color .15s ease, color .15s ease;
   }
-  .filter-line .chips .chip:active { transform: scale(0.97); }
   .filter-line .chips .chip .chip-n {
     margin-left: 0;
     font-size: 11.5px;
@@ -1008,34 +1016,44 @@
     opacity: 1;
     color: #64748B;
   }
-  .filter-line .chips .chip.k-on { background: #EFF6FF; border-color: #60A5FA; color: #1E40AF; }
+  /* 3D 딸깍 버튼 — 구분별 색 (전체 네이비 / 노상 블루 / 노외 앰버) */
+  .filter-line .chips .chip.k-all { background: #0F172A; border-color: #0F172A; border-bottom-color: #020617; color: #FFFFFF; }
+  .filter-line .chips .chip.k-all .chip-n { color: #E2E8F0; }
+  .filter-line .chips .chip.k-on { background: #EFF6FF; border-color: #93C5FD; border-bottom-color: #2563EB; color: #1E40AF; }
   .filter-line .chips .chip.k-on .chip-n { color: #1D4ED8; }
-  .filter-line .chips .chip.k-off { background: #FFF7ED; border-color: #FDBA74; color: #9A3412; }
-  .filter-line .chips .chip.k-off .chip-n { color: #C2410C; }
+  .filter-line .chips .chip.k-off { background: #FFFBEB; border-color: #FDE68A; border-bottom-color: #D97706; color: #92400E; }
+  .filter-line .chips .chip.k-off .chip-n { color: #B45309; }
+  /* 누르는 순간(:active)과 선택된 상태(.selected) — 2px 내려앉고 아랫면이 얇아지며 안쪽 그림자 */
+  .filter-line .chips .chip:active,
   .filter-line .chips .chip.selected {
-    color: #FFFFFF;
-    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18);
+    transform: translateY(2px);
+    border-bottom-width: 1.5px;
+    box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.14);
   }
-  .filter-line .chips .chip.k-all.selected { background: #0F172A; border-color: #0F172A; color: #FFFFFF; }
+  .filter-line .chips .chip.k-all.selected { background: #0F172A; border-color: #0F172A; border-bottom-color: #020617; color: #FFFFFF; }
   .filter-line .chips .chip.k-all.selected .chip-n { color: #FFFFFF; }
-  .filter-line .chips .chip.k-on.selected { background: #2563EB; border-color: #2563EB; color: #FFFFFF; }
-  .filter-line .chips .chip.k-off.selected { background: #EA580C; border-color: #EA580C; color: #FFFFFF; }
+  .filter-line .chips .chip.k-on.selected { background: #2563EB; border-color: #2563EB; border-bottom-color: #1D4ED8; color: #FFFFFF; }
+  .filter-line .chips .chip.k-off.selected { background: #D97706; border-color: #D97706; border-bottom-color: #B45309; color: #FFFFFF; }
   .filter-line .chips .chip.k-on.selected .chip-n,
   .filter-line .chips .chip.k-off.selected .chip-n { color: #FFFFFF; }
   @media (prefers-color-scheme: dark) {
     .filter-line.kind-bar { background: #1E293B; border-color: rgba(148, 163, 184, 0.35); }
     .filter-label { color: #F8FAFC; }
     .filter-label::before { background: linear-gradient(180deg, #E2E8F0 0%, #60A5FA 100%); }
-    .filter-line .chips .chip { background: rgba(255, 255, 255, 0.06); border-color: rgba(148, 163, 184, 0.40); color: #E2E8F0; }
+    .filter-line .chips .chip { background: rgba(255, 255, 255, 0.06); border-color: rgba(148, 163, 184, 0.40); box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35); color: #E2E8F0; }
     .filter-line .chips .chip .chip-n { color: #CBD5E1; }
-    .filter-line .chips .chip.k-on { background: rgba(37, 99, 235, 0.18); border-color: #3B82F6; color: #93C5FD; }
+    .filter-line .chips .chip.k-all { background: #0F172A; border-color: #334155; border-bottom-color: #020617; color: #FFFFFF; }
+    .filter-line .chips .chip.k-all .chip-n { color: #E2E8F0; }
+    .filter-line .chips .chip.k-on { background: rgba(37, 99, 235, 0.24); border-color: #3B82F6; border-bottom-color: #1D4ED8; color: #BFDBFE; }
     .filter-line .chips .chip.k-on .chip-n { color: #93C5FD; }
-    .filter-line .chips .chip.k-off { background: rgba(234, 88, 12, 0.18); border-color: #FB923C; color: #FDBA74; }
-    .filter-line .chips .chip.k-off .chip-n { color: #FDBA74; }
-    .filter-line .chips .chip.k-all.selected { background: #E2E8F0; border-color: #E2E8F0; color: #0F172A; }
-    .filter-line .chips .chip.k-all.selected .chip-n { color: #0F172A; }
-    .filter-line .chips .chip.k-on.selected { background: #2563EB; border-color: #2563EB; color: #FFFFFF; }
-    .filter-line .chips .chip.k-off.selected { background: #EA580C; border-color: #EA580C; color: #FFFFFF; }
+    .filter-line .chips .chip.k-off { background: rgba(217, 119, 6, 0.24); border-color: #F59E0B; border-bottom-color: #B45309; color: #FDE68A; }
+    .filter-line .chips .chip.k-off .chip-n { color: #FCD34D; }
+    .filter-line .chips .chip:active,
+    .filter-line .chips .chip.selected { box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.5); }
+    .filter-line .chips .chip.k-all.selected { background: #0F172A; border-color: #334155; border-bottom-color: #020617; color: #FFFFFF; }
+    .filter-line .chips .chip.k-all.selected .chip-n { color: #FFFFFF; }
+    .filter-line .chips .chip.k-on.selected { background: #2563EB; border-color: #2563EB; border-bottom-color: #1D4ED8; color: #FFFFFF; }
+    .filter-line .chips .chip.k-off.selected { background: #D97706; border-color: #D97706; border-bottom-color: #B45309; color: #FFFFFF; }
     .filter-line .chips .chip.k-on.selected .chip-n,
     .filter-line .chips .chip.k-off.selected .chip-n { color: #FFFFFF; }
   }
@@ -1126,11 +1144,12 @@
     border-radius: 9px;
     background: #FFFFFF;
     border: 1.5px solid #93C5FD;
+    border-bottom-width: 3.5px;
     color: #0F172A;
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
-    transition: transform 120ms ease-out, background-color 150ms ease-out, color 150ms ease-out, box-shadow 150ms ease-out, border-color 150ms ease-out;
+    box-shadow: 0 2px 4px rgba(15, 23, 42, 0.10);
+    cursor: pointer;
+    transition: transform .08s ease, box-shadow .08s ease, border-bottom-width .08s ease, background-color .15s ease, border-color .15s ease, color .15s ease;
   }
-  .dong-chips .chip:active { transform: scale(0.96); }
   .dong-chips .chip-num {
     display: inline-flex;
     align-items: center;
@@ -1148,26 +1167,32 @@
     font-variant-numeric: tabular-nums;
     box-shadow: 0 1px 2px rgba(15, 23, 42, 0.10);
   }
-  /* 권역 컬러: 서북권(1~6) 에메랄드 / 도심권(8~12) 로열블루 / 동부권(13~19) 인디고 */
-  .dong-chips .chip.tone-nw { border-color: #86EFAC; }
-  .dong-chips .chip.tone-nw .chip-num { background: #DCFCE7; color: #059669; }
-  .dong-chips .chip.tone-mid { border-color: #93C5FD; }
+  /* 권역 컬러 3D 딸깍 버튼: 서북권(1~6) 에메랄드 / 도심권(8~12) 로열블루 / 동부권(13~19) 인디고 / 협력주차장 슬레이트 */
+  .dong-chips .chip.tone-nw { background: #ECFDF5; border-color: #6EE7B7; border-bottom-color: #059669; color: #064E3B; }
+  .dong-chips .chip.tone-nw .chip-num { background: #D1FAE5; color: #047857; }
+  .dong-chips .chip.tone-mid { background: #EFF6FF; border-color: #93C5FD; border-bottom-color: #2563EB; color: #1E3A8A; }
   .dong-chips .chip.tone-mid .chip-num { background: #DBEAFE; color: #1D4ED8; }
-  .dong-chips .chip.tone-east { border-color: #A5B4FC; }
+  .dong-chips .chip.tone-east { background: #EEF2FF; border-color: #A5B4FC; border-bottom-color: #4F46E5; color: #312E81; }
   .dong-chips .chip.tone-east .chip-num { background: #E0E7FF; color: #4338CA; }
-  .dong-chips .chip.tone-none { border-color: #CBD5E1; }
-  .dong-chips .chip.tone-none .chip-num { background: rgba(148, 163, 184, 0.16); color: #64748B; font-weight: 800; }
+  .dong-chips .chip.tone-none { background: #F8FAFC; border-color: #CBD5E1; border-bottom-color: #64748B; color: #334155; }
+  .dong-chips .chip.tone-none .chip-num { background: rgba(148, 163, 184, 0.20); color: #475569; font-weight: 800; }
   .dong-chips .chip-name { font-size: 12px; font-weight: 800; letter-spacing: -0.04em; white-space: nowrap; color: inherit; }
-  /* 전체 칩: 진한 슬레이트 테두리 강조 */
-  .dong-chips .chip.tone-all { background: #EEF2F7; border-color: #334155; color: #0F172A; }
+  /* 전체 칩: 딥 네이비 3D 버튼 */
+  .dong-chips .chip.tone-all { background: #0F172A; border-color: #0F172A; border-bottom-color: #020617; color: #FFFFFF; }
   .dong-chips .chip.tone-all .chip-name { font-weight: 900; letter-spacing: -0.02em; }
-  /* 선택된 칩: 딥 네이비 그라데이션 + 노란 번호 배지 */
+  /* 누르는 순간(:active)과 선택된 칩(.selected) — 2px 내려앉고 아랫면이 얇아지며 안쪽 그림자 */
+  .dong-chips .chip:active,
   .dong-chips .chip.selected {
-    background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%);
-    border-color: #0F172A;
-    color: #FFFFFF;
-    box-shadow: 0 3px 8px rgba(30, 58, 138, 0.30);
+    transform: translateY(2px);
+    border-bottom-width: 1.5px;
+    box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.14);
   }
+  /* 선택된 칩: 권역의 진한 색 + 흰 글씨 */
+  .dong-chips .chip.tone-all.selected { background: #0F172A; border-color: #0F172A; border-bottom-color: #020617; color: #FFFFFF; }
+  .dong-chips .chip.tone-nw.selected { background: #059669; border-color: #059669; border-bottom-color: #047857; color: #FFFFFF; }
+  .dong-chips .chip.tone-mid.selected { background: #2563EB; border-color: #2563EB; border-bottom-color: #1D4ED8; color: #FFFFFF; }
+  .dong-chips .chip.tone-east.selected { background: #4F46E5; border-color: #4F46E5; border-bottom-color: #4338CA; color: #FFFFFF; }
+  .dong-chips .chip.tone-none.selected { background: #475569; border-color: #475569; border-bottom-color: #334155; color: #FFFFFF; }
   .dong-chips .chip.selected .chip-num { background: #FDE047; color: #0F172A; }
   .dong-chips .chip.selected .chip-num.is-none { background: rgba(255, 255, 255, 0.35); color: #FFFFFF; }
   /* 동별찾기 4×5 격자 마지막 빈 2칸 안내 (비클릭) */
@@ -1219,22 +1244,23 @@
   @media (prefers-color-scheme: dark) {
     .dong-finder { background: rgba(30, 58, 138, 0.24); border-color: rgba(96, 165, 250, 0.55); box-shadow: none; }
     .dong-chips { background: rgba(15, 23, 42, 0.40); }
-    .dong-chips .chip { background: rgba(255, 255, 255, 0.06); border-color: rgba(147, 197, 253, 0.45); color: #F8FAFC; box-shadow: none; }
-    .dong-chips .chip.tone-nw { border-color: rgba(134, 239, 172, 0.55); }
-    .dong-chips .chip.tone-mid { border-color: rgba(147, 197, 253, 0.55); }
-    .dong-chips .chip.tone-east { border-color: rgba(165, 180, 252, 0.55); }
-    .dong-chips .chip.tone-none { border-color: rgba(148, 163, 184, 0.45); }
+    .dong-chips .chip { color: #F8FAFC; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35); }
+    .dong-chips .chip.tone-nw { background: rgba(6, 95, 70, 0.42); border-color: rgba(134, 239, 172, 0.55); border-bottom-color: #10B981; }
+    .dong-chips .chip.tone-mid { background: rgba(30, 64, 175, 0.42); border-color: rgba(147, 197, 253, 0.55); border-bottom-color: #3B82F6; }
+    .dong-chips .chip.tone-east { background: rgba(67, 56, 202, 0.45); border-color: rgba(165, 180, 252, 0.60); border-bottom-color: #6366F1; }
+    .dong-chips .chip.tone-none { background: rgba(51, 65, 85, 0.60); border-color: rgba(148, 163, 184, 0.45); border-bottom-color: #64748B; }
     .dong-chips .chip.tone-nw .chip-num { background: rgba(16, 185, 129, 0.24); color: #6EE7B7; }
     .dong-chips .chip.tone-mid .chip-num { background: rgba(59, 130, 246, 0.28); color: #93C5FD; }
     .dong-chips .chip.tone-east .chip-num { background: rgba(129, 140, 248, 0.30); color: #C7D2FE; }
     .dong-chips .chip.tone-none .chip-num { background: rgba(148, 163, 184, 0.20); color: #CBD5E1; }
-    .dong-chips .chip.tone-all { background: rgba(51, 65, 85, 0.75); border-color: #94A3B8; color: #F8FAFC; }
-    .dong-chips .chip.selected {
-      background: linear-gradient(135deg, #1E3A8A 0%, #3B82F6 100%);
-      border-color: #3B82F6;
-      color: #FFFFFF;
-      box-shadow: 0 3px 8px rgba(2, 6, 23, 0.5);
-    }
+    .dong-chips .chip.tone-all { background: #0F172A; border-color: #334155; border-bottom-color: #020617; color: #F8FAFC; }
+    .dong-chips .chip:active,
+    .dong-chips .chip.selected { box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.5); }
+    .dong-chips .chip.tone-all.selected { background: #0F172A; border-color: #334155; border-bottom-color: #020617; color: #FFFFFF; }
+    .dong-chips .chip.tone-nw.selected { background: #059669; border-color: #059669; border-bottom-color: #047857; color: #FFFFFF; }
+    .dong-chips .chip.tone-mid.selected { background: #2563EB; border-color: #2563EB; border-bottom-color: #1D4ED8; color: #FFFFFF; }
+    .dong-chips .chip.tone-east.selected { background: #4F46E5; border-color: #4F46E5; border-bottom-color: #4338CA; color: #FFFFFF; }
+    .dong-chips .chip.tone-none.selected { background: #475569; border-color: #475569; border-bottom-color: #334155; color: #FFFFFF; }
     .dong-chips .chip.selected .chip-num { background: #FDE047; color: #0F172A; }
     .dong-chips .chip.selected .chip-num.is-none { background: rgba(255, 255, 255, 0.35); color: #FFFFFF; }
     .dong-chips .dong-hint-cell { background: rgba(59, 130, 246, 0.14); border-color: rgba(147, 197, 253, 0.55); color: #93C5FD; }
@@ -1377,9 +1403,9 @@
     transition: box-shadow 150ms ease-out, border-color 150ms ease-out;
   }
   .zone-item.kind-off {
-    background: #FFFCF9;
-    border-color: #F3DCC8;
-    border-left-color: #EA580C;
+    background: #FFFDF8;
+    border-color: #FDE3C8;
+    border-left-color: #D97706;
   }
   .zone-item:last-child { margin-bottom: 0; }
   .zone-item.open { box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08); }
@@ -1411,6 +1437,12 @@
     -webkit-tap-highlight-color: transparent;
   }
   .zone-open:active { transform: scale(0.985); }
+  .zone-kind-ico {
+    flex: 0 0 auto;
+    font-size: 13.5px;
+    line-height: 1;
+    align-self: center;
+  }
   .zone-name {
     font-size: 15px;
     font-weight: 800;
@@ -1427,7 +1459,8 @@
   }
   .zk { font-weight: 800; }
   .zone-item .zk-on { color: #1D4ED8; }
-  .zone-item .zk-off { color: #C2410C; }
+  .zone-item .zk-off { color: #B45309; }
+  /* 구간 행 오른쪽 🗺️ 지도 버튼 — 컬러 3D 딸깍 버튼 */
   .zone-item .zone-map-btn {
     flex: 0 0 auto;
     align-self: center;
@@ -1436,27 +1469,35 @@
     padding: 6px 11px;
     border-radius: 8px;
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 800;
     line-height: 1.2;
-    border: 1px solid #BFDBFE;
-    background: #EFF6FF;
-    color: #1D4ED8;
-    box-shadow: none;
+    border: 1px solid #1D4ED8;
+    border-bottom: 2.5px solid #1D4ED8;
+    background: linear-gradient(180deg, #3B82F6 0%, #2563EB 100%);
+    color: #FFFFFF;
+    box-shadow: 0 2px 4px rgba(37, 99, 235, 0.25);
+    transition: transform .08s ease, box-shadow .08s ease, border-bottom-width .08s ease;
+  }
+  .zone-item .zone-map-btn:active {
+    transform: translateY(1.5px);
+    border-bottom-width: 1px;
+    box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.20);
   }
   .zone-item.kind-off .zone-map-btn {
-    border-color: #FED7AA;
-    background: #FFF7ED;
-    color: #C2410C;
+    border-color: #1D4ED8;
+    border-bottom-color: #1D4ED8;
+    background: linear-gradient(180deg, #3B82F6 0%, #2563EB 100%);
+    color: #FFFFFF;
   }
   @media (prefers-color-scheme: dark) {
     .zone-item { background: #1D2430; border-color: rgba(147, 197, 253, 0.26); border-left-color: #5B9BF8; }
-    .zone-item.kind-off { background: #241F1A; border-color: rgba(251, 146, 60, 0.28); border-left-color: #FB923C; }
+    .zone-item.kind-off { background: #241F1A; border-color: rgba(251, 146, 60, 0.28); border-left-color: #F59E0B; }
     .zone-name { color: #F8FAFC; }
     .zone-meta { color: #9AA4B2; }
     .zone-item .zk-on { color: #93C5FD; }
     .zone-item .zk-off { color: #FDBA74; }
-    .zone-item .zone-map-btn { background: rgba(59, 130, 246, 0.20); border-color: rgba(96, 165, 250, 0.45); color: #93C5FD; }
-    .zone-item.kind-off .zone-map-btn { background: rgba(249, 115, 22, 0.18); border-color: rgba(251, 146, 60, 0.45); color: #FDBA74; }
+    .zone-item .zone-map-btn,
+    .zone-item.kind-off .zone-map-btn { background: linear-gradient(180deg, #3B82F6 0%, #2563EB 100%); border-color: #1D4ED8; border-bottom-color: #1D4ED8; color: #FFFFFF; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.40); }
     .zone-item.open { box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35); }
   }
   .zone-detail {
@@ -1524,16 +1565,38 @@
     grid-template-columns: repeat(auto-fill, minmax(122px, 1fr));
     gap: 6px;
   }
+  /* 펼친 구획번호 칩 — 노상 블루 / 노외 앰버 3D 딸깍 버튼 */
   .zone-detail .bay-btn {
-    background: var(--fill);
+    background: #EFF6FF;
+    color: #1E40AF;
+    border: 1px solid #BFDBFE;
+    border-bottom: 2.5px solid #3B82F6;
+    border-radius: 10px;
+    font-weight: 800;
     font-size: 13px;
     min-height: 44px;
     padding: 6px 4px;
     word-break: break-all;
+    box-shadow: 0 2px 3px rgba(37, 99, 235, 0.12);
+    transition: transform .08s ease, box-shadow .08s ease, border-bottom-width .08s ease, background-color .12s ease;
+  }
+  .zone-detail .bay-btn:active {
+    transform: translateY(1.5px);
+    border-bottom-width: 1px;
+    box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.14);
+  }
+  .zone-detail.is-off .bay-btn {
+    background: #FFFBEB;
+    color: #92400E;
+    border-color: #FDE68A;
+    border-bottom-color: #D97706;
+    box-shadow: 0 2px 3px rgba(217, 119, 6, 0.14);
   }
   .zone-detail .bay-btn.bay-hit {
-    background: var(--key);
-    color: var(--on-key);
+    background: #1E3A8A;
+    color: #FFFFFF;
+    border-color: #1E3A8A;
+    border-bottom-color: #0F172A;
   }
   .zd-hint {
     margin: 0;
@@ -1715,20 +1778,32 @@
   .bay-cell .bay-btn { flex: 1 1 auto; min-width: 0; }
   .bay-map-btn {
     appearance: none;
-    border: none;
     flex: 0 0 44px;
     min-height: 44px;
     padding: 0;
     border-radius: 10px;
-    background: var(--blue-bg);
-    color: var(--blue);
+    border: 1px solid #BFDBFE;
+    border-bottom: 2.5px solid #2563EB;
+    background: #EFF6FF;
+    color: #1D4ED8;
     font-family: inherit;
-    font-size: 12px;
-    font-weight: 700;
+    font-size: 11.5px;
+    font-weight: 800;
     cursor: pointer;
-    transition: transform 120ms ease-out;
+    box-shadow: 0 2px 3px rgba(37, 99, 235, 0.12);
+    transition: transform .08s ease, box-shadow .08s ease, border-bottom-width .08s ease;
   }
-  .bay-map-btn:active { transform: scale(0.95); }
+  .bay-map-btn:active {
+    transform: translateY(1.5px);
+    border-bottom-width: 1px;
+    box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.14);
+  }
+  @media (prefers-color-scheme: dark) {
+    .zone-detail .bay-btn { background: rgba(37, 99, 235, 0.24); color: #BFDBFE; border-color: rgba(96, 165, 250, 0.50); border-bottom-color: #3B82F6; box-shadow: 0 2px 3px rgba(0, 0, 0, 0.35); }
+    .zone-detail.is-off .bay-btn { background: rgba(217, 119, 6, 0.24); color: #FDE68A; border-color: rgba(251, 191, 36, 0.50); border-bottom-color: #D97706; }
+    .zone-detail .bay-btn.bay-hit { background: #1E3A8A; color: #FFFFFF; border-color: #1E3A8A; border-bottom-color: #0F172A; }
+    .bay-map-btn { background: rgba(37, 99, 235, 0.26); color: #BFDBFE; border-color: rgba(96, 165, 250, 0.50); border-bottom-color: #3B82F6; box-shadow: 0 2px 3px rgba(0, 0, 0, 0.35); }
+  }
   /* 오늘 날짜 · 관리조 근무자 */
   .duty-banner {
     margin-top: 6px;
@@ -2437,8 +2512,10 @@
         <span class="quote-text" id="quote-text">“오늘의 끝맺음이 내일의 멋진 시작을 만듭니다.”</span>
       </div>
       <div class="brand-foot">
-        <span class="brand-dust" id="dustBadge" title="종로구 미세먼지" aria-label="종로구 미세먼지">🟡 미세 보통</span>
-        <span class="brand-weather" id="weatherBadge" title="종로구 오늘 날씨">☁️ 종로 -2°C</span>
+        <div class="brand-env">
+          <span class="brand-dust" id="dustBadge" title="종로구 미세먼지" aria-label="종로구 미세먼지">🟡 미세 보통</span>
+          <span class="brand-weather" id="weatherBadge" title="종로구 오늘 날씨">☁️ 종로 -2°C</span>
+        </div>
         <span class="brand-views" id="visitBadge" hidden aria-label="누적 방문자 수">👁 누적 <strong id="visitNum">0</strong>회</span>
       </div>
     </div>
@@ -3420,7 +3497,7 @@
     const z = ZONES[i];
     const bays = ZONE_BAYS[i];
     const kindCls = z.k === '노상' ? 'zk-on' : 'zk-off';
-    let html = `<div class="zone-detail" id="zone-detail-${i}">
+    let html = `<div class="zone-detail${z.k === '노외' ? ' is-off' : ' is-on'}" id="zone-detail-${i}">
         <div class="zd-info">
           <div class="zd-line"><span class="zd-k">위치</span><span class="zd-v">${escapeHtml(z.l || '')}</span></div>
           <div class="zd-line"><span class="zd-k">시간대</span><span class="zd-v">${escapeHtml(z.t)}</span></div>
@@ -3428,7 +3505,7 @@
           ${z.x ? `<div class="zd-line"><span class="zd-k">비고</span><span class="zd-v">${escapeHtml(z.x)}</span></div>` : ''}
         </div>
         <div class="zd-actions">
-          <button type="button" class="zd-btn zd-btn-key" data-map-zone="${i}">지도·길찾기</button>
+          <button type="button" class="zd-btn zd-btn-key" data-map-zone="${i}">🗺️ 지도·길찾기</button>
         </div>`;
     if (bays.length) {
       html += `<div class="zd-bays-head">개별 구획번호 <b>${bays.length}개</b></div>
@@ -3450,10 +3527,11 @@
     return `<div class="zone-item ${z.k === '노외' ? 'kind-off' : 'kind-on'}${open ? ' open' : ''}" data-zi="${i}">
         <div class="zone-row">
           <button type="button" class="zone-open" data-toggle-zone="${i}" aria-expanded="${open ? 'true' : 'false'}"${open ? ` aria-controls="zone-detail-${i}"` : ''}>
+            <span class="zone-kind-ico" aria-hidden="true">${z.k === '노외' ? '🅿️' : '🛣️'}</span>
             <span class="zone-name">${escapeHtml(z.n)}</span>
             <span class="zone-meta">${escapeHtml(z.d)} · <span class="${kindCls}">${escapeHtml(z.k)}</span> · ${z.b}면</span>
           </button>
-          <button type="button" class="zone-map-btn" data-map-zone="${i}" aria-label="${escapeHtml(z.n)} 지도·길찾기">지도</button>
+          <button type="button" class="zone-map-btn" data-map-zone="${i}" aria-label="${escapeHtml(z.n)} 지도·길찾기">🗺️ 지도</button>
         </div>
         ${open ? zoneDetailHtml(i, bayTok) : ''}
       </div>`;
@@ -4247,18 +4325,18 @@ function fitBrandFoot() {
   if (!row) return;
   const w = document.getElementById("weatherBadge");
   const d = document.getElementById("dustBadge");
+  const v = document.getElementById("visitBadge");
   if (!w || !d) return;
-  const gap = parseFloat(getComputedStyle(row).columnGap || getComputedStyle(row).gap) || 0;
+  const env = row.querySelector(".brand-env");
+  const rowGap = parseFloat(getComputedStyle(row).columnGap || getComputedStyle(row).gap) || 0;
+  const envGap = env ? (parseFloat(getComputedStyle(env).columnGap || getComputedStyle(env).gap) || 0) : 0;
   function overflows() {
-    let sum = 0, n = 0;
-    for (let i = 0; i < row.children.length; i++) {
-      const el = row.children[i];
-      if (el.hidden) continue;
-      const width = el.getBoundingClientRect().width;
-      if (width <= 0) continue;
-      sum += width; n++;
+    let sum = d.getBoundingClientRect().width + envGap + w.getBoundingClientRect().width;
+    if (v && !v.hidden) {
+      const vw = v.getBoundingClientRect().width;
+      if (vw > 0) sum += rowGap + vw;
     }
-    return sum + gap * Math.max(0, n - 1) > row.clientWidth + 0.5;
+    return sum > row.clientWidth + 0.5;
   }
   if (BRAND_FOOT.weatherFull || BRAND_FOOT.weatherBrief) w.textContent = BRAND_FOOT.weatherFull || BRAND_FOOT.weatherBrief;
   if (BRAND_FOOT.dustFull) d.textContent = BRAND_FOOT.dustFull;
