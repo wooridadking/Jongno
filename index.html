@@ -1042,12 +1042,24 @@
   .dong-chips .chip.selected .chip-num.is-none { background: rgba(255, 255, 255, 0.35); color: #FFFFFF; }
   /* 선택 연동 깜박임 — 동별찾기 선택 칩의 시작번호 배지 ↔ 지도 3D 핀(.is-on) 같은 주기 */
   @keyframes startnum-sync-blink {
-    0%, 100% { opacity: 1; filter: drop-shadow(0 0 5px rgba(253, 224, 71, 0.95)); }
-    50% { opacity: 0.35; filter: drop-shadow(0 0 1px rgba(253, 224, 71, 0.25)); }
+    0%, 100% {
+      background: linear-gradient(180deg, #EF4444 0%, #DC2626 100%);
+      border-bottom-color: #B91C1C;
+      color: #FFFFFF;
+      box-shadow: 0 0 10px rgba(239, 68, 68, 0.65);
+      opacity: 1;
+    }
+    50% {
+      background: linear-gradient(180deg, #EF4444 0%, #DC2626 100%);
+      border-bottom-color: #B91C1C;
+      color: #FFFFFF;
+      box-shadow: 0 0 2px rgba(239, 68, 68, 0.12);
+      opacity: 0.35;
+    }
   }
   .dong-chips .chip.selected .chip-num:not(.is-none) {
     animation: startnum-sync-blink 1.1s ease-in-out infinite;
-    will-change: opacity, filter;
+    will-change: opacity, box-shadow;
   }
   @media (max-width: 344px) {
     .dong-chips .chip-name { font-size: 11.5px; }
@@ -1140,7 +1152,7 @@
   .dongmap-pin.is-on:active { transform: translate(-50%, calc(-50% + 1px)) scale(1.06); }
   .dongmap-pin.is-on {
     animation: startnum-sync-blink 1.1s ease-in-out infinite;
-    will-change: opacity, filter;
+    will-change: opacity, box-shadow;
   }
   @media (prefers-reduced-motion: reduce) {
     .dongmap-pin.is-on,
