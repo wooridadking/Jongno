@@ -789,6 +789,54 @@
     letter-spacing: -0.01em;
   }
   .duty-tag-team { background: var(--key); color: var(--on-key); }
+  .duty-head {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 8px;
+  }
+  .duty-shift {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    padding-top: 7px;
+    border-top: 1px solid rgba(128, 128, 128, 0.22);
+  }
+  .duty-patrol {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    width: 100%;
+    padding-left: 2px;
+  }
+  .duty-patrol-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--quiet);
+    line-height: 1.4;
+  }
+  .duty-patrol-line {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: var(--text);
+  }
+  .duty-pk {
+    flex: 0 0 auto;
+    min-width: 26px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--quiet);
+  }
+  .duty-pv {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-weight: 600;
+  }
+
   .duty-tag-day { background: var(--blue-bg); color: var(--blue); }
   .duty-tag-night { background: var(--amber-bg); color: var(--text); }
   .duty-tag .duty-lbl { font-weight: 700; }
@@ -809,12 +857,27 @@
       <span>종로 거주자부정주차관리</span>
     </h1>
     <p>종로구시설관리공단 기준 · 구간 조회 · 주민 안내</p>
-    <div class="duty-banner" id="duty-banner" aria-label="오늘 날짜와 관리조 근무자">
-      <div class="duty-date" id="duty-date">📅 2026년 12월 30일 (수)</div>
-      <div class="duty-tags">
+    <div class="duty-banner" id="duty-banner" aria-label="오늘 날짜와 관리A조 근무자·순찰구역">
+      <div class="duty-head">
+        <div class="duty-date" id="duty-date">📅 2026년 12월 30일 (수)</div>
         <span class="duty-tag duty-tag-team" id="duty-team">관리A조</span>
+      </div>
+      <div class="duty-shift">
         <span class="duty-tag duty-tag-day"><span class="duty-lbl">주간</span><span class="duty-time">(<span id="duty-day-time">08:00~20:00</span>)</span><span id="duty-day">이○○ · 김○○</span></span>
+        <div class="duty-patrol" id="duty-day-patrol">
+          <div class="duty-patrol-title">순찰구역</div>
+          <div class="duty-patrol-line"><span class="duty-pk">필수</span><span class="duty-pv">삼청1 · 신교 · 옥인1 · 서인사</span></div>
+          <div class="duty-patrol-line"><span class="duty-pk">추가</span><span class="duty-pv">국제 · 선비재</span></div>
+        </div>
+      </div>
+      <div class="duty-shift">
         <span class="duty-tag duty-tag-night"><span class="duty-lbl">야간</span><span class="duty-time">(<span id="duty-night-time">20:00~08:00</span>)</span><span id="duty-night">김○○ · 곽○○</span></span>
+        <div class="duty-patrol" id="duty-night-patrol">
+          <div class="duty-patrol-title">순찰구역</div>
+          <div class="duty-patrol-line"><span class="duty-pk">고정</span><span class="duty-pv">창신소담</span></div>
+          <div class="duty-patrol-line"><span class="duty-pk">필수</span><span class="duty-pv">창일 · 무계원 · 이화</span></div>
+          <div class="duty-patrol-line"><span class="duty-pk">추가</span><span class="duty-pv">효자 · 비봉 · 명3 · 교남 · 해누리</span></div>
+        </div>
       </div>
     </div>
   </header>
@@ -1051,7 +1114,14 @@
 
 <script>
   // ▼▼ 오늘 날짜·관리조 근무자 (매일 이 줄만 바꾸면 됩니다) ▼▼
-  const DUTY_INFO = { team: '관리A조', dateLabel: '2026년 12월 30일 (수)', dayTime: '08:00~20:00', nightTime: '20:00~08:00', dayShift: '이○○ · 김○○', nightShift: '김○○ · 곽○○' };
+  const DUTY_INFO = {
+    team: '관리A조',
+    dateLabel: '2026년 12월 30일 (수)',
+    dayTime: '08:00~20:00', nightTime: '20:00~08:00',
+    dayShift: '이○○ · 김○○', nightShift: '김○○ · 곽○○',
+    dayPatrol: { must: '삼청1 · 신교 · 옥인1 · 서인사', extra: '국제 · 선비재' },
+    nightPatrol: { fixed: '창신소담', must: '창일 · 무계원 · 이화', extra: '효자 · 비봉 · 명3 · 교남 · 해누리' }
+  };
   // ▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲
 (function() {
   // Tabs
@@ -1083,6 +1153,14 @@
       + `<span class="duty-tag duty-tag-day"><span class="duty-lbl">주간</span> ${escapeHtml(dayT)} ${escapeHtml(dayS)}</span>`
       + `<span class="duty-tag duty-tag-night"><span class="duty-lbl">야간</span> ${escapeHtml(nightT)} ${escapeHtml(nightS)}</span>`;
   }
+  // 순찰구역: 고정/필수/추가는 있는 항목만 줄로 표시
+  function patrolHtml(p) {
+    if (!p) return '';
+    const rows = [['fixed', '고정'], ['must', '필수'], ['extra', '추가']]
+      .filter(([k]) => p[k])
+      .map(([k, label]) => `<div class="duty-patrol-line"><span class="duty-pk">${label}</span><span class="duty-pv">${escapeHtml(p[k])}</span></div>`);
+    return rows.length ? `<div class="duty-patrol-title">순찰구역</div>` + rows.join('') : '';
+  }
   (function initDuty() {
     const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
     set('duty-date', '📅 ' + DUTY_INFO.dateLabel);
@@ -1091,6 +1169,10 @@
     set('duty-night-time', DUTY_INFO.nightTime);
     set('duty-day', DUTY_INFO.dayShift);
     set('duty-night', DUTY_INFO.nightShift);
+    const dp = document.getElementById('duty-day-patrol');
+    const np = document.getElementById('duty-night-patrol');
+    if (dp) dp.innerHTML = patrolHtml(DUTY_INFO.dayPatrol);
+    if (np) np.innerHTML = patrolHtml(DUTY_INFO.nightPatrol);
   })();
 
   // ---- 종로구 전체 구간 검색 (구간·구획 탭) ----
