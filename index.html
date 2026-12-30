@@ -1321,7 +1321,7 @@
   }
   .notice-item-del.armed { background: var(--red-bg); color: var(--red); }
   .notice-item-text { font-size: 15px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
-  .notice-form { display: grid; grid-template-columns: 150px 1fr auto; gap: 8px; align-items: stretch; }
+  .notice-form { display: grid; grid-template-columns: 190px 1fr auto; gap: 8px; align-items: stretch; }
   .notice-form .notice-author {
     min-height: 44px; padding: 9px 12px; border-radius: 12px; border: none;
     background: var(--fill); color: var(--text); font-family: inherit; font-size: 14.5px;
@@ -2683,7 +2683,7 @@
     resetArmed();
     btn.classList.add('armed');
     btn.textContent = '한 번 더 누르면 삭제';
-    armTimer = setTimeout(resetArmed, 4000);
+    armTimer = setTimeout(resetArmed, 8000);
   });
   submitEl.addEventListener('click', submit);
   refreshEl.addEventListener('click', function() { load(true); });
