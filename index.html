@@ -1012,6 +1012,11 @@
     color: var(--quiet);
     line-height: 1.4;
   }
+  .duty-patrol-note {
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: var(--quiet);
+  }
   .duty-patrol-line {
     display: flex;
     align-items: baseline;
@@ -1501,7 +1506,7 @@
         <div class="duty-search-label" id="duty-search-label">근무일자 검색</div>
         <div class="duty-nav" role="group" aria-labelledby="duty-search-label">
           <button type="button" class="duty-nav-btn" id="duty-prev" aria-label="전날">◀</button>
-          <input type="date" class="duty-date-input" id="duty-date-input" value="2026-12-30" aria-label="근무일자 검색 날짜 선택">
+          <input type="date" class="duty-date-input" id="duty-date-input" value="2026-12-30" min="2026-12-01" max="2027-01-31" aria-label="근무일자 검색 날짜 선택">
           <button type="button" class="duty-nav-btn" id="duty-next" aria-label="다음날">▶</button>
           <button type="button" class="duty-nav-btn duty-nav-today" id="duty-today">오늘</button>
         </div>
@@ -1551,7 +1556,7 @@
       </div>
       <div class="duty-empty" id="duty-empty" hidden>
         <div class="duty-empty-title">해당 날짜의 확정 근무표가 아직 등록되지 않았습니다.</div>
-        <div class="duty-empty-sub" id="duty-empty-sub">등록된 근무표: 2026년 12월 1일 ~ 12월 31일</div>
+        <div class="duty-empty-sub" id="duty-empty-sub">등록된 근무표: 2026년 12월 1일 ~ 2027년 1월 31일</div>
         <div class="duty-empty-ref" id="duty-empty-ref" hidden></div>
       </div>
       <!-- 📢 현장 전달사항 (Google Sheets + Apps Script 연동) -->
@@ -1827,8 +1832,8 @@
   <!-- 5. 관리조 근무상세내역 -->
   <section id="panel-duty" class="panel">
     <div class="card">
-      <h2 class="card-title">📋 관리조 근무상세내역 (2026년 12월)</h2>
-      <p class="card-sub">2026년 12월 관리A조 편성·근무시간·근무내용과 주간·야간 순찰구역, 12월 1~31일 일자별 근무표입니다. 공개 페이지이므로 근무자 성명은 성만 표시(○○)합니다.</p>
+      <h2 class="card-title">📋 관리조 근무상세내역 (2026년 12월 · 2027년 1월)</h2>
+      <p class="card-sub">2026년 12월·2027년 1월 관리A조 편성·근무시간·근무내용과 주간·야간 순찰구역, 12월 1일~1월 31일 일자별 근무표입니다. 2027년 1월 순찰구역 동선표는 확정 시 반영합니다. 공개 페이지이므로 근무자 성명은 성만 표시(○○)합니다.</p>
       <input id="dd-search" class="input" type="search" placeholder="근무자 성·순찰구역·업무 검색 (예: 김○○, 창신소담, 집수정)" autocomplete="off">
       <div class="dd-chips" id="dd-chips" role="group" aria-label="보기 선택">
         <button type="button" class="chip selected" data-cat="ALL">전체</button>
@@ -1842,7 +1847,7 @@
 </div>
 
 <script>
-  // ▼▼ 날짜별 관리A조 근무자·순찰구역 (2026년 12월 확정 근무표) ▼▼
+  // ▼▼ 날짜별 관리A조 근무자·순찰구역 (2026년 12월 · 2027년 1월 확정 근무표) ▼▼
   const DUTY_INFO = {
     team: '관리A조',
     date: '2026-12-30',              // 처음 열릴 때 보여 줄 날짜(오늘)
@@ -1885,7 +1890,38 @@
     '2026-12-28': { day: '강○○', night: '노○○', dayExtra: '', nightMust: '창일 · 이화', nightExtra: '낙산 · 와룡' },
     '2026-12-29': { day: '김○○ · 곽○○', night: '강○○', dayExtra: '옥인2 · 유휴지1 · 유휴지2', nightMust: '창일 · 도담', nightExtra: '명1' },
     '2026-12-30': { day: '이○○ · 김○○', night: '김○○ · 곽○○', dayExtra: '국제 · 선비재', nightMust: '창일 · 무계원 · 이화', nightExtra: '효자 · 비봉 · 명3 · 교남 · 해누리' },
-    '2026-12-31': { day: '노○○', night: '이○○ · 김○○', dayExtra: '', nightMust: '창일 · 무계원 · 도담', nightExtra: '신문로 · 동묘 · 숭인 · 빛뜰 · 누상' }
+    '2026-12-31': { day: '노○○', night: '이○○ · 김○○', dayExtra: '', nightMust: '창일 · 무계원 · 도담', nightExtra: '신문로 · 동묘 · 숭인 · 빛뜰 · 누상' },
+    '2027-01-01': { day: '강○○ · 라○○', night: '노○○ · 김○○' },
+    '2027-01-02': { day: '곽○○ · 신규', night: '강○○ · 라○○' },
+    '2027-01-03': { day: '김○○ · 이○○', night: '곽○○ · 신규' },
+    '2027-01-04': { day: '노○○ · 김○○', night: '김○○ · 이○○' },
+    '2027-01-05': { day: '강○○ · 라○○', night: '노○○ · 김○○' },
+    '2027-01-06': { day: '곽○○ · 신규', night: '강○○ · 라○○' },
+    '2027-01-07': { day: '김○○ · 이○○', night: '곽○○ · 신규' },
+    '2027-01-08': { day: '노○○ · 김○○', night: '김○○ · 이○○' },
+    '2027-01-09': { day: '강○○ · 라○○', night: '노○○ · 김○○' },
+    '2027-01-10': { day: '곽○○ · 신규', night: '강○○ · 라○○' },
+    '2027-01-11': { day: '김○○ · 이○○', night: '곽○○ · 신규' },
+    '2027-01-12': { day: '노○○ · 김○○', night: '김○○ · 이○○' },
+    '2027-01-13': { day: '강○○ · 라○○', night: '노○○ · 김○○' },
+    '2027-01-14': { day: '곽○○ · 신규', night: '강○○ · 라○○' },
+    '2027-01-15': { day: '김○○ · 이○○', night: '곽○○ · 신규' },
+    '2027-01-16': { day: '노○○ · 김○○', night: '김○○ · 이○○' },
+    '2027-01-17': { day: '강○○ · 라○○', night: '노○○ · 김○○' },
+    '2027-01-18': { day: '곽○○ · 신규', night: '강○○ · 라○○' },
+    '2027-01-19': { day: '김○○ · 이○○', night: '곽○○ · 신규' },
+    '2027-01-20': { day: '노○○ · 김○○', night: '김○○ · 이○○' },
+    '2027-01-21': { day: '강○○ · 라○○', night: '노○○ · 김○○' },
+    '2027-01-22': { day: '곽○○ · 신규', night: '강○○ · 라○○' },
+    '2027-01-23': { day: '김○○ · 이○○', night: '곽○○ · 신규' },
+    '2027-01-24': { day: '노○○ · 김○○', night: '김○○ · 이○○' },
+    '2027-01-25': { day: '강○○ · 라○○', night: '노○○ · 김○○' },
+    '2027-01-26': { day: '곽○○ · 신규', night: '강○○ · 라○○' },
+    '2027-01-27': { day: '김○○ · 이○○', night: '곽○○ · 신규' },
+    '2027-01-28': { day: '노○○ · 김○○', night: '김○○ · 이○○' },
+    '2027-01-29': { day: '강○○ · 라○○', night: '노○○ · 김○○' },
+    '2027-01-30': { day: '곽○○ · 신규', night: '강○○ · 라○○' },
+    '2027-01-31': { day: '김○○ · 이○○', night: '곽○○ · 신규' }
   };
   // 상황실: 주야비휴(주간 08:00~20:00 / 야간 20:00~08:00) · 주간(시간대별) — 12/21~31 변경표 반영(24·28 주간 이○○·조○○, 25·29 야간 이○○·조○○)
   // sd/sn: 상황실 주야비휴 주간/야간 근무자(마스킹) · sc: 상황실(주간) 근무자와 시간대
@@ -1920,10 +1956,48 @@
     '2026-12-28': { sd: '이○○ · 조○○', sn: '정○○', sc: ['김○○(09~18)', '이○○(12~21)'] },
     '2026-12-29': { sd: '임○○', sn: '이○○ · 조○○', sc: ['이○○(12~21)'] },
     '2026-12-30': { sd: '이○○', sn: '임○○', sc: ['김○○(08~17)'] },
-    '2026-12-31': { sd: '정○○', sn: '이○○', sc: ['김○○(08~17)', '김○○(09~18)'] }
+    '2026-12-31': { sd: '정○○', sn: '이○○', sc: ['김○○(08~17)', '김○○(09~18)'] },
+    '2027-01-01': { sd: '이○○', sn: '정○○', sc: ['김○○(08~17)', '조○○(12~21)'] },
+    '2027-01-02': { sd: '임○○', sn: '이○○', sc: ['김○○(08~17)', '이○○(10~19)', '조○○(12~21)'] },
+    '2027-01-03': { sd: '이○○', sn: '임○○', sc: ['김○○(08~17)', '이○○(10~19)', '조○○(12~21)'] },
+    '2027-01-04': { sd: '정○○', sn: '이○○', sc: ['이○○(10~19)', '조○○(12~21)'] },
+    '2027-01-05': { sd: '이○○', sn: '정○○', sc: ['이○○(10~19)'] },
+    '2027-01-06': { sd: '임○○', sn: '이○○', sc: ['김○○(08~17)', '이○○(10~19)'] },
+    '2027-01-07': { sd: '이○○', sn: '임○○', sc: ['김○○(08~17)', '조○○(12~21)'] },
+    '2027-01-08': { sd: '정○○', sn: '이○○', sc: ['김○○(08~17)', '조○○(12~21)'] },
+    '2027-01-09': { sd: '이○○', sn: '정○○', sc: ['김○○(08~17)', '이○○(10~19)', '조○○(12~21)'] },
+    '2027-01-10': { sd: '임○○', sn: '이○○', sc: ['김○○(08~17)', '이○○(10~19)', '조○○(12~21)'] },
+    '2027-01-11': { sd: '이○○', sn: '임○○', sc: ['이○○(10~19)', '조○○(12~21)'] },
+    '2027-01-12': { sd: '정○○', sn: '이○○', sc: ['이○○(10~19)'] },
+    '2027-01-13': { sd: '이○○', sn: '정○○', sc: ['김○○(08~17)', '이○○(10~19)'] },
+    '2027-01-14': { sd: '임○○', sn: '이○○', sc: ['김○○(08~17)', '조○○(12~21)'] },
+    '2027-01-15': { sd: '이○○', sn: '임○○', sc: ['김○○(08~17)', '조○○(12~21)'] },
+    '2027-01-16': { sd: '정○○', sn: '이○○', sc: ['김○○(08~17)', '이○○(10~19)', '조○○(12~21)'] },
+    '2027-01-17': { sd: '이○○', sn: '정○○', sc: ['김○○(08~17)', '이○○(10~19)', '조○○(12~21)'] },
+    '2027-01-18': { sd: '임○○', sn: '이○○', sc: ['이○○(10~19)', '조○○(12~21)'] },
+    '2027-01-19': { sd: '이○○', sn: '임○○', sc: ['이○○(10~19)'] },
+    '2027-01-20': { sd: '정○○', sn: '이○○', sc: ['김○○(08~17)', '이○○(10~19)'] },
+    '2027-01-21': { sd: '이○○', sn: '정○○', sc: ['김○○(08~17)', '조○○(12~21)'] },
+    '2027-01-22': { sd: '임○○', sn: '이○○', sc: ['김○○(08~17)', '조○○(12~21)'] },
+    '2027-01-23': { sd: '이○○', sn: '임○○', sc: ['김○○(08~17)', '이○○(10~19)', '조○○(12~21)'] },
+    '2027-01-24': { sd: '정○○', sn: '이○○', sc: ['김○○(08~17)', '이○○(10~19)', '조○○(12~21)'] },
+    '2027-01-25': { sd: '이○○', sn: '정○○', sc: ['이○○(10~19)', '조○○(12~21)'] },
+    '2027-01-26': { sd: '임○○', sn: '이○○', sc: ['이○○(10~19)'] },
+    '2027-01-27': { sd: '이○○', sn: '임○○', sc: ['김○○(08~17)', '이○○(10~19)'] },
+    '2027-01-28': { sd: '정○○', sn: '이○○', sc: ['김○○(08~17)', '조○○(12~21)'] },
+    '2027-01-29': { sd: '이○○', sn: '정○○', sc: ['김○○(08~17)', '조○○(12~21)'] },
+    '2027-01-30': { sd: '임○○', sn: '이○○', sc: ['김○○(08~17)', '이○○(10~19)', '조○○(12~21)'] },
+    '2027-01-31': { sd: '이○○', sn: '임○○', sc: ['김○○(08~17)', '이○○(10~19)', '조○○(12~21)'] }
   };
-  const DUTY_FIRST = '2026-12-01', DUTY_LAST = '2026-12-31';
-  const DUTY_CYCLE_DAY = ['김○○ · 곽○○', '이○○ · 김○○', '노○○', '강○○'];  // 12월 기준 4일 주기(야간은 하루 전 주간조)
+  const DUTY_FIRST = '2026-12-01', DUTY_LAST = '2027-01-31';
+  const DUTY_CYCLE_DAY = ['곽○○ · 신규', '김○○ · 이○○', '노○○ · 김○○', '강○○ · 라○○'];  // 2027년 1월 기준 4일 주기(야간은 하루 전 주간조)
+  // 2027년 1월: 순찰구역 동선표가 아직 확정 전 → 1월 날짜에는 12월 고정·필수 구역을 표시하지 않고 안내 문구만 남김
+  const DUTY_JAN_START = '2027-01-01';
+  const DUTY_PATROL_NOTE = '※ 1월 순찰구역 동선표는 확정 시 반영됩니다.';
+  function dutyPatrolFor(iso) {
+    if ((iso || '') >= DUTY_JAN_START) return { dayMust: '미정', nightFixed: '미정', note: DUTY_PATROL_NOTE };
+    return { dayMust: DUTY_INFO.dayMust, nightFixed: DUTY_INFO.nightFixed, note: '' };
+  }
   // ▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲
 (function() {
   // Tabs
@@ -2084,7 +2158,7 @@
       if (teamGroupEl) teamGroupEl.hidden = true;
       hideSit(true);
       if (emptyEl) emptyEl.hidden = false;
-      set('duty-empty-sub', '등록된 근무표: 2026년 12월 1일 ~ 12월 31일');
+      set('duty-empty-sub', '등록된 근무표: 2026년 12월 1일 ~ 2027년 1월 31일');
       const refEl = document.getElementById('duty-empty-ref');
       if (refEl) {
         const ref = iso >= '2027-01-01' ? dutyCycleRef(iso) : '';
@@ -2101,15 +2175,19 @@
     set('duty-night-time', DUTY_INFO.nightTime);
     set('duty-day', rec.day);
     set('duty-night', rec.night);
+    const pi = dutyPatrolFor(iso);
+    const patrolInner = pi.note
+      ? `<div class="duty-patrol-title">순찰구역</div><div class="duty-patrol-note">${escapeHtml(pi.note)}</div>`
+      : null;
     const dp = document.getElementById('duty-day-patrol');
     const np = document.getElementById('duty-night-patrol');
     if (dp) {
       dp.dataset.dutyIso = iso; dp.dataset.dutyShift = 'day';
-      dp.innerHTML = patrolHtml({ must: DUTY_INFO.dayMust, extra: rec.dayExtra || '없음' }, iso, 'day');
+      dp.innerHTML = patrolInner || patrolHtml({ must: pi.dayMust, extra: rec.dayExtra || '없음' }, iso, 'day');
     }
     if (np) {
       np.dataset.dutyIso = iso; np.dataset.dutyShift = 'night';
-      np.innerHTML = patrolHtml({ fixed: DUTY_INFO.nightFixed, must: rec.nightMust, extra: rec.nightExtra || '없음' }, iso, 'night');
+      np.innerHTML = patrolInner || patrolHtml({ fixed: pi.nightFixed, must: rec.nightMust, extra: rec.nightExtra || '없음' }, iso, 'night');
     }
     applyDutyBlink();
     if (sit) {
@@ -2627,11 +2705,45 @@
   if (ddListEl && ddChipsEl && ddSearchEl && ddCountEl) {
     ddPush('info', `<section class="dd-card">
         <div class="dd-card-head">
+          <h3 class="dd-card-title">🚗 관리A조 근무 상세 내역 <span class="duty-tag duty-tag-team duty-tag-sm">주야비휴 · 8명</span></h3>
+          <div class="dd-card-meta">2027년 1월 관리A조 조 편성·근무시간·근무내용·변경사항</div>
+        </div>
+        <div class="dd-block">
+          <div class="dd-block-title">2027년 1월 조 편성 (1~4조)</div>
+          <div class="dd-line"><span class="dd-k">1조</span><span class="dd-v">곽○○ · 신규</span></div>
+          <div class="dd-line"><span class="dd-k">2조</span><span class="dd-v">김○○ · 이○○</span></div>
+          <div class="dd-line"><span class="dd-k">3조</span><span class="dd-v">노○○ · 김○○</span></div>
+          <div class="dd-line"><span class="dd-k">4조</span><span class="dd-v">강○○ · 라○○</span></div>
+          <div class="dd-line"><span class="dd-k">근무시간</span><span class="dd-v">월~일(주·야간근무) 08:00~익일 08:00 (주간 08:00~20:00 / 야간 20:00~08:00)</span></div>
+        </div>
+        <div class="dd-block">
+          <div class="dd-block-title">전월 대비 변경사항 (2027년 1월)</div>
+          <div class="dd-line"><span class="dd-k">퇴직</span><span class="dd-v">김○○(1조) 퇴직(~12/31)</span></div>
+          <div class="dd-line"><span class="dd-k">신규</span><span class="dd-v">신규 1명 합류 → 관리A조 1조 (곽○○ · 신규)</span></div>
+          <div class="dd-line"><span class="dd-k">이동</span><span class="dd-v">김○○: 통합상황실(주간) → 관리A조 3조</span></div>
+          <div class="dd-line"><span class="dd-k">이동</span><span class="dd-v">라○○: 방송대 → 관리A조 4조</span></div>
+        </div>
+        <div class="dd-block">
+          <div class="dd-block-title">1월 퇴사 예정</div>
+          <div class="dd-line"><span class="dd-k">관리A조 3명</span><span class="dd-v">곽○○ · 김○○ · 노○○ (~1/31)</span></div>
+        </div>
+        <div class="dd-block">
+          <div class="dd-block-title">근무내용</div>
+          ${ddDutyList(DD_DUTIES_A)}
+        </div>
+        <div class="dd-block">
+          <div class="dd-block-title">순찰구역</div>
+          <div class="dd-note">${DUTY_PATROL_NOTE} 1월 일자별 근무표에는 관리A조 주간·야간 조 편성만 표시합니다.</div>
+        </div>
+      </section>`);
+
+    ddPush('info', `<section class="dd-card">
+        <div class="dd-card-head">
           <h3 class="dd-card-title">🚗 관리A조 근무 상세 내역 <span class="duty-tag duty-tag-team duty-tag-sm">주야비휴 · 6명</span></h3>
           <div class="dd-card-meta">2026년 12월 관리A조 조 편성·근무시간·근무내용·순찰구역</div>
         </div>
         <div class="dd-block">
-          <div class="dd-block-title">조 편성</div>
+          <div class="dd-block-title">조 편성 (2026년 12월)</div>
           <div class="dd-line"><span class="dd-k">1조</span><span class="dd-v">곽○○ · 김○○</span></div>
           <div class="dd-line"><span class="dd-k">2조</span><span class="dd-v">김○○ · 이○○</span></div>
           <div class="dd-line"><span class="dd-k">3조</span><span class="dd-v">노○○</span></div>
@@ -2660,17 +2772,20 @@
 
     Object.keys(DUTY_CALENDAR).sort().forEach(iso => {
       const rec = DUTY_CALENDAR[iso];
+      const pi = dutyPatrolFor(iso);
+      const patrolDay = pi.note ? `<div class="dd-note">${escapeHtml(pi.note)}</div>` : patrolBlock({ must: pi.dayMust, extra: rec.dayExtra || '없음' }, iso, 'day');
+      const patrolNight = pi.note ? `<div class="dd-note">${escapeHtml(pi.note)}</div>` : patrolBlock({ fixed: pi.nightFixed, must: rec.nightMust, extra: rec.nightExtra || '없음' }, iso, 'night');
       ddPush('day', `<section class="dd-card dd-day">
           <div class="dd-card-head">
             <h3 class="dd-card-title">${escapeHtml(ddDateLabel(iso))} <span class="duty-tag duty-tag-team duty-tag-sm">관리A조</span></h3>
           </div>
           <div class="dd-shift">
             <span class="duty-tag duty-tag-day"><span class="duty-lbl">☀️ 주간</span><span class="duty-info"><span class="duty-time">(08:00~20:00)</span><span class="duty-crew">${escapeHtml(rec.day)}</span></span></span>
-            ${patrolBlock({ must: DUTY_INFO.dayMust, extra: rec.dayExtra || '없음' }, iso, 'day')}
+            ${patrolDay}
           </div>
           <div class="dd-shift">
             <span class="duty-tag duty-tag-night"><span class="duty-lbl">🌙 야간</span><span class="duty-info"><span class="duty-time">(20:00~08:00)</span><span class="duty-crew">${escapeHtml(rec.night)}</span></span></span>
-            ${patrolBlock({ fixed: DUTY_INFO.nightFixed, must: rec.nightMust, extra: rec.nightExtra || '없음' }, iso, 'night')}
+            ${patrolNight}
           </div>
         </section>`);
     });
