@@ -1291,12 +1291,6 @@
     margin: 0; font-size: 17px; font-weight: 900;
     letter-spacing: -0.02em; line-height: 1.3;
   }
-  .notice-badge {
-    display: inline-flex; align-items: center; min-height: 24px; padding: 2px 9px;
-    border-radius: 999px; background: var(--green-bg); color: var(--green);
-    font-size: 12px; font-weight: 800; line-height: 1.3;
-  }
-  .notice-badge.local { background: var(--amber-bg); color: var(--amber); }
   .notice-count { font-size: 12.5px; font-weight: 700; color: var(--quiet); }
   .notice-refresh {
     margin-left: auto; appearance: none; border: none; cursor: pointer;
@@ -1444,7 +1438,6 @@
       <section class="notice-card" id="notice-card" aria-label="현장 전달사항">
         <div class="notice-head">
           <h2 class="notice-title">📢 현장 전달사항</h2>
-          <span class="notice-badge" id="notice-badge">구글 시트 실시간 공유</span>
           <span class="notice-count" id="notice-count"></span>
           <button type="button" class="notice-refresh" id="notice-refresh">🔄 새로고침</button>
         </div>
@@ -2466,7 +2459,6 @@
   var LS_KEY = 'jongno-notices-local-v1';
   var listEl = document.getElementById('notice-list');
   var countEl = document.getElementById('notice-count');
-  var badgeEl = document.getElementById('notice-badge');
   var noteEl = document.getElementById('notice-local-note');
   var authorEl = document.getElementById('notice-author');
   var contentEl = document.getElementById('notice-content');
@@ -2548,10 +2540,6 @@
   function setMode(isLocal) {
     localMode = !!isLocal;
     if (noteEl) noteEl.hidden = !localMode;
-    if (badgeEl) {
-      badgeEl.textContent = localMode ? '이 기기에만 저장' : '구글 시트 실시간 공유';
-      badgeEl.classList.toggle('local', localMode);
-    }
   }
   function render() {
     if (countEl) countEl.textContent = items.length ? '총 ' + items.length + '건' : '';
@@ -2632,7 +2620,7 @@
       items = j.items || [];
       contentEl.value = '';
       render();
-      setMsg('등록했습니다. 구글 시트에 저장되어 함께 볼 수 있습니다.', 'ok');
+      setMsg('등록했습니다.', 'ok');
     }).catch(function(e) {
       setMsg('등록하지 못했습니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.', 'error');
     }).then(function() {
