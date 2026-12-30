@@ -1033,10 +1033,61 @@
     font-weight: 600;
   }
 
-  .duty-tag-day { background: var(--blue-bg); color: var(--blue); }
-  .duty-tag-night { background: var(--amber-bg); color: var(--text); }
-  .duty-tag .duty-lbl { font-weight: 700; }
-  .duty-tag .duty-time { font-weight: 600; }
+  /* ---- ☀️ 주간(블루) / 🌙 야간(딥 네이비) 배지 강조 ---- */
+  .duty-tag.duty-tag-day,
+  .duty-tag.duty-tag-night {
+    display: inline-flex;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 0;
+    padding: 0;
+    max-width: 100%;
+    white-space: normal;
+    border-radius: 12px;
+    overflow: hidden;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    vertical-align: middle;
+  }
+  .duty-tag.duty-tag-day { background: #EFF6FF; border: 1.5px solid #93C5FD; color: #1E3A8A; }
+  .duty-tag.duty-tag-night { background: #F1F5F9; border: 1.5px solid #CBD5E1; color: #0F172A; }
+  .duty-tag.duty-tag-day .duty-lbl,
+  .duty-tag.duty-tag-night .duty-lbl {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    font-size: 14.5px;
+    font-weight: 900;
+    white-space: nowrap;
+    color: #FFFFFF;
+    letter-spacing: -0.01em;
+  }
+  .duty-tag.duty-tag-day .duty-lbl { background: #2563EB; color: #FFFFFF; }
+  .duty-tag.duty-tag-night .duty-lbl { background: #1E293B; color: #FFFFFF; }
+  .duty-tag.duty-tag-day .duty-info,
+  .duty-tag.duty-tag-night .duty-info {
+    display: inline-flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 2px 6px;
+    min-width: 0;
+    padding: 4px 10px;
+    font-size: 14px;
+    font-weight: 800;
+    color: inherit;
+  }
+  .duty-tag.duty-tag-day .duty-time,
+  .duty-tag.duty-tag-night .duty-time { font-size: 14px; font-weight: 700; }
+  .duty-tag.duty-tag-day .duty-crew,
+  .duty-tag.duty-tag-night .duty-crew { font-size: 14.5px; font-weight: 900; color: inherit; }
+  @media (prefers-color-scheme: dark) {
+    .duty-tag.duty-tag-day { background: rgba(37, 99, 235, 0.28); border-color: rgba(147, 197, 253, 0.65); color: #DBEAFE; }
+    .duty-tag.duty-tag-day .duty-lbl { background: #2563EB; color: #FFFFFF; }
+    .duty-tag.duty-tag-night { background: rgba(148, 163, 184, 0.22); border-color: rgba(203, 213, 225, 0.55); color: #F1F5F9; }
+    .duty-tag.duty-tag-night .duty-lbl { background: #312E81; color: #FFFFFF; }
+  }
   .duty-nav {
     display: flex;
     align-items: center;
@@ -1185,13 +1236,13 @@
     }
   }
 
-  /* ---- 필수 순찰구역 로즈 레드 강조 (#E11D48 · #FFF1F2 · #FECDD3) ---- */
-  .duty-pk-must { color: #E11D48; font-weight: 800; }
-  .duty-pv-must { color: #E11D48; font-weight: 800; }
+  /* ---- 필수 순찰구역 선명한 적색 강조 (#DC2626 · #FEF2F2 · #EF4444) ---- */
+  .duty-pk-must { color: #DC2626; font-weight: 800; }
+  .duty-pv-must { color: #DC2626; font-weight: 800; }
   .duty-pv-must .patrol-item {
-    color: #E11D48;
-    background: #FFF1F2;
-    border-color: #FECDD3;
+    color: #DC2626;
+    background: #FEF2F2;
+    border-color: #EF4444;
     font-weight: 800;
   }
   .duty-pv-must .patrol-item.is-done {
@@ -1200,8 +1251,8 @@
     border-color: transparent;
   }
   @media (prefers-color-scheme: dark) {
-    .duty-pk-must, .duty-pv-must { color: #FDA4AF; }
-    .duty-pv-must .patrol-item { color: #FDA4AF; background: rgba(225, 29, 72, 0.18); border-color: rgba(251, 113, 133, 0.45); }
+    .duty-pk-must, .duty-pv-must { color: #F87171; }
+    .duty-pv-must .patrol-item { color: #FCA5A5; background: rgba(220, 38, 38, 0.22); border-color: rgba(239, 68, 68, 0.6); }
     .duty-pv-must .patrol-item.is-done { color: var(--quiet); background: var(--fill); border-color: transparent; }
   }
 
@@ -1458,7 +1509,7 @@
       <div class="duty-group duty-group-team" id="duty-team-group">
         <div class="duty-group-title">관리A조 · 주간·야간 근무자</div>
         <div class="duty-shift" id="duty-day-shift">
-          <span class="duty-tag duty-tag-day"><span class="duty-lbl">주간</span><span class="duty-time">(<span id="duty-day-time">08:00~20:00</span>)</span><span id="duty-day">이○○ · 김○○</span></span>
+          <span class="duty-tag duty-tag-day"><span class="duty-lbl">☀️ 주간</span><span class="duty-info"><span class="duty-time">(<span id="duty-day-time">08:00~20:00</span>)</span><span class="duty-crew" id="duty-day">이○○ · 김○○</span></span></span>
           <div class="duty-patrol" id="duty-day-patrol">
             <div class="duty-patrol-title">순찰구역</div>
             <div class="duty-patrol-line"><span class="duty-pk duty-pk-must">필수</span><span class="duty-pv duty-pv-must">삼청1 · 신교 · 옥인1 · 서인사</span></div>
@@ -1466,7 +1517,7 @@
           </div>
         </div>
         <div class="duty-shift" id="duty-night-shift">
-          <span class="duty-tag duty-tag-night"><span class="duty-lbl">야간</span><span class="duty-time">(<span id="duty-night-time">20:00~08:00</span>)</span><span id="duty-night">김○○ · 곽○○</span></span>
+          <span class="duty-tag duty-tag-night"><span class="duty-lbl">🌙 야간</span><span class="duty-info"><span class="duty-time">(<span id="duty-night-time">20:00~08:00</span>)</span><span class="duty-crew" id="duty-night">김○○ · 곽○○</span></span></span>
           <div class="duty-patrol" id="duty-night-patrol">
             <div class="duty-patrol-title">순찰구역</div>
             <div class="duty-patrol-line"><span class="duty-pk">고정</span><span class="duty-pv">창신소담</span></div>
@@ -1484,8 +1535,8 @@
             <span class="duty-tag duty-tag-team duty-tag-sm">주야비휴</span>
           </div>
           <div class="duty-room-tags">
-            <span class="duty-tag duty-tag-day"><span class="duty-lbl">주간</span><span class="duty-time">(<span id="duty-sit-day-time">08:00~20:00</span>)</span><span id="duty-sit-day">이○○</span></span>
-            <span class="duty-tag duty-tag-night"><span class="duty-lbl">야간</span><span class="duty-time">(<span id="duty-sit-night-time">20:00~08:00</span>)</span><span id="duty-sit-night">임○○</span></span>
+            <span class="duty-tag duty-tag-day"><span class="duty-lbl">☀️ 주간</span><span class="duty-info"><span class="duty-time">(<span id="duty-sit-day-time">08:00~20:00</span>)</span><span class="duty-crew" id="duty-sit-day">이○○</span></span></span>
+            <span class="duty-tag duty-tag-night"><span class="duty-lbl">🌙 야간</span><span class="duty-info"><span class="duty-time">(<span id="duty-sit-night-time">20:00~08:00</span>)</span><span class="duty-crew" id="duty-sit-night">임○○</span></span></span>
           </div>
         </div>
         <div class="duty-sep" id="duty-sitday-sep"></div>
@@ -2594,12 +2645,12 @@
         <div class="dd-block">
           <div class="dd-block-title">순찰구역</div>
           <div class="dd-shift">
-            <span class="duty-tag duty-tag-day"><span class="duty-lbl">주간</span><span class="duty-time">(08:00~20:00)</span></span>
+            <span class="duty-tag duty-tag-day"><span class="duty-lbl">☀️ 주간</span><span class="duty-info"><span class="duty-time">(08:00~20:00)</span></span></span>
             ${patrolHtml({ must: DUTY_INFO.dayMust })}
             <div class="dd-note">추가 방문지는 날짜별로 달라 아래 일자별 근무표에 표시합니다.</div>
           </div>
           <div class="dd-shift">
-            <span class="duty-tag duty-tag-night"><span class="duty-lbl">야간</span><span class="duty-time">(20:00~08:00)</span></span>
+            <span class="duty-tag duty-tag-night"><span class="duty-lbl">🌙 야간</span><span class="duty-info"><span class="duty-time">(20:00~08:00)</span></span></span>
             ${patrolHtml({ fixed: DUTY_INFO.nightFixed })}
             <div class="dd-note">필수·추가 방문지는 날짜별로 달라 아래 일자별 근무표에 표시합니다.</div>
           </div>
@@ -2614,11 +2665,11 @@
             <h3 class="dd-card-title">${escapeHtml(ddDateLabel(iso))} <span class="duty-tag duty-tag-team duty-tag-sm">관리A조</span></h3>
           </div>
           <div class="dd-shift">
-            <span class="duty-tag duty-tag-day"><span class="duty-lbl">주간</span><span class="duty-time">(08:00~20:00)</span><span>${escapeHtml(rec.day)}</span></span>
+            <span class="duty-tag duty-tag-day"><span class="duty-lbl">☀️ 주간</span><span class="duty-info"><span class="duty-time">(08:00~20:00)</span><span class="duty-crew">${escapeHtml(rec.day)}</span></span></span>
             ${patrolBlock({ must: DUTY_INFO.dayMust, extra: rec.dayExtra || '없음' }, iso, 'day')}
           </div>
           <div class="dd-shift">
-            <span class="duty-tag duty-tag-night"><span class="duty-lbl">야간</span><span class="duty-time">(20:00~08:00)</span><span>${escapeHtml(rec.night)}</span></span>
+            <span class="duty-tag duty-tag-night"><span class="duty-lbl">🌙 야간</span><span class="duty-info"><span class="duty-time">(20:00~08:00)</span><span class="duty-crew">${escapeHtml(rec.night)}</span></span></span>
             ${patrolBlock({ fixed: DUTY_INFO.nightFixed, must: rec.nightMust, extra: rec.nightExtra || '없음' }, iso, 'night')}
           </div>
         </section>`);
