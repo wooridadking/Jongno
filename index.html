@@ -561,6 +561,7 @@
     overflow: hidden;
     padding: 8px;
   }
+  #diagram-card[hidden] { display: none; }
   .diagram-box img {
     width: 100%;
     height: auto;
@@ -1584,10 +1585,10 @@
       </div>
       <div class="zone-list" id="zone-list"></div>
     </div>
-    <div class="card">
-      <h2 class="card-title">2-4 · 9-9 구간 구획도</h2>
+    <div class="card" id="diagram-card" hidden>
+      <h2 class="card-title" id="diagram-title">2-4 · 9-9 구간 구획도</h2>
       <div class="diagram-box">
-        <img src="diagram.png" alt="종로구 거주자우선주차장 2-4·9-9 구간표">
+        <img src="diagram.png" alt="종로구 거주자우선주차장 2-4·9-9 구간표" loading="lazy">
       </div>
     </div>
 
@@ -2121,7 +2122,9 @@
 
   zoneSearchEl.addEventListener('input', () => {
     zoneQuery = (zoneSearchEl.value || '').trim().toLowerCase();
+    diagramTrigger = 'search';
     renderZones(true);
+    updateDiagram();
   });
 
   zoneListEl.addEventListener('click', e => {
@@ -2215,6 +2218,11 @@
       zoom: 16,
       fill: z.l ? `${z.n} · ${z.l}` : z.n
     }, scroll !== false);
+    if (scroll !== false) {
+      diagramTrigger = 'map';
+      diagramMapZone = DIAGRAM_ZONE_NAMES[z.n] || null;
+      updateDiagram();
+    }
   }
 
   function selectBayOnMap(i, bay) {
@@ -2232,6 +2240,49 @@
       zoom: 18,
       fill: z.l ? `${bay} · ${z.l}` : bay
     }, true);
+    diagramTrigger = 'map';
+    diagramMapZone = DIAGRAM_ZONE_NAMES[z.n] || null;
+    updateDiagram();
+  }
+
+  // ---- 2-4 · 9-9 구간 구획도 (검색·선택 시에만 표시) ----
+  const DIAGRAM_ZONE_NAMES = { '2-4 구간': '2-4', '9-9 구간': '9-9' };
+  const diagramCardEl = document.getElementById('diagram-card');
+  const diagramTitleEl = document.getElementById('diagram-title');
+  const zoneListCardEl = zoneListEl.closest('.card');
+  let diagramTrigger = '';
+  let diagramMapZone = null;
+
+  function diagramZoneFromQuery() {
+    const toks = zoneQuery.split(/\s+/).filter(Boolean);
+    for (let t = 0; t < toks.length; t++) {
+      const m = toks[t].match(/^(2-4|9-9)(?:$|-|구역$|구간$)/);
+      if (!m) continue;
+      const name = m[1] + ' 구간';
+      for (let i = 0; i < ZONES.length; i++) {
+        if (ZONES[i].n !== name) continue;
+        if (zoneTokenMatch(i, toks[t])) return m[1];
+        break;
+      }
+    }
+    return null;
+  }
+
+  function updateDiagram() {
+    let zone = null;
+    if (diagramTrigger === 'map') zone = diagramMapZone;
+    else if (diagramTrigger === 'search') zone = diagramZoneFromQuery();
+    if (!zone) {
+      diagramCardEl.hidden = true;
+      return;
+    }
+    if (diagramTrigger === 'map') {
+      if (mapCardEl.nextElementSibling !== diagramCardEl) mapCardEl.after(diagramCardEl);
+    } else if (zoneListCardEl.nextElementSibling !== diagramCardEl) {
+      zoneListCardEl.after(diagramCardEl);
+    }
+    diagramTitleEl.textContent = zone + ' 구간 구획도';
+    diagramCardEl.hidden = false;
   }
 
 
