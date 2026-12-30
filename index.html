@@ -2542,7 +2542,7 @@
   });
   const dongPinsEl = document.getElementById('dongmap-pins');
   const dongMapSelEl = document.getElementById('dongmap-sel');
-  const zoneListCardEl = document.getElementById('zone-list-card');
+  const zoneListScrollEl = document.getElementById('zone-list-card');
 
   (function buildDongPins() {
     if (!dongPinsEl) return;
@@ -2579,8 +2579,8 @@
     });
     syncDongMap();
     renderZones(true);
-    if (scrollToList && zoneListCardEl) {
-      zoneListCardEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (scrollToList && zoneListScrollEl) {
+      zoneListScrollEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   }
 
