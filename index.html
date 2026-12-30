@@ -823,6 +823,18 @@
     border-radius: 12px;
     background: #F8FAFC;
   }
+  .kind-hint {
+    margin: 6px 2px 6px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.4;
+    color: #15803D;
+  }
+  @media (prefers-color-scheme: dark) {
+    .kind-hint { color: #4ADE80; }
+  }
   .filter-label {
     display: inline-flex;
     align-items: center;
@@ -1559,9 +1571,9 @@
   }
   .duty-date {
     flex: 0 1 auto;
-    font-size: clamp(13px, 4.05vw, 18.5px);
+    font-size: clamp(16.5px, 4.7vw, 21px);
     font-weight: 900;
-    color: #111827;
+    color: #0F172A;
     letter-spacing: -0.03em;
     line-height: 1.3;
     white-space: nowrap;
@@ -1588,21 +1600,21 @@
     flex: 0 0 auto;
     display: inline-flex;
     align-items: center;
-    gap: 3px;
-    padding: 2px 8px 2px 6px;
+    gap: 2px;
+    padding: 2px 6px;
     border-radius: 999px;
     background: linear-gradient(135deg, #0F172A 0%, #334155 100%);
     color: #FFFFFF;
     border: 1px solid #0F172A;
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 800;
     line-height: 1.5;
-    letter-spacing: 0.01em;
+    letter-spacing: 0;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
     box-shadow: 0 2px 5px rgba(15, 23, 42, 0.22);
   }
-  .duty-clock-ico { font-size: 11px; line-height: 1; }
+  .duty-clock-ico { font-size: 10.5px; line-height: 1; }
   .duty-clock-time { font-variant-numeric: tabular-nums; }
   @media (prefers-color-scheme: dark) {
     .duty-clock { background: linear-gradient(135deg, #E2E8F0 0%, #CBD5E1 100%); color: #0F172A; border-color: #CBD5E1; box-shadow: none; }
@@ -1612,7 +1624,7 @@
     align-items: center;
     justify-content: flex-start;
     flex-wrap: nowrap;
-    gap: 6px;
+    gap: 5px;
     flex-shrink: 0;
     min-width: 0;
   }
@@ -1777,16 +1789,25 @@
   .duty-empty-title { font-weight: 700; }
   .duty-empty-sub { font-size: 12.5px; color: var(--quiet); }
   .duty-empty-ref { font-size: 12.5px; color: var(--quiet); }
-  .duty-search { display: flex; flex-direction: column; gap: 4px; }
+  .duty-search {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px 10px;
+    border: 1.5px solid #93C5FD;
+    border-radius: 12px;
+    background: #EFF6FF;
+  }
   .duty-search-label {
     font-size: 15px;
     font-weight: 900;
-    color: #C81E1E;
+    color: #1D4ED8;
     letter-spacing: -0.01em;
     line-height: 1.35;
   }
   @media (prefers-color-scheme: dark) {
-    .duty-search-label { color: #FF7A70; }
+    .duty-search { background: rgba(59, 130, 246, 0.14); border-color: rgba(96, 165, 250, 0.55); }
+    .duty-search-label { color: #93C5FD; }
   }
   .duty-sep {
     height: 1px;
@@ -2168,7 +2189,7 @@
         <span class="duty-clock" id="duty-clock" role="timer" aria-label="현재 시간 (한국)"><span class="duty-clock-ico" aria-hidden="true">🕒</span><span class="duty-clock-time" id="duty-clock-time">--:--:--</span></span>
       </div>
       <div class="duty-search">
-        <div class="duty-search-label" id="duty-search-label">근무일자 검색</div>
+        <div class="duty-search-label" id="duty-search-label">[근무일자 검색]</div>
         <div class="duty-nav" role="group" aria-labelledby="duty-search-label">
           <button type="button" class="duty-nav-btn" id="duty-prev" aria-label="전날">◀</button>
           <input type="date" class="duty-date-input" id="duty-date-input" value="2026-12-31" min="2026-12-01" max="2027-01-31" aria-label="근무일자 검색 날짜 선택">
@@ -2410,6 +2431,7 @@
         <span class="filter-label">구분</span>
         <div class="chips" id="kind-chips" role="group" aria-label="노상·노외 선택"></div>
       </div>
+      <div class="kind-hint" id="kind-hint" role="note">※ 구간을 누르면 구획이 펼쳐집니다.</div>
       <div class="zone-list" id="zone-list"></div>
     </div>
     <div class="card" id="diagram-card" hidden>
