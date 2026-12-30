@@ -989,7 +989,6 @@
       <div class="duty-room" id="duty-sitday-room">
         <div class="duty-room-head">
           <span class="duty-room-name">상황실(주간)</span>
-          <span class="duty-tag duty-tag-sit duty-tag-sm">시간대별</span>
         </div>
         <div class="duty-room-tags" id="duty-sitday-tags">
           <span class="duty-tag duty-tag-sit">김○○(08~17)</span>
@@ -1366,7 +1365,7 @@
     const t = dutyUtc(iso);
     if (isNaN(t)) return '';
     const idx = Math.floor(((t - dutyUtc(DUTY_FIRST)) / 86400000) % 4 + 4) % 4;
-    return '참고(미확정) · 4일 주기로 보면 주간 ' + DUTY_CYCLE_DAY[idx] + ' / 야간 ' + DUTY_CYCLE_DAY[(idx + 3) % 4] + ' 차례';
+    return '참고(미확정) · 관리A조는 4일 주기로 주간 ' + DUTY_CYCLE_DAY[idx] + ' / 야간 ' + DUTY_CYCLE_DAY[(idx + 3) % 4] + ' 차례';
   }
   let dutyCurrent = DUTY_INFO.date;
   function renderDuty(iso) {
