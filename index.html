@@ -110,8 +110,8 @@
     flex-direction: column;
     align-items: center;
     text-align: center;
-    gap: 10px;
-    padding: 18px 20px 40px;
+    gap: 8px;
+    padding: 16px 18px 34px;
     border-radius: 22px;
     background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%);
     color: #FFFFFF;
@@ -142,6 +142,20 @@
     flex: 0 0 auto;
     display: block;
     filter: drop-shadow(0 2px 4px rgba(2, 6, 23, 0.45));
+    transform-origin: 50% 8%;
+    animation: bell-sway 2.8s ease-in-out infinite;
+    will-change: transform;
+  }
+  @keyframes bell-sway {
+    0%, 100% { transform: rotate(0deg); }
+    15% { transform: rotate(12deg); }
+    30% { transform: rotate(-10deg); }
+    45% { transform: rotate(7deg); }
+    60% { transform: rotate(-5deg); }
+    75% { transform: rotate(2deg); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bell-mark { animation: none; }
   }
   .brand-badge {
     display: inline-flex;
@@ -168,15 +182,33 @@
     text-align: center;
     text-shadow: 0 1px 2px rgba(2, 6, 23, 0.35);
   }
-  .brand-sub {
+  .brand-quote {
     position: relative;
-    margin: 0;
-    font-size: 13.5px;
-    font-weight: 600;
+    margin: 1px 0 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    text-align: center;
+    line-height: 1.45;
+  }
+  .brand-quote-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 10.5px;
+    font-weight: 800;
     letter-spacing: 0.01em;
     color: #BFDBFE;
-    line-height: 1.4;
-    text-align: center;
+    line-height: 1.25;
+  }
+  .brand-quote .quote-text {
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.5;
+    text-shadow: 0 1px 2px rgba(2, 6, 23, 0.3);
   }
   /* 딥 네이비 배너 우측 하단 — 누적 방문자 조회수 (테두리·배경 없이 작은 흰 글자) */
   .brand-views {
@@ -205,39 +237,8 @@
     .brand-card { box-shadow: none; border: 1px solid rgba(147, 197, 253, 0.28); }
   }
   @media (max-width: 360px) {
-    .brand-card { padding: 16px 16px 38px; }
+    .brand-card { padding: 15px 16px 32px; }
     .brand-title { font-size: 24px; }
-  }
-  .quote-banner {
-    margin-top: 4px;
-    padding: 2px 0 8px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: center;
-    text-align: center;
-    gap: 2px 8px;
-    line-height: 1.5;
-    border-bottom: 2px solid #3B82F6;
-  }
-  @media (prefers-color-scheme: dark) {
-    .quote-banner { border-bottom-color: #60A5FA; }
-  }
-  .quote-label {
-    font-size: 12.5px;
-    font-weight: 700;
-    color: var(--quiet);
-    letter-spacing: -0.01em;
-    white-space: nowrap;
-  }
-  .quote-text {
-    font-size: 14.5px;
-    font-weight: 700;
-    color: #111827;
-    letter-spacing: -0.01em;
-  }
-  @media (prefers-color-scheme: dark) {
-    .quote-text { color: #F9FAFB; }
   }
   /* 현장 전달사항과 탭 바 사이 — 은은한 섹션 구분선 */
   .tabs-divider {
@@ -810,107 +811,165 @@
     color: var(--quiet);
     white-space: nowrap;
   }
-  /* 동·구분 필터: 라벨은 굵고 진하게, 동 칩은 가로 스크롤 없이 한 화면 격자로 */
-  .filter-line {
+  /* 구분 필터 바 — 동별찾기 아래 독립 컴팩트 바 (전체·노상·노외) */
+  .filter-line.kind-bar {
     display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 7px;
+    align-items: center;
+    gap: 8px;
     min-width: 0;
-  }
-  .filter-line + .filter-line {
-    margin-top: 2px;
-    padding-top: 12px;
-    border-top: 1px solid rgba(128, 128, 128, 0.24);
+    margin-top: 8px;
+    padding: 7px 10px;
+    border: 1.5px solid #CBD5E1;
+    border-radius: 12px;
+    background: #F8FAFC;
   }
   .filter-label {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-size: 14px;
-    font-weight: 800;
-    letter-spacing: -0.01em;
-    line-height: 1.25;
-    color: #111827;
+    gap: 5px;
+    flex: 0 0 auto;
+    font-size: 12.5px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    color: #0F172A;
+    white-space: nowrap;
   }
   .filter-label::before {
     content: '';
     display: inline-block;
-    width: 4px;
-    height: 14px;
+    width: 3.5px;
+    height: 13px;
     border-radius: 999px;
-    background: #475569;
+    background: linear-gradient(180deg, #0F172A 0%, #1E3A8A 100%);
   }
-  @media (prefers-color-scheme: dark) {
-    .filter-label { color: #F9FAFB; }
-    .filter-label::before { background: #94A3B8; }
+  .filter-line .chips {
+    flex: 1 1 auto;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 5px;
+    min-width: 0;
   }
-  .filter-line .chips { gap: 6px; }
   .filter-line .chips .chip {
-    min-height: 40px;
-    padding: 0 13px;
-    font-size: 13px;
-    font-weight: 700;
-    border-radius: 11px;
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 34px;
+    padding: 0 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    border-radius: 9px;
+    border: 1.5px solid #CBD5E1;
+    background: #FFFFFF;
+    color: #334155;
+    white-space: nowrap;
+    box-shadow: none;
+    transition: transform 120ms ease-out, background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out;
   }
-  /* ---- 📍 동별찾기 (동 필터 컬러 박스) ---- */
+  .filter-line .chips .chip:active { transform: scale(0.97); }
+  .filter-line .chips .chip .chip-n {
+    margin-left: 0;
+    font-size: 11.5px;
+    font-weight: 900;
+    opacity: 1;
+    color: #64748B;
+  }
+  .filter-line .chips .chip.k-on { background: #EFF6FF; border-color: #60A5FA; color: #1E40AF; }
+  .filter-line .chips .chip.k-on .chip-n { color: #1D4ED8; }
+  .filter-line .chips .chip.k-off { background: #FFF7ED; border-color: #FDBA74; color: #9A3412; }
+  .filter-line .chips .chip.k-off .chip-n { color: #C2410C; }
+  .filter-line .chips .chip.selected {
+    color: #FFFFFF;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18);
+  }
+  .filter-line .chips .chip.k-all.selected { background: #0F172A; border-color: #0F172A; color: #FFFFFF; }
+  .filter-line .chips .chip.k-all.selected .chip-n { color: #FFFFFF; }
+  .filter-line .chips .chip.k-on.selected { background: #2563EB; border-color: #2563EB; color: #FFFFFF; }
+  .filter-line .chips .chip.k-off.selected { background: #EA580C; border-color: #EA580C; color: #FFFFFF; }
+  .filter-line .chips .chip.k-on.selected .chip-n,
+  .filter-line .chips .chip.k-off.selected .chip-n { color: #FFFFFF; }
+  @media (prefers-color-scheme: dark) {
+    .filter-line.kind-bar { background: #1E293B; border-color: rgba(148, 163, 184, 0.35); }
+    .filter-label { color: #F8FAFC; }
+    .filter-label::before { background: linear-gradient(180deg, #E2E8F0 0%, #60A5FA 100%); }
+    .filter-line .chips .chip { background: rgba(255, 255, 255, 0.06); border-color: rgba(148, 163, 184, 0.40); color: #E2E8F0; }
+    .filter-line .chips .chip .chip-n { color: #CBD5E1; }
+    .filter-line .chips .chip.k-on { background: rgba(37, 99, 235, 0.18); border-color: #3B82F6; color: #93C5FD; }
+    .filter-line .chips .chip.k-on .chip-n { color: #93C5FD; }
+    .filter-line .chips .chip.k-off { background: rgba(234, 88, 12, 0.18); border-color: #FB923C; color: #FDBA74; }
+    .filter-line .chips .chip.k-off .chip-n { color: #FDBA74; }
+    .filter-line .chips .chip.k-all.selected { background: #E2E8F0; border-color: #E2E8F0; color: #0F172A; }
+    .filter-line .chips .chip.k-all.selected .chip-n { color: #0F172A; }
+    .filter-line .chips .chip.k-on.selected { background: #2563EB; border-color: #2563EB; color: #FFFFFF; }
+    .filter-line .chips .chip.k-off.selected { background: #EA580C; border-color: #EA580C; color: #FFFFFF; }
+    .filter-line .chips .chip.k-on.selected .chip-n,
+    .filter-line .chips .chip.k-off.selected .chip-n { color: #FFFFFF; }
+  }
+
+  /* ---- 📍 동별찾기 (컬러 헤더 바 + 권역별 테두리 4열 격자) ---- */
   .dong-finder {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 0;
     min-width: 0;
-    background: #F4F8FD;
-    border: 1.5px solid #D6E4F7;
+    background: #F4F8FF;
+    border: 1.5px solid #93C5FD;
     border-radius: 14px;
-    padding: 10px;
+    overflow: hidden;
+    padding: 0;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.08);
   }
   .dong-finder-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
+    padding: 7px 11px;
+    background: linear-gradient(90deg, #1E3A8A 0%, #2563EB 100%);
+    color: #FFFFFF;
   }
   .dong-finder-title {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-size: 14.5px;
+    gap: 5px;
+    font-size: 13px;
     font-weight: 900;
     letter-spacing: -0.02em;
     line-height: 1.25;
-    color: #0F172A;
-  }
-  .dong-finder-bar {
-    display: inline-block;
-    width: 4px;
-    height: 15px;
-    border-radius: 999px;
-    background: linear-gradient(180deg, #2563EB 0%, #0F172A 100%);
+    color: #FFFFFF;
   }
   .dong-finder-hint {
     display: inline-flex;
     align-items: center;
     padding: 2px 8px;
     border-radius: 999px;
-    background: #DBEAFE;
-    color: #1D4ED8;
-    font-size: 11px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #E0ECFF;
+    font-size: 10.5px;
     font-weight: 800;
+    letter-spacing: -0.01em;
     white-space: nowrap;
   }
   .dong-chips {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 6px;
+    gap: 5px;
     min-width: 0;
+    padding: 8px;
+    background: #F4F8FF;
     overflow: visible;
-    padding-bottom: 0;
   }
   @media (max-width: 344px) {
     .dong-chips { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
   @media (min-width: 620px) {
-    .dong-chips { grid-template-columns: repeat(auto-fill, minmax(108px, 1fr)); }
+    .dong-chips { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
   }
   .chip-n {
     margin-left: 4px;
@@ -918,7 +977,7 @@
     font-weight: 600;
     opacity: 0.7;
   }
-  /* 동 칩: 흰 카드 + 권역별 시작번호 배지 (2줄: 번호 · 동명) */
+  /* 동 칩: 화이트 칩 + 권역별 컬러 테두리·번호 배지 (번호 · 동명 2줄) */
   .dong-chips .chip {
     display: flex;
     flex-direction: column;
@@ -927,76 +986,83 @@
     gap: 2px;
     width: 100%;
     min-width: 0;
-    min-height: 47px;
-    padding: 4px 2px;
-    font-size: 12.5px;
-    font-weight: 700;
-    letter-spacing: -0.03em;
+    min-height: 41px;
+    padding: 5px 3px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
     line-height: 1.1;
     white-space: nowrap;
-    border-radius: 11px;
+    border-radius: 9px;
     background: #FFFFFF;
-    border: 1px solid #D6E4F7;
+    border: 1.5px solid #93C5FD;
     color: #0F172A;
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
     transition: transform 120ms ease-out, background-color 150ms ease-out, color 150ms ease-out, box-shadow 150ms ease-out, border-color 150ms ease-out;
   }
-  .dong-chips .chip:hover { border-color: #93C5FD; }
-  .dong-chips .chip:active { transform: scale(0.97); }
+  .dong-chips .chip:active { transform: scale(0.96); }
   .dong-chips .chip-num {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 24px;
-    height: 15px;
+    min-width: 22px;
+    height: 14px;
     padding: 0 5px;
     border-radius: 999px;
     background: #DBEAFE;
     color: #1D4ED8;
-    font-size: 10px;
+    font-size: 9.5px;
     font-weight: 800;
     line-height: 1;
     letter-spacing: 0;
     font-variant-numeric: tabular-nums;
   }
-  /* 권역별 시작번호 배지 색: 서북권(1~6) 그린·틸 / 도심권(8~12) 블루 / 동부권(13~19) 인디고 */
-  .dong-chips .chip.tone-nw .chip-num { background: #D1FAE5; color: #047857; }
+  /* 권역 컬러: 서북권(1~6) 에메랄드 / 도심권(8~12) 로열블루 / 동부권(13~19) 인디고 */
+  .dong-chips .chip.tone-nw { border-color: #86EFAC; }
+  .dong-chips .chip.tone-nw .chip-num { background: #DCFCE7; color: #059669; }
+  .dong-chips .chip.tone-mid { border-color: #93C5FD; }
   .dong-chips .chip.tone-mid .chip-num { background: #DBEAFE; color: #1D4ED8; }
+  .dong-chips .chip.tone-east { border-color: #A5B4FC; }
   .dong-chips .chip.tone-east .chip-num { background: #E0E7FF; color: #4338CA; }
-  .dong-chips .chip.tone-none .chip-num { background: transparent; color: #94A3B8; font-weight: 700; }
-  .dong-chips .chip-name { font-size: 12.5px; font-weight: 800; letter-spacing: -0.03em; white-space: nowrap; color: inherit; }
-  /* 전체 칩: 중립 슬레이트-네이비 */
-  .dong-chips .chip.tone-all { background: #E9EFF7; border-color: #C7D6EA; color: #0F172A; }
-  .dong-chips .chip.tone-all .chip-name { font-weight: 900; }
-  /* 선택된 칩: 딥 네이비 그라데이션 + 밝은 번호 배지 */
+  .dong-chips .chip.tone-none { border-color: #CBD5E1; }
+  .dong-chips .chip.tone-none .chip-num { background: rgba(148, 163, 184, 0.16); color: #64748B; font-weight: 800; }
+  .dong-chips .chip-name { font-size: 12px; font-weight: 800; letter-spacing: -0.04em; white-space: nowrap; color: inherit; }
+  /* 전체 칩: 진한 슬레이트 테두리 강조 */
+  .dong-chips .chip.tone-all { background: #EEF2F7; border-color: #334155; color: #0F172A; }
+  .dong-chips .chip.tone-all .chip-name { font-weight: 900; letter-spacing: -0.02em; }
+  /* 선택된 칩: 딥 네이비 그라데이션 + 노란 번호 배지 */
   .dong-chips .chip.selected {
     background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%);
     border-color: #0F172A;
     color: #FFFFFF;
     box-shadow: 0 3px 8px rgba(30, 58, 138, 0.30);
   }
-  .dong-chips .chip.selected .chip-num { background: rgba(255, 255, 255, 0.92); color: #0F172A; }
+  .dong-chips .chip.selected .chip-num { background: #FDE047; color: #0F172A; }
   .dong-chips .chip.selected .chip-num.is-none { background: rgba(255, 255, 255, 0.35); color: #FFFFFF; }
   @media (max-width: 344px) {
-    .dong-chips .chip-name { font-size: 12px; }
+    .dong-chips .chip-name { font-size: 11.5px; }
   }
   @media (prefers-color-scheme: dark) {
-    .dong-finder { background: rgba(30, 58, 138, 0.22); border-color: rgba(96, 165, 250, 0.35); }
-    .dong-finder-title { color: #F8FAFC; }
-    .dong-finder-hint { background: rgba(59, 130, 246, 0.25); color: #BFDBFE; }
-    .dong-chips .chip { background: rgba(255, 255, 255, 0.08); border-color: rgba(147, 197, 253, 0.28); color: #F8FAFC; box-shadow: none; }
-    .dong-chips .chip:hover { border-color: rgba(147, 197, 253, 0.6); }
+    .dong-finder { background: rgba(30, 58, 138, 0.24); border-color: rgba(96, 165, 250, 0.55); box-shadow: none; }
+    .dong-chips { background: rgba(15, 23, 42, 0.40); }
+    .dong-chips .chip { background: rgba(255, 255, 255, 0.06); border-color: rgba(147, 197, 253, 0.45); color: #F8FAFC; box-shadow: none; }
+    .dong-chips .chip.tone-nw { border-color: rgba(134, 239, 172, 0.55); }
+    .dong-chips .chip.tone-mid { border-color: rgba(147, 197, 253, 0.55); }
+    .dong-chips .chip.tone-east { border-color: rgba(165, 180, 252, 0.55); }
+    .dong-chips .chip.tone-none { border-color: rgba(148, 163, 184, 0.45); }
     .dong-chips .chip.tone-nw .chip-num { background: rgba(16, 185, 129, 0.24); color: #6EE7B7; }
     .dong-chips .chip.tone-mid .chip-num { background: rgba(59, 130, 246, 0.28); color: #93C5FD; }
     .dong-chips .chip.tone-east .chip-num { background: rgba(129, 140, 248, 0.30); color: #C7D2FE; }
-    .dong-chips .chip.tone-none .chip-num { background: transparent; color: #94A3B8; }
-    .dong-chips .chip.tone-all { background: rgba(148, 163, 184, 0.18); border-color: rgba(148, 163, 184, 0.35); color: #F8FAFC; }
+    .dong-chips .chip.tone-none .chip-num { background: rgba(148, 163, 184, 0.20); color: #CBD5E1; }
+    .dong-chips .chip.tone-all { background: rgba(51, 65, 85, 0.75); border-color: #94A3B8; color: #F8FAFC; }
     .dong-chips .chip.selected {
       background: linear-gradient(135deg, #1E3A8A 0%, #3B82F6 100%);
-      border-color: #3B82F6; color: #FFFFFF;
+      border-color: #3B82F6;
+      color: #FFFFFF;
       box-shadow: 0 3px 8px rgba(2, 6, 23, 0.5);
     }
-    .dong-chips .chip.selected .chip-num { background: rgba(255, 255, 255, 0.92); color: #0F172A; }
+    .dong-chips .chip.selected .chip-num { background: #FDE047; color: #0F172A; }
+    .dong-chips .chip.selected .chip-num.is-none { background: rgba(255, 255, 255, 0.35); color: #FFFFFF; }
   }
 
   /* ---- 🗺️ 동별 시작번호 지도 ---- */
@@ -1015,27 +1081,53 @@
   }
   .dongmap-img { display: block; width: 100%; height: auto; user-select: none; -webkit-user-drag: none; }
   .dongmap-pins { position: absolute; inset: 0; }
+  /* 동별 시작번호 핀 — 입체 3D 버튼 (동별찾기 권역 컬러와 통일) */
   .dongmap-pin {
     position: absolute; transform: translate(-50%, -50%);
     display: inline-flex; align-items: center; justify-content: center;
-    min-width: 30px; height: 24px; padding: 0 7px;
-    border-radius: 999px; border: 2px solid #FFFFFF;
-    background: #1D4ED8; color: #FFFFFF;
-    font-family: inherit; font-size: 12px; font-weight: 900; letter-spacing: -0.02em;
+    min-width: 30px; height: 24px; padding: 0 8px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(255, 255, 255, 0.92);
+    border-bottom: 3px solid #047857;
+    background: linear-gradient(180deg, #34D399 0%, #059669 100%);
+    color: #FFFFFF;
+    font-family: inherit; font-size: 12.5px; font-weight: 900; letter-spacing: -0.02em;
     line-height: 1; white-space: nowrap; cursor: pointer;
-    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.38);
-    transition: transform 120ms ease-out, background-color 150ms ease-out, box-shadow 150ms ease-out, opacity 150ms ease-out;
+    text-shadow: 0 1px 1px rgba(4, 78, 56, 0.45);
+    box-shadow: 0 4px 8px rgba(4, 120, 87, 0.35), inset 0 1.5px 2px rgba(255, 255, 255, 0.6);
+    transition: transform 120ms ease-out, box-shadow 150ms ease-out, opacity 150ms ease-out;
     -webkit-tap-highlight-color: transparent;
   }
-  .dongmap-pin:active { transform: translate(-50%, -50%) scale(0.94); }
-  .dongmap-pin.is-sm { min-width: 24px; height: 20px; padding: 0 4px; font-size: 11px; border-width: 1.5px; }
-  .dongmap-pin.is-dim { opacity: 0.78; }
+  /* 권역 컬러: 서북권(1~6) 3D 에메랄드 / 도심권(8~12) 3D 블루 / 동부권(13~19) 3D 인디고 */
+  .dongmap-pin.tone-mid {
+    background: linear-gradient(180deg, #60A5FA 0%, #2563EB 100%);
+    border-bottom-color: #1E40AF;
+    text-shadow: 0 1px 1px rgba(15, 40, 120, 0.45);
+    box-shadow: 0 4px 8px rgba(30, 64, 175, 0.35), inset 0 1.5px 2px rgba(255, 255, 255, 0.6);
+  }
+  .dongmap-pin.tone-east {
+    background: linear-gradient(180deg, #818CF8 0%, #4F46E5 100%);
+    border-bottom-color: #3730A3;
+    text-shadow: 0 1px 1px rgba(30, 27, 110, 0.45);
+    box-shadow: 0 4px 8px rgba(55, 48, 163, 0.35), inset 0 1.5px 2px rgba(255, 255, 255, 0.6);
+  }
+  .dongmap-pin:active {
+    transform: translate(-50%, calc(-50% + 1px)) scale(0.96);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.30), inset 0 1.5px 2px rgba(255, 255, 255, 0.5);
+  }
+  /* 좁은 동(가회·5~6가) · 아주 좁은 동(이화·창신1/2/3·숭인1/2·교남) 컴팩트 3D 핀 */
+  .dongmap-pin.is-sm { min-width: 25px; height: 19px; padding: 0 6px; font-size: 11px; border-width: 1.5px; border-bottom-width: 2.5px; }
+  .dongmap-pin.is-xs { min-width: 21px; height: 15px; padding: 0 4px; font-size: 9.5px; letter-spacing: -0.01em; border-width: 1px; border-bottom-width: 2px; text-shadow: none; }
+  .dongmap-pin.is-dim { opacity: 0.80; }
   .dongmap-pin.is-on {
-    background: #0F172A; opacity: 1;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.45), 0 4px 10px rgba(15, 23, 42, 0.5);
-    transform: translate(-50%, -50%) scale(1.14);
+    background: linear-gradient(180deg, #334155 0%, #0F172A 100%);
+    border-bottom-color: #020617;
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.12);
+    box-shadow: 0 0 0 3px #FDE047, 0 4px 10px rgba(15, 23, 42, 0.55), inset 0 1.5px 2px rgba(255, 255, 255, 0.35);
     z-index: 3;
   }
+  .dongmap-pin.is-on:active { transform: translate(-50%, calc(-50% + 1px)) scale(1.06); }
   @media (prefers-color-scheme: dark) {
     .dongmap-wrap { border-color: rgba(255, 255, 255, 0.14); }
   }
@@ -1043,21 +1135,34 @@
   .dongmap-key { display: inline-flex; align-items: center; gap: 5px; }
   .dongmap-dot { width: 10px; height: 10px; border-radius: 50%; background: #1D4ED8; display: inline-block; }
   .dongmap-key-none { color: var(--faint); }
+  /* 구간 목록 — 컴팩트 화이트 카드 + 왼쪽 3.5px 컬러 포인트 라인 */
   .zone-list {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 0;
   }
   .zone-item {
-    background: var(--fill);
-    border-radius: 14px;
+    background: #FFFFFF;
+    border: 1px solid #DCE4F0;
+    border-left: 3.5px solid #2563EB;
+    border-radius: 10px;
+    padding: 8px 10px 8px 11px;
+    margin-bottom: 5px;
     scroll-margin-top: 8px;
+    transition: box-shadow 150ms ease-out, border-color 150ms ease-out;
   }
+  .zone-item.kind-off {
+    background: #FFFCF9;
+    border-color: #F3DCC8;
+    border-left-color: #EA580C;
+  }
+  .zone-item:last-child { margin-bottom: 0; }
+  .zone-item.open { box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08); }
   .zone-row {
     display: flex;
-    align-items: stretch;
-    gap: 2px;
-    padding: 4px 6px 4px 0;
+    align-items: center;
+    gap: 6px;
+    padding: 0;
   }
   .zone-open {
     appearance: none;
@@ -1068,48 +1173,76 @@
     text-align: left;
     flex: 1 1 auto;
     min-width: 0;
-    min-height: 52px;
-    padding: 8px 4px 8px 14px;
+    min-height: 0;
+    padding: 0;
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
     align-content: center;
-    gap: 0 8px;
-    border-radius: 12px;
+    gap: 0 5px;
+    border-radius: 8px;
     cursor: pointer;
     transition: transform 120ms ease-out;
+    -webkit-tap-highlight-color: transparent;
   }
   .zone-open:active { transform: scale(0.985); }
   .zone-name {
-    font-size: 17px;
-    font-weight: 700;
-    letter-spacing: -0.01em;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
     line-height: 1.3;
+    color: #0F172A;
   }
   .zone-meta {
-    font-size: 13px;
-    color: var(--quiet);
-    line-height: 1.35;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #64748B;
+    line-height: 1.3;
     white-space: nowrap;
   }
-  .zk { font-weight: 700; }
-  .zk-on { color: var(--blue); }
-  .zk-off { color: var(--amber); }
-  .zone-row .zone-map-btn {
+  .zk { font-weight: 800; }
+  .zone-item .zk-on { color: #1D4ED8; }
+  .zone-item .zk-off { color: #C2410C; }
+  .zone-item .zone-map-btn {
     flex: 0 0 auto;
     align-self: center;
-    min-width: 50px;
-    min-height: 44px;
-    padding: 0 10px;
+    min-width: 0;
+    min-height: 0;
+    padding: 6px 11px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.2;
+    border: 1px solid #BFDBFE;
+    background: #EFF6FF;
+    color: #1D4ED8;
+    box-shadow: none;
+  }
+  .zone-item.kind-off .zone-map-btn {
+    border-color: #FED7AA;
+    background: #FFF7ED;
+    color: #C2410C;
+  }
+  @media (prefers-color-scheme: dark) {
+    .zone-item { background: #1D2430; border-color: rgba(147, 197, 253, 0.26); border-left-color: #5B9BF8; }
+    .zone-item.kind-off { background: #241F1A; border-color: rgba(251, 146, 60, 0.28); border-left-color: #FB923C; }
+    .zone-name { color: #F8FAFC; }
+    .zone-meta { color: #9AA4B2; }
+    .zone-item .zk-on { color: #93C5FD; }
+    .zone-item .zk-off { color: #FDBA74; }
+    .zone-item .zone-map-btn { background: rgba(59, 130, 246, 0.20); border-color: rgba(96, 165, 250, 0.45); color: #93C5FD; }
+    .zone-item.kind-off .zone-map-btn { background: rgba(249, 115, 22, 0.18); border-color: rgba(251, 146, 60, 0.45); color: #FDBA74; }
+    .zone-item.open { box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35); }
   }
   .zone-detail {
+    padding: 9px 2px 2px;  .zone-detail {
     padding: 0 10px 10px;
     display: flex;
     flex-direction: column;
     gap: 8px;
   }
   .zd-info {
-    background: var(--card);
+    background: var(--fill);
     border-radius: 12px;
     padding: 10px 12px;
     display: flex;
@@ -1142,7 +1275,7 @@
     min-height: 46px;
     padding: 0 4px;
     border-radius: 12px;
-    background: var(--card);
+    background: var(--fill);
     color: var(--text);
     font-family: inherit;
     font-size: 14px;
@@ -1168,7 +1301,7 @@
     gap: 6px;
   }
   .zone-detail .bay-btn {
-    background: var(--card);
+    background: var(--fill);
     font-size: 13px;
     min-height: 44px;
     padding: 6px 4px;
@@ -1191,41 +1324,96 @@
     line-height: 1.5;
     color: var(--faint);
   }
-  /* 지도·길찾기 */
-  .map-target { display: flex; flex-direction: column; gap: 2px; }
-  .map-name { font-size: 28px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.2; color: #C81E1E; }
+  /* 지도·길찾기 — 슬림 카드 + 구간명 행 오른쪽 카카오 노란 버튼 */
+  #map-card { padding: 12px 14px 13px; gap: 8px; }
+  #map-card .map-card-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    color: #64748B;
+  }
+  #map-card .map-card-title::before {
+    content: '';
+    display: inline-block;
+    width: 3.5px;
+    height: 12px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #C81E1E 0%, #EF4444 100%);
+  }
+  @media (prefers-color-scheme: dark) {
+    #map-card .map-card-title { color: #94A3B8; }
+  }
+  .map-target { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+  .map-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-width: 0;
+  }
+  .map-name {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: #C81E1E;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .map-name.is-long { font-size: 20px; letter-spacing: -0.03em; white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.22; }
+  .map-name.is-xlong { font-size: 17px; letter-spacing: -0.03em; white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.22; }
   @media (prefers-color-scheme: dark) {
     .map-name { color: #FF7A70; }
   }
-  .map-sub { font-size: 15px; font-weight: 600; color: #3D434C; line-height: 1.45; }
+  .map-sub { font-size: 13.5px; font-weight: 600; color: #3D434C; line-height: 1.4; }
   @media (prefers-color-scheme: dark) {
     .map-sub { color: #C9CDD6; }
   }
-  .map-loc { font-size: 16px; font-weight: 700; line-height: 1.4; }
+  .map-loc { font-size: 14px; font-weight: 700; line-height: 1.35; color: #1F2937; }
+  @media (prefers-color-scheme: dark) {
+    .map-loc { color: #E2E8F0; }
+  }
   .map-frame {
     display: block;
     width: 100%;
-    height: 230px;
+    height: 205px;
     border: 0;
-    border-radius: 14px;
+    border-radius: 12px;
     background: var(--fill);
   }
-  .map-links { display: flex; flex-direction: column; gap: 8px; }
+  .map-links { display: flex; align-items: center; flex: 0 0 auto; }
   .map-link {
+    flex-shrink: 0;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 48px;
-    padding: 0 16px;
-    border-radius: 12px;
-    background: var(--fill);
-    color: var(--text);
+    gap: 4px;
+    padding: 8px 11px;
+    border-radius: 10px;
+    border: 1px solid #E5CE00;
+    background: #FEE500;
+    color: #191919;
     text-decoration: none;
-    font-size: 16px;
-    font-weight: 700;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    white-space: nowrap;
     text-align: center;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.10);
+    transition: transform 120ms ease-out, background-color 150ms ease-out;
+    -webkit-tap-highlight-color: transparent;
   }
-  .map-link-primary { background: var(--key); color: var(--on-key); }
+  .map-link:active { transform: scale(0.97); background: #F4DA00; }
+  .ml-ico { font-size: 12px; line-height: 1; }
+  .map-link-primary { background: #FEE500; color: #191919; border-color: #E5CE00; }
   .map-link[hidden] { display: none; }
   .map-fill-btn {
     appearance: none;
@@ -1245,15 +1433,15 @@
   .map-fill-btn:active { transform: scale(0.98); }
   .zone-map-btn {
     appearance: none;
-    border: none;
-    background: var(--blue-bg);
-    color: var(--blue);
+    border: 1px solid #BFDBFE;
+    background: #EFF6FF;
+    color: #1D4ED8;
     font-family: inherit;
-    font-size: 14px;
+    font-size: 12px;
     font-weight: 700;
-    min-height: 44px;
-    padding: 0 14px;
-    border-radius: 12px;
+    min-height: 0;
+    padding: 6px 11px;
+    border-radius: 8px;
     cursor: pointer;
     transition: transform 120ms ease-out;
   }
@@ -1855,12 +2043,11 @@
         <span class="brand-badge">종로구시설관리공단 · 현장관리 포털</span>
       </div>
       <h1 class="brand-title">종로 거주자부정주차관리</h1>
-      <p class="brand-sub">구간·구획 조회 및 길찾기</p>
+      <div class="brand-quote" id="quote-banner" role="note" aria-label="오늘의 명언">
+        <span class="brand-quote-label"><span aria-hidden="true">💬</span> 오늘의 명언</span>
+        <span class="quote-text" id="quote-text">“작은 성실함이 매일 쌓여 가장 단단한 신뢰가 됩니다.”</span>
+      </div>
       <span class="brand-views" id="visitBadge" hidden aria-label="누적 방문자 수">👁 누적 <strong id="visitNum">0</strong>회</span>
-    </div>
-    <div class="quote-banner" id="quote-banner" role="note" aria-label="오늘의 명언">
-      <span class="quote-label">💬 오늘의 명언</span>
-      <span class="quote-text" id="quote-text">“작은 성실함이 매일 쌓여 가장 단단한 신뢰가 됩니다.”</span>
     </div>
     <div class="duty-banner" id="duty-banner" aria-label="날짜별 관리A조 근무자·순찰구역">
       <div class="duty-head">
@@ -1971,106 +2158,108 @@
   <!-- 1. 구간·구획 -->
   <section id="panel-zones" class="panel active">
     <div class="card" id="map-card">
-      <h2 class="card-title">지도·길찾기</h2>
+      <h2 class="card-title map-card-title">지도·길찾기</h2>
       <div class="map-target">
-        <div class="map-name" id="map-name">2-4 구간</div>
+        <div class="map-top">
+          <div class="map-name" id="map-name">2-4 구간</div>
+          <div class="map-links" id="map-links">
+            <a class="map-link map-link-primary" id="map-generic" href="https://map.kakao.com/" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 열기</a>
+            <a class="map-link map-link-primary" data-zroute="2" href="https://map.kakao.com/link/to/2-4%20%EA%B5%AC%EA%B0%84,37.579970,126.968715"><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="106" href="https://map.kakao.com/link/to/9-9%20%EA%B5%AC%EA%B0%84,37.583732,126.985155" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="0" href="https://map.kakao.com/link/to/1-4%20%EA%B5%AC%EA%B0%84,37.585782,126.971649" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="1" href="https://map.kakao.com/link/to/2-1%20%EA%B5%AC%EA%B0%84,37.582186,126.964934" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="3" href="https://map.kakao.com/link/to/2-6%20%EA%B5%AC%EA%B0%84,37.583317,126.971017" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="4" href="https://map.kakao.com/link/to/2-7%20%EA%B5%AC%EA%B0%84,37.583184,126.972442" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="5" href="https://map.kakao.com/link/to/2-8%20%EA%B5%AC%EA%B0%84,37.581034,126.972101" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="6" href="https://map.kakao.com/link/to/2-11%20%EA%B5%AC%EA%B0%84,37.579616,126.972137" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="7" href="https://map.kakao.com/link/to/2-12%20%EA%B5%AC%EA%B0%84,37.580113,126.973297" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="8" href="https://map.kakao.com/link/to/2-13%20%EA%B5%AC%EA%B0%84,37.580134,126.973086" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="9" href="https://map.kakao.com/link/to/2-14%20%EC%97%B0%EB%AC%B4%EA%B4%80%20%EB%82%A8%EC%B8%A1,37.582938,126.971703" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="18" href="https://map.kakao.com/link/to/3-1%20%EA%B5%AC%EA%B0%84,37.578111,126.968553" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="19" href="https://map.kakao.com/link/to/3-2%20%EA%B5%AC%EA%B0%84,37.577127,126.969282" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="20" href="https://map.kakao.com/link/to/3-3%20%EA%B5%AC%EA%B0%84,37.572843,126.973786" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="21" href="https://map.kakao.com/link/to/3-4%20%EA%B5%AC%EA%B0%84,37.572711,126.968326" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="22" href="https://map.kakao.com/link/to/3-6%20%EA%B5%AC%EA%B0%84,37.572877,126.965306" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="23" href="https://map.kakao.com/link/to/3-8%20%EA%B5%AC%EA%B0%84,37.575463,126.966199" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="24" href="https://map.kakao.com/link/to/3-10%20%EA%B5%AC%EA%B0%84,37.577705,126.971020" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="25" href="https://map.kakao.com/link/to/3-11%20%EA%B5%AC%EA%B0%84,37.570796,126.974873" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="26" href="https://map.kakao.com/link/to/3-12%20%EA%B5%AC%EA%B0%84,37.577461,126.968862" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="27" href="https://map.kakao.com/link/to/3-14%20%EA%B5%AC%EA%B0%84,37.572041,126.973917" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="28" href="https://map.kakao.com/link/to/3-16%20%EA%B5%AC%EA%B0%84,37.577295,126.972429" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="29" href="https://map.kakao.com/link/to/3-17%20%EA%B5%AC%EA%B0%84,37.573928,126.964446" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="34" href="https://map.kakao.com/link/to/4-2%20%EA%B5%AC%EA%B0%84,37.585608,126.983719" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="35" href="https://map.kakao.com/link/to/4-3%20%EA%B5%AC%EA%B0%84,37.577973,126.983613" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="36" href="https://map.kakao.com/link/to/4-4%20%EA%B5%AC%EA%B0%84,37.582307,126.980392" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="37" href="https://map.kakao.com/link/to/4-5%20%EA%B5%AC%EA%B0%84,37.583890,126.980647" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="38" href="https://map.kakao.com/link/to/4-7%20%EA%B5%AC%EA%B0%84,37.577397,126.984987" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="39" href="https://map.kakao.com/link/to/4-9%20%EA%B5%AC%EA%B0%84,37.586613,126.984777" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="40" href="https://map.kakao.com/link/to/4-10%20%EA%B5%AC%EA%B0%84,37.579585,126.983882" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="41" href="https://map.kakao.com/link/to/4-11%20%EA%B5%AC%EA%B0%84,37.588559,126.982123" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="42" href="https://map.kakao.com/link/to/4-14%20%EA%B5%AC%EA%B0%84,37.587265,126.983673" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="43" href="https://map.kakao.com/link/to/4-15%20%EA%B5%AC%EA%B0%84,37.585993,126.983720" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="44" href="https://map.kakao.com/link/to/4-16%20%EA%B5%AC%EA%B0%84,37.586733,126.983965" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="45" href="https://map.kakao.com/link/to/4-17%20%EA%B5%AC%EA%B0%84,37.588211,126.981556" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="51" href="https://map.kakao.com/link/to/5-1%20%EA%B5%AC%EA%B0%84,37.593632,126.964038" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="52" href="https://map.kakao.com/link/to/5-2%20%EA%B5%AC%EA%B0%84,37.593754,126.963658" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="53" href="https://map.kakao.com/link/to/5-3%20%EA%B5%AC%EA%B0%84,37.601028,126.961858" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="54" href="https://map.kakao.com/link/to/5-4%20%EA%B5%AC%EA%B0%84,37.590933,126.962932" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="55" href="https://map.kakao.com/link/to/5-5%20%EA%B5%AC%EA%B0%84,37.603629,126.957567" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="56" href="https://map.kakao.com/link/to/5-6%20%EA%B5%AC%EA%B0%84,37.593261,126.965798" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="57" href="https://map.kakao.com/link/to/5-8%20%EA%B5%AC%EA%B0%84,37.594446,126.968931" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="58" href="https://map.kakao.com/link/to/5-9%20%EA%B5%AC%EA%B0%84,37.594214,126.966364" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="66" href="https://map.kakao.com/link/to/6-2%20%EA%B5%AC%EA%B0%84,37.612533,126.958171" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="67" href="https://map.kakao.com/link/to/6-5%20%EA%B5%AC%EA%B0%84,37.606322,126.963145" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="68" href="https://map.kakao.com/link/to/6-6%20%EA%B5%AC%EA%B0%84,37.609783,126.963938" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="69" href="https://map.kakao.com/link/to/6-7%20%EA%B5%AC%EA%B0%84,37.605445,126.967312" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="70" href="https://map.kakao.com/link/to/6-8%20%EA%B5%AC%EA%B0%84,37.615328,126.960992" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="71" href="https://map.kakao.com/link/to/6-9%20%EA%B5%AC%EA%B0%84,37.609155,126.966194" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="72" href="https://map.kakao.com/link/to/6-10%20%EA%B5%AC%EA%B0%84,37.604477,126.965694" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="73" href="https://map.kakao.com/link/to/6-11%20%EA%B5%AC%EA%B0%84,37.610579,126.971197" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="74" href="https://map.kakao.com/link/to/6-12%20%EA%B5%AC%EA%B0%84,37.616352,126.974717" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="75" href="https://map.kakao.com/link/to/6-13%20%EA%B5%AC%EA%B0%84,37.614742,126.975335" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="76" href="https://map.kakao.com/link/to/6-14%20%EA%B5%AC%EA%B0%84,37.607956,126.972813" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="77" href="https://map.kakao.com/link/to/6-15%20%EA%B5%AC%EA%B0%84,37.608899,126.975412" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="78" href="https://map.kakao.com/link/to/6-17%20%EA%B5%AC%EA%B0%84,37.610623,126.974884" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="79" href="https://map.kakao.com/link/to/6-18%20%EA%B5%AC%EA%B0%84,37.611948,126.975894" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="80" href="https://map.kakao.com/link/to/6-19%20%EA%B5%AC%EA%B0%84,37.610781,126.974341" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="81" href="https://map.kakao.com/link/to/6-21%20%EA%B5%AC%EA%B0%84,37.606856,126.956828" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="82" href="https://map.kakao.com/link/to/6-22%20%EA%B5%AC%EA%B0%84,37.609695,126.963204" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="83" href="https://map.kakao.com/link/to/6-25%20%EA%B5%AC%EA%B0%84,37.614521,126.955802" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="84" href="https://map.kakao.com/link/to/6-26%20%EA%B5%AC%EA%B0%84,37.612338,126.956838" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="85" href="https://map.kakao.com/link/to/6-27%20%EA%B5%AC%EA%B0%84,37.610678,126.967638" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="90" href="https://map.kakao.com/link/to/8-4%20%EA%B5%AC%EA%B0%84,37.575591,126.962057" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="91" href="https://map.kakao.com/link/to/8-8%20%EA%B5%AC%EA%B0%84,37.575299,126.963389" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="92" href="https://map.kakao.com/link/to/8-12%20%EA%B5%AC%EA%B0%84,37.571386,126.965086" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="93" href="https://map.kakao.com/link/to/8-14%20%EA%B5%AC%EA%B0%84,37.573466,126.963534" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="94" href="https://map.kakao.com/link/to/8-18%20%EA%B5%AC%EA%B0%84,37.578759,126.961969" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="99" href="https://map.kakao.com/link/to/9-2%20%EA%B5%AC%EA%B0%84,37.580545,126.989305" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="100" href="https://map.kakao.com/link/to/9-3%20%EA%B5%AC%EA%B0%84,37.583198,126.986221" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="101" href="https://map.kakao.com/link/to/9-4%20%EA%B5%AC%EA%B0%84,37.582658,126.989462" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="102" href="https://map.kakao.com/link/to/9-5%20%EA%B5%AC%EA%B0%84,37.578739,126.984707" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="103" href="https://map.kakao.com/link/to/9-6%20%EA%B5%AC%EA%B0%84,37.584172,126.984669" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="104" href="https://map.kakao.com/link/to/9-7%20%EA%B5%AC%EA%B0%84,37.583107,126.989161" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="105" href="https://map.kakao.com/link/to/9-8%20%EA%B5%AC%EA%B0%84,37.583115,126.989257" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="107" href="https://map.kakao.com/link/to/9-10%20%EA%B5%AC%EA%B0%84,37.578177,126.986798" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="108" href="https://map.kakao.com/link/to/10-1%20%EA%B5%AC%EA%B0%84,37.573107,126.987964" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="109" href="https://map.kakao.com/link/to/10-4%20%EA%B5%AC%EA%B0%84,37.573379,126.996848" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="110" href="https://map.kakao.com/link/to/10-5%20%EA%B5%AC%EA%B0%84,37.574794,126.991336" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="111" href="https://map.kakao.com/link/to/10-6%20%EA%B5%AC%EA%B0%84,37.574060,126.996454" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="112" href="https://map.kakao.com/link/to/10-8%20%EA%B5%AC%EA%B0%84,37.569682,126.981283" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="113" href="https://map.kakao.com/link/to/10-15%20%EA%B5%AC%EA%B0%84,37.571736,126.985754" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="114" href="https://map.kakao.com/link/to/10-17%20%EA%B5%AC%EA%B0%84,37.573883,126.997255" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="117" href="https://map.kakao.com/link/to/11-1%20%EA%B5%AC%EA%B0%84,37.575105,127.003068" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="118" href="https://map.kakao.com/link/to/11-2%20%EA%B5%AC%EA%B0%84,37.575767,127.007107" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="119" href="https://map.kakao.com/link/to/11-4%20%EA%B5%AC%EA%B0%84,37.574803,127.000327" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="120" href="https://map.kakao.com/link/to/11-5%20%EA%B5%AC%EA%B0%84,37.573305,126.999053" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="121" href="https://map.kakao.com/link/to/11-6%20%EA%B5%AC%EA%B0%84,37.572116,127.005545" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="122" href="https://map.kakao.com/link/to/11-8%20%EA%B5%AC%EA%B0%84,37.572202,127.006449" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="125" href="https://map.kakao.com/link/to/12-2%20%EA%B5%AC%EA%B0%84,37.576703,127.006860" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+          </div>
+        </div>
         <div class="map-sub" id="map-sub">청운효자동 · 노상 · 구획제 · 53면</div>
         <div class="map-loc" id="map-loc">필운대로</div>
       </div>
       <iframe id="map-frame" class="map-frame" src="https://www.openstreetmap.org/export/embed.html?bbox=126.964424%2C37.576568%2C126.973007%2C37.583372&amp;layer=mapnik&amp;marker=37.579970%2C126.968715" title="선택한 구간·구획 위치 지도"></iframe>
-      <div class="map-links" id="map-links">
-        <a class="map-link map-link-primary" id="map-generic" href="https://map.kakao.com/" hidden>카카오맵 열기</a>
-        <a class="map-link map-link-primary" data-zroute="2" href="https://map.kakao.com/link/to/2-4%20%EA%B5%AC%EA%B0%84,37.579970,126.968715">카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="106" href="https://map.kakao.com/link/to/9-9%20%EA%B5%AC%EA%B0%84,37.583732,126.985155" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="0" href="https://map.kakao.com/link/to/1-4%20%EA%B5%AC%EA%B0%84,37.585782,126.971649" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="1" href="https://map.kakao.com/link/to/2-1%20%EA%B5%AC%EA%B0%84,37.582186,126.964934" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="3" href="https://map.kakao.com/link/to/2-6%20%EA%B5%AC%EA%B0%84,37.583317,126.971017" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="4" href="https://map.kakao.com/link/to/2-7%20%EA%B5%AC%EA%B0%84,37.583184,126.972442" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="5" href="https://map.kakao.com/link/to/2-8%20%EA%B5%AC%EA%B0%84,37.581034,126.972101" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="6" href="https://map.kakao.com/link/to/2-11%20%EA%B5%AC%EA%B0%84,37.579616,126.972137" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="7" href="https://map.kakao.com/link/to/2-12%20%EA%B5%AC%EA%B0%84,37.580113,126.973297" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="8" href="https://map.kakao.com/link/to/2-13%20%EA%B5%AC%EA%B0%84,37.580134,126.973086" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="9" href="https://map.kakao.com/link/to/2-14%20%EC%97%B0%EB%AC%B4%EA%B4%80%20%EB%82%A8%EC%B8%A1,37.582938,126.971703" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="18" href="https://map.kakao.com/link/to/3-1%20%EA%B5%AC%EA%B0%84,37.578111,126.968553" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="19" href="https://map.kakao.com/link/to/3-2%20%EA%B5%AC%EA%B0%84,37.577127,126.969282" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="20" href="https://map.kakao.com/link/to/3-3%20%EA%B5%AC%EA%B0%84,37.572843,126.973786" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="21" href="https://map.kakao.com/link/to/3-4%20%EA%B5%AC%EA%B0%84,37.572711,126.968326" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="22" href="https://map.kakao.com/link/to/3-6%20%EA%B5%AC%EA%B0%84,37.572877,126.965306" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="23" href="https://map.kakao.com/link/to/3-8%20%EA%B5%AC%EA%B0%84,37.575463,126.966199" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="24" href="https://map.kakao.com/link/to/3-10%20%EA%B5%AC%EA%B0%84,37.577705,126.971020" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="25" href="https://map.kakao.com/link/to/3-11%20%EA%B5%AC%EA%B0%84,37.570796,126.974873" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="26" href="https://map.kakao.com/link/to/3-12%20%EA%B5%AC%EA%B0%84,37.577461,126.968862" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="27" href="https://map.kakao.com/link/to/3-14%20%EA%B5%AC%EA%B0%84,37.572041,126.973917" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="28" href="https://map.kakao.com/link/to/3-16%20%EA%B5%AC%EA%B0%84,37.577295,126.972429" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="29" href="https://map.kakao.com/link/to/3-17%20%EA%B5%AC%EA%B0%84,37.573928,126.964446" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="34" href="https://map.kakao.com/link/to/4-2%20%EA%B5%AC%EA%B0%84,37.585608,126.983719" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="35" href="https://map.kakao.com/link/to/4-3%20%EA%B5%AC%EA%B0%84,37.577973,126.983613" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="36" href="https://map.kakao.com/link/to/4-4%20%EA%B5%AC%EA%B0%84,37.582307,126.980392" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="37" href="https://map.kakao.com/link/to/4-5%20%EA%B5%AC%EA%B0%84,37.583890,126.980647" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="38" href="https://map.kakao.com/link/to/4-7%20%EA%B5%AC%EA%B0%84,37.577397,126.984987" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="39" href="https://map.kakao.com/link/to/4-9%20%EA%B5%AC%EA%B0%84,37.586613,126.984777" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="40" href="https://map.kakao.com/link/to/4-10%20%EA%B5%AC%EA%B0%84,37.579585,126.983882" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="41" href="https://map.kakao.com/link/to/4-11%20%EA%B5%AC%EA%B0%84,37.588559,126.982123" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="42" href="https://map.kakao.com/link/to/4-14%20%EA%B5%AC%EA%B0%84,37.587265,126.983673" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="43" href="https://map.kakao.com/link/to/4-15%20%EA%B5%AC%EA%B0%84,37.585993,126.983720" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="44" href="https://map.kakao.com/link/to/4-16%20%EA%B5%AC%EA%B0%84,37.586733,126.983965" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="45" href="https://map.kakao.com/link/to/4-17%20%EA%B5%AC%EA%B0%84,37.588211,126.981556" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="51" href="https://map.kakao.com/link/to/5-1%20%EA%B5%AC%EA%B0%84,37.593632,126.964038" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="52" href="https://map.kakao.com/link/to/5-2%20%EA%B5%AC%EA%B0%84,37.593754,126.963658" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="53" href="https://map.kakao.com/link/to/5-3%20%EA%B5%AC%EA%B0%84,37.601028,126.961858" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="54" href="https://map.kakao.com/link/to/5-4%20%EA%B5%AC%EA%B0%84,37.590933,126.962932" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="55" href="https://map.kakao.com/link/to/5-5%20%EA%B5%AC%EA%B0%84,37.603629,126.957567" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="56" href="https://map.kakao.com/link/to/5-6%20%EA%B5%AC%EA%B0%84,37.593261,126.965798" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="57" href="https://map.kakao.com/link/to/5-8%20%EA%B5%AC%EA%B0%84,37.594446,126.968931" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="58" href="https://map.kakao.com/link/to/5-9%20%EA%B5%AC%EA%B0%84,37.594214,126.966364" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="66" href="https://map.kakao.com/link/to/6-2%20%EA%B5%AC%EA%B0%84,37.612533,126.958171" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="67" href="https://map.kakao.com/link/to/6-5%20%EA%B5%AC%EA%B0%84,37.606322,126.963145" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="68" href="https://map.kakao.com/link/to/6-6%20%EA%B5%AC%EA%B0%84,37.609783,126.963938" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="69" href="https://map.kakao.com/link/to/6-7%20%EA%B5%AC%EA%B0%84,37.605445,126.967312" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="70" href="https://map.kakao.com/link/to/6-8%20%EA%B5%AC%EA%B0%84,37.615328,126.960992" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="71" href="https://map.kakao.com/link/to/6-9%20%EA%B5%AC%EA%B0%84,37.609155,126.966194" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="72" href="https://map.kakao.com/link/to/6-10%20%EA%B5%AC%EA%B0%84,37.604477,126.965694" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="73" href="https://map.kakao.com/link/to/6-11%20%EA%B5%AC%EA%B0%84,37.610579,126.971197" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="74" href="https://map.kakao.com/link/to/6-12%20%EA%B5%AC%EA%B0%84,37.616352,126.974717" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="75" href="https://map.kakao.com/link/to/6-13%20%EA%B5%AC%EA%B0%84,37.614742,126.975335" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="76" href="https://map.kakao.com/link/to/6-14%20%EA%B5%AC%EA%B0%84,37.607956,126.972813" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="77" href="https://map.kakao.com/link/to/6-15%20%EA%B5%AC%EA%B0%84,37.608899,126.975412" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="78" href="https://map.kakao.com/link/to/6-17%20%EA%B5%AC%EA%B0%84,37.610623,126.974884" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="79" href="https://map.kakao.com/link/to/6-18%20%EA%B5%AC%EA%B0%84,37.611948,126.975894" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="80" href="https://map.kakao.com/link/to/6-19%20%EA%B5%AC%EA%B0%84,37.610781,126.974341" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="81" href="https://map.kakao.com/link/to/6-21%20%EA%B5%AC%EA%B0%84,37.606856,126.956828" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="82" href="https://map.kakao.com/link/to/6-22%20%EA%B5%AC%EA%B0%84,37.609695,126.963204" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="83" href="https://map.kakao.com/link/to/6-25%20%EA%B5%AC%EA%B0%84,37.614521,126.955802" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="84" href="https://map.kakao.com/link/to/6-26%20%EA%B5%AC%EA%B0%84,37.612338,126.956838" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="85" href="https://map.kakao.com/link/to/6-27%20%EA%B5%AC%EA%B0%84,37.610678,126.967638" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="90" href="https://map.kakao.com/link/to/8-4%20%EA%B5%AC%EA%B0%84,37.575591,126.962057" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="91" href="https://map.kakao.com/link/to/8-8%20%EA%B5%AC%EA%B0%84,37.575299,126.963389" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="92" href="https://map.kakao.com/link/to/8-12%20%EA%B5%AC%EA%B0%84,37.571386,126.965086" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="93" href="https://map.kakao.com/link/to/8-14%20%EA%B5%AC%EA%B0%84,37.573466,126.963534" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="94" href="https://map.kakao.com/link/to/8-18%20%EA%B5%AC%EA%B0%84,37.578759,126.961969" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="99" href="https://map.kakao.com/link/to/9-2%20%EA%B5%AC%EA%B0%84,37.580545,126.989305" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="100" href="https://map.kakao.com/link/to/9-3%20%EA%B5%AC%EA%B0%84,37.583198,126.986221" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="101" href="https://map.kakao.com/link/to/9-4%20%EA%B5%AC%EA%B0%84,37.582658,126.989462" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="102" href="https://map.kakao.com/link/to/9-5%20%EA%B5%AC%EA%B0%84,37.578739,126.984707" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="103" href="https://map.kakao.com/link/to/9-6%20%EA%B5%AC%EA%B0%84,37.584172,126.984669" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="104" href="https://map.kakao.com/link/to/9-7%20%EA%B5%AC%EA%B0%84,37.583107,126.989161" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="105" href="https://map.kakao.com/link/to/9-8%20%EA%B5%AC%EA%B0%84,37.583115,126.989257" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="107" href="https://map.kakao.com/link/to/9-10%20%EA%B5%AC%EA%B0%84,37.578177,126.986798" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="108" href="https://map.kakao.com/link/to/10-1%20%EA%B5%AC%EA%B0%84,37.573107,126.987964" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="109" href="https://map.kakao.com/link/to/10-4%20%EA%B5%AC%EA%B0%84,37.573379,126.996848" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="110" href="https://map.kakao.com/link/to/10-5%20%EA%B5%AC%EA%B0%84,37.574794,126.991336" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="111" href="https://map.kakao.com/link/to/10-6%20%EA%B5%AC%EA%B0%84,37.574060,126.996454" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="112" href="https://map.kakao.com/link/to/10-8%20%EA%B5%AC%EA%B0%84,37.569682,126.981283" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="113" href="https://map.kakao.com/link/to/10-15%20%EA%B5%AC%EA%B0%84,37.571736,126.985754" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="114" href="https://map.kakao.com/link/to/10-17%20%EA%B5%AC%EA%B0%84,37.573883,126.997255" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="117" href="https://map.kakao.com/link/to/11-1%20%EA%B5%AC%EA%B0%84,37.575105,127.003068" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="118" href="https://map.kakao.com/link/to/11-2%20%EA%B5%AC%EA%B0%84,37.575767,127.007107" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="119" href="https://map.kakao.com/link/to/11-4%20%EA%B5%AC%EA%B0%84,37.574803,127.000327" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="120" href="https://map.kakao.com/link/to/11-5%20%EA%B5%AC%EA%B0%84,37.573305,126.999053" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="121" href="https://map.kakao.com/link/to/11-6%20%EA%B5%AC%EA%B0%84,37.572116,127.005545" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="122" href="https://map.kakao.com/link/to/11-8%20%EA%B5%AC%EA%B0%84,37.572202,127.006449" hidden>카카오맵 길찾기</a>
-        <a class="map-link map-link-primary" data-zroute="125" href="https://map.kakao.com/link/to/12-2%20%EA%B5%AC%EA%B0%84,37.576703,127.006860" hidden>카카오맵 길찾기</a>
-              </div>
     </div>
     <div class="card dongmap-card" id="dongmap-card">
       <div class="filter-row">
@@ -2099,12 +2288,12 @@
       </form>
       <div class="dong-finder" id="dong-finder">
         <div class="dong-finder-head">
-          <span class="dong-finder-title"><i class="dong-finder-bar" aria-hidden="true"></i>📍 동별찾기</span>
+          <span class="dong-finder-title"><span aria-hidden="true">📍</span>동별찾기</span>
           <span class="dong-finder-hint">시작번호로 한눈에</span>
         </div>
         <div class="dong-chips" id="dong-chips" role="group" aria-label="동별찾기 동 선택"></div>
       </div>
-      <div class="filter-line">
+      <div class="filter-line kind-bar">
         <span class="filter-label">구분</span>
         <div class="chips" id="kind-chips" role="group" aria-label="노상·노외 선택"></div>
       </div>
@@ -2672,22 +2861,22 @@
 
   // ---- ★동별 거주자 구획 시작번호★ (표 사진 그대로: 7번 없음) + 행정동 지도 배지 좌표(%) ----
   const START_NUM_MAP = [
-    { num: '1,2',   dong: '청운효자동', x: 29.6, y: 69.8 },
-    { num: '3',     dong: '사직동',    x: 30.9, y: 85.4 },
-    { num: '4',     dong: '삼청동',    x: 44.9, y: 62.4 },
-    { num: '5',     dong: '부암동',    x: 21.8, y: 51.1 },
-    { num: '6',     dong: '평창동',    x: 21.5, y: 22.5 },
-    { num: '8',     dong: '교남동',    x: 18.5, y: 90.4 },
-    { num: '9',     dong: '가회동',    x: 50.5, y: 74.4 },
-    { num: '10',    dong: '1~4가동',   x: 51.9, y: 86.0 },
-    { num: '11',    dong: '5~6가동',   x: 71.9, y: 87.9 },
-    { num: '12',    dong: '이화동',    x: 69.4, y: 76.5 },
-    { num: '13,14', dong: '혜화동',    x: 64.8, y: 64.9 },
-    { num: '15',    dong: '창신1동',   x: 84.0, y: 90.1 },
-    { num: '16',    dong: '창신2동',   x: 84.7, y: 74.3 },
-    { num: '17',    dong: '창신3동',   x: 79.9, y: 80.8 },
-    { num: '18',    dong: '숭인1동',   x: 89.9, y: 81.1 },
-    { num: '19',    dong: '숭인2동',   x: 94.8, y: 89.2 }
+    { num: '1,2',    dong: '청운효자동', x: 27.78, y: 64.88, sz: 'normal' },
+    { num: '3',      dong: '사직동', x: 29.78, y: 83.73, sz: 'normal' },
+    { num: '4',      dong: '삼청동', x: 42.67, y: 59.33, sz: 'normal' },
+    { num: '5',      dong: '부암동', x: 20.89, y: 50.4, sz: 'normal' },
+    { num: '6',      dong: '평창동', x: 25.78, y: 21.43, sz: 'normal' },
+    { num: '8',      dong: '교남동', x: 18.67, y: 87.5, sz: 'xs' },
+    { num: '9',      dong: '가회동', x: 50.56, y: 72.22, sz: 'sm' },
+    { num: '10',     dong: '1~4가동', x: 58.67, y: 83.13, sz: 'normal' },
+    { num: '11',     dong: '5~6가동', x: 75.11, y: 86.71, sz: 'sm' },
+    { num: '12',     dong: '이화동', x: 74.22, y: 74.8, sz: 'xs' },
+    { num: '13,14',  dong: '혜화동', x: 66.22, y: 65.28, sz: 'normal' },
+    { num: '15',     dong: '창신1동', x: 86.44, y: 87.3, sz: 'xs' },
+    { num: '16',     dong: '창신2동', x: 85.56, y: 76.98, sz: 'xs' },
+    { num: '17',     dong: '창신3동', x: 80.78, y: 83.04, sz: 'xs' },
+    { num: '18',     dong: '숭인1동', x: 91.67, y: 79.86, sz: 'xs' },
+    { num: '19',     dong: '숭인2동', x: 95.78, y: 83.93, sz: 'xs' }
   ];
   const START_NUM_BY_DONG = {};
   const START_NUM_LOOKUP = {};
@@ -2703,8 +2892,10 @@
   (function buildDongPins() {
     if (!dongPinsEl) return;
     dongPinsEl.innerHTML = START_NUM_MAP.map(s => {
-      const sm = (s.dong === '창신1동' || s.dong === '창신2동' || s.dong === '창신3동' || s.dong === '숭인1동' || s.dong === '숭인2동') ? ' is-sm' : '';
-      return `<button type="button" class="dongmap-pin${sm}" data-pin-dong="${escapeHtml(s.dong)}" style="left:${s.x}%;top:${s.y}%" aria-label="${escapeHtml(s.dong)} 시작번호 ${escapeHtml(s.num)}" title="${escapeHtml(s.dong)} · 시작번호 ${escapeHtml(s.num)}">${escapeHtml(s.num)}</button>`;
+      const firstNum = parseInt(s.num.split(',')[0], 10) || 0;
+      const tone = !firstNum ? 'none' : (firstNum <= 6 ? 'nw' : (firstNum <= 12 ? 'mid' : 'east'));
+      const szCls = (s.sz && s.sz !== 'normal') ? (' is-' + s.sz) : '';
+      return `<button type="button" class="dongmap-pin tone-${tone}${szCls}" data-pin-dong="${escapeHtml(s.dong)}" style="left:${s.x}%;top:${s.y}%" aria-label="${escapeHtml(s.dong)} 시작번호 ${escapeHtml(s.num)}" title="${escapeHtml(s.dong)} · 시작번호 ${escapeHtml(s.num)}">${escapeHtml(s.num)}</button>`;
     }).join('');
     dongPinsEl.querySelectorAll('.dongmap-pin').forEach(pin => {
       pin.addEventListener('click', () => setZoneDong(pin.dataset.pinDong, true));
@@ -2762,13 +2953,13 @@
   })();
 
   (function buildKindChips() {
-    kindChipsEl.innerHTML = [['ALL', '전체'], ['노상', '노상'], ['노외', '노외']]
-      .map(pair => `<button type="button" class="chip${pair[0] === 'ALL' ? ' selected' : ''}" data-kind="${pair[0]}">${pair[1]}<span class="chip-n"></span></button>`)
+    kindChipsEl.innerHTML = [['ALL', '전체', 'k-all'], ['노상', '노상', 'k-on'], ['노외', '노외', 'k-off']]
+      .map(pair => `<button type="button" class="chip ${pair[2]}${pair[0] === 'ALL' ? ' selected' : ''}" data-kind="${pair[0]}" aria-pressed="${pair[0] === 'ALL' ? 'true' : 'false'}">${pair[1]}<span class="chip-n"></span></button>`)
       .join('');
     kindChipsEl.querySelectorAll('.chip').forEach(ch => {
       ch.addEventListener('click', () => {
         zoneKind = ch.dataset.kind;
-        kindChipsEl.querySelectorAll('.chip').forEach(c => c.classList.toggle('selected', c === ch));
+        kindChipsEl.querySelectorAll('.chip').forEach(c => { c.classList.toggle('selected', c === ch); c.setAttribute('aria-pressed', c === ch ? 'true' : 'false'); });
         renderZones(true);
       });
     });
@@ -2805,7 +2996,7 @@
   function zoneRowHtml(i, open, bayTok) {
     const z = ZONES[i];
     const kindCls = z.k === '노상' ? 'zk-on' : 'zk-off';
-    return `<div class="zone-item${open ? ' open' : ''}" data-zi="${i}">
+    return `<div class="zone-item ${z.k === '노외' ? 'kind-off' : 'kind-on'}${open ? ' open' : ''}" data-zi="${i}">
         <div class="zone-row">
           <button type="button" class="zone-open" data-toggle-zone="${i}" aria-expanded="${open ? 'true' : 'false'}"${open ? ` aria-controls="zone-detail-${i}"` : ''}>
             <span class="zone-name">${escapeHtml(z.n)}</span>
@@ -3011,6 +3202,10 @@
       activeLinkIdx = t.zoneIdx;
     }
     mapNameEl.textContent = t.name;
+    mapNameEl.title = t.name;
+    const nmLen = (t.name || '').length;
+    mapNameEl.classList.toggle('is-long', nmLen > 8 && nmLen <= 13);
+    mapNameEl.classList.toggle('is-xlong', nmLen > 13);
     mapSubEl.textContent = t.sub;
     mapLocEl.textContent = t.loc || '';
     mapLocEl.hidden = !t.loc;
