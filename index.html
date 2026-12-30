@@ -9,7 +9,9 @@
 <meta name="robots" content="index, follow">
 <meta name="naver-site-verification" content="10671614fe211e48e14a8980be0a9df15cdf7166" />
 <link rel="canonical" href="https://wooridadking.github.io/Jongno/">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@900&display=swap">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="종로구 거주자부정주차관리">
 <meta property="og:title" content="종로구 거주자부정주차관리 — 구간·구획 조회 및 공단 안내">
@@ -1477,6 +1479,34 @@
     gap: 8px;
     min-width: 0;
   }
+  /* 구간/구획명 → 카카오맵 버튼 동선 화살표 (───▶) */
+  .map-arrow {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 22px;
+    color: #C2410C;
+    filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.9));
+    animation: map-arrow-nudge 1.05s ease-in-out infinite;
+    will-change: transform;
+    pointer-events: none;
+  }
+  .map-arrow svg { display: block; width: 44px; height: 17px; }
+  @keyframes map-arrow-nudge {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(4px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .map-arrow { animation: none; }
+  }
+  @media (prefers-color-scheme: dark) {
+    .map-arrow { color: #FDBA74; filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.55)); }
+  }
+  .map-top.no-arrow .map-arrow { display: none; }
+  @media (max-width: 344px) {
+    .map-arrow svg { width: 34px; }
+  }
   .map-name {
     flex: 1 1 auto;
     min-width: 0;
@@ -1520,6 +1550,7 @@
     border: 0;
     border-radius: 12px;
     background: var(--fill);
+    pointer-events: none; /* 스크롤 중 터치로 지도가 밀려 핀이 사라지는 현상 방지 */
   }
   .map-links { display: flex; align-items: center; flex: 0 0 auto; }
   .map-link {
@@ -1609,11 +1640,11 @@
   }
   .duty-date {
     flex: 0 1 auto;
-    font-family: 'Black Han Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    font-size: clamp(16.5px, 4.7vw, 21px);
-    font-weight: 400;
+    font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    font-size: clamp(18.5px, 5.2vw, 22px);
+    font-weight: 900;
     color: #92400E;
-    letter-spacing: 0.01em;
+    letter-spacing: -0.03em;
     line-height: 1.3;
     white-space: nowrap;
     min-width: 0;
@@ -1645,7 +1676,7 @@
     background: linear-gradient(135deg, #0F172A 0%, #334155 100%);
     color: #FFFFFF;
     border: 1px solid #0F172A;
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 800;
     line-height: 1.5;
     letter-spacing: 0;
@@ -1803,8 +1834,9 @@
     background: var(--card);
     color: var(--text);
     font-family: inherit;
-    font-size: 13.5px;
-    font-weight: 700;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
     color-scheme: light dark;
     cursor: pointer;
   }
@@ -2388,6 +2420,7 @@
       <div class="map-target">
         <div class="map-top">
           <div class="map-name" id="map-name">2-4 구간</div>
+          <span class="map-arrow" id="map-arrow" aria-hidden="true"><svg viewBox="0 0 44 17" preserveAspectRatio="none" focusable="false"><rect x="1" y="6.5" width="27" height="4" rx="2" fill="currentColor"/><path d="M27 1.2 L42.5 8.5 L27 15.8 Z" fill="currentColor"/></svg></span>
           <div class="map-links" id="map-links">
             <a class="map-link map-link-primary" id="map-generic" href="https://map.kakao.com/" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 열기</a>
             <a class="map-link map-link-primary" data-zroute="2" href="https://map.kakao.com/link/to/2-4%20%EA%B5%AC%EA%B0%84,37.579970,126.968715"><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
@@ -3463,6 +3496,8 @@
     const nmLen = (t.name || '').length;
     mapNameEl.classList.toggle('is-long', nmLen > 8 && nmLen <= 13);
     mapNameEl.classList.toggle('is-xlong', nmLen > 13);
+    const mapTopEl = mapNameEl.parentElement;
+    if (mapTopEl) mapTopEl.classList.toggle('no-arrow', nmLen > 7);
     mapSubEl.textContent = t.sub;
     mapLocEl.textContent = t.loc || '';
     mapLocEl.hidden = !t.loc;
