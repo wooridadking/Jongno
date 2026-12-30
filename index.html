@@ -1470,83 +1470,6 @@
     .notice-form .notice-author, .notice-form .notice-content, .notice-submit { height: 32px; font-size: 12.5px; padding: 4px 6px; }
   }
 
-  /* ---- 🔍 주차장명 근무자 조회 ---- */
-  .lot-search-card {
-    display: flex; flex-direction: column; gap: 6px;
-    margin-top: 6px; padding: 8px 10px;
-    border-top: 1px solid rgba(128, 128, 128, 0.28);
-  }
-  .lot-search-head { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; }
-  .lot-search-title {
-    margin: 0; font-size: 15px; font-weight: 900;
-    letter-spacing: -0.02em; line-height: 1.25;
-  }
-  .lot-search-count { font-size: 11.5px; font-weight: 700; color: var(--quiet); }
-  .lot-search-form { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 5px; align-items: center; }
-  .lot-search-input {
-    height: 36px; padding: 4px 10px; border-radius: 9px; border: none;
-    background: var(--fill); color: var(--text); font-family: inherit;
-    font-size: 14px; font-weight: 600; outline: none; min-width: 0; width: 100%;
-    -webkit-appearance: none; appearance: none;
-  }
-  .lot-search-input:focus { box-shadow: 0 0 0 2px var(--key); }
-  .lot-search-input::placeholder { color: var(--faint); font-weight: 500; font-size: 12px; letter-spacing: -0.02em; }
-  .lot-search-btn, .lot-search-clear {
-    appearance: none; -webkit-appearance: none; border: none; cursor: pointer; font-family: inherit;
-    font-size: 13px; font-weight: 800; border-radius: 9px; height: 36px; min-height: 36px;
-    padding: 0 10px; white-space: nowrap;
-  }
-  .lot-search-btn { background: var(--key); color: var(--on-key); }
-  .lot-search-clear { background: var(--fill); color: var(--text); }
-  .lot-search-btn:active, .lot-search-clear:active { transform: scale(0.97); }
-  .lot-search-chips { display: flex; flex-wrap: wrap; gap: 5px; }
-  .lot-chip {
-    appearance: none; -webkit-appearance: none; border: 1px solid rgba(128, 128, 128, 0.28); cursor: pointer;
-    background: var(--card); color: var(--text); font-family: inherit;
-    font-size: 12.5px; font-weight: 700; border-radius: 999px;
-    min-height: 30px; padding: 0 10px; line-height: 1.2;
-  }
-  .lot-chip:active { transform: scale(0.96); }
-  .lot-chip.is-on { background: var(--blue-bg); border-color: transparent; color: var(--blue); }
-  .lot-search-hint { font-size: 12.5px; color: var(--quiet); line-height: 1.4; padding: 2px; }
-  .lot-search-hint[hidden] { display: none; }
-  .lot-search-list {
-    display: flex; flex-direction: column; gap: 5px;
-    max-height: 300px; overflow-y: auto; overscroll-behavior: contain;
-    padding-right: 2px;
-  }
-  .lot-search-list[hidden] { display: none; }
-  .lot-row {
-    background: var(--fill); border-radius: 10px; padding: 6px 8px;
-    display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
-  }
-  .lot-row-top { display: flex; align-items: center; flex-wrap: wrap; gap: 3px 9px; }
-  .lot-hit { display: inline-flex; align-items: center; gap: 3px; min-width: 0; }
-  .lot-row-date { font-size: 13.5px; font-weight: 900; letter-spacing: -0.01em; }
-  .lot-row-wd { font-size: 12.5px; font-weight: 700; color: var(--quiet); }
-  .lot-row-cat {
-    display: inline-flex; align-items: center; min-height: 20px; padding: 0 7px;
-    border-radius: 999px; font-size: 11.5px; font-weight: 800; line-height: 1.3;
-    background: var(--card); color: var(--quiet);
-  }
-  .lot-row-cat.is-must { color: #DC2626; background: #FEF2F2; }
-  .lot-row-name { font-size: 13.5px; font-weight: 800; color: var(--text); }
-  .lot-row-name.is-must { color: #DC2626; }
-  .lot-row .duty-tag.duty-tag-day,
-  .lot-row .duty-tag.duty-tag-night { border-radius: 9px; }
-  .lot-row .duty-tag.duty-tag-day .duty-lbl,
-  .lot-row .duty-tag.duty-tag-night .duty-lbl { padding: 2px 8px; font-size: 12.5px; }
-  .lot-row .duty-tag.duty-tag-day .duty-info,
-  .lot-row .duty-tag.duty-tag-night .duty-info { padding: 2px 8px; font-size: 12.5px; gap: 2px 5px; }
-  .lot-row .duty-tag.duty-tag-day .duty-time,
-  .lot-row .duty-tag.duty-tag-night .duty-time { font-size: 12.5px; }
-  .lot-row .duty-tag.duty-tag-day .duty-crew,
-  .lot-row .duty-tag.duty-tag-night .duty-crew { font-size: 13px; }
-  .lot-search-empty { font-size: 12.5px; color: var(--quiet); padding: 6px 4px; line-height: 1.45; }
-  @media (prefers-color-scheme: dark) {
-    .lot-row-cat.is-must { color: #FCA5A5; background: rgba(220, 38, 38, 0.22); }
-    .lot-row-name.is-must { color: #FCA5A5; }
-  }
 </style>
 </head>
 <body>
@@ -1651,28 +1574,6 @@
           <button type="button" class="notice-submit" id="notice-submit">등록</button>
         </div>
         <div class="notice-msg" id="notice-msg" role="status"></div>
-      </section>
-      <!-- 🔍 주차장명 근무자 조회 -->
-      <section class="lot-search-card" id="lot-search-card" aria-label="주차장명 근무자 조회">
-        <div class="lot-search-head">
-          <h2 class="lot-search-title">🔍 주차장명 근무자 조회</h2>
-          <span class="lot-search-count" id="lot-count" aria-live="polite"></span>
-        </div>
-        <div class="lot-search-form">
-          <input type="text" class="lot-search-input" id="lot-input" placeholder="예: 삼청1, 창일, 이화, 선비재" aria-label="주차장명 입력" autocomplete="off" enterkeyhint="search">
-          <button type="button" class="lot-search-btn" id="lot-search-btn">검색</button>
-          <button type="button" class="lot-search-clear" id="lot-clear-btn">초기화</button>
-        </div>
-        <div class="lot-search-chips" id="lot-chips" aria-label="자주 찾는 주차장">
-          <button type="button" class="lot-chip" data-lot="삼청1">삼청1</button>
-          <button type="button" class="lot-chip" data-lot="창일">창일</button>
-          <button type="button" class="lot-chip" data-lot="이화">이화</button>
-          <button type="button" class="lot-chip" data-lot="무계원">무계원</button>
-          <button type="button" class="lot-chip" data-lot="창신소담">창신소담</button>
-          <button type="button" class="lot-chip" data-lot="선비재">선비재</button>
-        </div>
-        <div class="lot-search-hint" id="lot-hint">주차장명을 입력하면 배정 날짜·주야간·근무자를 조회합니다.</div>
-        <div class="lot-search-list" id="lot-list" role="list" aria-live="polite" hidden></div>
       </section>
     </div>
   </header>
@@ -2807,95 +2708,6 @@
     applyDutyBlink(ddListEl);
   }
 
-  // ---- 🔍 주차장명 근무자 조회 (12월 확정 근무표 전체에서 주차장명으로 배정 날짜·주야간·근무자 검색) ----
-  (function initLotSearch() {
-    const inputEl = document.getElementById('lot-input');
-    const listEl = document.getElementById('lot-list');
-    const hintEl = document.getElementById('lot-hint');
-    const countEl = document.getElementById('lot-count');
-    const chipsEl = document.getElementById('lot-chips');
-    const btnEl = document.getElementById('lot-search-btn');
-    const clearEl = document.getElementById('lot-clear-btn');
-    if (!inputEl || !listEl) return;
-    const LS_WEEKDAY = ['일', '월', '화', '수', '목', '금', '토'];
-    const normLot = s => String(s || '').replace(/\s+/g, '').toLowerCase();
-    const splitLots = v => String(v || '').split('·').map(s => s.trim()).filter(s => s && s !== '없음');
-    function lotSearchRows(query) {
-      const q = normLot(query);
-      if (!q) return [];
-      const rows = [];
-      Object.keys(DUTY_CALENDAR).sort().forEach(iso => {
-        const rec = DUTY_CALENDAR[iso];
-        const p = dutyIsoParts(iso);
-        if (!p || !rec) return;
-        const wd = LS_WEEKDAY[new Date(dutyUtc(iso)).getUTCDay()];
-        const shifts = [
-          { shift: 'day', lbl: '☀️ 주간', time: DUTY_INFO.dayTime, crew: rec.day,
-            cats: [['must', '필수', DUTY_INFO.dayMust], ['extra', '추가', rec.dayExtra]] },
-          { shift: 'night', lbl: '🌙 야간', time: DUTY_INFO.nightTime, crew: rec.night,
-            cats: [['fixed', '고정', DUTY_INFO.nightFixed], ['must', '필수', rec.nightMust], ['extra', '추가', rec.nightExtra]] }
-        ];
-        shifts.forEach(sh => {
-          const hits = [];
-          sh.cats.forEach(c => {
-            splitLots(c[2]).forEach(name => {
-              if (normLot(name).indexOf(q) !== -1) hits.push({ cat: c[0], label: c[1], name: name });
-            });
-          });
-          if (hits.length) rows.push({ iso: iso, md: p[1] + '/' + p[2], wd: wd, shift: sh.shift, lbl: sh.lbl, time: sh.time, crew: sh.crew, hits: hits });
-        });
-      });
-      return rows;
-    }
-    function markChips() {
-      if (!chipsEl) return;
-      const q = normLot(inputEl.value);
-      chipsEl.querySelectorAll('.lot-chip').forEach(ch => {
-        ch.classList.toggle('is-on', !!q && normLot(ch.dataset.lot) === q);
-      });
-    }
-    function renderLotSearch() {
-      const raw = (inputEl.value || '').trim();
-      markChips();
-      if (!raw) {
-        listEl.hidden = true;
-        listEl.innerHTML = '';
-        hintEl.hidden = false;
-        countEl.textContent = '';
-        return;
-      }
-      const rows = lotSearchRows(raw);
-      hintEl.hidden = true;
-      listEl.hidden = false;
-      if (!rows.length) {
-        countEl.textContent = '0건';
-        listEl.innerHTML = '<div class="lot-search-empty">「' + escapeHtml(raw) + '」에 해당하는 주차장이 12월 근무표에 없습니다. 다른 이름(예: 삼청, 창일, 이화)으로 검색해 보세요.</div>';
-        return;
-      }
-      countEl.textContent = '총 ' + rows.length + '건';
-      listEl.innerHTML = rows.map(r => {
-        const tagCls = r.shift === 'day' ? 'duty-tag-day' : 'duty-tag-night';
-        const cats = r.hits.map(h => '<span class="lot-hit"><span class="lot-row-cat is-' + h.cat + '">' + h.label + '</span><span class="lot-row-name is-' + h.cat + '">' + escapeHtml(h.name) + '</span></span>').join('');
-        return '<div class="lot-row" role="listitem">' +
-          '<div class="lot-row-top"><span class="lot-row-date">' + r.md + ' <span class="lot-row-wd">(' + r.wd + ')</span></span>' + cats + '</div>' +
-          '<span class="duty-tag ' + tagCls + '"><span class="duty-lbl">' + r.lbl + '</span><span class="duty-info"><span class="duty-time">(' + r.time + ')</span><span class="duty-crew">' + escapeHtml(r.crew) + '</span></span></span>' +
-          '</div>';
-      }).join('');
-    }
-    inputEl.addEventListener('input', renderLotSearch);
-    inputEl.addEventListener('keydown', function(e) {
-      if (e.key === 'Enter') { e.preventDefault(); renderLotSearch(); inputEl.blur(); }
-    });
-    if (btnEl) btnEl.addEventListener('click', function() { renderLotSearch(); });
-    if (clearEl) clearEl.addEventListener('click', function() { inputEl.value = ''; renderLotSearch(); inputEl.focus(); });
-    if (chipsEl) chipsEl.addEventListener('click', function(e) {
-      const ch = e.target && e.target.closest ? e.target.closest('.lot-chip') : null;
-      if (!ch) return;
-      inputEl.value = ch.dataset.lot || '';
-      renderLotSearch();
-    });
-    renderLotSearch();
-  })();
 })();
 </script>
 <script>
