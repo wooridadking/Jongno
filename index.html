@@ -1089,6 +1089,28 @@
 
   /* ---- 🗺️ 동별 시작번호 지도 ---- */
   .dongmap-card { gap: 12px; }
+  .dongmap-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #15803D;
+    font-size: 19px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+  }
+  .dongmap-title::before {
+    content: '';
+    display: inline-block;
+    width: 4px;
+    height: 16px;
+    border-radius: 999px;
+    background: #16A34A;
+  }
+  @media (prefers-color-scheme: dark) {
+    .dongmap-title { color: #4ADE80; }
+    .dongmap-title::before { background: #22C55E; }
+  }
   .dongmap-sel {
     display: inline-flex; align-items: center; min-height: 26px; padding: 0 10px;
     border-radius: 999px; background: var(--blue-bg); color: var(--blue);
@@ -2225,6 +2247,21 @@
 
   <!-- 1. 구간·구획 -->
   <section id="panel-zones" class="panel active">
+    <div class="card dongmap-card" id="dongmap-card">
+      <div class="filter-row">
+        <h2 class="card-title dongmap-title">🗺️ 동별 시작번호 지도</h2>
+        <span class="dongmap-sel" id="dongmap-sel" aria-live="polite">전체</span>
+      </div>
+      <p class="card-sub">지도 위 <b>시작번호 배지</b>를 누르면 아래 ‘동’ 필터와 구간 목록이 함께 바뀝니다. 아래 동 칩을 눌러도 지도 위 번호가 함께 강조됩니다.</p>
+      <div class="dongmap-wrap" id="dongmap-wrap">
+        <img class="dongmap-img" src="jongno-dong-map.jpg" alt="종로구 행정동 지도" width="900" height="1008" loading="lazy" decoding="async">
+        <div class="dongmap-pins" id="dongmap-pins" role="group" aria-label="동별 거주자 구획 시작번호"></div>
+      </div>
+      <div class="dongmap-foot">
+        <span class="dongmap-key"><i class="dongmap-dot"></i>번호 배지 = 거주자 구획 시작번호</span>
+        <span class="dongmap-key dongmap-key-none">무악동은 별도 시작번호 없음</span>
+      </div>
+    </div>
     <div class="card" id="map-card">
       <h2 class="card-title map-card-title">지도·길찾기</h2>
       <div class="map-target">
@@ -2328,21 +2365,6 @@
         <div class="map-loc" id="map-loc">필운대로</div>
       </div>
       <iframe id="map-frame" class="map-frame" src="https://www.openstreetmap.org/export/embed.html?bbox=126.964424%2C37.576568%2C126.973007%2C37.583372&amp;layer=mapnik&amp;marker=37.579970%2C126.968715" title="선택한 구간·구획 위치 지도"></iframe>
-    </div>
-    <div class="card dongmap-card" id="dongmap-card">
-      <div class="filter-row">
-        <h2 class="card-title">🗺️ 동별 시작번호 지도</h2>
-        <span class="dongmap-sel" id="dongmap-sel" aria-live="polite">전체</span>
-      </div>
-      <p class="card-sub">지도 위 <b>시작번호 배지</b>를 누르면 아래 ‘동’ 필터와 구간 목록이 함께 바뀝니다. 아래 동 칩을 눌러도 지도 위 번호가 함께 강조됩니다.</p>
-      <div class="dongmap-wrap" id="dongmap-wrap">
-        <img class="dongmap-img" src="jongno-dong-map.jpg" alt="종로구 행정동 지도" width="900" height="1008" loading="lazy" decoding="async">
-        <div class="dongmap-pins" id="dongmap-pins" role="group" aria-label="동별 거주자 구획 시작번호"></div>
-      </div>
-      <div class="dongmap-foot">
-        <span class="dongmap-key"><i class="dongmap-dot"></i>번호 배지 = 거주자 구획 시작번호</span>
-        <span class="dongmap-key dongmap-key-none">무악동은 별도 시작번호 없음</span>
-      </div>
     </div>
     <div class="card" id="zone-list-card">
       <div class="filter-row">
