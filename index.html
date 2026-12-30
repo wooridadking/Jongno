@@ -1950,17 +1950,28 @@
     color: #1D4ED8;
     line-height: 1.3;
   }
-  /* 관리A조 제목 — 은은하고 또렷한 깜박임 */
-  @keyframes duty-title-blink {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.35; }
+  /* 관리A조 제목 — 깜박임 없이 오른쪽에서 왼쪽으로 지나가는 흐르는 자막(마키) */
+  @keyframes duty-title-marquee {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
   }
   .duty-group-team .duty-group-title {
     color: #DC2626;
-    animation: duty-title-blink 1.4s ease-in-out infinite;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .duty-group-team .duty-group-title .duty-title-track {
+    display: block;
+    width: 100%;
+    white-space: nowrap;
+    will-change: transform;
+    animation: duty-title-marquee 9.5s linear infinite;
   }
   @media (prefers-reduced-motion: reduce) {
-    .duty-group-team .duty-group-title { animation: none; }
+    .duty-group-team .duty-group-title .duty-title-track {
+      animation: none;
+      transform: none;
+    }
   }
   .duty-group-sit .duty-group-title { color: #047857; }
   .duty-group .duty-shift {
@@ -2337,7 +2348,7 @@
         </div>
       </div>
       <div class="duty-group duty-group-team" id="duty-team-group">
-        <div class="duty-group-title">관리A조 · 주·야간 근무자 및 순찰코스</div>
+        <div class="duty-group-title"><span class="duty-title-track">관리A조 · 주·야간 근무자 및 순찰코스</span></div>
         <div class="duty-shift" id="duty-day-shift">
           <span class="duty-tag duty-tag-day"><span class="duty-lbl"><span class="duty-shift-icon">☀️</span> 주간</span><span class="duty-info"><span class="duty-time">(<span id="duty-day-time">08:00~20:00</span>)</span><span class="duty-crew" id="duty-day">노○○</span></span></span>
           <div class="duty-patrol" id="duty-day-patrol">
