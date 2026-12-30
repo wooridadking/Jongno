@@ -516,6 +516,54 @@
   }
   .input::placeholder { color: var(--faint); }
 
+  /* 검색 입력창 + 찾기 버튼 */
+  .zone-search-form {
+    display: flex;
+    gap: 6px;
+    align-items: stretch;
+    min-width: 0;
+  }
+  .zone-search-form .input { flex: 1 1 auto; min-width: 0; }
+  .zone-search-btn {
+    flex: 0 0 auto;
+    appearance: none;
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 62px;
+    min-height: 46px;
+    padding: 0 14px;
+    border-radius: 12px;
+    background: #0F172A;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    transition: transform 120ms ease-out, background-color 150ms ease-out;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .zone-search-btn:active { transform: scale(0.97); background: #1E3A8A; }
+  @media (prefers-color-scheme: dark) {
+    .zone-search-btn { background: #E2E8F0; color: #0F172A; }
+  }
+  #zone-count { scroll-margin-top: 14px; }
+  .empty-all-btn {
+    margin-top: 8px;
+    appearance: none; border: none; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 40px; padding: 0 16px; border-radius: 999px;
+    background: #0F172A; color: #FFFFFF;
+    font-family: inherit; font-size: 13.5px; font-weight: 800;
+  }
+  .empty-all-btn:active { transform: scale(0.97); background: #1E3A8A; }
+  @media (prefers-color-scheme: dark) {
+    .empty-all-btn { background: #E2E8F0; color: #0F172A; }
+  }
+
   .chips {
     display: flex;
     flex-wrap: wrap;
@@ -1943,7 +1991,10 @@
         <span class="zone-result-count" id="zone-count"></span>
       </div>
       <p class="card-sub">동·노상/노외를 고르거나 구간번호·구획번호·위치로 찾습니다. 동 이름이나 시작번호(예: 13)로도 찾을 수 있습니다. 구간을 누르면 위치·시간대·구획번호가 펼쳐지고, 오른쪽 ‘지도’를 누르면 위 지도·길찾기에 표시됩니다.</p>
-      <input id="zone-search" class="input" type="search" placeholder="예: 9-9, 2-4, 북촌로, 13(동 시작번호)" autocomplete="off">
+      <form class="zone-search-form" id="zone-search-form" role="search" autocomplete="off">
+        <input id="zone-search" class="input" type="search" enterkeyhint="search" placeholder="예: 9-9, 2-4, 북촌로, 13(동 시작번호)" autocomplete="off" aria-label="구간·구획 검색">
+        <button type="submit" class="zone-search-btn" id="zone-search-btn">찾기</button>
+      </form>
       <div class="filter-line">
         <span class="filter-label">동</span>
         <div class="dong-chips" id="dong-chips" role="group" aria-label="동 선택"></div>
@@ -2672,19 +2723,13 @@
     return ZONE_TEXT[i].indexOf(tok) !== -1;
   }
 
-  function renderZones(reset) {
-    const toks = zoneQuery.split(/\s+/).filter(Boolean);
-    const bayTok = toks.find(t => /^\d+-\d+-\d+$/.test(t)) || '';
-    if (reset && zoneAutoOpen.size) {
-      zoneAutoOpen.forEach(i => zoneOpen.delete(i));
-      zoneAutoOpen = new Set();
-    }
+  function zoneCollectMatches(toks, dong, kind) {
     const matched = [];
     const counts = { ALL: 0, '노상': 0, '노외': 0 };
     for (let k = 0; k < ZONE_ORDER.length; k++) {
       const i = ZONE_ORDER[k];
       const z = ZONES[i];
-      if (zoneDong !== 'ALL' && z.d !== zoneDong) continue;
+      if (dong !== 'ALL' && z.d !== dong) continue;
       let ok = true;
       for (let t = 0; t < toks.length; t++) {
         if (!zoneTokenMatch(i, toks[t])) { ok = false; break; }
@@ -2692,9 +2737,22 @@
       if (!ok) continue;
       counts.ALL++;
       if (counts[z.k] != null) counts[z.k]++;
-      if (zoneKind !== 'ALL' && z.k !== zoneKind) continue;
+      if (kind !== 'ALL' && z.k !== kind) continue;
       matched.push(i);
     }
+    return { matched: matched, counts: counts };
+  }
+
+  function renderZones(reset) {
+    const toks = zoneQuery.split(/\s+/).filter(Boolean);
+    const bayTok = toks.find(t => /^\d+-\d+-\d+$/.test(t)) || '';
+    if (reset && zoneAutoOpen.size) {
+      zoneAutoOpen.forEach(i => zoneOpen.delete(i));
+      zoneAutoOpen = new Set();
+    }
+    const resMatch = zoneCollectMatches(toks, zoneDong, zoneKind);
+    const matched = resMatch.matched;
+    const counts = resMatch.counts;
     if (reset && bayTok) {
       matched.forEach(i => {
         if (!zoneOpen.has(i)) { zoneOpen.add(i); zoneAutoOpen.add(i); }
@@ -2706,7 +2764,15 @@
     });
     zoneCountEl.textContent = `검색 결과 ${matched.length}개 구간`;
     if (!matched.length) {
-      zoneListEl.innerHTML = '<div class="empty">조건에 맞는 구간이 없습니다.<br>동·구분을 바꾸거나 다른 검색어로 찾아보세요.</div>';
+      let altHtml = '';
+      if (zoneDong !== 'ALL' && toks.length) {
+        const alt = zoneCollectMatches(toks, 'ALL', zoneKind);
+        if (alt.matched.length) {
+          altHtml = `<br><span class="empty-alt">‘${escapeHtml(zoneDong)}’ 동에는 없고, <b>전체 동</b>에서는 <b>${alt.matched.length}개 구간</b>이 검색됩니다.</span><br>` +
+            `<button type="button" class="empty-all-btn" id="zone-search-all">전체 동에서 검색</button>`;
+        }
+      }
+      zoneListEl.innerHTML = '<div class="empty">조건에 맞는 구간이 없습니다.<br>동·구분을 바꾸거나 다른 검색어로 찾아보세요.' + altHtml + '</div>';
       lastBayTok = bayTok;
       return;
     }
@@ -2742,7 +2808,31 @@
     updateDiagram();
   });
 
+  // 찾기 버튼 / Enter(모바일 키보드 검색키 포함) → 검색 실행 후 키보드 내리고 결과 영역으로 스크롤
+  const zoneSearchFormEl = document.getElementById('zone-search-form');
+  function zoneSearchSubmit() {
+    zoneQuery = (zoneSearchEl.value || '').trim().toLowerCase();
+    diagramTrigger = 'search';
+    renderZones(true);
+    updateDiagram();
+    try { zoneSearchEl.blur(); } catch (e) {}
+    if (zoneCountEl && zoneCountEl.scrollIntoView) {
+      zoneCountEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+  if (zoneSearchFormEl) {
+    zoneSearchFormEl.addEventListener('submit', e => {
+      e.preventDefault();
+      zoneSearchSubmit();
+    });
+  }
+
   zoneListEl.addEventListener('click', e => {
+    const allSearchBtn = e.target.closest('#zone-search-all');
+    if (allSearchBtn) {
+      setZoneDong('ALL', false);
+      return;
+    }
     const mapBayBtn = e.target.closest('[data-map-bay]');
     if (mapBayBtn) {
       selectBayOnMap(+mapBayBtn.dataset.zi, mapBayBtn.dataset.mapBay);
