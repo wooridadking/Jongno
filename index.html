@@ -1520,7 +1520,8 @@
     background: var(--fill); border-radius: 10px; padding: 6px 8px;
     display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
   }
-  .lot-row-top { display: flex; align-items: center; flex-wrap: wrap; gap: 3px 6px; }
+  .lot-row-top { display: flex; align-items: center; flex-wrap: wrap; gap: 3px 9px; }
+  .lot-hit { display: inline-flex; align-items: center; gap: 3px; min-width: 0; }
   .lot-row-date { font-size: 13.5px; font-weight: 900; letter-spacing: -0.01em; }
   .lot-row-wd { font-size: 12.5px; font-weight: 700; color: var(--quiet); }
   .lot-row-cat {
@@ -2874,7 +2875,7 @@
       countEl.textContent = '총 ' + rows.length + '건';
       listEl.innerHTML = rows.map(r => {
         const tagCls = r.shift === 'day' ? 'duty-tag-day' : 'duty-tag-night';
-        const cats = r.hits.map(h => '<span class="lot-row-cat is-' + h.cat + '">' + h.label + '</span><span class="lot-row-name is-' + h.cat + '">' + escapeHtml(h.name) + '</span>').join('');
+        const cats = r.hits.map(h => '<span class="lot-hit"><span class="lot-row-cat is-' + h.cat + '">' + h.label + '</span><span class="lot-row-name is-' + h.cat + '">' + escapeHtml(h.name) + '</span></span>').join('');
         return '<div class="lot-row" role="listitem">' +
           '<div class="lot-row-top"><span class="lot-row-date">' + r.md + ' <span class="lot-row-wd">(' + r.wd + ')</span></span>' + cats + '</div>' +
           '<span class="duty-tag ' + tagCls + '"><span class="duty-lbl">' + r.lbl + '</span><span class="duty-info"><span class="duty-time">(' + r.time + ')</span><span class="duty-crew">' + escapeHtml(r.crew) + '</span></span></span>' +
