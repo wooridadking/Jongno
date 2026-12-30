@@ -1024,6 +1024,7 @@
           <span class="duty-tag duty-tag-night"><span class="duty-lbl">야간</span><span class="duty-time">(<span id="duty-sit-night-time">20:00~08:00</span>)</span><span id="duty-sit-night">임○○</span></span>
         </div>
       </div>
+      <div class="duty-sep" id="duty-sitday-sep"></div>
       <div class="duty-room" id="duty-sitday-room">
         <div class="duty-room-head">
           <span class="duty-room-name">상황실(주간)</span>
@@ -1422,10 +1423,11 @@
     const emptyEl = document.getElementById('duty-empty');
     const sitSepEl = document.getElementById('duty-sit-sep');
     const sitRoomEl = document.getElementById('duty-sit-room');
+    const sitDaySepEl = document.getElementById('duty-sitday-sep');
     const sitDayRoomEl = document.getElementById('duty-sitday-room');
     const sit = DUTY_SITUATION[iso];
     const hideSit = hide => {
-      [sitSepEl, sitRoomEl, sitDayRoomEl].forEach(el => { if (el) el.hidden = hide; });
+      [sitSepEl, sitRoomEl, sitDaySepEl, sitDayRoomEl].forEach(el => { if (el) el.hidden = hide; });
     };
     if (!rec) {
       if (dayShiftEl) dayShiftEl.hidden = true;
