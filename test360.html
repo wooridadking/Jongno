@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>360 test</title>
+<style>
+html,body{margin:0;padding:0;background:#c9ced6;}
+#box{width:361px;height:945px;overflow:hidden;position:relative;}
+#f{position:absolute;left:0;top:0;width:361px;height:945px;border:0;display:block;background:#fff;}
+</style></head><body>
+<div id="box"><iframe id="f"></iframe></div>
+<script>
+const q = new URLSearchParams(location.search);
+const f = document.getElementById('f');
+function run() {
+  try {
+    const w = f.contentWindow, d = f.contentDocument;
+    if (q.get('tab')) { const b = d.querySelector('.tab-btn[data-tab="' + q.get('tab') + '"]'); if (b) b.click(); }
+    if (q.get('dong')) { const c = d.querySelector('#dong-chips .chip[data-dong="' + q.get('dong') + '"]'); if (c) c.click(); }
+    if (q.get('kind')) { const c = d.querySelector('#kind-chips .chip[data-kind="' + q.get('kind') + '"]'); if (c) c.click(); }
+    if (q.get('pin')) { const p = d.querySelector('.dongmap-pin[data-pin-dong="' + q.get('pin') + '"]'); if (p) p.click(); }
+    if (q.get('q')) { const inp = d.getElementById('zone-search'); inp.value = q.get('q'); inp.dispatchEvent(new w.Event('input', {bubbles:true})); }
+    if (q.get('submit')) { const fm = d.getElementById('zone-search-form'); if (fm) fm.dispatchEvent(new w.Event('submit', {bubbles:true, cancelable:true})); }
+    if (q.get('open')) { d.querySelectorAll('.zone-open').forEach(b => { const n = b.querySelector('.zone-name'); if (n && n.textContent.trim() === q.get('open')) b.click(); }); }
+    if (q.get('y')) { setTimeout(() => w.scrollTo(0, Number(q.get('y'))), 400); }
+  } catch (e) { document.title = 'ERR ' + e.message; }
+}
+f.addEventListener('load', () => setTimeout(run, 300));
+f.src = './index.html?t=' + Date.now();
+</script>
+</body></html>
