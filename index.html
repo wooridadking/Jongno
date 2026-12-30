@@ -430,18 +430,30 @@
     font-weight: 900;
     letter-spacing: -0.02em;
   }
-  @keyframes freeze-blink {
+  @keyframes tab-red-blink {
     0%, 100% { opacity: 1; }
-    50% { opacity: 0.25; }
+    50% { opacity: 0.3; }
   }
-  .freeze-blink {
+  /* 1번 탭 구간·구획 찾기: 적색 깜박임 (활성=밝은 적색, 비활성=진한 적색) */
+  .tab-red {
     color: #DC2626;
-    animation: freeze-blink 1.3s ease-in-out infinite;
+    font-weight: 900;
+    animation: tab-red-blink 1.2s ease-in-out infinite;
   }
-  .tab-btn.active .freeze-blink { color: #F87171; }
+  .tab-btn.active .tab-red { color: #FF6B6B; }
+  /* 2번 탭 주차장 동파방지체크: 녹색 고정 (깜박임 없음) */
+  .tab-green { color: #15803D; font-weight: 800; }
+  .tab-btn.active .tab-green { color: #86EFAC; }
+  .freeze-green { color: #15803D; font-weight: 800; }
   @media (prefers-color-scheme: dark) {
-    .freeze-blink { color: #F87171; }
-    .tab-btn.active .freeze-blink { color: #FCA5A5; }
+    .tab-red { color: #F87171; }
+    .tab-btn.active .tab-red { color: #FFE4E4; }
+    .tab-green { color: #4ADE80; }
+    .tab-btn.active .tab-green { color: #86EFAC; }
+    .freeze-green { color: #4ADE80; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tab-red { animation: none; }
   }
   .card-sub {
     margin: 0;
@@ -824,7 +836,7 @@
     background: #F8FAFC;
   }
   .kind-hint {
-    margin: 6px 2px 6px;
+    margin: -8px 2px -8px;
     text-align: left;
     font-size: 13px;
     font-weight: 800;
@@ -1753,8 +1765,8 @@
   }
   .duty-nav-btn:active { transform: scale(0.96); }
   .duty-date-input {
-    flex: 0 1 148px;
-    width: 148px;
+    flex: 1 1 104px;
+    width: auto;
     min-width: 0;
     max-width: 148px;
     height: 36px;
@@ -2272,11 +2284,11 @@
   <nav class="tabs" role="tablist" aria-label="메뉴">
     <button class="tab-btn active" data-tab="zones" type="button" role="tab" aria-selected="true">
       <span class="tab-ico" aria-hidden="true">📍</span>
-      <span class="tab-lbl">구간·구획</span>
+      <span class="tab-lbl"><span class="tab-red">구간·구획<br>찾기</span></span>
     </button>
     <button class="tab-btn" data-tab="freeze" type="button" role="tab" aria-selected="false">
       <span class="tab-ico" aria-hidden="true">❄️</span>
-      <span class="tab-lbl"><span class="freeze-blink">주차장<br>동파방지체크</span></span>
+      <span class="tab-lbl"><span class="tab-green">주차장<br>동파방지체크</span></span>
     </button>
     <button class="tab-btn" data-tab="duty" type="button" role="tab" aria-selected="false">
       <span class="tab-ico" aria-hidden="true">📋</span>
@@ -2540,7 +2552,7 @@
   <!-- 4. 동파방지 -->
   <section id="panel-freeze" class="panel">
     <div class="card">
-      <h2 class="card-title card-title-freeze"><span class="freeze-blink">❄️ 주차장동파방지체크</span></h2>
+      <h2 class="card-title card-title-freeze"><span class="freeze-green">❄️ 주차장동파방지체크</span></h2>
       <p class="card-sub">종로구시설관리공단 공영주차장 13곳의 겨울철 동파방지 방법·조치방법·위치·점검사항·복구 기준입니다.</p>
       <input id="freeze-search" class="input" type="search" placeholder="주차장명·주소·방법·위치·장비명 (예: 창신소담, 히팅판넬, 퇴수)" autocomplete="off">
       <div class="filter-row">
