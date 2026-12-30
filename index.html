@@ -1185,11 +1185,24 @@
     }
   }
 
-  /* ---- 필수 순찰구역 적색 강조 ---- */
-  .duty-pk-must { color: #DC2626; font-weight: 800; }
-  .duty-pv-must { color: #DC2626; font-weight: 800; }
+  /* ---- 필수 순찰구역 로즈 레드 강조 (#E11D48 · #FFF1F2 · #FECDD3) ---- */
+  .duty-pk-must { color: #E11D48; font-weight: 800; }
+  .duty-pv-must { color: #E11D48; font-weight: 800; }
+  .duty-pv-must .patrol-item {
+    color: #E11D48;
+    background: #FFF1F2;
+    border-color: #FECDD3;
+    font-weight: 800;
+  }
+  .duty-pv-must .patrol-item.is-done {
+    color: var(--quiet);
+    background: var(--fill);
+    border-color: transparent;
+  }
   @media (prefers-color-scheme: dark) {
-    .duty-pk-must, .duty-pv-must { color: #F87171; }
+    .duty-pk-must, .duty-pv-must { color: #FDA4AF; }
+    .duty-pv-must .patrol-item { color: #FDA4AF; background: rgba(225, 29, 72, 0.18); border-color: rgba(251, 113, 133, 0.45); }
+    .duty-pv-must .patrol-item.is-done { color: var(--quiet); background: var(--fill); border-color: transparent; }
   }
 
   /* ---- 필수·추가 라벨 깜박임(해당 근무시간) ---- */
@@ -1234,88 +1247,6 @@
   }
   .patrol-item-plain { padding: 3px 0; font-size: 13px; font-weight: 600; color: var(--quiet); }
 
-  /* ---- 거리순 순찰 동선 ---- */
-  .patrol-route {
-    margin-top: 5px;
-    padding: 7px 9px 8px;
-    border-radius: 10px;
-    background: var(--card);
-    border: 1px solid rgba(128, 128, 128, 0.22);
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    width: 100%;
-    min-width: 0;
-  }
-  .patrol-route-head {
-    display: flex;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 3px 8px;
-    font-size: 12.5px;
-    line-height: 1.4;
-  }
-  .patrol-route-title { font-weight: 800; color: var(--text); letter-spacing: -0.01em; }
-  .patrol-route-km { font-weight: 700; color: var(--quiet); }
-  .patrol-route-legend {
-    margin-left: auto;
-    display: inline-flex;
-    flex-wrap: wrap;
-    gap: 2px 6px;
-    font-size: 11.5px;
-    font-weight: 700;
-    color: var(--quiet);
-  }
-  .patrol-route-legend .lg-must { color: #DC2626; }
-  .patrol-route-legend .lg-fixed { color: var(--blue); }
-  .patrol-route-path {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 4px 4px;
-  }
-  .patrol-route-item {
-    appearance: none;
-    -webkit-appearance: none;
-    margin: 0;
-    padding: 4px 8px;
-    border: 1px solid rgba(128, 128, 128, 0.28);
-    border-radius: 8px;
-    background: var(--card);
-    color: inherit;
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 600;
-    line-height: 1.4;
-  }
-  button.patrol-route-item {
-    cursor: pointer;
-    transition: background 120ms ease-out, color 120ms ease-out, transform 120ms ease-out;
-    -webkit-tap-highlight-color: transparent;
-  }
-  button.patrol-route-item:active { transform: scale(0.95); }
-  .patrol-route-item.patrol-rt-must { color: #DC2626; font-weight: 800; border-color: rgba(220, 38, 38, 0.38); }
-  .patrol-route-item.patrol-rt-fixed { color: var(--blue); font-weight: 800; border-color: rgba(23, 92, 211, 0.38); }
-  .patrol-route-item.patrol-rt-extra { color: var(--text); }
-  .patrol-route-arrow { color: var(--faint); font-size: 12px; font-weight: 700; line-height: 1; }
-  @media (prefers-color-scheme: dark) {
-    .patrol-route-item.patrol-rt-must, .patrol-route-legend .lg-must { color: #F87171; }
-    .patrol-route-item.patrol-rt-must { border-color: rgba(248, 113, 113, 0.42); }
-    .patrol-route-item.patrol-rt-fixed, .patrol-route-legend .lg-fixed { color: var(--blue); }
-    .patrol-route-item.patrol-rt-fixed { border-color: rgba(83, 177, 253, 0.42); }
-  }
-  /* 완료(회색) 표시는 색상 구분보다 항상 우선 */
-  .patrol-route-item.is-done {
-    color: var(--quiet);
-    background: var(--fill);
-    border-color: transparent;
-    text-decoration: line-through;
-    text-decoration-thickness: 1.5px;
-    font-weight: 500;
-  }
-  @media (prefers-color-scheme: dark) {
-    .patrol-route-item.is-done { color: var(--quiet); }
-  }
   .duty-patrol-hint, .dd-hint {
     margin-top: 2px;
     font-size: 12px;
@@ -1980,143 +1911,12 @@
       return `<button type="button" class="patrol-item${done ? ' is-done' : ''}" data-patrol-key="${escapeHtml(key)}" aria-pressed="${done ? 'true' : 'false'}">${escapeHtml(name)}</button>`;
     }).join('');
   }
-  // ---- 거리순 순찰 동선 (하버사인 거리 + 최근접 이웃 + 2-opt) ----
-  // 순찰구역 약칭 → 해당 주차장 좌표 [위도, 경도] (기존 ZONES·공영주차장 데이터 기준, 서인사·신문로·비봉은 주소 지오코딩)
-  const PATROL_COORDS = {
-    '삼청1': [37.587685, 126.982346],      // 삼청제1공영주차장
-    '신교': [37.584092, 126.969664],       // 세종마을신교공영주차장
-    '옥인1': [37.582655, 126.967039],      // 옥인제1공영주차장
-    '서인사': [37.573683, 126.983586],     // 서인사마당 공영주차장(견지동 85-18)
-    '창2': [37.577615, 127.010319],        // 창신2공영주차장
-    '창3': [37.576091, 127.012491],        // 창신3 공영(창삼공영 상단)
-    '창신고개': [37.577707, 127.013310],   // 창신고개공영주차장
-    '사직': [37.574641, 126.966467],       // 사직공영주차장
-    '행촌': [37.575314, 126.963073],       // 행촌공영주차장
-    '인왕산길': [37.576946, 126.965039],   // 인왕산길주차장
-    '백동': [37.584344, 127.005211],       // 백동공영주차장
-    '동숭': [37.580020, 127.005086],       // 동숭공영주차장
-    '성대 상': [37.590271, 126.991671],    // 성균관대학교 상단 부설주차장
-    '하단': [37.589600, 126.992947],       // 성균관대학교 하단 부설주차장
-    '옥인2': [37.582284, 126.965535],      // 옥인제2공영주차장
-    '유휴지1': [37.582455, 126.966909],    // 유휴지 옥인1
-    '유휴지2': [37.581751, 126.967607],    // 유휴지 옥인2
-    '삼청2': [37.588228, 126.981290],      // 삼청제2공영주차장
-    '삼청주민센터': [37.584934, 126.981869], // 삼청동주민센터공영
-    '국제': [37.590350, 126.996677],       // 명륜국제공영주차장
-    '선비재': [37.588793, 126.996468],     // 선비재공영주차장
-    '창신소담': [37.575520, 127.010568],   // 창신소담공영(야간 고정)
-    '창일': [37.574869, 127.014919],       // 창일공영주차장
-    '무계원': [37.591641, 126.963334],     // 무계원공영
-    '도담': [37.578366, 127.021583],       // 숭인도담공영주차장(지상)
-    '이화': [37.576363, 127.005466],       // 이화공영주차장(이화동)
-    '동묘': [37.573346, 127.018991],       // 동묘공영주차장
-    '숭인': [37.577391, 127.016851],       // 숭인공영주차장
-    '낙산': [37.577464, 127.012032],       // 낙산공영주차장
-    '비봉': [37.612298, 126.956535],       // 비봉 공영주차장(구기동 139-9)
-    '교남': [37.572778, 126.963881],       // 교남공영주차장
-    '명3': [37.588994, 126.994045],        // 명륜동3가공영주차장
-    '명1': [37.589924, 126.997718],        // 명륜1가공영주차장
-    '누상': [37.580347, 126.964596],       // 누상공영주차장
-    '효자': [37.583013, 126.970635],       // 효자공영주차장
-    '신문로': [37.571085, 126.973114],     // 신문로 공영주차장(신문로1가 58-36)
-    '와룡': [37.588671, 126.995522],       // 명륜와룡공영주차장
-    '홍지': [37.597692, 126.960214],       // 홍지공영(일반)
-    '부암': [37.593061, 126.960644],       // 부암동공영(일반)
-    '빛뜰': [37.602862, 126.968223],       // 평창빛들주차장
-    '해누리': [37.612578, 126.974808]      // 평창 해누리주차장
-  };
-  const PATROL_TYPE_LABEL = { fixed: '고정', must: '필수', extra: '추가' };
-  function patrolHaversine(a, b) {
-    const R = 6371.0088, toRad = d => d * Math.PI / 180;
-    const dLat = toRad(b[0] - a[0]), dLng = toRad(b[1] - a[1]);
-    const h = Math.sin(dLat / 2) * Math.sin(dLat / 2)
-      + Math.cos(toRad(a[0])) * Math.cos(toRad(b[0])) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
-    return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
-  }
-  // 열린 경로 최단 순회: 모든 출발점에서 최근접 이웃 → 2-opt 개선 후 가장 짧은 순서 선택
-  function patrolRouteOrder(items) {
-    const stops = items.filter(it => PATROL_COORDS[it.name]);
-    const n = stops.length;
-    if (n < 2) return { stops: stops, km: 0 };
-    const d = (i, j) => patrolHaversine(PATROL_COORDS[stops[i].name], PATROL_COORDS[stops[j].name]);
-    let best = null, bestLen = Infinity;
-    for (let s = 0; s < n; s++) {
-      const used = new Array(n).fill(false);
-      let order = [s];
-      used[s] = true;
-      while (order.length < n) {
-        const cur = order[order.length - 1];
-        let nx = -1, nd = Infinity;
-        for (let j = 0; j < n; j++) {
-          if (used[j]) continue;
-          const dj = d(cur, j);
-          if (dj < nd) { nd = dj; nx = j; }
-        }
-        used[nx] = true;
-        order.push(nx);
-      }
-      // 2-opt (양 끝이 이어진 닫힌 경로가 아닌 열린 경로 기준)
-      let improved = true;
-      while (improved) {
-        improved = false;
-        for (let i = 0; i < n - 1; i++) {
-          for (let k = i + 1; k < n; k++) {
-            const a = i > 0 ? d(order[i - 1], order[i]) : 0;
-            const b = k < n - 1 ? d(order[k], order[k + 1]) : 0;
-            const c = i > 0 ? d(order[i - 1], order[k]) : 0;
-            const e = k < n - 1 ? d(order[i], order[k + 1]) : 0;
-            if (c + e + 1e-9 < a + b) {
-              order = order.slice(0, i).concat(order.slice(i, k + 1).reverse(), order.slice(k + 1));
-              improved = true;
-            }
-          }
-        }
-      }
-      const len = order.reduce((sum, v, idx) => idx ? sum + d(order[idx - 1], v) : 0, 0);
-      if (len < bestLen - 1e-9) { bestLen = len; best = order; }
-    }
-    // 진행 방향: 두 끝점 중 순찰구역 목록에 먼저 나오는 구역에서 출발
-    const firstIdx = i => items.findIndex(it => it.name === stops[i].name);
-    if (firstIdx(best[n - 1]) < firstIdx(best[0])) best = best.slice().reverse();
-    return { stops: best.map(i => stops[i]), km: bestLen };
-  }
-  function patrolRouteHtml(p, iso, shift) {
-    if (!p) return '';
-    const items = [];
-    ['fixed', 'must', 'extra'].forEach(k => {
-      if (!p[k]) return;
-      String(p[k]).split('·').map(s => s.trim()).filter(Boolean).forEach(name => {
-        if (name === '없음' || items.some(it => it.name === name)) return;
-        items.push({ name: name, type: k });
-      });
-    });
-    const route = patrolRouteOrder(items);
-    if (route.stops.length < 2) return '';
-    const types = new Set(route.stops.map(it => it.type));
-    const legend = types.size > 1
-      ? '<span class="patrol-route-legend">' + ['must', 'fixed', 'extra'].filter(t => types.has(t))
-          .map(t => '<span class="lg-' + t + '">● ' + PATROL_TYPE_LABEL[t] + '</span>').join('') + '</span>'
-      : '';
-    const steps = route.stops.map((it, i) => {
-      const key = patrolDoneKey(iso, shift, it.name);
-      const done = patrolIsDone(key);
-      const cls = 'patrol-route-item patrol-rt-' + it.type + (done ? ' is-done' : '');
-      const chip = key
-        ? '<button type="button" class="patrol-item ' + cls + '" data-patrol-key="' + escapeHtml(key) + '" aria-pressed="' + (done ? 'true' : 'false') + '">' + escapeHtml(it.name) + '</button>'
-        : '<span class="' + cls + '">' + escapeHtml(it.name) + '</span>';
-      return (i ? '<span class="patrol-route-arrow" aria-hidden="true">→</span>' : '') + chip;
-    }).join('');
-    return '<div class="patrol-route" role="note" aria-label="거리순 순찰 동선">'
-      + '<div class="patrol-route-head"><span class="patrol-route-title">🧭 거리순 동선</span>'
-      + '<span class="patrol-route-km">약 ' + route.km.toFixed(1) + ' km</span>' + legend + '</div>'
-      + '<div class="patrol-route-path">' + steps + '</div></div>';
-  }
   function patrolHtml(p, iso, shift) {
     if (!p) return '';
     const rows = [['fixed', '고정'], ['must', '필수'], ['extra', '추가']]
       .filter(([k]) => p[k])
       .map(([k, label]) => `<div class="duty-patrol-line"><span class="duty-pk${k === 'must' ? ' duty-pk-must' : ''}${k === 'extra' ? ' duty-pk-extra' : ''}">${label}</span><span class="duty-pv duty-pv-list${k === 'must' ? ' duty-pv-must' : ''}">${patrolItemsHtml(p[k], iso, shift)}</span></div>`);
-    return rows.length ? `<div class="duty-patrol-title">순찰구역</div>` + rows.join('') + patrolRouteHtml(p, iso, shift) : '';
+    return rows.length ? `<div class="duty-patrol-title">순찰구역</div>` + rows.join('') : '';
   }
   function patrolBlock(p, iso, shift) {
     const inner = patrolHtml(p, iso, shift);
