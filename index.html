@@ -892,6 +892,43 @@
   .duty-empty-title { font-weight: 700; }
   .duty-empty-sub { font-size: 12.5px; color: var(--quiet); }
   .duty-empty-ref { font-size: 12.5px; color: var(--quiet); }
+  .duty-search { display: flex; flex-direction: column; gap: 5px; }
+  .duty-search-label {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.01em;
+    line-height: 1.35;
+  }
+  .duty-sep {
+    height: 1px;
+    background: rgba(128, 128, 128, 0.28);
+    margin-top: 4px;
+  }
+  .duty-sep[hidden], .duty-room[hidden] { display: none; }
+  .duty-room {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .duty-room-head {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .duty-room-name {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.01em;
+  }
+  .duty-room-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px 6px;
+  }
+  .duty-tag-sm { font-size: 11.5px; padding: 1px 8px; }
+  .duty-tag-sit { background: var(--fill); color: var(--text); }
 </style>
 </head>
 <body>
@@ -912,11 +949,14 @@
         <div class="duty-date" id="duty-date">📅 2026년 12월 30일 (수)</div>
         <span class="duty-tag duty-tag-team" id="duty-team">관리A조</span>
       </div>
-      <div class="duty-nav" role="group" aria-label="보고 싶은 날짜 선택">
-        <button type="button" class="duty-nav-btn" id="duty-prev" aria-label="전날">◀</button>
-        <input type="date" class="duty-date-input" id="duty-date-input" value="2026-12-30" aria-label="날짜 선택">
-        <button type="button" class="duty-nav-btn" id="duty-next" aria-label="다음날">▶</button>
-        <button type="button" class="duty-nav-btn duty-nav-today" id="duty-today">오늘</button>
+      <div class="duty-search">
+        <div class="duty-search-label" id="duty-search-label">근무일자 검색</div>
+        <div class="duty-nav" role="group" aria-labelledby="duty-search-label">
+          <button type="button" class="duty-nav-btn" id="duty-prev" aria-label="전날">◀</button>
+          <input type="date" class="duty-date-input" id="duty-date-input" value="2026-12-30" aria-label="근무일자 검색 날짜 선택">
+          <button type="button" class="duty-nav-btn" id="duty-next" aria-label="다음날">▶</button>
+          <button type="button" class="duty-nav-btn duty-nav-today" id="duty-today">오늘</button>
+        </div>
       </div>
       <div class="duty-shift" id="duty-day-shift">
         <span class="duty-tag duty-tag-day"><span class="duty-lbl">주간</span><span class="duty-time">(<span id="duty-day-time">08:00~20:00</span>)</span><span id="duty-day">이○○ · 김○○</span></span>
@@ -933,6 +973,26 @@
           <div class="duty-patrol-line"><span class="duty-pk">고정</span><span class="duty-pv">창신소담</span></div>
           <div class="duty-patrol-line"><span class="duty-pk">필수</span><span class="duty-pv">창일 · 무계원 · 이화</span></div>
           <div class="duty-patrol-line"><span class="duty-pk">추가</span><span class="duty-pv">효자 · 비봉 · 명3 · 교남 · 해누리</span></div>
+        </div>
+      </div>
+      <div class="duty-sep" id="duty-sit-sep"></div>
+      <div class="duty-room" id="duty-sit-room">
+        <div class="duty-room-head">
+          <span class="duty-room-name">상황실</span>
+          <span class="duty-tag duty-tag-team duty-tag-sm">주야비휴</span>
+        </div>
+        <div class="duty-room-tags">
+          <span class="duty-tag duty-tag-day"><span class="duty-lbl">주간</span><span class="duty-time">(<span id="duty-sit-day-time">08:00~20:00</span>)</span><span id="duty-sit-day">이○○</span></span>
+          <span class="duty-tag duty-tag-night"><span class="duty-lbl">야간</span><span class="duty-time">(<span id="duty-sit-night-time">20:00~08:00</span>)</span><span id="duty-sit-night">임○○</span></span>
+        </div>
+      </div>
+      <div class="duty-room" id="duty-sitday-room">
+        <div class="duty-room-head">
+          <span class="duty-room-name">상황실(주간)</span>
+          <span class="duty-tag duty-tag-sit duty-tag-sm">시간대별</span>
+        </div>
+        <div class="duty-room-tags" id="duty-sitday-tags">
+          <span class="duty-tag duty-tag-sit">김○○(08~17)</span>
         </div>
       </div>
       <div class="duty-empty" id="duty-empty" hidden>
@@ -1217,6 +1277,41 @@
     '2026-12-30': { day: '이○○ · 김○○', night: '김○○ · 곽○○', dayExtra: '국제 · 선비재', nightMust: '창일 · 무계원 · 이화', nightExtra: '효자 · 비봉 · 명3 · 교남 · 해누리' },
     '2026-12-31': { day: '노○○', night: '이○○ · 김○○', dayExtra: '', nightMust: '창일 · 무계원 · 도담', nightExtra: '신문로 · 동묘 · 숭인 · 빛뜰 · 누상' }
   };
+  // 상황실: 주야비휴(주간 08:00~20:00 / 야간 20:00~08:00) · 주간(시간대별) — 12/21~31 변경표 반영(24·28 주간 이윤기·조영덕, 25·29 야간 이윤기·조영덕)
+  // sd/sn: 상황실 주야비휴 주간/야간 근무자(마스킹) · sc: 상황실(주간) 근무자와 시간대
+  const DUTY_SITUATION = {
+    '2026-12-01': { sd: '임○○', sn: '이○○', sc: ['이○○(12~21)'] },
+    '2026-12-02': { sd: '이○○', sn: '임○○', sc: ['김○○(08~17)'] },
+    '2026-12-03': { sd: '정○○', sn: '이○○', sc: ['김○○(08~17)'] },
+    '2026-12-04': { sd: '이○○', sn: '정○○', sc: ['김○○(08~17)', '이○○(12~21)'] },
+    '2026-12-05': { sd: '임○○', sn: '이○○', sc: ['김○○(08~17)', '이○○(12~21)'] },
+    '2026-12-06': { sd: '이○○', sn: '임○○', sc: ['김○○(08~17)', '이○○(12~21)'] },
+    '2026-12-07': { sd: '정○○', sn: '이○○', sc: ['이○○(12~21)'] },
+    '2026-12-08': { sd: '이○○', sn: '정○○', sc: ['이○○(12~21)'] },
+    '2026-12-09': { sd: '임○○', sn: '이○○', sc: ['김○○(08~17)'] },
+    '2026-12-10': { sd: '이○○', sn: '임○○', sc: ['김○○(08~17)'] },
+    '2026-12-11': { sd: '정○○', sn: '이○○', sc: ['김○○(08~17)', '이○○(12~21)'] },
+    '2026-12-12': { sd: '이○○', sn: '정○○', sc: ['김○○(08~17)', '이○○(12~21)'] },
+    '2026-12-13': { sd: '임○○', sn: '이○○', sc: ['김○○(08~17)', '이○○(12~21)'] },
+    '2026-12-14': { sd: '이○○', sn: '임○○', sc: ['이○○(12~21)'] },
+    '2026-12-15': { sd: '정○○', sn: '이○○', sc: ['이○○(12~21)'] },
+    '2026-12-16': { sd: '이○○', sn: '정○○', sc: ['김○○(08~17)'] },
+    '2026-12-17': { sd: '임○○', sn: '이○○', sc: ['김○○(08~17)'] },
+    '2026-12-18': { sd: '이○○', sn: '임○○', sc: ['김○○(08~17)', '이○○(12~21)'] },
+    '2026-12-19': { sd: '정○○', sn: '이○○', sc: ['김○○(08~17)', '이○○(12~21)'] },
+    '2026-12-20': { sd: '이○○', sn: '정○○', sc: ['김○○(08~17)', '이○○(12~21)'] },
+    '2026-12-21': { sd: '임○○', sn: '이○○', sc: ['이○○(12~21)'] },
+    '2026-12-22': { sd: '이○○', sn: '임○○', sc: ['이○○(12~21)'] },
+    '2026-12-23': { sd: '정○○', sn: '이○○', sc: ['김○○(08~17)', '김○○(09~18)'] },
+    '2026-12-24': { sd: '이○○ · 조○○', sn: '정○○', sc: ['김○○(08~17)', '김○○(09~18)'] },
+    '2026-12-25': { sd: '임○○', sn: '이○○ · 조○○', sc: ['김○○(08~17)', '김○○(09~18)', '이○○(12~21)'] },
+    '2026-12-26': { sd: '이○○', sn: '임○○', sc: ['김○○(08~17)', '김○○(09~18)', '이○○(12~21)'] },
+    '2026-12-27': { sd: '정○○', sn: '이○○', sc: ['김○○(08~17)', '김○○(09~18)', '이○○(12~21)'] },
+    '2026-12-28': { sd: '이○○ · 조○○', sn: '정○○', sc: ['김○○(09~18)', '이○○(12~21)'] },
+    '2026-12-29': { sd: '임○○', sn: '이○○ · 조○○', sc: ['이○○(12~21)'] },
+    '2026-12-30': { sd: '이○○', sn: '임○○', sc: ['김○○(08~17)'] },
+    '2026-12-31': { sd: '정○○', sn: '이○○', sc: ['김○○(08~17)', '김○○(09~18)'] }
+  };
   const DUTY_FIRST = '2026-12-01', DUTY_LAST = '2026-12-31';
   const DUTY_CYCLE_DAY = ['김○○ · 곽○○', '이○○ · 김○○', '노○○', '강○○'];  // 12월 기준 4일 주기(야간은 하루 전 주간조)
   // ▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲
@@ -1286,9 +1381,17 @@
     const dayShiftEl = document.getElementById('duty-day-shift');
     const nightShiftEl = document.getElementById('duty-night-shift');
     const emptyEl = document.getElementById('duty-empty');
+    const sitSepEl = document.getElementById('duty-sit-sep');
+    const sitRoomEl = document.getElementById('duty-sit-room');
+    const sitDayRoomEl = document.getElementById('duty-sitday-room');
+    const sit = DUTY_SITUATION[iso];
+    const hideSit = hide => {
+      [sitSepEl, sitRoomEl, sitDayRoomEl].forEach(el => { if (el) el.hidden = hide; });
+    };
     if (!rec) {
       if (dayShiftEl) dayShiftEl.hidden = true;
       if (nightShiftEl) nightShiftEl.hidden = true;
+      hideSit(true);
       if (emptyEl) emptyEl.hidden = false;
       set('duty-empty-sub', '등록된 근무표: 2026년 12월 1일 ~ 12월 31일');
       const refEl = document.getElementById('duty-empty-ref');
@@ -1310,6 +1413,17 @@
     const np = document.getElementById('duty-night-patrol');
     if (dp) dp.innerHTML = patrolHtml({ must: DUTY_INFO.dayMust, extra: rec.dayExtra || '없음' });
     if (np) np.innerHTML = patrolHtml({ fixed: DUTY_INFO.nightFixed, must: rec.nightMust, extra: rec.nightExtra || '없음' });
+    if (sit) {
+      hideSit(false);
+      set('duty-sit-day-time', DUTY_INFO.dayTime);
+      set('duty-sit-night-time', DUTY_INFO.nightTime);
+      set('duty-sit-day', sit.sd);
+      set('duty-sit-night', sit.sn);
+      const st = document.getElementById('duty-sitday-tags');
+      if (st) st.innerHTML = sit.sc.map(t => `<span class="duty-tag duty-tag-sit">${escapeHtml(t)}</span>`).join('');
+    } else {
+      hideSit(true);
+    }
   }
   (function initDuty() {
     const input = document.getElementById('duty-date-input');
