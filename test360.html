@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>360 test</title>
+<style>
+html,body{margin:0;padding:0;background:#c9ced6;}
+#box{width:360px;height:945px;overflow:hidden;position:relative;}
+#f{position:absolute;left:0;top:0;width:360px;height:945px;border:0;display:block;background:#fff;}
+</style></head><body>
+<div id="box"><iframe id="f"></iframe></div>
+<script>
+const q = new URLSearchParams(location.search);
+const f = document.getElementById('f');
+function scrollToEl(d, w, el, off) {
+  if (!el) return;
+  setTimeout(() => w.scrollTo(0, el.getBoundingClientRect().top + w.scrollY - Number(off || 8)), 300);
+}
+function run() {
+  try {
+    const w = f.contentWindow, d = f.contentDocument;
+    if (q.get('tab')) { const b = d.querySelector('.tab-btn[data-tab="' + q.get('tab') + '"]'); if (b) b.click(); }
+    if (q.get('q')) {
+      const inp = d.getElementById('zone-search');
+      const fm = d.getElementById('zone-search-form');
+      if (inp && fm) {
+        inp.value = q.get('q');
+        if (fm.requestSubmit) fm.requestSubmit(); else fm.dispatchEvent(new Event('submit', {cancelable: true, bubbles: true}));
+      }
+      const bay = q.get('bay') || q.get('q');
+      setTimeout(() => {
+        try {
+          let btn = d.querySelector('[data-bay="' + bay + '"]');
+          if (!btn) { const all = [...d.querySelectorAll('[data-bay]')]; btn = all.find(x => x.textContent.trim() === bay); }
+          if (btn) btn.click();
+          if (q.get('to')) scrollToEl(d, w, d.getElementById(q.get('to')), q.get('off'));
+        } catch (e) { document.title = 'ERR2 ' + e.message; }
+      }, 500);
+    } else if (q.get('to')) {
+      scrollToEl(d, w, d.getElementById(q.get('to')), q.get('off'));
+    }
+    if (q.get('y')) { setTimeout(() => w.scrollTo(0, Number(q.get('y'))), 400); }
+    if (q.get('bottom')) { setTimeout(() => w.scrollTo(0, d.documentElement.scrollHeight), 500); }
+  } catch (e) { document.title = 'ERR ' + e.message; }
+}
+f.addEventListener('load', () => setTimeout(run, 300));
+f.src = './index.html?t=' + Date.now();
+</script>
+</body></html>
