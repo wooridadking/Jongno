@@ -4269,7 +4269,7 @@ const WEATHER_API = "https://api.open-meteo.com/v1/forecast?latitude=37.5735&lon
   if (typeof AbortController === "function") {
     const ctrl = new AbortController();
     opts.signal = ctrl.signal;
-    timer = setTimeout(function () { ctrl.abort(); }, 8000);
+    timer = setTimeout(function () { ctrl.abort(); }, 15000);
   }
   fetch(WEATHER_API, opts)
     .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
