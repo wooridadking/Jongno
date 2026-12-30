@@ -29,6 +29,7 @@ function run() {
         try {
           let btn = d.querySelector('[data-bay="' + bay + '"]');
           if (!btn) { const all = [...d.querySelectorAll('[data-bay]')]; btn = all.find(x => x.textContent.trim() === bay); }
+          if (!btn && q.get('zone')) btn = d.querySelector('[data-map-zone]');
           if (btn) btn.click();
           if (q.get('to')) scrollToEl(d, w, d.getElementById(q.get('to')), q.get('off'));
         } catch (e) { document.title = 'ERR2 ' + e.message; }
