@@ -106,6 +106,45 @@
     flex-direction: column;
     gap: 8px;
   }
+  /* 📍 상단 바로가기 알약 버튼 — 배너 바로 아래, 동별찾기로 이동 */
+  .jump-zones-btn {
+    appearance: none;
+    border: none;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    margin: 10px 0 10px;
+    padding: 11px 16px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #1D4ED8, #1E40AF);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-weight: 800;
+    font-size: 14.5px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    box-shadow: 0 4px 12px rgba(29, 78, 216, 0.24);
+    cursor: pointer;
+    transition: transform 120ms ease-out, box-shadow 180ms ease-out;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .jump-zones-btn:active {
+    transform: scale(0.98);
+    box-shadow: 0 2px 6px rgba(29, 78, 216, 0.22);
+  }
+  .jump-zones-btn:focus-visible {
+    outline: 3px solid rgba(147, 197, 253, 0.9);
+    outline-offset: 2px;
+  }
+  @media (prefers-color-scheme: dark) {
+    .jump-zones-btn {
+      background: linear-gradient(135deg, #2563EB, #1E3A8A);
+      color: #F8FAFC;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+  }
   .brand-card {
     position: relative;
     overflow: hidden;
@@ -965,6 +1004,7 @@
     overflow: hidden;
     padding: 0;
     box-shadow: 0 2px 8px rgba(37, 99, 235, 0.08);
+    scroll-margin-top: 10px;
   }
   .dong-finder-head {
     display: flex;
@@ -2350,6 +2390,7 @@
       </div>
       <span class="brand-views" id="visitBadge" hidden aria-label="누적 방문자 수">👁 누적 <strong id="visitNum">0</strong>회</span>
     </div>
+    <button type="button" class="jump-zones-btn" id="jump-zones-btn">📍 구획·동별찾기 바로가기&nbsp; ↓</button>
     <div class="duty-banner" id="duty-banner" aria-label="날짜별 관리A조 근무자·순찰구역">
       <div class="duty-head">
         <div class="duty-date" id="duty-date">🐴 2026년 12월 31일 (목)</div>
@@ -2911,6 +2952,19 @@
       document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
     });
   });
+
+  // 📍 상단 바로가기 알약 버튼: 다른 탭이면 구간·구획 찾기 탭으로 전환 후 동별찾기로 부드럽게 스크롤
+  const jumpZonesBtn = document.getElementById('jump-zones-btn');
+  if (jumpZonesBtn) {
+    jumpZonesBtn.addEventListener('click', () => {
+      const zonesTab = document.querySelector('.tab-btn[data-tab="zones"]');
+      if (zonesTab && !zonesTab.classList.contains('active')) zonesTab.click();
+      setTimeout(() => {
+        const target = document.getElementById('dong-finder');
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 80);
+    });
+  }
 
   function escapeHtml(s) {
     return String(s || '').replace(/[&<>"']/g, m => ({
