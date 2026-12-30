@@ -153,7 +153,7 @@
     align-items: center;
     text-align: center;
     gap: 8px;
-    padding: 16px 18px 34px;
+    padding: 16px 18px 44px;
     border-radius: 22px;
     background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%);
     color: #FFFFFF;
@@ -265,20 +265,44 @@
   @media (prefers-reduced-motion: reduce) {
     #quote-text { animation: none; }
   }
-  /* 딥 네이비 배너 하단 한 줄 — 오늘 날씨(왼쪽) + 누적 방문자 조회수(오른쪽, 테두리·배경 없이 작은 흰 글자) */
+  /* 딥 네이비 배너 하단 한 줄 — 미세먼지(왼쪽) + 오늘 날씨(가운데) + 누적 방문자 조회수(오른쪽, 테두리·배경 없이 작은 흰 글자) */
   .brand-foot {
     position: absolute;
     left: 14px;
     right: 14px;
-    bottom: 11px;
+    bottom: 10px;
     z-index: 1;
     display: flex;
     align-items: center;
     justify-content: flex-end;
     gap: 10px;
+    padding-top: 8px;
     pointer-events: none;
   }
+  /* 오늘의 명언과 하단 정보 사이 — 가운데가 은은하게 빛나는 얇은 그라데이션 구분선 */
+  .brand-foot::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(186, 230, 253, 0.34), transparent);
+    pointer-events: none;
+  }
+  .brand-dust {
+    flex: 0 0 auto;
+    display: inline-block;
+    padding: 0;
+    color: #FDE68A;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.45;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
   .brand-weather {
+    flex: 0 0 auto;
     display: inline-block;
     padding: 0;
     color: rgba(224, 242, 254, 0.92);
@@ -308,13 +332,15 @@
   .brand-views[hidden] { display: none; }
   .brand-views strong { font-weight: 700; color: inherit; }
   @media (max-width: 360px) {
-    .brand-foot { left: 12px; right: 12px; gap: 8px; }
+    .brand-foot { left: 12px; right: 12px; gap: 6px; }
+    .brand-dust, .brand-weather { font-size: 11px; }
+    .brand-views { font-size: 10.5px; }
   }
   @media (prefers-color-scheme: dark) {
     .brand-card { box-shadow: none; border: 1px solid rgba(147, 197, 253, 0.28); }
   }
   @media (max-width: 360px) {
-    .brand-card { padding: 15px 16px 32px; }
+    .brand-card { padding: 15px 16px 42px; }
     .brand-title { font-size: 24px; }
   }
   /* 현장 전달사항과 탭 바 사이 — 은은한 섹션 구분선 */
@@ -2411,6 +2437,7 @@
         <span class="quote-text" id="quote-text">“오늘의 끝맺음이 내일의 멋진 시작을 만듭니다.”</span>
       </div>
       <div class="brand-foot">
+        <span class="brand-dust" id="dustBadge" title="종로구 미세먼지" aria-label="종로구 미세먼지">🟡 미세 보통</span>
         <span class="brand-weather" id="weatherBadge" title="종로구 오늘 날씨">☁️ 종로 -2°C</span>
         <span class="brand-views" id="visitBadge" hidden aria-label="누적 방문자 수">👁 누적 <strong id="visitNum">0</strong>회</span>
       </div>
@@ -4211,6 +4238,36 @@
   load(false);
 })();
 
+/* ---------- 배너 하단 한 줄(미세먼지·날씨·누적 조회수) 자동 맞춤 ----------
+   360px처럼 좁은 화면에서 세 요소가 한 줄을 넘치면 날씨를 최저/최고 없는 간결 표기로,
+   그래도 넘치면 미세먼지를 짧은 표기로 바꿔 한 줄 정렬을 지킵니다. ── */
+const BRAND_FOOT = { weatherFull: "", weatherBrief: "", dustFull: "", dustShort: "" };
+function fitBrandFoot() {
+  const row = document.querySelector(".brand-foot");
+  if (!row) return;
+  const w = document.getElementById("weatherBadge");
+  const d = document.getElementById("dustBadge");
+  if (!w || !d) return;
+  const gap = parseFloat(getComputedStyle(row).columnGap || getComputedStyle(row).gap) || 0;
+  function overflows() {
+    let sum = 0, n = 0;
+    for (let i = 0; i < row.children.length; i++) {
+      const el = row.children[i];
+      if (el.hidden) continue;
+      const width = el.getBoundingClientRect().width;
+      if (width <= 0) continue;
+      sum += width; n++;
+    }
+    return sum + gap * Math.max(0, n - 1) > row.clientWidth + 0.5;
+  }
+  if (BRAND_FOOT.weatherFull || BRAND_FOOT.weatherBrief) w.textContent = BRAND_FOOT.weatherFull || BRAND_FOOT.weatherBrief;
+  if (BRAND_FOOT.dustFull) d.textContent = BRAND_FOOT.dustFull;
+  if (overflows() && BRAND_FOOT.weatherBrief) w.textContent = BRAND_FOOT.weatherBrief;
+  if (overflows() && BRAND_FOOT.dustShort) d.textContent = BRAND_FOOT.dustShort;
+}
+window.addEventListener("resize", fitBrandFoot);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitBrandFoot).catch(function () {});
+
 /* ---------- 방문자 누적 조회수 (딥 네이비 배너 우측 하단 배지) ----------
    공개 배포 주소(https://wooridadking.github.io/Jongno/)에서만 동작합니다.
    - 공기업 가이드(wooridadking-public-job-guide)와 섞이지 않도록 전용 네임스페이스 사용
@@ -4235,6 +4292,7 @@ const VISIT_KEY = "pageviews";
       if (!isFinite(v) || v < 0) return;
       num.textContent = Math.round(v).toLocaleString("ko-KR");
       box.hidden = false;
+      fitBrandFoot();
       try { sessionStorage.setItem("jongno_visit_counted", "1"); } catch (e) {}
     })
     .catch(function () {});
@@ -4285,18 +4343,54 @@ const WEATHER_API = "https://api.open-meteo.com/v1/forecast?latitude=37.5735&lon
       const hi = day && Array.isArray(day.temperature_2m_max) ? deg(day.temperature_2m_max[0]) : null;
       const brief = w.ico + " 종로 " + nowT + "C";
       const full = (lo && hi) ? brief + " · " + lo + "/" + hi : brief;
-      box.textContent = full;
+      BRAND_FOOT.weatherBrief = brief;
+      BRAND_FOOT.weatherFull = full;
       const desc = "종로구 오늘 날씨: " + w.text + " " + nowT + "C" + (lo && hi ? " (최저 " + lo + " / 최고 " + hi + ")" : "");
       box.title = desc;
       box.setAttribute("aria-label", desc);
-      /* 360px처럼 좁은 화면에서 날씨 + 누적 조회수가 한 줄에 넘치면 최저/최고를 뺀 간결 표기로 전환 */
-      const row = box.parentElement;
-      if (row) {
-        const badge = document.getElementById("visitBadge");
-        const gap = parseFloat(getComputedStyle(row).columnGap || getComputedStyle(row).gap) || 0;
-        const viewsW = (badge && !badge.hidden) ? badge.offsetWidth + gap : 0;
-        if (box.offsetWidth + viewsW > row.clientWidth + 1) box.textContent = brief;
-      }
+      /* 360px처럼 좁은 화면에서 미세먼지 + 날씨 + 누적 조회수가 한 줄에 넘치면 간결 표기로 전환 */
+      fitBrandFoot();
+    })
+    .catch(function () { if (timer) clearTimeout(timer); });
+})();
+
+/* ---------- 딥 네이비 배너 하단 — 종로구 실시간 미세먼지 (Open-Meteo Air Quality, 무료·무인증·CORS 허용) ----------
+   환경부(AirKorea) PM10 기준 등급: ≤30 좋음 / ≤80 보통 / ≤150 나쁨 / >150 매우나쁨
+   - 표시: 🟢 미세 좋음 · 🟡 미세 보통 · 🟠 미세 나쁨 · 🔴 매우나쁨 (좁은 화면에서 넘치면 '미세 좋음' 등 짧은 표기)
+   - 로딩 전·네트워크 실패 시에는 정적 폴백(🟡 미세 보통)을 그대로 보여 줍니다. ── */
+const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=37.5735&longitude=126.9790&current=pm10,pm2_5&timezone=Asia%2FSeoul";
+(function initJongnoDust() {
+  const box = document.getElementById("dustBadge");
+  if (!box || typeof fetch !== "function") return;
+  function grade(pm10) {
+    if (pm10 <= 30) return { ico: "🟢", label: "좋음", full: "미세 좋음", short: "미세 좋음", color: "#86EFAC" };
+    if (pm10 <= 80) return { ico: "🟡", label: "보통", full: "미세 보통", short: "미세 보통", color: "#FDE68A" };
+    if (pm10 <= 150) return { ico: "🟠", label: "나쁨", full: "미세 나쁨", short: "미세 나쁨", color: "#FDBA74" };
+    return { ico: "🔴", label: "매우나쁨", full: "매우나쁨", short: "매우나쁨", color: "#FCA5A5" };
+  }
+  let opts = { cache: "no-store" };
+  let timer = null;
+  if (typeof AbortController === "function") {
+    const ctrl = new AbortController();
+    opts.signal = ctrl.signal;
+    timer = setTimeout(function () { ctrl.abort(); }, 15000);
+  }
+  fetch(DUST_API, opts)
+    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function (data) {
+      if (timer) clearTimeout(timer);
+      const cur = data && data.current;
+      if (!cur || typeof cur.pm10 !== "number" || !isFinite(cur.pm10)) return;
+      const g = grade(cur.pm10);
+      const pm10 = Math.round(cur.pm10);
+      const pm25 = (typeof cur.pm2_5 === "number" && isFinite(cur.pm2_5)) ? Math.round(cur.pm2_5) : null;
+      BRAND_FOOT.dustFull = g.ico + " " + g.full;
+      BRAND_FOOT.dustShort = g.short;
+      box.style.color = g.color;
+      const desc = "종로구 미세먼지: PM10 " + pm10 + "㎍/㎥ (" + g.label + ")" + (pm25 !== null ? ", 초미세먼지 PM2.5 " + pm25 + "㎍/㎥" : "");
+      box.title = desc;
+      box.setAttribute("aria-label", desc);
+      fitBrandFoot();
     })
     .catch(function () { if (timer) clearTimeout(timer); });
 })();
