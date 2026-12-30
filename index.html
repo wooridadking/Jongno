@@ -764,11 +764,14 @@
     gap: 6px;
   }
   .duty-date {
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--text);
+    font-size: 20px;
+    font-weight: 900;
+    color: #111827;
     letter-spacing: -0.01em;
     line-height: 1.35;
+  }
+  @media (prefers-color-scheme: dark) {
+    .duty-date { color: #F9FAFB; }
   }
   .duty-tag {
     display: inline-flex;
