@@ -1496,6 +1496,29 @@
     letter-spacing: -0.01em;
   }
   .duty-tag-team { background: var(--key); color: var(--on-key); }
+  /* 상단 날짜 옆 실시간 한국 시간 배지 (관리A조 배지 자리) */
+  .duty-clock {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 11px 2px 8px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #0F172A 0%, #334155 100%);
+    color: #FFFFFF;
+    border: 1px solid #0F172A;
+    font-size: 14.5px;
+    font-weight: 800;
+    line-height: 1.5;
+    letter-spacing: 0.03em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    box-shadow: 0 2px 5px rgba(15, 23, 42, 0.22);
+  }
+  .duty-clock-ico { font-size: 12px; line-height: 1; }
+  .duty-clock-time { font-variant-numeric: tabular-nums; }
+  @media (prefers-color-scheme: dark) {
+    .duty-clock { background: linear-gradient(135deg, #E2E8F0 0%, #CBD5E1 100%); color: #0F172A; border-color: #CBD5E1; box-shadow: none; }
+  }
   .duty-head {
     display: flex;
     align-items: center;
@@ -2051,7 +2074,7 @@
     <div class="duty-banner" id="duty-banner" aria-label="날짜별 관리A조 근무자·순찰구역">
       <div class="duty-head">
         <div class="duty-date" id="duty-date">📅 2026년 12월 30일 (수)</div>
-        <span class="duty-tag duty-tag-team" id="duty-team">관리A조</span>
+        <span class="duty-clock" id="duty-clock" role="timer" aria-label="현재 시간 (한국)"><span class="duty-clock-ico" aria-hidden="true">🕒</span><span class="duty-clock-time" id="duty-clock-time">--:--:--</span></span>
       </div>
       <div class="duty-search">
         <div class="duty-search-label" id="duty-search-label">근무일자 검색</div>
@@ -2731,7 +2754,6 @@
     const input = document.getElementById('duty-date-input');
     if (input && input.value !== iso) input.value = iso;
     set('duty-date', '📅 ' + dutyLabel(iso));
-    set('duty-team', DUTY_INFO.team);
     const rec = DUTY_CALENDAR[iso];
     const dayShiftEl = document.getElementById('duty-day-shift');
     const nightShiftEl = document.getElementById('duty-night-shift');
@@ -2804,6 +2826,24 @@
       hideSit(true);
     }
   }
+  // 상단 날짜 옆 실시간 한국 시간(Asia/Seoul) — 1초마다 갱신
+  function tickKoreaClock() {
+    const el = document.getElementById('duty-clock-time');
+    if (!el) return;
+    let hh, mm, ss;
+    try {
+      const parts = {};
+      new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false })
+        .formatToParts(new Date()).forEach(p => { parts[p.type] = p.value; });
+      hh = parts.hour === '24' ? '00' : parts.hour; mm = parts.minute; ss = parts.second;
+    } catch (e) {
+      const d = new Date(Date.now() + 9 * 3600000);
+      hh = String(d.getUTCHours()).padStart(2, '0'); mm = String(d.getUTCMinutes()).padStart(2, '0'); ss = String(d.getUTCSeconds()).padStart(2, '0');
+    }
+    el.textContent = hh + ':' + mm + ':' + ss;
+  }
+  tickKoreaClock();
+  setInterval(tickKoreaClock, 1000);
   (function initDuty() {
     const input = document.getElementById('duty-date-input');
     const prev = document.getElementById('duty-prev');
