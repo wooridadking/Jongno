@@ -1192,6 +1192,48 @@
     .duty-pk-must, .duty-pv-must { color: #F87171; }
   }
 
+  /* ---- 필수·추가 라벨 깜박임(해당 근무시간) ---- */
+  @keyframes duty-label-blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.25; }
+  }
+  .duty-blink { animation: duty-label-blink 1.3s ease-in-out infinite; }
+
+  /* ---- 순찰구역 완료 토글(누르면 회색) ---- */
+  .duty-pv-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 5px;
+  }
+  .patrol-item {
+    appearance: none;
+    -webkit-appearance: none;
+    margin: 0;
+    padding: 3px 8px;
+    border: 1px solid rgba(128, 128, 128, 0.28);
+    border-radius: 8px;
+    background: var(--card);
+    color: inherit;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    cursor: pointer;
+    transition: background 120ms ease-out, color 120ms ease-out, transform 120ms ease-out;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .patrol-item:active { transform: scale(0.95); }
+  .patrol-item.is-done {
+    color: var(--quiet);
+    background: var(--fill);
+    border-color: transparent;
+    text-decoration: line-through;
+    text-decoration-thickness: 1.5px;
+    font-weight: 500;
+  }
+  .patrol-item-plain { padding: 3px 0; font-size: 13px; font-weight: 600; color: var(--quiet); }
+
   /* ---- 관리조 근무상세내역 탭 ---- */
   .dd-chips {
     display: flex;
@@ -1400,7 +1442,7 @@
           <div class="duty-patrol" id="duty-day-patrol">
             <div class="duty-patrol-title">순찰구역</div>
             <div class="duty-patrol-line"><span class="duty-pk duty-pk-must">필수</span><span class="duty-pv duty-pv-must">삼청1 · 신교 · 옥인1 · 서인사</span></div>
-            <div class="duty-patrol-line"><span class="duty-pk">추가</span><span class="duty-pv">국제 · 선비재</span></div>
+            <div class="duty-patrol-line"><span class="duty-pk duty-pk-extra">추가</span><span class="duty-pv">국제 · 선비재</span></div>
           </div>
         </div>
         <div class="duty-shift" id="duty-night-shift">
@@ -1409,7 +1451,7 @@
             <div class="duty-patrol-title">순찰구역</div>
             <div class="duty-patrol-line"><span class="duty-pk">고정</span><span class="duty-pv">창신소담</span></div>
             <div class="duty-patrol-line"><span class="duty-pk duty-pk-must">필수</span><span class="duty-pv duty-pv-must">창일 · 무계원 · 이화</span></div>
-            <div class="duty-patrol-line"><span class="duty-pk">추가</span><span class="duty-pv">효자 · 비봉 · 명3 · 교남 · 해누리</span></div>
+            <div class="duty-patrol-line"><span class="duty-pk duty-pk-extra">추가</span><span class="duty-pv">효자 · 비봉 · 명3 · 교남 · 해누리</span></div>
           </div>
         </div>
       </div>
@@ -1829,14 +1871,51 @@
   }
 
   // ---- 날짜별 관리A조 근무자·순찰구역 표시 ----
-  // 순찰구역: 고정/필수/추가는 있는 항목만 줄로 표시
-  function patrolHtml(p) {
+  // 순찰구역: 고정/필수/추가는 있는 항목만 줄로 표시. 구역 이름을 누르면 회색 완료 토글(날짜+주간/야간+구역명으로 저장)
+  const PATROL_DONE_PREFIX = 'jongno-patrol-done:';
+  function patrolDoneKey(iso, shift, name) {
+    return (iso && shift) ? PATROL_DONE_PREFIX + iso + ':' + shift + ':' + name : '';
+  }
+  function patrolIsDone(key) {
+    try { return !!key && localStorage.getItem(key) === '1'; } catch (e) { return false; }
+  }
+  function patrolSetDone(key, done) {
+    try { if (key) localStorage.setItem(key, done ? '1' : '0'); } catch (e) {}
+  }
+  function patrolItemsHtml(value, iso, shift) {
+    return String(value).split('·').map(s => s.trim()).filter(Boolean).map(name => {
+      const key = patrolDoneKey(iso, shift, name);
+      if (!key || name === '없음') return `<span class="patrol-item-plain">${escapeHtml(name)}</span>`;
+      const done = patrolIsDone(key);
+      return `<button type="button" class="patrol-item${done ? ' is-done' : ''}" data-patrol-key="${escapeHtml(key)}" aria-pressed="${done ? 'true' : 'false'}">${escapeHtml(name)}</button>`;
+    }).join('');
+  }
+  function patrolHtml(p, iso, shift) {
     if (!p) return '';
     const rows = [['fixed', '고정'], ['must', '필수'], ['extra', '추가']]
       .filter(([k]) => p[k])
-      .map(([k, label]) => `<div class="duty-patrol-line"><span class="duty-pk${k === 'must' ? ' duty-pk-must' : ''}">${label}</span><span class="duty-pv${k === 'must' ? ' duty-pv-must' : ''}">${escapeHtml(p[k])}</span></div>`);
+      .map(([k, label]) => `<div class="duty-patrol-line"><span class="duty-pk${k === 'must' ? ' duty-pk-must' : ''}${k === 'extra' ? ' duty-pk-extra' : ''}">${label}</span><span class="duty-pv duty-pv-list${k === 'must' ? ' duty-pv-must' : ''}">${patrolItemsHtml(p[k], iso, shift)}</span></div>`);
     return rows.length ? `<div class="duty-patrol-title">순찰구역</div>` + rows.join('') : '';
   }
+  function patrolBlock(p, iso, shift) {
+    const inner = patrolHtml(p, iso, shift);
+    return inner ? `<div class="duty-patrol" data-duty-iso="${iso}" data-duty-shift="${shift}">${inner}</div>` : '';
+  }
+  function applyPatrolDone(root) {
+    (root || document).querySelectorAll('.patrol-item[data-patrol-key]').forEach(el => {
+      const done = patrolIsDone(el.dataset.patrolKey);
+      el.classList.toggle('is-done', done);
+      el.setAttribute('aria-pressed', done ? 'true' : 'false');
+    });
+  }
+  // 순찰구역 칩 클릭 → 회색 완료 토글(같은 날짜·조·구역명이면 화면의 모든 칩에 함께 반영)
+  document.addEventListener('click', e => {
+    const btn = e.target && e.target.closest ? e.target.closest('.patrol-item[data-patrol-key]') : null;
+    if (!btn) return;
+    const key = btn.dataset.patrolKey;
+    patrolSetDone(key, !patrolIsDone(key));
+    applyPatrolDone();
+  });
   function dutyIsoParts(iso) {
     const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
     if (!m) return null;
@@ -1856,6 +1935,42 @@
     const t = dutyUtc(iso);
     if (isNaN(t)) return iso;
     return new Date(t + delta * 86400000).toISOString().slice(0, 10);
+  }
+  // ---- 현재 근무시간(Asia/Seoul) 판정 → 근무 중인 조의 '필수'·'추가' 라벨만 깜박임 ----
+  // 오늘을 볼 때: 08:00~20:00 주간 / 20:00~24:00 야간 · 어제를 볼 때 00:00~08:00: 어제 야간조가 근무 중 → 야간
+  function dutySeoulNow() {
+    try {
+      const parts = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+      }).formatToParts(new Date());
+      const o = {};
+      parts.forEach(p => { o[p.type] = p.value; });
+      return { iso: o.year + '-' + o.month + '-' + o.day, minutes: (Number(o.hour) % 24) * 60 + Number(o.minute) };
+    } catch (e) {
+      const t = new Date(Date.now() + 9 * 3600000);
+      return {
+        iso: t.getUTCFullYear() + '-' + String(t.getUTCMonth() + 1).padStart(2, '0') + '-' + String(t.getUTCDate()).padStart(2, '0'),
+        minutes: t.getUTCHours() * 60 + t.getUTCMinutes()
+      };
+    }
+  }
+  function dutyBlinkShift(iso, now) {
+    if (!iso || !now) return '';
+    if (iso === now.iso) {
+      if (now.minutes >= 480 && now.minutes < 1200) return 'day';
+      if (now.minutes >= 1200) return 'night';
+      return '';
+    }
+    if (iso === dutyShift(now.iso, -1) && now.minutes < 480) return 'night';
+    return '';
+  }
+  function applyDutyBlink(root) {
+    const now = dutySeoulNow();
+    (root || document).querySelectorAll('[data-duty-iso][data-duty-shift]').forEach(el => {
+      const on = dutyBlinkShift(el.dataset.dutyIso, now) === el.dataset.dutyShift;
+      el.querySelectorAll('.duty-pk-must, .duty-pk-extra').forEach(lbl => lbl.classList.toggle('duty-blink', on));
+    });
   }
   // 12월 1일부터 4일 주기로 보이는 주간/야간 조 (확정 전 참고용)
   function dutyCycleRef(iso) {
@@ -1888,6 +2003,10 @@
       [sitGroupEl, sitSepEl, sitRoomEl, sitDaySepEl, sitDayRoomEl].forEach(el => { if (el) el.hidden = hide; });
     };
     if (!rec) {
+      ['duty-day-patrol', 'duty-night-patrol'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) { el.removeAttribute('data-duty-iso'); el.removeAttribute('data-duty-shift'); }
+      });
       if (dayShiftEl) dayShiftEl.hidden = true;
       if (nightShiftEl) nightShiftEl.hidden = true;
       if (teamGroupEl) teamGroupEl.hidden = true;
@@ -1912,8 +2031,15 @@
     set('duty-night', rec.night);
     const dp = document.getElementById('duty-day-patrol');
     const np = document.getElementById('duty-night-patrol');
-    if (dp) dp.innerHTML = patrolHtml({ must: DUTY_INFO.dayMust, extra: rec.dayExtra || '없음' });
-    if (np) np.innerHTML = patrolHtml({ fixed: DUTY_INFO.nightFixed, must: rec.nightMust, extra: rec.nightExtra || '없음' });
+    if (dp) {
+      dp.dataset.dutyIso = iso; dp.dataset.dutyShift = 'day';
+      dp.innerHTML = patrolHtml({ must: DUTY_INFO.dayMust, extra: rec.dayExtra || '없음' }, iso, 'day');
+    }
+    if (np) {
+      np.dataset.dutyIso = iso; np.dataset.dutyShift = 'night';
+      np.innerHTML = patrolHtml({ fixed: DUTY_INFO.nightFixed, must: rec.nightMust, extra: rec.nightExtra || '없음' }, iso, 'night');
+    }
+    applyDutyBlink();
     if (sit) {
       hideSit(false);
       set('duty-sit-day-time', DUTY_INFO.dayTime);
@@ -1942,6 +2068,8 @@
     if (prev) prev.addEventListener('click', () => renderDuty(dutyShift(dutyCurrent, -1)));
     if (next) next.addEventListener('click', () => renderDuty(dutyShift(dutyCurrent, 1)));
     if (today) today.addEventListener('click', () => renderDuty(DUTY_INFO.date));
+    // 열어 둔 페이지에서도 08:00·20:00 전환과 날짜 변경을 반영(30초마다)
+    setInterval(() => applyDutyBlink(), 30000);
   })();
 
 
@@ -2465,11 +2593,11 @@
           </div>
           <div class="dd-shift">
             <span class="duty-tag duty-tag-day"><span class="duty-lbl">주간</span><span class="duty-time">(08:00~20:00)</span><span>${escapeHtml(rec.day)}</span></span>
-            ${patrolHtml({ must: DUTY_INFO.dayMust, extra: rec.dayExtra || '없음' })}
+            ${patrolBlock({ must: DUTY_INFO.dayMust, extra: rec.dayExtra || '없음' }, iso, 'day')}
           </div>
           <div class="dd-shift">
             <span class="duty-tag duty-tag-night"><span class="duty-lbl">야간</span><span class="duty-time">(20:00~08:00)</span><span>${escapeHtml(rec.night)}</span></span>
-            ${patrolHtml({ fixed: DUTY_INFO.nightFixed, must: rec.nightMust, extra: rec.nightExtra || '없음' })}
+            ${patrolBlock({ fixed: DUTY_INFO.nightFixed, must: rec.nightMust, extra: rec.nightExtra || '없음' }, iso, 'night')}
           </div>
         </section>`);
     });
@@ -2503,6 +2631,8 @@
     ddCountEl.textContent = '근무내역 ' + out.length + '건';
     ddListEl.innerHTML = out.length ? out.map(c => c.html).join('')
       : '<div class="card"><div class="empty">조건에 맞는 관리A조 근무 내역이 없습니다.<br>다른 검색어(예: 김○○, 창신소담, 집수정)나 보기 칩을 눌러 보세요.</div></div>';
+    applyPatrolDone(ddListEl);
+    applyDutyBlink(ddListEl);
   }
 
 })();
