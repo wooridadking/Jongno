@@ -833,8 +833,17 @@
     line-height: 1.25;
     color: #111827;
   }
+  .filter-label::before {
+    content: '';
+    display: inline-block;
+    width: 4px;
+    height: 14px;
+    border-radius: 999px;
+    background: #475569;
+  }
   @media (prefers-color-scheme: dark) {
     .filter-label { color: #F9FAFB; }
+    .filter-label::before { background: #94A3B8; }
   }
   .filter-line .chips { gap: 6px; }
   .filter-line .chips .chip {
@@ -844,6 +853,51 @@
     font-weight: 700;
     border-radius: 11px;
   }
+  /* ---- 📍 동별찾기 (동 필터 컬러 박스) ---- */
+  .dong-finder {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    background: #F4F8FD;
+    border: 1.5px solid #D6E4F7;
+    border-radius: 14px;
+    padding: 10px;
+  }
+  .dong-finder-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .dong-finder-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14.5px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    color: #0F172A;
+  }
+  .dong-finder-bar {
+    display: inline-block;
+    width: 4px;
+    height: 15px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #2563EB 0%, #0F172A 100%);
+  }
+  .dong-finder-hint {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #DBEAFE;
+    color: #1D4ED8;
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
   .dong-chips {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -852,20 +906,8 @@
     overflow: visible;
     padding-bottom: 0;
   }
-  .dong-chips .chip {
-    width: 100%;
-    min-width: 0;
-    min-height: 40px;
-    padding: 0 2px;
-    font-size: 12.5px;
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    white-space: nowrap;
-    border-radius: 11px;
-  }
   @media (max-width: 344px) {
     .dong-chips { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .dong-chips .chip { font-size: 12px; }
   }
   @media (min-width: 620px) {
     .dong-chips { grid-template-columns: repeat(auto-fill, minmax(108px, 1fr)); }
@@ -876,25 +918,85 @@
     font-weight: 600;
     opacity: 0.7;
   }
-  /* 동 칩 시작번호 배지 (2줄: 번호 · 동명) */
+  /* 동 칩: 흰 카드 + 권역별 시작번호 배지 (2줄: 번호 · 동명) */
   .dong-chips .chip {
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    gap: 2px; min-height: 47px; padding: 4px 2px; line-height: 1.1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    width: 100%;
+    min-width: 0;
+    min-height: 47px;
+    padding: 4px 2px;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    white-space: nowrap;
+    border-radius: 11px;
+    background: #FFFFFF;
+    border: 1px solid #D6E4F7;
+    color: #0F172A;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    transition: transform 120ms ease-out, background-color 150ms ease-out, color 150ms ease-out, box-shadow 150ms ease-out, border-color 150ms ease-out;
   }
+  .dong-chips .chip:hover { border-color: #93C5FD; }
+  .dong-chips .chip:active { transform: scale(0.97); }
   .dong-chips .chip-num {
-    display: inline-flex; align-items: center; justify-content: center;
-    min-width: 24px; height: 15px; padding: 0 5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    height: 15px;
+    padding: 0 5px;
     border-radius: 999px;
-    background: var(--blue-bg); color: var(--blue);
-    font-size: 10px; font-weight: 800; line-height: 1;
-    letter-spacing: 0; font-variant-numeric: tabular-nums;
+    background: #DBEAFE;
+    color: #1D4ED8;
+    font-size: 10px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: 0;
+    font-variant-numeric: tabular-nums;
   }
-  .dong-chips .chip-num.is-none { background: transparent; color: var(--faint); font-weight: 700; }
-  .dong-chips .chip-name { font-size: 12.5px; font-weight: 700; letter-spacing: -0.03em; white-space: nowrap; }
-  .dong-chips .chip.selected .chip-num { background: rgba(255, 255, 255, 0.26); color: inherit; }
-  .dong-chips .chip.selected .chip-num.is-none { background: transparent; }
+  /* 권역별 시작번호 배지 색: 서북권(1~6) 그린·틸 / 도심권(8~12) 블루 / 동부권(13~19) 인디고 */
+  .dong-chips .chip.tone-nw .chip-num { background: #D1FAE5; color: #047857; }
+  .dong-chips .chip.tone-mid .chip-num { background: #DBEAFE; color: #1D4ED8; }
+  .dong-chips .chip.tone-east .chip-num { background: #E0E7FF; color: #4338CA; }
+  .dong-chips .chip.tone-none .chip-num { background: transparent; color: #94A3B8; font-weight: 700; }
+  .dong-chips .chip-name { font-size: 12.5px; font-weight: 800; letter-spacing: -0.03em; white-space: nowrap; color: inherit; }
+  /* 전체 칩: 중립 슬레이트-네이비 */
+  .dong-chips .chip.tone-all { background: #E9EFF7; border-color: #C7D6EA; color: #0F172A; }
+  .dong-chips .chip.tone-all .chip-name { font-weight: 900; }
+  /* 선택된 칩: 딥 네이비 그라데이션 + 밝은 번호 배지 */
+  .dong-chips .chip.selected {
+    background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%);
+    border-color: #0F172A;
+    color: #FFFFFF;
+    box-shadow: 0 3px 8px rgba(30, 58, 138, 0.30);
+  }
+  .dong-chips .chip.selected .chip-num { background: rgba(255, 255, 255, 0.92); color: #0F172A; }
+  .dong-chips .chip.selected .chip-num.is-none { background: rgba(255, 255, 255, 0.35); color: #FFFFFF; }
   @media (max-width: 344px) {
     .dong-chips .chip-name { font-size: 12px; }
+  }
+  @media (prefers-color-scheme: dark) {
+    .dong-finder { background: rgba(30, 58, 138, 0.22); border-color: rgba(96, 165, 250, 0.35); }
+    .dong-finder-title { color: #F8FAFC; }
+    .dong-finder-hint { background: rgba(59, 130, 246, 0.25); color: #BFDBFE; }
+    .dong-chips .chip { background: rgba(255, 255, 255, 0.08); border-color: rgba(147, 197, 253, 0.28); color: #F8FAFC; box-shadow: none; }
+    .dong-chips .chip:hover { border-color: rgba(147, 197, 253, 0.6); }
+    .dong-chips .chip.tone-nw .chip-num { background: rgba(16, 185, 129, 0.24); color: #6EE7B7; }
+    .dong-chips .chip.tone-mid .chip-num { background: rgba(59, 130, 246, 0.28); color: #93C5FD; }
+    .dong-chips .chip.tone-east .chip-num { background: rgba(129, 140, 248, 0.30); color: #C7D2FE; }
+    .dong-chips .chip.tone-none .chip-num { background: transparent; color: #94A3B8; }
+    .dong-chips .chip.tone-all { background: rgba(148, 163, 184, 0.18); border-color: rgba(148, 163, 184, 0.35); color: #F8FAFC; }
+    .dong-chips .chip.selected {
+      background: linear-gradient(135deg, #1E3A8A 0%, #3B82F6 100%);
+      border-color: #3B82F6; color: #FFFFFF;
+      box-shadow: 0 3px 8px rgba(2, 6, 23, 0.5);
+    }
+    .dong-chips .chip.selected .chip-num { background: rgba(255, 255, 255, 0.92); color: #0F172A; }
   }
 
   /* ---- 🗺️ 동별 시작번호 지도 ---- */
@@ -1995,9 +2097,12 @@
         <input id="zone-search" class="input" type="search" enterkeyhint="search" placeholder="예: 9-9, 2-4, 북촌로, 13" autocomplete="off" aria-label="구간·구획 검색">
         <button type="submit" class="zone-search-btn" id="zone-search-btn">찾기</button>
       </form>
-      <div class="filter-line">
-        <span class="filter-label">동</span>
-        <div class="dong-chips" id="dong-chips" role="group" aria-label="동 선택"></div>
+      <div class="dong-finder" id="dong-finder">
+        <div class="dong-finder-head">
+          <span class="dong-finder-title"><i class="dong-finder-bar" aria-hidden="true"></i>📍 동별찾기</span>
+          <span class="dong-finder-hint">시작번호로 한눈에</span>
+        </div>
+        <div class="dong-chips" id="dong-chips" role="group" aria-label="동별찾기 동 선택"></div>
       </div>
       <div class="filter-line">
         <span class="filter-label">구분</span>
@@ -2640,10 +2745,12 @@
     ZONES.forEach(z => { counts[z.d] = (counts[z.d] || 0) + 1; });
     const dongs = DONG_ORDER.filter(d => counts[d]);
     Object.keys(counts).forEach(d => { if (dongs.indexOf(d) === -1) dongs.push(d); });
-    const chips = ['<button type="button" class="chip selected" data-dong="ALL" aria-pressed="true"><span class="chip-name">전체</span></button>']
+    const chips = ['<button type="button" class="chip tone-all selected" data-dong="ALL" aria-pressed="true"><span class="chip-name">전체</span></button>']
       .concat(dongs.map(d => {
         const num = START_NUM_BY_DONG[d];
-        return `<button type="button" class="chip" data-dong="${escapeHtml(d)}" aria-pressed="false">` +
+        const firstNum = num ? parseInt(num.split(',')[0], 10) : 0;
+        const tone = !firstNum ? 'none' : (firstNum <= 6 ? 'nw' : (firstNum <= 12 ? 'mid' : 'east'));
+        return `<button type="button" class="chip tone-${tone}" data-dong="${escapeHtml(d)}" aria-pressed="false">` +
           `<span class="chip-num${num ? '' : ' is-none'}">${escapeHtml(num || '—')}</span>` +
           `<span class="chip-name">${escapeHtml(d)}</span></button>`;
       }));
