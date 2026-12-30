@@ -670,12 +670,15 @@
   }
   /* 지도·길찾기 */
   .map-target { display: flex; flex-direction: column; gap: 2px; }
-  .map-name { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.25; color: #DC2626; }
+  .map-name { font-size: 28px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.2; color: #C81E1E; }
   @media (prefers-color-scheme: dark) {
-    .map-name { color: #F87171; }
+    .map-name { color: #FF7A70; }
   }
-  .map-sub { font-size: 13px; color: var(--quiet); line-height: 1.4; }
-  .map-loc { font-size: 15px; font-weight: 600; line-height: 1.4; }
+  .map-sub { font-size: 15px; font-weight: 600; color: #3D434C; line-height: 1.45; }
+  @media (prefers-color-scheme: dark) {
+    .map-sub { color: #C9CDD6; }
+  }
+  .map-loc { font-size: 16px; font-weight: 700; line-height: 1.4; }
   .map-frame {
     display: block;
     width: 100%;
