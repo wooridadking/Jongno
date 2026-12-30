@@ -2096,7 +2096,7 @@
     </div>
     <div class="duty-banner" id="duty-banner" aria-label="날짜별 관리A조 근무자·순찰구역">
       <div class="duty-head">
-        <div class="duty-date" id="duty-date">📅 2026년 12월 30일 (수)</div>
+        <div class="duty-date" id="duty-date">🐴 2026년 12월 30일 (수)</div>
         <span class="duty-clock" id="duty-clock" role="timer" aria-label="현재 시간 (한국)"><span class="duty-clock-ico" aria-hidden="true">🕒</span><span class="duty-clock-time" id="duty-clock-time">--:--:--</span></span>
       </div>
       <div class="duty-search">
@@ -2709,6 +2709,12 @@
     const p = dutyIsoParts(iso);
     return p ? Date.UTC(p[0], p[1] - 1, p[2]) : NaN;
   }
+  // 연도별 12간지 동물 이모지 (index = year % 12) — 2026 🐴(말) / 2027 🐑(양)
+  const ZODIAC_EMOJI = ['🐵','🐔','🐶','🐷','🐭','🐮','🐯','🐰','🐲','🐍','🐴','🐑'];
+  function zodiacEmoji(iso) {
+    const yr = parseInt(String(iso).slice(0, 4), 10);
+    return isNaN(yr) ? '' : ZODIAC_EMOJI[((yr % 12) + 12) % 12];
+  }
   function dutyLabel(iso) {
     const p = dutyIsoParts(iso);
     if (!p) return iso;
@@ -2776,7 +2782,7 @@
     const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
     const input = document.getElementById('duty-date-input');
     if (input && input.value !== iso) input.value = iso;
-    set('duty-date', '📅 ' + dutyLabel(iso));
+    set('duty-date', zodiacEmoji(iso) + ' ' + dutyLabel(iso));
     const rec = DUTY_CALENDAR[iso];
     const dayShiftEl = document.getElementById('duty-day-shift');
     const nightShiftEl = document.getElementById('duty-night-shift');
