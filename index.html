@@ -839,7 +839,7 @@
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 5px;
   }
   .duty-nav-btn {
     appearance: none;
@@ -847,28 +847,29 @@
     background: var(--fill);
     color: var(--text);
     font-family: inherit;
-    font-size: 15px;
+    font-size: 13.5px;
     font-weight: 700;
-    min-width: 44px;
-    min-height: 44px;
-    padding: 0 10px;
-    border-radius: 12px;
+    min-width: 36px;
+    height: 36px;
+    padding: 0 8px;
+    border-radius: 10px;
     cursor: pointer;
     transition: transform 120ms ease-out;
   }
   .duty-nav-btn:active { transform: scale(0.96); }
   .duty-date-input {
-    flex: 1 1 140px;
+    flex: 0 1 148px;
+    width: 148px;
     min-width: 0;
-    max-width: 240px;
-    min-height: 44px;
-    padding: 0 10px;
+    max-width: 148px;
+    height: 36px;
+    padding: 0 6px;
     border: 1px solid rgba(128, 128, 128, 0.28);
-    border-radius: 12px;
+    border-radius: 10px;
     background: var(--card);
     color: var(--text);
     font-family: inherit;
-    font-size: 15px;
+    font-size: 13.5px;
     font-weight: 700;
     color-scheme: light dark;
     cursor: pointer;
@@ -877,6 +878,7 @@
     background: var(--key);
     color: var(--on-key);
     border-color: transparent;
+    padding: 0 10px;
   }
   .duty-shift[hidden], .duty-empty[hidden] { display: none; }
   .duty-empty {
@@ -892,13 +894,16 @@
   .duty-empty-title { font-weight: 700; }
   .duty-empty-sub { font-size: 12.5px; color: var(--quiet); }
   .duty-empty-ref { font-size: 12.5px; color: var(--quiet); }
-  .duty-search { display: flex; flex-direction: column; gap: 5px; }
+  .duty-search { display: flex; flex-direction: column; gap: 4px; }
   .duty-search-label {
-    font-size: 14px;
-    font-weight: 800;
-    color: var(--text);
+    font-size: 15px;
+    font-weight: 900;
+    color: #C81E1E;
     letter-spacing: -0.01em;
     line-height: 1.35;
+  }
+  @media (prefers-color-scheme: dark) {
+    .duty-search-label { color: #FF7A70; }
   }
   .duty-sep {
     height: 1px;
