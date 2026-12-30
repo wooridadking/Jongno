@@ -265,12 +265,31 @@
   @media (prefers-reduced-motion: reduce) {
     #quote-text { animation: none; }
   }
-  /* 딥 네이비 배너 우측 하단 — 누적 방문자 조회수 (테두리·배경 없이 작은 흰 글자) */
-  .brand-views {
+  /* 딥 네이비 배너 하단 한 줄 — 오늘 날씨(왼쪽) + 누적 방문자 조회수(오른쪽, 테두리·배경 없이 작은 흰 글자) */
+  .brand-foot {
     position: absolute;
+    left: 14px;
     right: 14px;
-    bottom: 12px;
+    bottom: 11px;
     z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    pointer-events: none;
+  }
+  .brand-weather {
+    display: inline-block;
+    padding: 0;
+    color: rgba(224, 242, 254, 0.92);
+    font-size: 11.5px;
+    font-weight: 700;
+    line-height: 1.45;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .brand-views {
+    flex: 0 0 auto;
     display: inline-flex;
     align-items: center;
     gap: 3px;
@@ -288,6 +307,9 @@
   }
   .brand-views[hidden] { display: none; }
   .brand-views strong { font-weight: 700; color: inherit; }
+  @media (max-width: 360px) {
+    .brand-foot { left: 12px; right: 12px; gap: 8px; }
+  }
   @media (prefers-color-scheme: dark) {
     .brand-card { box-shadow: none; border: 1px solid rgba(147, 197, 253, 0.28); }
   }
@@ -2388,7 +2410,10 @@
         <span class="brand-quote-label"><span aria-hidden="true">💬</span> 오늘의 명언</span>
         <span class="quote-text" id="quote-text">“오늘의 끝맺음이 내일의 멋진 시작을 만듭니다.”</span>
       </div>
-      <span class="brand-views" id="visitBadge" hidden aria-label="누적 방문자 수">👁 누적 <strong id="visitNum">0</strong>회</span>
+      <div class="brand-foot">
+        <span class="brand-weather" id="weatherBadge" title="종로구 오늘 날씨">☁️ 종로 -2°C</span>
+        <span class="brand-views" id="visitBadge" hidden aria-label="누적 방문자 수">👁 누적 <strong id="visitNum">0</strong>회</span>
+      </div>
     </div>
     <button type="button" class="jump-zones-btn" id="jump-zones-btn">📍 구간·구획, 동별찾기 바로가기&nbsp; ↓</button>
     <div class="duty-banner" id="duty-banner" aria-label="날짜별 관리A조 근무자·순찰구역">
@@ -4213,6 +4238,67 @@ const VISIT_KEY = "pageviews";
       try { sessionStorage.setItem("jongno_visit_counted", "1"); } catch (e) {}
     })
     .catch(function () {});
+})();
+
+/* ---------- 딥 네이비 배너 하단 — 종로구 오늘 날씨 (Open-Meteo, 무료·무인증·CORS 허용) ----------
+   페이지를 열 때마다 종로구(37.5735, 126.9790)의 현재 기온·날씨와 오늘 최저/최고를 갱신합니다.
+   - 표시: ⛅ 종로 -2°C · -8°/1°  (360px에서 넘치면 최저/최고를 뺀 ⛅ 종로 -2°C로 간결 표시)
+   - 로딩 전·네트워크 실패 시에는 정적 폴백(☁️ 종로 -2°C)을 그대로 보여 줍니다. ── */
+const WEATHER_API = "https://api.open-meteo.com/v1/forecast?latitude=37.5735&longitude=126.9790&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=Asia%2FSeoul&forecast_days=1";
+(function initJongnoWeather() {
+  const box = document.getElementById("weatherBadge");
+  if (!box || typeof fetch !== "function") return;
+  function wmo(code) {
+    if (code === 0) return { ico: "☀️", text: "맑음" };
+    if (code === 1) return { ico: "🌤️", text: "대체로 맑음" };
+    if (code === 2) return { ico: "⛅", text: "구름 조금" };
+    if (code === 3) return { ico: "☁️", text: "흐림" };
+    if (code === 45 || code === 48) return { ico: "🌫️", text: "안개" };
+    if (code >= 51 && code <= 57) return { ico: "🌦️", text: "이슬비" };
+    if ((code >= 61 && code <= 67) || (code >= 80 && code <= 82)) return { ico: "🌧️", text: "비" };
+    if ((code >= 71 && code <= 77) || code === 85 || code === 86) return { ico: "❄️", text: "눈" };
+    if (code >= 95) return { ico: "⛈️", text: "뇌우" };
+    return { ico: "☁️", text: "흐림" };
+  }
+  function deg(v) {
+    const n = Math.round(Number(v));
+    return isFinite(n) ? n + "°" : null;
+  }
+  let opts = { cache: "no-store" };
+  let timer = null;
+  if (typeof AbortController === "function") {
+    const ctrl = new AbortController();
+    opts.signal = ctrl.signal;
+    timer = setTimeout(function () { ctrl.abort(); }, 8000);
+  }
+  fetch(WEATHER_API, opts)
+    .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(function (data) {
+      if (timer) clearTimeout(timer);
+      const cur = data && data.current;
+      const day = data && data.daily;
+      if (!cur || typeof cur.temperature_2m !== "number" || typeof cur.weather_code !== "number") return;
+      const w = wmo(cur.weather_code);
+      const nowT = deg(cur.temperature_2m);
+      if (!nowT) return;
+      const lo = day && Array.isArray(day.temperature_2m_min) ? deg(day.temperature_2m_min[0]) : null;
+      const hi = day && Array.isArray(day.temperature_2m_max) ? deg(day.temperature_2m_max[0]) : null;
+      const brief = w.ico + " 종로 " + nowT + "C";
+      const full = (lo && hi) ? brief + " · " + lo + "/" + hi : brief;
+      box.textContent = full;
+      const desc = "종로구 오늘 날씨: " + w.text + " " + nowT + "C" + (lo && hi ? " (최저 " + lo + " / 최고 " + hi + ")" : "");
+      box.title = desc;
+      box.setAttribute("aria-label", desc);
+      /* 360px처럼 좁은 화면에서 날씨 + 누적 조회수가 한 줄에 넘치면 최저/최고를 뺀 간결 표기로 전환 */
+      const row = box.parentElement;
+      if (row) {
+        const badge = document.getElementById("visitBadge");
+        const gap = parseFloat(getComputedStyle(row).columnGap || getComputedStyle(row).gap) || 0;
+        const viewsW = (badge && !badge.hidden) ? badge.offsetWidth + gap : 0;
+        if (box.offsetWidth + viewsW > row.clientWidth + 1) box.textContent = brief;
+      }
+    })
+    .catch(function () { if (timer) clearTimeout(timer); });
 })();
 </script>
 </body>
