@@ -9,6 +9,7 @@
 <meta name="robots" content="index, follow">
 <meta name="naver-site-verification" content="10671614fe211e48e14a8980be0a9df15cdf7166" />
 <link rel="canonical" href="https://wooridadking.github.io/Jongno/">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="종로구 거주자부정주차관리">
 <meta property="og:title" content="종로구 거주자부정주차관리 — 구간·구획 조회 및 공단 안내">
@@ -1608,10 +1609,11 @@
   }
   .duty-date {
     flex: 0 1 auto;
+    font-family: 'Black Han Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: clamp(16.5px, 4.7vw, 21px);
-    font-weight: 900;
+    font-weight: 400;
     color: #92400E;
-    letter-spacing: -0.03em;
+    letter-spacing: 0.01em;
     line-height: 1.3;
     white-space: nowrap;
     min-width: 0;
@@ -3156,6 +3158,14 @@
     }
   }
 
+  // 동별찾기 칩(전체 제외) 클릭 → 구분 바가 화면 세로 중앙에 오도록 스크롤
+  function scrollToLotHalf() {
+    setTimeout(() => {
+      const bar = document.querySelector('.filter-line.kind-bar');
+      if (bar && bar.scrollIntoView) bar.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 120);
+  }
+
   function setZoneDong(dong, scrollToList) {
     zoneDong = dong || 'ALL';
     dongChipsEl.querySelectorAll('.chip').forEach(c => {
@@ -3187,7 +3197,11 @@
     chips.push('<div class="dong-hint-cell" role="note">👆 시작번호를<br>눌러 주세요</div>');
     dongChipsEl.innerHTML = chips.join('');
     dongChipsEl.querySelectorAll('.chip').forEach(ch => {
-      ch.addEventListener('click', () => setZoneDong(ch.dataset.dong, false));
+      ch.addEventListener('click', () => {
+        const dong = ch.dataset.dong || 'ALL';
+        setZoneDong(dong, false);
+        if (dong !== 'ALL') scrollToLotHalf();
+      });
     });
     syncDongMap();
   })();
