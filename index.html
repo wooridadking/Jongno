@@ -1192,6 +1192,8 @@
   }
   .duty-tag-sm { font-size: 11.5px; padding: 1px 8px; }
   .duty-tag-sit { background: var(--fill); color: var(--text); }
+  .duty-tag-support { background: var(--amber-bg); color: var(--amber); }
+  .duty-tag-jan { background: var(--red-bg); color: var(--red); }
   /* 근무 영역 구분 박스: 관리A조(파랑) · 상황실(에메랄드) */
   .duty-group {
     display: flex;
@@ -1261,12 +1263,15 @@
     .duty-pv-must .patrol-item.is-done { color: var(--quiet); background: var(--fill); border-color: transparent; }
   }
 
-  /* ---- 필수·추가 라벨 깜박임(해당 근무시간) ---- */
-  @keyframes duty-label-blink {
+  /* ---- ☀️ 주간·🌙 야간 배지 부드러운 깜박임(현재 근무시간, 30초마다 자동 전환) ---- */
+  @keyframes duty-badge-blink {
     0%, 100% { opacity: 1; }
-    50% { opacity: 0.25; }
+    50% { opacity: 0.35; }
   }
-  .duty-blink { animation: duty-label-blink 1.3s ease-in-out infinite; }
+  .duty-tag.duty-tag-day.duty-shift-blink,
+  .duty-tag.duty-tag-night.duty-shift-blink {
+    animation: duty-badge-blink 1.4s ease-in-out infinite;
+  }
 
   /* ---- 순찰구역 완료 토글(누르면 회색) ---- */
   .duty-pv-list {
@@ -1833,7 +1838,7 @@
   <section id="panel-duty" class="panel">
     <div class="card">
       <h2 class="card-title">📋 관리조 근무상세내역 (2026년 12월 · 2027년 1월)</h2>
-      <p class="card-sub">2026년 12월·2027년 1월 관리A조 편성·근무시간·근무내용과 주간·야간 순찰구역, 12월 1일~1월 31일 일자별 근무표입니다. 2027년 1월 순찰구역 동선표는 확정 시 반영합니다. 공개 페이지이므로 근무자 성명은 성만 표시(○○)합니다.</p>
+      <p class="card-sub">2026년 12월·2027년 1월 관리A조 편성·근무시간·근무내용과 주간·야간 순찰구역, 12월 1일~1월 31일 일자별 근무표입니다. 2027년 1월 순찰구역 동선표는 확정 시 반영합니다. 1/1~1/3 휴무일 조정·1/1 지원근무·1/12 이○○ 휴무를 반영했습니다. 공개 페이지이므로 근무자 성명은 성만 표시(○○)합니다.</p>
       <input id="dd-search" class="input" type="search" placeholder="근무자 성·순찰구역·업무 검색 (예: 김○○, 창신소담, 집수정)" autocomplete="off">
       <div class="dd-chips" id="dd-chips" role="group" aria-label="보기 선택">
         <button type="button" class="chip selected" data-cat="ALL">전체</button>
@@ -1923,8 +1928,8 @@
     '2027-01-30': { day: '곽○○ · 신규', night: '강○○ · 라○○' },
     '2027-01-31': { day: '김○○ · 이○○', night: '곽○○ · 신규' }
   };
-  // 상황실: 주야비휴(주간 08:00~20:00 / 야간 20:00~08:00) · 주간(시간대별) — 12/21~31 변경표 반영(24·28 주간 이○○·조○○, 25·29 야간 이○○·조○○)
-  // sd/sn: 상황실 주야비휴 주간/야간 근무자(마스킹) · sc: 상황실(주간) 근무자와 시간대
+  // 상황실: 주야비휴(주간 08:00~20:00 / 야간 20:00~08:00) · 주간(시간대별) — 2027년 1월 세부현황표 확정 반영 · 12/28~1/3 휴무일 조정 · 1/1 지원근무(정○○ 09~18) · 1/12 이○○ 휴무(10~19 결근)
+  // sd/sn: 상황실 주야비휴 주간/야간 근무자(마스킹) · sc: 상황실(주간) 근무자와 시간대 · sup: 지원근무(지원 배지 표시)
   const DUTY_SITUATION = {
     '2026-12-01': { sd: '임○○', sn: '이○○', sc: ['이○○(12~21)'] },
     '2026-12-02': { sd: '이○○', sn: '임○○', sc: ['김○○(08~17)'] },
@@ -1957,7 +1962,7 @@
     '2026-12-29': { sd: '임○○', sn: '이○○ · 조○○', sc: ['이○○(12~21)'] },
     '2026-12-30': { sd: '이○○', sn: '임○○', sc: ['김○○(08~17)'] },
     '2026-12-31': { sd: '정○○', sn: '이○○', sc: ['김○○(08~17)', '김○○(09~18)'] },
-    '2027-01-01': { sd: '이○○', sn: '정○○', sc: ['김○○(08~17)', '조○○(12~21)'] },
+    '2027-01-01': { sd: '이○○', sn: '정○○', sc: ['김○○(08~17)', '조○○(12~21)'], sup: { sd: '정○○(09~18)' } },
     '2027-01-02': { sd: '임○○', sn: '이○○', sc: ['김○○(08~17)', '이○○(10~19)', '조○○(12~21)'] },
     '2027-01-03': { sd: '이○○', sn: '임○○', sc: ['김○○(08~17)', '이○○(10~19)', '조○○(12~21)'] },
     '2027-01-04': { sd: '정○○', sn: '이○○', sc: ['이○○(10~19)', '조○○(12~21)'] },
@@ -1968,7 +1973,7 @@
     '2027-01-09': { sd: '이○○', sn: '정○○', sc: ['김○○(08~17)', '이○○(10~19)', '조○○(12~21)'] },
     '2027-01-10': { sd: '임○○', sn: '이○○', sc: ['김○○(08~17)', '이○○(10~19)', '조○○(12~21)'] },
     '2027-01-11': { sd: '이○○', sn: '임○○', sc: ['이○○(10~19)', '조○○(12~21)'] },
-    '2027-01-12': { sd: '정○○', sn: '이○○', sc: ['이○○(10~19)'] },
+    '2027-01-12': { sd: '정○○', sn: '이○○', sc: ['이○○(10~19)'], jan: '※ 1/12 이○○ 휴무 — 10~19 근무 없음' },
     '2027-01-13': { sd: '이○○', sn: '정○○', sc: ['김○○(08~17)', '이○○(10~19)'] },
     '2027-01-14': { sd: '임○○', sn: '이○○', sc: ['김○○(08~17)', '조○○(12~21)'] },
     '2027-01-15': { sd: '이○○', sn: '임○○', sc: ['김○○(08~17)', '조○○(12~21)'] },
@@ -1992,6 +1997,7 @@
   const DUTY_FIRST = '2026-12-01', DUTY_LAST = '2027-01-31';
   const DUTY_CYCLE_DAY = ['곽○○ · 신규', '김○○ · 이○○', '노○○ · 김○○', '강○○ · 라○○'];  // 2027년 1월 기준 4일 주기(야간은 하루 전 주간조)
   // 2027년 1월: 순찰구역 동선표가 아직 확정 전 → 1월 날짜에는 12월 고정·필수 구역을 표시하지 않고 안내 문구만 남김
+  // 1/1~1/3은 휴무일 조정 · 1/1 신정 지원근무(정○○ 09~18) 반영
   const DUTY_JAN_START = '2027-01-01';
   const DUTY_PATROL_NOTE = '※ 1월 순찰구역 동선표는 확정 시 반영됩니다.';
   function dutyPatrolFor(iso) {
@@ -2113,9 +2119,10 @@
   }
   function applyDutyBlink(root) {
     const now = dutySeoulNow();
-    (root || document).querySelectorAll('[data-duty-iso][data-duty-shift]').forEach(el => {
-      const on = dutyBlinkShift(el.dataset.dutyIso, now) === el.dataset.dutyShift;
-      el.querySelectorAll('.duty-pk-must, .duty-pk-extra').forEach(lbl => lbl.classList.toggle('duty-blink', on));
+    // 현재 근무시간(주간 08:00~20:00 / 야간 20:00~08:00)에 맞는 ☀️ 주간·🌙 야간 배지 깜박임
+    (root || document).querySelectorAll('.duty-tag-day, .duty-tag-night').forEach(el => {
+      const isDayTag = el.classList.contains('duty-tag-day');
+      el.classList.toggle('duty-shift-blink', isDayTag ? now.minutes >= 480 && now.minutes < 1200 : now.minutes >= 1200 || now.minutes < 480);
     });
   }
   // 12월 1일부터 4일 주기로 보이는 주간/야간 조 (확정 전 참고용)
@@ -2197,7 +2204,12 @@
       set('duty-sit-day', sit.sd);
       set('duty-sit-night', sit.sn);
       const st = document.getElementById('duty-sitday-tags');
-      if (st) st.innerHTML = sit.sc.map(t => `<span class="duty-tag duty-tag-sit">${escapeHtml(t)}</span>`).join('');
+      if (st) {
+        let tags = sit.sc.map(t => `<span class="duty-tag duty-tag-sit">${escapeHtml(t)}</span>`).join('');
+        if (sit.sup && sit.sup.sd) tags += `<span class="duty-tag duty-tag-support">지원 ${escapeHtml(sit.sup.sd)}</span>`;
+        if (sit.jan) tags += `<span class="duty-tag duty-tag-jan">${escapeHtml(sit.jan)}</span>`;
+        st.innerHTML = tags;
+      }
     } else {
       hideSit(true);
     }
@@ -2728,12 +2740,18 @@
           <div class="dd-line"><span class="dd-k">관리A조 3명</span><span class="dd-v">곽○○ · 김○○ · 노○○ (~1/31)</span></div>
         </div>
         <div class="dd-block">
+          <div class="dd-block-title">2027년 1월 근무일 조정 · 휴무</div>
+          <div class="dd-line"><span class="dd-k">12/28~1/3</span><span class="dd-v">휴무일 조정 반영 — 상황실(주간) 12/28 김○○(08~17)·이○○(12~21), 12/31 김○○(08~17)·김○○(09~18), 1/1 김○○(08~17)·조○○(12~21), 1/2·3 김○○(08~17)·이○○(10~19)·조○○(12~21)</span></div>
+          <div class="dd-line"><span class="dd-k">1/1 신정</span><span class="dd-v">상황실 지원근무 정○○(09~18) — 상황실 주야비휴 주간 정○○</span></div>
+          <div class="dd-line"><span class="dd-k">1/12(화)</span><span class="dd-v">이○○ 휴무 — 10~19 근무 없음</span></div>
+        </div>
+        <div class="dd-block">
           <div class="dd-block-title">근무내용</div>
           ${ddDutyList(DD_DUTIES_A)}
         </div>
         <div class="dd-block">
           <div class="dd-block-title">순찰구역</div>
-          <div class="dd-note">${DUTY_PATROL_NOTE} 1월 일자별 근무표에는 관리A조 주간·야간 조 편성만 표시합니다.</div>
+          <div class="dd-note">${DUTY_PATROL_NOTE} 1월 일자별 근무표에는 관리A조 주간·야간 조 편성만 표시합니다. 12/28~1/3 휴무일 조정 · 1/1 상황실 지원근무(정○○ 09~18) · 1/12 이○○ 휴무(10~19 없음) 반영</div>
         </div>
       </section>`);
 
