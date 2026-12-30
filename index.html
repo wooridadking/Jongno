@@ -834,6 +834,7 @@
     border: 1.5px solid #CBD5E1;
     border-radius: 12px;
     background: #F8FAFC;
+    scroll-margin-top: 10px;
   }
   .kind-hint {
     margin: -8px 2px -8px;
@@ -843,6 +844,7 @@
     letter-spacing: -0.02em;
     line-height: 1.4;
     color: #15803D;
+    scroll-margin-top: 10px;
   }
   @media (prefers-color-scheme: dark) {
     .kind-hint { color: #4ADE80; }
@@ -1064,6 +1066,28 @@
   }
   .dong-chips .chip.selected .chip-num { background: #FDE047; color: #0F172A; }
   .dong-chips .chip.selected .chip-num.is-none { background: rgba(255, 255, 255, 0.35); color: #FFFFFF; }
+  /* 동별찾기 4×5 격자 마지막 빈 2칸 안내 (비클릭) */
+  .dong-chips .dong-hint-cell {
+    grid-column: span 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 46px;
+    padding: 5px 4px;
+    border-radius: 9px;
+    background: #EFF6FF;
+    border: 1.5px dashed #93C5FD;
+    color: #1D4ED8;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+  @media (max-width: 344px) {
+    .dong-chips .dong-hint-cell { grid-column: 1 / -1; }
+  }
   /* 선택 연동 깜박임 — 동별찾기 선택 칩의 시작번호 배지 ↔ 지도 3D 핀(.is-on) 같은 주기 */
   @keyframes startnum-sync-blink {
     0%, 100% {
@@ -1109,6 +1133,7 @@
     }
     .dong-chips .chip.selected .chip-num { background: #FDE047; color: #0F172A; }
     .dong-chips .chip.selected .chip-num.is-none { background: rgba(255, 255, 255, 0.35); color: #FFFFFF; }
+    .dong-chips .dong-hint-cell { background: rgba(59, 130, 246, 0.14); border-color: rgba(147, 197, 253, 0.55); color: #93C5FD; }
   }
 
   /* ---- 🗺️ 동별 시작번호 지도 ---- */
@@ -3159,6 +3184,7 @@
           `<span class="chip-num${num ? '' : ' is-none'}">${escapeHtml(num || '—')}</span>` +
           `<span class="chip-name">${escapeHtml(d)}</span></button>`;
       }));
+    chips.push('<div class="dong-hint-cell" role="note">👆 시작번호를<br>눌러 주세요</div>');
     dongChipsEl.innerHTML = chips.join('');
     dongChipsEl.querySelectorAll('.chip').forEach(ch => {
       ch.addEventListener('click', () => setZoneDong(ch.dataset.dong, false));
@@ -3328,9 +3354,12 @@
     renderZones(true);
     updateDiagram();
     try { zoneSearchEl.blur(); } catch (e) {}
-    if (zoneCountEl && zoneCountEl.scrollIntoView) {
-      zoneCountEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    const resultAnchor = document.querySelector('.filter-line.kind-bar') || document.getElementById('kind-hint') || zoneListEl;
+    setTimeout(() => {
+      if (resultAnchor && resultAnchor.scrollIntoView) {
+        resultAnchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }, 180);
   }
   if (zoneSearchFormEl) {
     zoneSearchFormEl.addEventListener('submit', e => {
