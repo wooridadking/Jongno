@@ -1358,23 +1358,24 @@
   #map-card .map-card-title {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
-    font-size: 12.5px;
-    font-weight: 800;
-    letter-spacing: -0.01em;
-    line-height: 1.2;
-    color: #64748B;
+    gap: 6px;
+    font-size: 16.5px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    color: #15803D;
   }
   #map-card .map-card-title::before {
     content: '';
     display: inline-block;
-    width: 3.5px;
-    height: 12px;
+    width: 4px;
+    height: 16px;
     border-radius: 999px;
-    background: linear-gradient(180deg, #C81E1E 0%, #EF4444 100%);
+    background: #16A34A;
   }
   @media (prefers-color-scheme: dark) {
-    #map-card .map-card-title { color: #94A3B8; }
+    #map-card .map-card-title { color: #4ADE80; }
+    #map-card .map-card-title::before { background: #22C55E; }
   }
   .map-target { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
   .map-top {
@@ -1395,6 +1396,17 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+  }
+  @keyframes map-zone-blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.32; }
+  }
+  .map-name {
+    animation: map-zone-blink 1.2s ease-in-out infinite;
+    will-change: opacity;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .map-name { animation: none; }
   }
   .map-name.is-long { font-size: 20px; letter-spacing: -0.03em; white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.22; }
   .map-name.is-xlong { font-size: 17px; letter-spacing: -0.03em; white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.22; }
