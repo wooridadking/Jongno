@@ -788,6 +788,7 @@
     white-space: nowrap;
     letter-spacing: -0.01em;
   }
+  .duty-tag-team { background: var(--key); color: var(--on-key); }
   .duty-tag-day { background: var(--blue-bg); color: var(--blue); }
   .duty-tag-night { background: var(--amber-bg); color: var(--text); }
   .duty-tag .duty-lbl { font-weight: 700; }
@@ -811,6 +812,7 @@
     <div class="duty-banner" id="duty-banner" aria-label="오늘 날짜와 관리조 근무자">
       <div class="duty-date" id="duty-date">📅 2026년 12월 30일 (수)</div>
       <div class="duty-tags">
+        <span class="duty-tag duty-tag-team" id="duty-team">관리A조</span>
         <span class="duty-tag duty-tag-day"><span class="duty-lbl">주간</span><span class="duty-time">(<span id="duty-day-time">08:00~20:00</span>)</span><span id="duty-day">이○○ · 김○○</span></span>
         <span class="duty-tag duty-tag-night"><span class="duty-lbl">야간</span><span class="duty-time">(<span id="duty-night-time">20:00~08:00</span>)</span><span id="duty-night">김○○ · 곽○○</span></span>
       </div>
@@ -1049,7 +1051,7 @@
 
 <script>
   // ▼▼ 오늘 날짜·관리조 근무자 (매일 이 줄만 바꾸면 됩니다) ▼▼
-  const DUTY_INFO = { dateLabel: '2026년 12월 30일 (수)', dayTime: '08:00~20:00', nightTime: '20:00~08:00', dayShift: '이○○ · 김○○', nightShift: '김○○ · 곽○○' };
+  const DUTY_INFO = { team: '관리A조', dateLabel: '2026년 12월 30일 (수)', dayTime: '08:00~20:00', nightTime: '20:00~08:00', dayShift: '이○○ · 김○○', nightShift: '김○○ · 곽○○' };
   // ▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲
 (function() {
   // Tabs
@@ -1077,12 +1079,14 @@
     const nightT = compact ? shortRange(DUTY_INFO.nightTime) : DUTY_INFO.nightTime;
     const dayS = compact ? tight(DUTY_INFO.dayShift) : DUTY_INFO.dayShift;
     const nightS = compact ? tight(DUTY_INFO.nightShift) : DUTY_INFO.nightShift;
-    return `<span class="duty-tag duty-tag-day"><span class="duty-lbl">주간</span> ${escapeHtml(dayT)} ${escapeHtml(dayS)}</span>`
+    return `<span class="duty-tag duty-tag-team">${escapeHtml(DUTY_INFO.team)}</span>`
+      + `<span class="duty-tag duty-tag-day"><span class="duty-lbl">주간</span> ${escapeHtml(dayT)} ${escapeHtml(dayS)}</span>`
       + `<span class="duty-tag duty-tag-night"><span class="duty-lbl">야간</span> ${escapeHtml(nightT)} ${escapeHtml(nightS)}</span>`;
   }
   (function initDuty() {
     const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
     set('duty-date', '📅 ' + DUTY_INFO.dateLabel);
+    set('duty-team', DUTY_INFO.team);
     set('duty-day-time', DUTY_INFO.dayTime);
     set('duty-night-time', DUTY_INFO.nightTime);
     set('duty-day', DUTY_INFO.dayShift);
