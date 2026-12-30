@@ -990,6 +990,54 @@
   }
   .duty-tag-sm { font-size: 11.5px; padding: 1px 8px; }
   .duty-tag-sit { background: var(--fill); color: var(--text); }
+  /* 근무 영역 구분 박스: 관리A조(파랑) · 상황실(에메랄드) */
+  .duty-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    border-radius: 12px;
+    border: 1.5px solid #93C5FD;
+    background: #EFF6FF;
+    padding: 10px 12px;
+  }
+  .duty-group[hidden] { display: none; }
+  .duty-group + .duty-group { margin-top: 4px; }
+  .duty-group-sit {
+    border-color: #6EE7B7;
+    background: #ECFDF5;
+  }
+  .duty-group-title {
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: #1D4ED8;
+    line-height: 1.3;
+  }
+  .duty-group-sit .duty-group-title { color: #047857; }
+  .duty-group .duty-shift {
+    border-top: 0;
+    padding-top: 0;
+  }
+  .duty-group .duty-shift + .duty-shift {
+    width: 100%;
+    border-top: 1px dashed rgba(29, 78, 216, 0.28);
+    padding-top: 8px;
+  }
+  @media (prefers-color-scheme: dark) {
+    .duty-group {
+      border-color: rgba(96, 165, 250, 0.55);
+      background: rgba(59, 130, 246, 0.14);
+    }
+    .duty-group-sit {
+      border-color: rgba(52, 211, 153, 0.55);
+      background: rgba(16, 185, 129, 0.14);
+    }
+    .duty-group-title { color: #93C5FD; }
+    .duty-group-sit .duty-group-title { color: #6EE7B7; }
+    .duty-group .duty-shift + .duty-shift {
+      border-top-color: rgba(147, 197, 253, 0.3);
+    }
+  }
 </style>
 </head>
 <body>
@@ -1026,41 +1074,46 @@
           <button type="button" class="duty-nav-btn duty-nav-today" id="duty-today">오늘</button>
         </div>
       </div>
-      <div class="duty-shift" id="duty-day-shift">
-        <span class="duty-tag duty-tag-day"><span class="duty-lbl">주간</span><span class="duty-time">(<span id="duty-day-time">08:00~20:00</span>)</span><span id="duty-day">이○○ · 김○○</span></span>
-        <div class="duty-patrol" id="duty-day-patrol">
-          <div class="duty-patrol-title">순찰구역</div>
-          <div class="duty-patrol-line"><span class="duty-pk">필수</span><span class="duty-pv">삼청1 · 신교 · 옥인1 · 서인사</span></div>
-          <div class="duty-patrol-line"><span class="duty-pk">추가</span><span class="duty-pv">국제 · 선비재</span></div>
+      <div class="duty-group duty-group-team" id="duty-team-group">
+        <div class="duty-group-title">관리A조 · 주간·야간 근무자</div>
+        <div class="duty-shift" id="duty-day-shift">
+          <span class="duty-tag duty-tag-day"><span class="duty-lbl">주간</span><span class="duty-time">(<span id="duty-day-time">08:00~20:00</span>)</span><span id="duty-day">이○○ · 김○○</span></span>
+          <div class="duty-patrol" id="duty-day-patrol">
+            <div class="duty-patrol-title">순찰구역</div>
+            <div class="duty-patrol-line"><span class="duty-pk">필수</span><span class="duty-pv">삼청1 · 신교 · 옥인1 · 서인사</span></div>
+            <div class="duty-patrol-line"><span class="duty-pk">추가</span><span class="duty-pv">국제 · 선비재</span></div>
+          </div>
+        </div>
+        <div class="duty-shift" id="duty-night-shift">
+          <span class="duty-tag duty-tag-night"><span class="duty-lbl">야간</span><span class="duty-time">(<span id="duty-night-time">20:00~08:00</span>)</span><span id="duty-night">김○○ · 곽○○</span></span>
+          <div class="duty-patrol" id="duty-night-patrol">
+            <div class="duty-patrol-title">순찰구역</div>
+            <div class="duty-patrol-line"><span class="duty-pk">고정</span><span class="duty-pv">창신소담</span></div>
+            <div class="duty-patrol-line"><span class="duty-pk">필수</span><span class="duty-pv">창일 · 무계원 · 이화</span></div>
+            <div class="duty-patrol-line"><span class="duty-pk">추가</span><span class="duty-pv">효자 · 비봉 · 명3 · 교남 · 해누리</span></div>
+          </div>
         </div>
       </div>
-      <div class="duty-shift" id="duty-night-shift">
-        <span class="duty-tag duty-tag-night"><span class="duty-lbl">야간</span><span class="duty-time">(<span id="duty-night-time">20:00~08:00</span>)</span><span id="duty-night">김○○ · 곽○○</span></span>
-        <div class="duty-patrol" id="duty-night-patrol">
-          <div class="duty-patrol-title">순찰구역</div>
-          <div class="duty-patrol-line"><span class="duty-pk">고정</span><span class="duty-pv">창신소담</span></div>
-          <div class="duty-patrol-line"><span class="duty-pk">필수</span><span class="duty-pv">창일 · 무계원 · 이화</span></div>
-          <div class="duty-patrol-line"><span class="duty-pk">추가</span><span class="duty-pv">효자 · 비봉 · 명3 · 교남 · 해누리</span></div>
+      <div class="duty-group duty-group-sit" id="duty-sit-group">
+        <div class="duty-group-title">상황실 근무자</div>
+        <div class="duty-room" id="duty-sit-room">
+          <div class="duty-room-head">
+            <span class="duty-room-name">상황실</span>
+            <span class="duty-tag duty-tag-team duty-tag-sm">주야비휴</span>
+          </div>
+          <div class="duty-room-tags">
+            <span class="duty-tag duty-tag-day"><span class="duty-lbl">주간</span><span class="duty-time">(<span id="duty-sit-day-time">08:00~20:00</span>)</span><span id="duty-sit-day">이○○</span></span>
+            <span class="duty-tag duty-tag-night"><span class="duty-lbl">야간</span><span class="duty-time">(<span id="duty-sit-night-time">20:00~08:00</span>)</span><span id="duty-sit-night">임○○</span></span>
+          </div>
         </div>
-      </div>
-      <div class="duty-sep" id="duty-sit-sep"></div>
-      <div class="duty-room" id="duty-sit-room">
-        <div class="duty-room-head">
-          <span class="duty-room-name">상황실</span>
-          <span class="duty-tag duty-tag-team duty-tag-sm">주야비휴</span>
-        </div>
-        <div class="duty-room-tags">
-          <span class="duty-tag duty-tag-day"><span class="duty-lbl">주간</span><span class="duty-time">(<span id="duty-sit-day-time">08:00~20:00</span>)</span><span id="duty-sit-day">이○○</span></span>
-          <span class="duty-tag duty-tag-night"><span class="duty-lbl">야간</span><span class="duty-time">(<span id="duty-sit-night-time">20:00~08:00</span>)</span><span id="duty-sit-night">임○○</span></span>
-        </div>
-      </div>
-      <div class="duty-sep" id="duty-sitday-sep"></div>
-      <div class="duty-room" id="duty-sitday-room">
-        <div class="duty-room-head">
-          <span class="duty-room-name">상황실(주간)</span>
-        </div>
-        <div class="duty-room-tags" id="duty-sitday-tags">
-          <span class="duty-tag duty-tag-sit">김○○(08~17)</span>
+        <div class="duty-sep" id="duty-sitday-sep"></div>
+        <div class="duty-room" id="duty-sitday-room">
+          <div class="duty-room-head">
+            <span class="duty-room-name">상황실(주간)</span>
+          </div>
+          <div class="duty-room-tags" id="duty-sitday-tags">
+            <span class="duty-tag duty-tag-sit">김○○(08~17)</span>
+          </div>
         </div>
       </div>
       <div class="duty-empty" id="duty-empty" hidden>
@@ -1451,17 +1504,20 @@
     const dayShiftEl = document.getElementById('duty-day-shift');
     const nightShiftEl = document.getElementById('duty-night-shift');
     const emptyEl = document.getElementById('duty-empty');
+    const teamGroupEl = document.getElementById('duty-team-group');
+    const sitGroupEl = document.getElementById('duty-sit-group');
     const sitSepEl = document.getElementById('duty-sit-sep');
     const sitRoomEl = document.getElementById('duty-sit-room');
     const sitDaySepEl = document.getElementById('duty-sitday-sep');
     const sitDayRoomEl = document.getElementById('duty-sitday-room');
     const sit = DUTY_SITUATION[iso];
     const hideSit = hide => {
-      [sitSepEl, sitRoomEl, sitDaySepEl, sitDayRoomEl].forEach(el => { if (el) el.hidden = hide; });
+      [sitGroupEl, sitSepEl, sitRoomEl, sitDaySepEl, sitDayRoomEl].forEach(el => { if (el) el.hidden = hide; });
     };
     if (!rec) {
       if (dayShiftEl) dayShiftEl.hidden = true;
       if (nightShiftEl) nightShiftEl.hidden = true;
+      if (teamGroupEl) teamGroupEl.hidden = true;
       hideSit(true);
       if (emptyEl) emptyEl.hidden = false;
       set('duty-empty-sub', '등록된 근무표: 2026년 12월 1일 ~ 12월 31일');
@@ -1475,6 +1531,7 @@
     }
     if (dayShiftEl) dayShiftEl.hidden = false;
     if (nightShiftEl) nightShiftEl.hidden = false;
+    if (teamGroupEl) teamGroupEl.hidden = false;
     if (emptyEl) emptyEl.hidden = true;
     set('duty-day-time', DUTY_INFO.dayTime);
     set('duty-night-time', DUTY_INFO.nightTime);
