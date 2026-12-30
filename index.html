@@ -157,8 +157,8 @@
   }
   .tabs {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 6px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
     background: var(--card);
     padding: 6px;
     border-radius: 999px;
@@ -169,12 +169,18 @@
     background: transparent;
     color: var(--quiet);
     font-family: inherit;
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 600;
     min-height: 44px;
+    padding: 0 4px;
+    white-space: nowrap;
+    letter-spacing: -0.02em;
     border-radius: 999px;
     cursor: pointer;
     transition: transform 120ms ease-out, background-color 150ms ease-out, color 150ms ease-out;
+  }
+  @media (max-width: 380px) {
+    .tab-btn { font-size: 13px; }
   }
   .tab-btn:active { transform: scale(0.97); }
   .tab-btn.active {
@@ -184,6 +190,77 @@
 
   .panel { display: none; flex-direction: column; gap: 14px; }
   .panel.active { display: flex; }
+
+  /* ---- 동파방지 탭 ---- */
+  .freeze-chips {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    min-width: 0;
+  }
+  .freeze-chips::-webkit-scrollbar { display: none; }
+  .freeze-chips .chip { flex: 0 0 auto; white-space: nowrap; }
+  .freeze-list { display: flex; flex-direction: column; gap: 14px; }
+  .freeze-lot {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .freeze-lot-head { display: flex; flex-direction: column; gap: 3px; }
+  .freeze-lot-name {
+    margin: 0;
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .freeze-lot-n { font-size: 12.5px; font-weight: 600; color: var(--quiet); }
+  .freeze-lot-addr { font-size: 13.5px; color: var(--quiet); }
+  .freeze-item {
+    background: var(--fill);
+    border-radius: 14px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .freeze-badge {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    min-height: 26px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--blue-bg);
+    color: var(--blue);
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .freeze-row {
+    display: grid;
+    grid-template-columns: 86px 1fr;
+    gap: 8px;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .freeze-k { font-size: 12.5px; font-weight: 700; color: var(--quiet); padding-top: 2px; }
+  .freeze-v { min-width: 0; }
+  .freeze-row.check .freeze-k { color: var(--amber); }
+  .freeze-row.fix .freeze-k { color: var(--green); }
+  .freeze-row.fix .freeze-v { font-weight: 600; color: var(--green); }
+  @media (max-width: 360px) {
+    .freeze-row { grid-template-columns: 74px 1fr; font-size: 14.5px; }
+  }
 
   .card {
     background: var(--card);
@@ -1100,6 +1177,7 @@
   <nav class="tabs" role="tablist">
     <button class="tab-btn active" data-tab="zones" type="button">구간·구획</button>
     <button class="tab-btn" data-tab="guide" type="button">공단 안내</button>
+    <button class="tab-btn" data-tab="freeze" type="button">❄️ 동파방지</button>
   </nav>
 
   <!-- 1. 구간·구획 -->
@@ -1324,6 +1402,21 @@
         <a class="ext-link" href="https://www.ijongno.co.kr/www/422">견인보관소 안내</a>
       </div>
     </div>
+  </section>
+
+  <!-- 4. 동파방지 -->
+  <section id="panel-freeze" class="panel">
+    <div class="card">
+      <h2 class="card-title">❄️ 겨울철 동파방지 체크리스트 (2026.11.19.)</h2>
+      <p class="card-sub">종로구시설관리공단 공영주차장 13곳의 겨울철 동파방지 방법·조치방법·위치·점검사항·복구 기준입니다.</p>
+      <input id="freeze-search" class="input" type="search" placeholder="주차장명·주소·방법·위치·장비명 (예: 창신소담, 히팅판넬, 퇴수)" autocomplete="off">
+      <div class="filter-row">
+        <h2 class="card-title" style="font-size:15px">주차장 바로 선택</h2>
+        <span class="zone-result-count" id="freeze-count"></span>
+      </div>
+      <div class="freeze-chips" id="freeze-chips" role="group" aria-label="주차장 선택"></div>
+    </div>
+    <div class="freeze-list" id="freeze-list"></div>
   </section>
 </div>
 
@@ -1853,6 +1946,84 @@
   })();
 
   renderZones(true);
+
+  // ---- 겨울철 동파방지 체크리스트 (동파방지 탭) ----
+  const FREEZE_LOTS = [{"n":"명륜국제","a":"성균관로13길 30","it":[{"m":"열선 동작","d":"소방설비 열선 차단기 동작","p":"기계실 소방판넬 하단","c":"열선 온도 점검, 차단기 투입 상태 점검","r":"차단기 내림"},{"m":"열선 및 라디에이터 동작","d":"라디에이터 및 열선 전원 투입","p":"지하1층 프리액션밸브실","c":"열선 온도 점검, 라디에이터 온도 점검","r":"열선 및 라디에이터 콘센트 분리"}]},{"n":"무계원","a":"창의문로5가길 4","it":[{"m":"수도 퇴수","d":"수도계량기를 잠그고 수도 퇴수밸브 개방하여 배관 내 물 비우기","p":"지상입구 옆 화단 계량기, 지하층 집수정 옆 쪽문안 퇴수밸브","c":"퇴수 상태 확인(1회)","r":"퇴수밸브 잠그고 수도계량기 개방"},{"m":"히팅판넬 동작","d":"히팅판넬 자동 전원 투입","p":"지하1층 기계실","c":"히팅판넬 자동 및 수동 동작 확인","r":"히팅판넬 자동 꺼짐 확인(안꺼질시) 히팅판넬 차단기 내림"}]},{"n":"명륜3가","a":"명륜3길 16","it":[{"m":"열선 및 라디에이터 동작","d":"열선 및 라디에이터 콘센트 연결 후 전원투입","p":"각 소방펌프, 기계실 내","c":"열선 온도 점검, 라디에이터 온도 점검","r":"열선 및 라디에이터 콘센트 분리"},{"m":"포소화전 열선 및 보온","d":"열선 전원 투입","p":"관리실 내 콘센트(표시)","c":"열선 온도 및 콘센트 확인","r":"열선 콘센트 분리"},{"m":"스노우멜팅","d":"스노우멜팅 전원투입 후 자동 맞춤","p":"2층 차단바 옆","c":"스노우멜팅 자동 및 수동 동작 확인","r":"스노우멜팅 자동 꺼짐 확인(안꺼질시) 스노우멜팅 차단기 내림"},{"m":"수도 물빼기","d":"수도계량기를 잠그고 수도 퇴수밸브 개방하여 배관 내 물 비우기","p":"1층 입구 옆 바닥 계량기, 퇴수밸브 확인필요","c":"퇴수 상태 확인(1회)","r":"퇴수밸브 잠그고 수도계량기 개방"}]},{"n":"명륜1가","a":"성균관로15길 10","it":[{"m":"열선 동작","d":"열선 콘센트 연결 후 전원투입","p":"1.5층 프리액션밸브실 콘센트","c":"열선 온도 및 콘센트 확인","r":"콘센트 분리"}]},{"n":"숭인도담","a":"숭인동길 81","it":[{"m":"라디에이터 동작","d":"공중화장실 라디에이터 전원 투입","p":"각 화장실 내","c":"라디에이터 온도 점검","r":"라디에이터 전원 끄기"},{"m":"메탈히터 동작","d":"메탈히터 전원 동작","p":"지하1층 EPS실 내","c":"메탈히터 자동 및 수동 동작 확인","r":"메탈히터 자동 꺼짐 확인(안꺼질시) 메탈히터 수동 끄기"},{"m":"수도 틀기","d":"공중화장실 수도 틀어놓기","p":"각 화장실 수도밸브","c":"수도 물 나오는 상태 유지","r":"수도 잠그기"}]},{"n":"와룡","a":"명륜길 26","it":[{"m":"라디에이터 동작","d":"공중화장실 라디에이터 전원 투입","p":"각 화장실 내","c":"라디에이터 온도 점검","r":"라디에이터 전원 끄기"},{"m":"열선 동작(3층)","d":"열선 콘센트 연결 후 전원투입","p":"3층 주차장 우측 벽면","c":"열선 온도 점검 및 동작 확인","r":"열선 콘센트 분리"},{"m":"열선 동작(1층)","d":"열선 콘센트 연결 후 전원투입","p":"1층 주차장입구 옥내소화전","c":"열선 온도 점검 및 동작 확인","r":"열선 콘센트 분리"},{"m":"수도 틀기","d":"공중화장실 수도 틀어놓기","p":"각 화장실 수도밸브","c":"수도 물 나오는 상태 유지","r":"수도 잠그기"}]},{"n":"창일","a":"지봉로5길 20","it":[{"m":"수도 물빼기","d":"수도계량기를 잠그고 수도 퇴수밸브 개방하여 배관 내 물 비우기","p":"주차장 후문 옆 벤치","c":"세면대 동파 체크","r":"화장실 수도 잠그고 수도계량기 개방"}]},{"n":"이화","a":"이화동 13-2","it":[{"m":"열선 및 라디에이터 동작","d":"열선 및 라디에이터 콘센트 연결 후 전원투입","p":"2층 프리액션밸브실","c":"열선 온도 점검, 라디에이터 온도 점검","r":"열선 및 라디에이터 콘센트 분리"},{"m":"히팅코일 동작","d":"히팅코일 전원 투입","p":"지하1층 관리실 분전반","c":"히팅코일 차단기 투입상태 점검, 배관 만져보고 차가운지 확인","r":"히팅코일 차단기 내림"}]},{"n":"신교","a":"자하문로 89","it":[{"m":"열선 동작","d":"열선 콘센트 연결 후 전원투입","p":"지하1층 관리실 맞은편 소화전","c":"열선 온도 점검","r":"열선 콘센트 분리"},{"m":"수도 틀기","d":"공중화장실 수도 틀어놓기","p":"각 화장실 수도밸브","c":"수도 물 나오는 상태 유지","r":"수도 잠그기"}]},{"n":"삼청제1","a":"삼청로10길 13","it":[{"m":"히팅판넬 동작","d":"히팅판넬 자동 전원 투입","p":"지하2층 기계실 좌측 벽","c":"히팅판넬 자동 및 수동 동작 확인, 소방배관 상부 램프 확인","r":"히팅판넬 자동 꺼짐 확인(안꺼질시) 히팅판넬 차단기 내림"},{"m":"수도 틀기","d":"각 거점마다 수도 틀어놓기","p":"각 화장실 내, 기계실, 정화조실, 지하1·2층 수도함","c":"수도 물 나오는 상태 유지","r":"수도 잠그기"},{"m":"천장 라디에이터 동작","d":"공중화장실 천장 라디에이터 전원 투입","p":"화장실 전체","c":"라디에이터 온도 및 동작 점검","r":"천장 라디에이터 전원 끄기"}]},{"n":"창신소담","a":"창신동 641","it":[{"m":"히팅판넬 동작","d":"히팅판넬 자동 전원 투입","p":"지하2층 EPS실 우측","c":"히팅판넬 자동 동작 확인, 소방 및 수도배관 상부 램프 확인","r":"히팅판넬 자동 꺼짐 확인(안꺼질시) 히팅판넬 차단기 내림"},{"m":"열선 동작","d":"열선 콘센트 연결 후 전원투입","p":"지하1층 소화전, 3층 창고 내 알람밸브실","c":"열선 온도 점검","r":"열선 콘센트 분리"}]},{"n":"옥인제1","a":"필운대로 75","it":[{"m":"발전기 전기히터 동작","d":"발전기 전기히터 전원 투입","p":"발전기실 조작반","c":"전기히터 차단기 투입여부 확인","r":"발전기 전기히터 전원 차단"},{"m":"열선 동작","d":"열선 콘센트 연결 후 전원투입","p":"지하1층 램프쪽 옥내소화전","c":"열선 온도 점검 및 동작 확인","r":"열선 콘센트 분리"},{"m":"히팅판넬 동작","d":"히팅판넬 자동 전원 투입","p":"1층 EPS실","c":"히팅판넬 자동 동작 확인, 소방 및 수도배관 상부 램프 확인","r":"히팅판넬 자동 꺼짐 확인(안꺼질시) 히팅판넬 차단기 내림"}]},{"n":"신영동","a":"신영동 219-11","it":[{"m":"수도 퇴수","d":"B1 공급밸브를 잠그고 퇴수밸브 개방하여 배관 내 물 비우기","p":"B1층 창고 내","c":"퇴수 상태 확인(1회)","r":"퇴수 잠그고 공급밸브 개방"}]}];
+  FREEZE_LOTS.forEach(l => {
+    l.it.forEach(x => { x._t = [x.m, x.d, x.p, x.c, x.r].join(' ').toLowerCase(); });
+  });
+  let freezeLot = 'ALL';
+  let freezeQuery = '';
+  const freezeListEl = document.getElementById('freeze-list');
+  const freezeCountEl = document.getElementById('freeze-count');
+  const freezeSearchEl = document.getElementById('freeze-search');
+  const freezeChipsEl = document.getElementById('freeze-chips');
+
+  (function buildFreezeChips() {
+    freezeChipsEl.innerHTML = ['<button type="button" class="chip selected" data-lot="ALL">전체</button>']
+      .concat(FREEZE_LOTS.map(l => `<button type="button" class="chip" data-lot="${escapeHtml(l.n)}">${escapeHtml(l.n)}</button>`))
+      .join('');
+    freezeChipsEl.querySelectorAll('.chip').forEach(ch => {
+      ch.addEventListener('click', () => {
+        freezeChipsEl.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
+        ch.classList.add('selected');
+        freezeLot = ch.dataset.lot;
+        if (freezeSearchEl.value) { freezeSearchEl.value = ''; freezeQuery = ''; }
+        renderFreeze();
+      });
+    });
+  })();
+
+  function freezeItemHtml(x) {
+    return `<div class="freeze-item">
+        <span class="freeze-badge">${escapeHtml(x.m)}</span>
+        <div class="freeze-row"><span class="freeze-k">조치방법</span><span class="freeze-v">${escapeHtml(x.d)}</span></div>
+        <div class="freeze-row"><span class="freeze-k">위치</span><span class="freeze-v">${escapeHtml(x.p)}</span></div>
+        <div class="freeze-row check"><span class="freeze-k">겨울철 점검</span><span class="freeze-v">${escapeHtml(x.c)}</span></div>
+        <div class="freeze-row fix"><span class="freeze-k">복구</span><span class="freeze-v">${escapeHtml(x.r)}</span></div>
+      </div>`;
+  }
+
+  function renderFreeze() {
+    const toks = freezeQuery.split(/\s+/).filter(Boolean);
+    let totalItems = 0;
+    let lots = 0;
+    const parts = [];
+    FREEZE_LOTS.forEach(l => {
+      if (freezeLot !== 'ALL' && l.n !== freezeLot) return;
+      let items = l.it;
+      if (toks.length) {
+        const nameAddr = (l.n + ' ' + l.a).toLowerCase();
+        if (!toks.every(t => nameAddr.indexOf(t) !== -1)) {
+          items = l.it.filter(x => toks.every(t => nameAddr.indexOf(t) !== -1 || x._t.indexOf(t) !== -1));
+          if (!items.length) return;
+        }
+      }
+      lots++;
+      totalItems += items.length;
+      parts.push(`<div class="freeze-lot" data-lot="${escapeHtml(l.n)}">
+          <div class="freeze-lot-head">
+            <h3 class="freeze-lot-name">${escapeHtml(l.n)}<span class="freeze-lot-n">${items.length}개 항목</span></h3>
+            <div class="freeze-lot-addr">${escapeHtml(l.a)}</div>
+          </div>
+          ${items.map(freezeItemHtml).join('')}
+        </div>`);
+    });
+    freezeCountEl.textContent = `주차장 ${lots}곳 · 항목 ${totalItems}개`;
+    freezeListEl.innerHTML = parts.length ? parts.join('')
+      : '<div class="card"><div class="empty">조건에 맞는 주차장·항목이 없습니다.<br>다른 검색어(예: 히팅판넬, 퇴수, 열선)나 주차장 칩을 눌러 보세요.</div></div>';
+  }
+
+  freezeSearchEl.addEventListener('input', () => {
+    freezeQuery = (freezeSearchEl.value || '').trim().toLowerCase();
+    if (freezeQuery && freezeLot !== 'ALL') {
+      freezeLot = 'ALL';
+      freezeChipsEl.querySelectorAll('.chip').forEach(c => c.classList.toggle('selected', c.dataset.lot === 'ALL'));
+    }
+    renderFreeze();
+  });
+
+  renderFreeze();
 
 })();
 </script>
