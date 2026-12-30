@@ -1950,28 +1950,39 @@
     color: #1D4ED8;
     line-height: 1.3;
   }
-  /* 관리A조 제목 — 깜박임 없이 오른쪽에서 왼쪽으로 지나가는 흐르는 자막(마키) */
-  @keyframes duty-title-marquee {
-    0% { transform: translateX(100%); }
-    100% { transform: translateX(-100%); }
-  }
+  /* 관리A조 제목 — 중앙 정적 고정, 양쪽 ◆ 표식과 은은한 구분선 */
   .duty-group-team .duty-group-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
     color: #DC2626;
-    overflow: hidden;
+    font-weight: 800;
+    font-size: clamp(12.5px, 3.6vw, 14px);
     white-space: nowrap;
   }
-  .duty-group-team .duty-group-title .duty-title-track {
-    display: block;
-    width: 100%;
-    white-space: nowrap;
-    will-change: transform;
-    animation: duty-title-marquee 9.5s linear infinite;
+  .duty-group-team .duty-group-title::before,
+  .duty-group-team .duty-group-title::after {
+    content: "";
+    flex: 1 1 6px;
+    min-width: 6px;
+    max-width: 30px;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(to right, rgba(220, 38, 38, 0.08), rgba(220, 38, 38, 0.45));
   }
-  @media (prefers-reduced-motion: reduce) {
-    .duty-group-team .duty-group-title .duty-title-track {
-      animation: none;
-      transform: none;
-    }
+  .duty-group-team .duty-group-title::after {
+    background: linear-gradient(to left, rgba(220, 38, 38, 0.08), rgba(220, 38, 38, 0.45));
+  }
+  .duty-group-team .duty-group-title .duty-title-mark {
+    flex: 0 0 auto;
+    font-size: 0.72em;
+    line-height: 1;
+    color: inherit;
+    opacity: 0.7;
+  }
+  .duty-group-team .duty-group-title .duty-title-text {
+    flex: 0 0 auto;
   }
   .duty-group-sit .duty-group-title { color: #047857; }
   .duty-group .duty-shift {
@@ -1994,6 +2005,12 @@
     }
     .duty-group-title { color: #93C5FD; }
     .duty-group-team .duty-group-title { color: #F87171; }
+    .duty-group-team .duty-group-title::before {
+      background: linear-gradient(to right, rgba(248, 113, 113, 0.1), rgba(248, 113, 113, 0.5));
+    }
+    .duty-group-team .duty-group-title::after {
+      background: linear-gradient(to left, rgba(248, 113, 113, 0.1), rgba(248, 113, 113, 0.5));
+    }
     .duty-group-sit .duty-group-title { color: #6EE7B7; }
     .duty-group .duty-shift + .duty-shift {
       border-top-color: rgba(147, 197, 253, 0.3);
@@ -2348,7 +2365,7 @@
         </div>
       </div>
       <div class="duty-group duty-group-team" id="duty-team-group">
-        <div class="duty-group-title"><span class="duty-title-track">관리A조 · 주·야간 근무자 및 순찰코스</span></div>
+        <div class="duty-group-title"><span class="duty-title-mark" aria-hidden="true">◆</span><span class="duty-title-text">관리A조 · 주·야간 근무자 및 순찰코스</span><span class="duty-title-mark" aria-hidden="true">◆</span></div>
         <div class="duty-shift" id="duty-day-shift">
           <span class="duty-tag duty-tag-day"><span class="duty-lbl"><span class="duty-shift-icon">☀️</span> 주간</span><span class="duty-info"><span class="duty-time">(<span id="duty-day-time">08:00~20:00</span>)</span><span class="duty-crew" id="duty-day">노○○</span></span></span>
           <div class="duty-patrol" id="duty-day-patrol">
