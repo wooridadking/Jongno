@@ -161,6 +161,20 @@ f.addEventListener('load', async () => {
       report();
       return;
     }
+    if (STEP === 'multi') {
+      const list = (qs.get('bays') || '').split(',').filter(Boolean);
+      const out = [];
+      for (const bay of list) {
+        await search(d, w, bay, 1500);
+        const a = auditMapLayout(d, w);
+        out.push({ bay: bay, title: a.title, sel: a.hasSelNum, pulse: a.pulseCount, ow: a.oneway, audit: a.audit, center: a.center ? { dotDx: a.center.dotDx, tx: a.center.tx, base: a.center.base } : null, legend: a.legend });
+      }
+      log.step = STEP; log.items = out; log.winErrors = window.__errs;
+      window.__step = 'multi';
+      readyMark = 'MULTI';
+      report();
+      return;
+    }
     if (STEP === 'full') {
       // 전체화면 모달 (일방통행): badge·legend·arrow 복사 확인
       const bay = qs.get('bay') || '10-1-12';
