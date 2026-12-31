@@ -2686,6 +2686,131 @@
     .to-top-btn { transition: opacity 120ms linear; }
   }
 
+  /* ---- 🗺️ 개별구획 위치 도면 (SVG·핀치줌) ---- */
+  .zd-layout {
+    margin: 2px 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .zl-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 0 1px;
+  }
+  .zl-title {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    letter-spacing: -0.01em;
+  }
+  .zl-ctrls { display: flex; gap: 4px; flex: 0 0 auto; }
+  .zl-btn {
+    appearance: none;
+    -webkit-appearance: none;
+    min-width: 28px;
+    height: 28px;
+    padding: 0 6px;
+    border-radius: 9px;
+    border: 1px solid #CBD5E1;
+    background: #FFFFFF;
+    color: #0F172A;
+    font-family: inherit;
+    font-weight: 800;
+    font-size: 14px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.10);
+    touch-action: manipulation;
+  }
+  .zl-btn:active { transform: scale(0.94); }
+  .zl-btn.zl-wide { font-size: 11px; padding: 0 7px; letter-spacing: -0.02em; }
+  .zl-stage {
+    position: relative;
+    width: 100%;
+    border-radius: 11px;
+    overflow: hidden;
+    background: #F8FAFD;
+    touch-action: pan-y;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+  .zl-stage.is-zoomed { touch-action: none; }
+  .zl-pan { transform-origin: 0 0; will-change: transform; }
+  .zl-pan .zl-svg { display: block; width: 100%; height: auto; }
+  .zl-svg { font-family: inherit; }
+  .zl-north {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    line-height: 0;
+    pointer-events: none;
+    z-index: 2;
+    filter: drop-shadow(0 1px 2px rgba(15, 23, 42, 0.28));
+  }
+  .zl-legend {
+    font-size: 10.5px;
+    line-height: 1.4;
+    color: var(--quiet);
+    padding: 0 1px;
+  }
+  .zl-bay { cursor: pointer; }
+  /* 전체화면 모달 */
+  html.zl-lock, html.zl-lock body { overflow: hidden; }
+  .zl-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #F8FAFD;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: calc(8px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom));
+  }
+  .zl-modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex: 0 0 auto;
+  }
+  .zl-modal-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: #0F172A;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .zl-modal .zl-btn { background: #FFFFFF; color: #0F172A; border-color: #CBD5E1; }
+  .zl-modal-stage {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #F8FAFD;
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+  .zl-modal-stage .zl-pan { width: 100%; }
+  .zl-modal-stage .zl-svg { display: block; width: 100%; height: auto; }
+  .zl-modal .zl-legend { flex: 0 0 auto; color: #64748B; }
+  @media (prefers-color-scheme: dark) {
+    .zl-btn { background: #2A2E38; border-color: #475569; color: #F1F5F9; }
+    .zl-modal .zl-btn { background: #FFFFFF; color: #0F172A; border-color: #CBD5E1; }
+  }
 </style>
 </head>
 <body>
@@ -3746,8 +3871,10 @@
           return `<div class="bay-cell"><button type="button" class="${cls}" data-bay="${escapeHtml(b)}" data-zi="${i}">${escapeHtml(b)}</button><button type="button" class="bay-map-btn" data-map-bay="${escapeHtml(b)}" data-zi="${i}" aria-label="${escapeHtml(b)} 지도·길찾기">지도</button></div>`;
         }).join('')}</div>
         <p class="zd-hint">구획번호를 누르면 해당 구획 위치가 지도에 표시됩니다.</p>`;
+      html += zlLayoutHtml(i);
     } else {
       html += `<p class="zd-hint">개별 구획번호 목록은 제공되지 않습니다. 위치·면수는 구간 단위 기준입니다.</p>`;
+      html += zlLayoutHtml(i);
     }
     return html + '</div>';
   }
@@ -3835,6 +3962,7 @@
       return;
     }
     zoneListEl.innerHTML = matched.map(i => zoneRowHtml(i, zoneOpen.has(i), bayTok)).join('');
+    zlBindAll(zoneListEl);
     if (bayTok && bayTok !== lastBayTok) {
       const exact = zoneListEl.querySelector('.bay-exact');
       if (exact) exact.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -4082,6 +4210,849 @@
     }
     selectZoneOnMap(idx, false);
   })();
+
+  // ===== 개별구획 위치 도면 (인라인 SVG 생성기) =====
+/* ===== 종로 개별구획 위치 도면 (인라인 SVG, BAY_LL 좌표 → 실시간 생성) ===== */
+const ZL_W = 300;
+function zlBayNum(b) {
+  const parts = String(b).split('-');
+  let tail = parts[parts.length - 1];
+  if (parts.length === 1) {
+    const m = /(\d+)[^\d]*$/.exec(tail);
+    if (m) tail = m[1];
+  }
+  return tail;
+}
+function zlEsc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function zlFmt(v) { return (Math.round(v * 10) / 10).toString(); }
+
+/* ---- 수학 유틸 ---- */
+function zlSolveRidge(t0, ng, obsT, obsM, obsW, lam) {
+  // A = diag(W) + lam * D2^T D2 + 1e-7 I  (bandwidth 2, SPD) → banded Cholesky
+  const a0 = new Float64Array(ng), a1 = new Float64Array(ng), a2 = new Float64Array(ng);
+  for (let k = 0; k < ng - 2; k++) {
+    a0[k] += 1; a0[k + 1] += 4; a0[k + 2] += 1;
+    a1[k] -= 2; a1[k + 1] -= 2;
+    a2[k] += 1;
+  }
+  for (let k = 0; k < ng; k++) { a0[k] = lam * a0[k] + 1e-7; a1[k] = lam * a1[k]; a2[k] = lam * a2[k]; }
+  const b = new Float64Array(ng);
+  for (let q = 0; q < obsT.length; q++) {
+    let k = Math.round(obsT[q] - t0);
+    if (k < 0) k = 0; else if (k > ng - 1) k = ng - 1;
+    a0[k] += obsW[q]; b[k] += obsW[q] * obsM[q];
+  }
+  // Cholesky: L[i][i]=l0[i], L[i][i-1]=l1[i], L[i][i-2]=l2[i]
+  const l0 = new Float64Array(ng), l1 = new Float64Array(ng), l2 = new Float64Array(ng);
+  for (let i = 0; i < ng; i++) {
+    const jlo = Math.max(0, i - 2);
+    for (let j = jlo; j <= i; j++) {
+      let s;
+      if (j === i) s = a0[i];
+      else if (j === i - 1) s = a1[j];
+      else s = a2[j];
+      // sum over k in [max(0,i-2) .. j-1]
+      for (let k = Math.max(0, i - 2); k < j; k++) {
+        // L[i][k] * L[j][k]
+        const lik = (i - k === 1) ? l1[i] : (i - k === 2 ? l2[i] : l0[i]);
+        const d = j - k;
+        const ljk = d === 0 ? l0[j] : (d === 1 ? l1[j] : l2[j]);
+        s -= lik * ljk;
+      }
+      if (j === i) l0[i] = Math.sqrt(Math.max(s, 1e-12));
+      else if (j === i - 1) l1[i] = s / l0[j];
+      else l2[i] = s / l0[j];
+    }
+  }
+  // forward L y = b
+  const y = new Float64Array(ng);
+  for (let i = 0; i < ng; i++) {
+    let s = b[i];
+    if (i >= 1) s -= l1[i] * y[i - 1];
+    if (i >= 2) s -= l2[i] * y[i - 2];
+    y[i] = s / l0[i];
+  }
+  // backward L^T x = y
+  const x = new Float64Array(ng);
+  for (let i = ng - 1; i >= 0; i--) {
+    let s = y[i];
+    if (i + 1 < ng) s -= l1[i + 1] * x[i + 1];
+    if (i + 2 < ng) s -= l2[i + 2] * x[i + 2];
+    x[i] = s / l0[i];
+  }
+  return x;
+}
+function zlInterp(x, xs, ys) {
+  const n = xs.length;
+  if (x <= xs[0]) return ys[0];
+  if (x >= xs[n - 1]) return ys[n - 1];
+  let lo = 0, hi = n - 1;
+  while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (xs[mid] <= x) lo = mid; else hi = mid; }
+  const f = (x - xs[lo]) / (xs[hi] - xs[lo] || 1);
+  return ys[lo] + (ys[hi] - ys[lo]) * f;
+}
+
+/* ---- 클러스터(단일 연결, thr m) ---- */
+function zlClusterIdx(P, thr) {
+  const n = P.length, par = new Array(n);
+  for (let i = 0; i < n; i++) par[i] = i;
+  function find(a) { while (par[a] !== a) { par[a] = par[par[a]]; a = par[a]; } return a; }
+  const t2 = thr * thr;
+  for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+    const dx = P[i].x - P[j].x, dy = P[i].y - P[j].y;
+    if (dx * dx + dy * dy <= t2) { const ra = find(i), rb = find(j); if (ra !== rb) par[ra] = rb; }
+  }
+  const g = {};
+  for (let i = 0; i < n; i++) { const r = find(i); (g[r] || (g[r] = [])).push(i); }
+  const out = [];
+  for (const k in g) out.push(g[k]);
+  out.sort((a, b) => b.length - a.length || a[0] - b[0]);
+  return out;
+}
+
+/* ---- PCA 기반 도로 띠 분석 (build_diagram.py 이식) ---- */
+function zlRibbon(P) {
+  const n = P.length;
+  if (n < 2) return null;
+  let cx = 0, cy = 0;
+  for (let i = 0; i < n; i++) { cx += P[i].x; cy += P[i].y; }
+  cx /= n; cy /= n;
+  let cxx = 0, cyy = 0, cxy = 0;
+  for (let i = 0; i < n; i++) { const dx = P[i].x - cx, dy = P[i].y - cy; cxx += dx * dx; cyy += dy * dy; cxy += dx * dy; }
+  let ux, uy;
+  if (Math.abs(cxy) < 1e-9 && Math.abs(cxx - cyy) < 1e-9) { ux = 1; uy = 0; }
+  else { const th = 0.5 * Math.atan2(2 * cxy, cxx - cyy); ux = Math.cos(th); uy = Math.sin(th); }
+  let vx = -uy, vy = ux;
+  const t = new Float64Array(n), sd = new Float64Array(n);
+  let tmin = Infinity, tmax = -Infinity;
+  for (let i = 0; i < n; i++) {
+    const dx = P[i].x - cx, dy = P[i].y - cy;
+    t[i] = dx * ux + dy * uy; sd[i] = dx * vx + dy * vy;
+    if (t[i] < tmin) tmin = t[i]; if (t[i] > tmax) tmax = t[i];
+  }
+  let tspan = tmax - tmin;
+  if (tspan < 0.6) { // 도로 방향을 알 수 없음 → 무리
+    return null;
+  }
+  const lam = 14.0;
+  const ext = Math.min(8, Math.max(1.5, 0.12 * tspan));
+  const t0 = tmin - ext, t1 = tmax + ext;
+  const ng = Math.max(3, Math.floor((t1 - t0) / 1.0) + 1);
+  const tg = new Float64Array(ng);
+  for (let k = 0; k < ng; k++) tg[k] = t0 + k;
+  // 마주보는 구획 짝
+  const cand = [];
+  for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+    if (Math.abs(t[i] - t[j]) <= 7.0) {
+      const ds = Math.abs(sd[i] - sd[j]);
+      if (ds >= 4.0 && ds <= 17.0) cand.push([ds, i, j]);
+    }
+  }
+  cand.sort((a, b) => a[0] - b[0]);
+  const partner = new Array(n).fill(-1);
+  for (let q = 0; q < cand.length; q++) {
+    const i = cand[q][1], j = cand[q][2];
+    if (partner[i] < 0 && partner[j] < 0) { partner[i] = j; partner[j] = i; }
+  }
+  const pt_ = [], pm_ = [], seps = [];
+  for (let i = 0; i < n; i++) { const j = partner[i]; if (j >= 0 && i < j) { pt_.push((t[i] + t[j]) / 2); pm_.push((sd[i] + sd[j]) / 2); seps.push(Math.abs(sd[i] - sd[j])); } }
+  let w = 4.3;
+  if (seps.length) { seps.sort((a, b) => a - b); w = Math.max(3.0, Math.min(6.5, seps[Math.floor(seps.length / 2)] / 2)); }
+  let f0, ptmin, ptmax;
+  if (pt_.length >= 2) {
+    f0 = zlSolveRidge(t0, ng, pt_, pm_, pt_.map(() => 1.0), lam);
+    ptmin = Math.min.apply(null, pt_); ptmax = Math.max.apply(null, pt_);
+  } else {
+    let imin = 0, imax = 0;
+    for (let i = 1; i < n; i++) { if (t[i] < t[imin]) imin = i; if (t[i] > t[imax]) imax = i; }
+    f0 = zlSolveRidge(t0, ng, [t[imin], t[imax]], [sd[imin], sd[imax]], [1.0, 1.0], lam);
+    ptmin = ptmax = pt_[0];
+  }
+  // 구획별 중심 추정
+  const cue = new Float64Array(n), side = new Int8Array(n);
+  if (pt_.length === 0) {
+    // 마주보는 짝이 없는 한쪽 주차 줄 → 모든 구획을 같은 쪽으로 일정하게 오프셋
+    for (let k = 0; k < n; k++) { cue[k] = sd[k] + w; side[k] = 1; }
+  } else {
+    for (let k = 0; k < n; k++) {
+      if (partner[k] >= 0) {
+        cue[k] = (sd[k] + sd[partner[k]]) / 2; side[k] = cue[k] >= sd[k] ? 1 : -1; continue;
+      }
+      const c1 = sd[k] + w, c2 = sd[k] - w;
+      const fv = zlInterp(t[k], tg, f0);
+      cue[k] = Math.abs(c1 - fv) <= Math.abs(c2 - fv) ? c1 : c2;
+      side[k] = cue[k] >= sd[k] ? 1 : -1;
+    }
+    // 꼬리(짝 없는 끝부분)는 바깥으로 순차 추적
+    const orderT = [];
+    for (let i = 0; i < n; i++) orderT.push(i);
+    orderT.sort((a, b) => t[a] - t[b]);
+    for (const dir of [-1, 1]) {
+      let idx = orderT.filter(k => partner[k] < 0 && (dir < 0 ? t[k] < ptmin : t[k] > ptmax));
+      if (!idx.length) continue;
+      if (dir < 0) idx = idx.reverse();
+      let prev;
+      let kk = -1, best = Infinity;
+      for (let q = 0; q < n; q++) if (partner[q] >= 0) { const dd = Math.abs(t[q] - (dir < 0 ? ptmin : ptmax)); if (dd < best) { best = dd; kk = q; } }
+      prev = kk >= 0 ? (sd[kk] + sd[partner[kk]]) / 2 : zlInterp(t[idx[0]], tg, f0);
+      for (let q = 0; q < idx.length; q++) {
+        const k = idx[q];
+        const c1 = sd[k] + w, c2 = sd[k] - w;
+        cue[k] = Math.abs(c1 - prev) <= Math.abs(c2 - prev) ? c1 : c2;
+        side[k] = cue[k] >= sd[k] ? 1 : -1;
+        prev = cue[k];
+      }
+    }
+  }
+  const wt = new Float64Array(n);
+  for (let k = 0; k < n; k++) wt[k] = partner[k] >= 0 ? 1.0 : 0.7;
+  const midg = zlSolveRidge(t0, ng, t, cue, wt, lam);
+  const d = new Float64Array(n);
+  for (let k = 0; k < n; k++) d[k] = sd[k] - zlInterp(t[k], tg, midg);
+  for (let k = 0; k < n; k++) { if (d[k] === 0) d[k] = 1e-6; side[k] = d[k] > 0 ? 1 : -1; }
+  // 도로 반폭
+  const hwv = new Float64Array(ng);
+  for (let k = 0; k < ng; k++) {
+    let mn = Infinity;
+    for (let i = 0; i < n; i++) if (Math.abs(t[i] - tg[k]) <= 14.0) { const ad = Math.abs(d[i]); if (ad < mn) mn = ad; }
+    hwv[k] = mn < Infinity ? Math.min(mn - 0.3, 4.4) : 4.4;
+    if (hwv[k] < 1.9) hwv[k] = 1.9;
+  }
+  const hw = new Float64Array(ng);
+  for (let k = 0; k < ng; k++) {
+    let s = 0, c = 0;
+    for (let q = -3; q <= 3; q++) { let j = k + q; if (j < 0) j = 0; if (j > ng - 1) j = ng - 1; s += hwv[j]; c++; }
+    hw[k] = Math.min(s / c, hwv[k] + 0.45);
+  }
+  // 접힘 비율 (중심선 꼬임 감지)
+  let plen = 0;
+  for (let k = 1; k < ng; k++) { const dm = midg[k] - midg[k - 1]; plen += Math.sqrt(1 + dm * dm); }
+  const fold = plen / (tg[ng - 1] - tg[0]);
+  return { cx, cy, ux, uy, vx, vy, t, sd, tg, midg, hw, d, side, w, fold, tspan, tmin, tmax, ng, paired: pt_.length };
+}
+
+/* ---- 단위(unit) 만들기: 리본 또는 깃발만 (접히면 재귀 분할) ---- */
+function zlPieces(P, idxs, depth) {
+  const n = idxs.length;
+  if (n < 3) return [{ type: 'flags', idx: idxs.slice() }];
+  const g = zlRibbon(idxs.map(i => P[i]));
+  if (!g) return [{ type: 'flags', idx: idxs.slice() }];
+  const FOLD_LIMIT = 1.5;
+  if (g.fold <= FOLD_LIMIT) return [{ type: 'ribbon', g: g, idx: idxs.slice() }];
+  if (depth >= 3) return [{ type: 'flags', idx: idxs.slice() }];
+  // 1) 구획 사이 큰 간격·옆방향 점프에서 분리
+  const loc = idxs.map((_, li) => li);
+  loc.sort((a, b) => g.t[a] - g.t[b]);
+  let secs = [[loc[0]]];
+  const cuts = [0];
+  for (let k = 1; k < loc.length; k++) {
+    const a = loc[k - 1], b = loc[k];
+    const dt = g.t[b] - g.t[a], ds = Math.abs(g.sd[b] - g.sd[a]);
+    if (dt <= 18 || (dt <= 36 && ds <= 9)) secs[secs.length - 1].push(b);
+    else { secs.push([b]); cuts.push(k); }
+  }
+  if (secs.length > 1) {
+    let out = [];
+    for (const s of secs) out = out.concat(zlPieces(P, s.map(li => idxs[li]), depth + 1));
+    return out;
+  }
+  // 2) 한 덩어리인데 꼬이면: 가장 크게 꺾이는 이음매에서 둘로 분할
+  let bi = -1, bs = -Infinity;
+  for (let k = 1; k < loc.length; k++) {
+    const a = loc[k - 1], b = loc[k];
+    const dt = Math.max(0.5, g.t[b] - g.t[a]), ds = Math.abs(g.sd[b] - g.sd[a]);
+    const sc = ds / dt + 0.002 * ds;
+    if (sc > bs) { bs = sc; bi = k; }
+  }
+  if (bi <= 0) return [{ type: 'flags', idx: idxs.slice() }];
+  const A = loc.slice(0, bi).map(li => idxs[li]);
+  const B = loc.slice(bi).map(li => idxs[li]);
+  return zlPieces(P, A, depth + 1).concat(zlPieces(P, B, depth + 1));
+}
+function zlUnits(P) {
+  const clusters = zlClusterIdx(P, 60);
+  clusters.sort((a, b) => {
+    const sa = a.reduce((s, i) => s + P[i].y, 0) / a.length;
+    const sb = b.reduce((s, i) => s + P[i].y, 0) / b.length;
+    if (Math.abs(sa - sb) > 1) return sa - sb; // 남쪽 → 북쪽
+    const xa = a.reduce((s, i) => s + P[i].x, 0) / a.length;
+    const xb = b.reduce((s, i) => s + P[i].x, 0) / b.length;
+    return xa - xb;
+  });
+  let units = [];
+  for (const c of clusters) units = units.concat(zlPieces(P, c, 0));
+  return units;
+}
+
+/* ---- 패널 분할·치수 계산 ---- */
+function zlSliceRibbon(g, ta, tb, extT) {
+  const i0 = Math.max(0, Math.floor(ta - extT - g.tg[0]));
+  const i1 = Math.min(g.ng - 1, Math.ceil(tb + extT - g.tg[0]));
+  return [i0, i1];
+}
+function zlWorldPts(g, i0, i1) {
+  const out = { L: [], R: [], C: [] };
+  for (let i = i0; i <= i1; i++) {
+    const tt = g.tg[i], m = g.midg[i], h = g.hw[i];
+    const bx = g.cx + tt * g.ux, by = g.cy + tt * g.uy;
+    out.L.push([bx + (m - h) * g.vx, by + (m - h) * g.vy]);
+    out.R.push([bx + (m + h) * g.vx, by + (m + h) * g.vy]);
+    out.C.push([bx + m * g.vx, by + m * g.vy]);
+  }
+  return out;
+}
+function zlSlicesFor(g, idx, K) {
+  // idx: P 인덱스 배열, g: 그 idx 순서로 만든 리본 (g.t[li] → li는 idx 내 위치)
+  const n = idx.length;
+  if (K <= 1) {
+    return [{ li: idx.map((_, q) => q), ta: g.tmin - 1e-6, tb: g.tmax + 1e-6 }];
+  }
+  const loc = idx.map((_, q) => q).sort((a, b) => g.t[a] - g.t[b]);
+  const bnd = [g.tmin - 1e-6];
+  for (let k = 1; k < K; k++) {
+    const p1 = loc[Math.min(n - 1, Math.round(k * n / K))];
+    const p0 = loc[Math.max(0, Math.round(k * n / K) - 1)];
+    bnd.push((g.t[p1] + g.t[p0]) / 2);
+  }
+  bnd.push(g.tmax + 1e-6);
+  const out = [];
+  for (let k = 0; k < K; k++) {
+    const li = loc.filter(q => g.t[q] >= bnd[k] && (k === K - 1 ? g.t[q] <= bnd[k + 1] : g.t[q] < bnd[k + 1]));
+    if (!li.length) continue;
+    out.push({ li: li, ta: bnd[k], tb: bnd[k + 1] });
+  }
+  return out;
+}
+function zlSliceBox(u, sl, P) {
+  const g = u.g;
+  let xmin = Infinity, xmax = -Infinity, ymin = Infinity, ymax = -Infinity;
+  function add(x, y) { if (x < xmin) xmin = x; if (x > xmax) xmax = x; if (y < ymin) ymin = y; if (y > ymax) ymax = y; }
+  const r = zlSliceRibbon(g, sl.ta, sl.tb, 0);
+  const wp = zlWorldPts(g, r[0], r[1]);
+  for (const k of ['L', 'R']) for (const q of wp[k]) add(q[0], q[1]);
+  for (const q of sl.li) { const pt = P[u.idx[q]]; add(pt.x, pt.y); }
+  return { xmin, xmax, ymin, ymax, xs: Math.max(xmax - xmin, 1.5), ys: Math.max(ymax - ymin, 1.5), i0: r[0], i1: r[1] };
+}
+
+/* ---- 줄 배치(선반) ---- */
+function zlPackPanels(panels, W, GAP) {
+  const rowsArr = [];
+  let cur = null;
+  for (const pn of panels) {
+    if (!cur || cur.w + GAP + pn.w > W + 0.01) { cur = { items: [], w: 0, h: 0 }; rowsArr.push(cur); }
+    if (cur.items.length) cur.w += GAP;
+    cur.items.push(pn);
+    cur.w += pn.w;
+    if (pn.h > cur.h) cur.h = pn.h;
+  }
+  let H = 0;
+  for (const r of rowsArr) H += r.h;
+  H += GAP * (rowsArr.length - 1);
+  return { rows: rowsArr, H: H };
+}
+
+/* ---- 전체 패널 계획: 단위별 최적 분할 수 K + 자연 크기(w,h) ---- */
+function zlPlanPanels(units, P) {
+  const W = ZL_W, S_MAX = 14, PADX = 19, PADY = 30, GAP = 6;
+  const H_ROW_CAP = 330;     // 세로형 한 줄 최대 높이
+  const H_ROWS_CAP = 360;    // 가로형 여러 줄 합계 최대 높이
+  const out = [];
+  for (const u of units) {
+    if (u.type === 'flags') {
+      let xmin = Infinity, xmax = -Infinity, ymin = Infinity, ymax = -Infinity;
+      for (const i of u.idx) { const pt = P[i]; xmin = Math.min(xmin, pt.x); xmax = Math.max(xmax, pt.x); ymin = Math.min(ymin, pt.y); ymax = Math.max(ymax, pt.y); }
+      const xs = Math.max(xmax - xmin, 1.2), ys = Math.max(ymax - ymin, 1.2);
+      const S = Math.min((W - 2 * PADX) / xs, (128 - 2 * PADY) / ys, S_MAX);
+      const w = Math.max(96, Math.min(W, xs * S + 2 * PADX));
+      const h = Math.max(96, Math.min(150, ys * S + 2 * PADY));
+      out.push({ u: u, K: 1, k: 0, last: true, kind: 'flags', hor: false, w: w, h: h, _b: { xmin, xmax, ymin, ymax, xs, ys }, _slice: { li: null } });
+      continue;
+    }
+    const g = u.g;
+    const vertical = Math.abs(g.uy) >= Math.abs(g.ux);
+    let best = null;
+    for (let K = 1; K <= 6; K++) {
+      if (K > u.idx.length) break;
+      const sls = zlSlicesFor(g, u.idx, K);
+      if (!sls.length) continue;
+      const boxes = sls.map(sl => zlSliceBox(u, sl, P));
+      const sumXs = boxes.reduce((s, b) => s + b.xs, 0);
+      const sumYs = boxes.reduce((s, b) => s + b.ys, 0);
+      const maxXs = Math.max.apply(null, boxes.map(b => b.xs));
+      const maxYs = Math.max.apply(null, boxes.map(b => b.ys));
+      let S, w, h;
+      if (vertical) {
+        // 한 줄에 나란히(열) — 폭 예산 W, 높이 예산 H_ROW_CAP
+        S = Math.min((W - GAP * (K - 1) - 2 * PADX * K) / sumXs, (H_ROW_CAP - 2 * PADY) / maxYs, S_MAX);
+        if (S <= 0) continue;
+        if (K > 1 && (W - GAP * (K - 1)) / K < 46) continue;
+        h = maxYs * S + 2 * PADY;
+        w = null;
+      } else {
+        // 가로형: 한 줄에 한 조각씩 위아래로(행) — 각 폭 W
+        S = Math.min((W - 2 * PADX) / maxXs, (H_ROWS_CAP - 2 * PADY * K - GAP * (K - 1)) / sumYs, S_MAX);
+        if (S <= 0) continue;
+        if (K > 1 && (H_ROWS_CAP - 2 * PADY * K - GAP * (K - 1)) / K < 40) continue;
+        h = null; w = null;
+      }
+      const score = S - K * 0.001;
+      if (!best || score > best.score) best = { K: K, S: S, sls: sls, boxes: boxes, score: score, vertical: vertical };
+    }
+    if (!best) {
+      const sls = zlSlicesFor(g, u.idx, 1);
+      const boxes = [zlSliceBox(u, sls[0], P)];
+      best = { K: 1, S: 0.5, sls: sls, boxes: boxes, score: 0, vertical: vertical };
+    }
+    const K = best.K, S0 = best.S;
+    for (let k = 0; k < best.sls.length; k++) {
+      const sl = best.sls[k], bx = best.boxes[k];
+      let w, h;
+      if (best.vertical) {
+        h = bx.ys * S0 + 2 * PADY;
+        w = bx.xs * S0 + 2 * PADX;
+        if (K === 1) w = W;
+        if (w < 56) w = 56; if (w > W) w = W;
+      } else {
+        w = W;
+        h = bx.ys * S0 + 2 * PADY;
+        if (h < 78) h = 78; if (h > H_ROW_CAP) h = H_ROW_CAP;
+      }
+      out.push({ u: u, K: best.sls.length, k: k, last: k === best.sls.length - 1, kind: 'ribbon', hor: !best.vertical, w: w, h: h, _b: bx, _slice: { li: sl.li, ta: sl.ta, tb: sl.tb, i0: bx.i0, i1: bx.i1 } });
+    }
+  }
+  // 전체 높이가 너무 길면 비율 유지 축소
+  const H_CAP = 470;
+  for (let it = 0; it < 4; it++) {
+    const pk = zlPackPanels(out, W, 6);
+    if (pk.H <= H_CAP) break;
+    const f = Math.max(0.55, H_CAP / pk.H);
+    for (const pn of out) {
+      pn.h = Math.max(72, pn.h * f);
+      if (pn.w < W - 1) pn.w = Math.max(56, pn.w * f);
+    }
+  }
+  return out;
+}
+
+/* ---- 메인: 구간 하나의 SVG 생성 ---- */
+function zlBuildZone(zi) {
+  const z = ZONES[zi];
+  const bays = ZONE_BAYS[zi] || [];
+  const P = [];
+  for (const b of bays) {
+    const s = BAY_LL[b];
+    if (!s) continue;
+    const pr = s.split(',');
+    const lat = parseFloat(pr[0]), lng = parseFloat(pr[1]);
+    if (!isFinite(lat) || !isFinite(lng)) continue;
+    P.push({ b: b, lat: lat, lng: lng, x: 0, y: 0 });
+  }
+  const W = ZL_W;
+  // 좌표 없음(구간 단위) 또는 1면뿐
+  if (!P.length || P.length === 1) {
+    let lat = z.la, lng = z.lo;
+    if (P.length === 1) { lat = P[0].lat; lng = P[0].lng; }
+    if (lat == null || lng == null) return null;
+    const PH = 132;
+    const cx = W / 2, cy = PH / 2 + 2;
+    let s = '';
+    s += `<svg class="zl-svg" viewBox="0 0 ${W} ${PH}" width="${W}" height="${PH}" role="img" aria-label="${zlEsc(z.n)} 위치 도면" xmlns="http://www.w3.org/2000/svg">`;
+    s += `<defs><clipPath id="zlclip-${zi}"><rect x="0" y="0" width="${W}" height="${PH}" rx="12"/></clipPath></defs>`;
+    s += `<g clip-path="url(#zlclip-${zi})">`;
+    s += `<rect x="0" y="0" width="${W}" height="${PH}" fill="#F8FAFD"/>`;
+    for (let gx = 11; gx < W; gx += 22) s += `<line x1="${gx}" y1="0" x2="${gx}" y2="${PH}" stroke="#E8EEF7" stroke-width="0.7"/>`;
+    for (let gy = 11; gy < PH; gy += 22) s += `<line x1="0" y1="${gy}" x2="${W}" y2="${gy}" stroke="#E8EEF7" stroke-width="0.7"/>`;
+    const num = P.length === 1 ? zlBayNum(P[0].b) : '';
+    s += `<g class="zl-bay${P.length === 1 ? '' : ' zl-bay-off'}"${P.length === 1 ? ` data-zl-bay="${zlEsc(P[0].b)}" data-zl-zi="${zi}"` : ''}>`;
+    s += `<circle cx="${cx}" cy="${cy}" r="2.6" fill="#DC2626" stroke="#fff" stroke-width="1"/>`;
+    s += `<line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy - 13}" stroke="#7F1D1D" stroke-width="2" stroke-linecap="round"/>`;
+    s += `<path d="M${cx} ${cy - 13} L${cx + 10} ${cy - 9} L${cx} ${cy - 5} Z" fill="#DC2626"/>`;
+    if (num) s += `<text x="${cx + 15}" y="${cy + 1}" font-size="15" font-weight="800" fill="#15803D" stroke="#FFFFFF" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round" style="font-family:inherit">${zlEsc(num)}</text>`;
+    s += `</g>`;
+    s += `<text x="${W / 2}" y="${PH - 34}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0F2A5B" style="font-family:inherit">${P.length === 1 ? '구획 위치' : '구간 위치'}</text>`;
+    s += `<text x="${W / 2}" y="${PH - 17}" text-anchor="middle" font-size="9.5" fill="#64748B" style="font-family:inherit">${P.length === 1 ? zlEsc(P[0].b) : '개별 구획번호 좌표는 제공되지 않습니다'}</text>`;
+    s += `</g>`;
+    s += `<rect x="0.6" y="0.6" width="${W - 1.2}" height="${PH - 1.2}" rx="11.5" fill="none" stroke="#DCE5F0" stroke-width="1.2"/>`;
+    s += `</svg>`;
+    return { W: W, H: PH, svg: s };
+  }
+
+  // 미터 좌표 (동→x, 북→y)
+  let la0 = 0, lo0 = 0;
+  for (const p of P) { la0 += p.lat; lo0 += p.lng; }
+  la0 /= P.length; lo0 /= P.length;
+  const kx = 111320 * Math.cos(la0 * Math.PI / 180), ky = 110540;
+  for (const p of P) { p.x = (p.lng - lo0) * kx; p.y = (p.lat - la0) * ky; }
+
+  const units = zlUnits(P);
+  const panels = zlPlanPanels(units, P);
+  const Pn = panels.length;
+  const GAP = 6, S_MAX = 14;
+
+  // ---- 선반(shelf) 배치: 폭 300 안에서 줄마다 채움 ----
+  const packed = zlPackPanels(panels, W, GAP);
+  const rowsArr = packed.rows;
+  let H = Math.round(packed.H);
+
+  // ---- 그리기 ----
+  const defs = [], parts = [];
+  parts.push(`<svg class="zl-svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${zlEsc(z.n)} 위치 도면" xmlns="http://www.w3.org/2000/svg">`);
+  let oyBase = 0;
+  for (let ri = 0; ri < rowsArr.length; ri++) {
+    const r = rowsArr[ri];
+    const rowH = r.h;
+    // 줄 안에서 가로 중앙 정렬
+    let ox = Math.max(0, (W - r.w) / 2);
+    for (const pn of r.items) {
+      const ox0 = ox, oy = oyBase;
+      const PW = pn.w, PH = pn.h;
+      ox += PW + GAP;
+      const pi = panels.indexOf(pn);
+      const b = pn._b;
+      const u = pn.u;
+      const hasTop = (Pn > 1 && rowsArr.length > 1) || (pn.kind === 'ribbon' && pn.K > 1 && !pn.last);
+      const hasBot = pn.kind === 'ribbon' && pn.K > 1 && pn.k > 0;
+      const padL = 19, padR = 19;
+      const padT = 19 + 6 + (Pn > 1 ? 10 : 0) + (hasTop ? 9 : 0);
+      const padB = 19 + 2 + (hasBot ? 11 : 0);
+      const S = Math.min((PW - padL - padR) / b.xs, (PH - padT - padB) / b.ys, S_MAX);
+      const cxw = (b.xmin + b.xmax) / 2, cyw = (b.ymin + b.ymax) / 2;
+      const pcx = ox0 + padL + (PW - padL - padR) / 2, pcy = oy + padT + (PH - padT - padB) / 2;
+      function X(x) { return pcx + (x - cxw) * S; }
+      function Y(y) { return pcy - (y - cyw) * S; }
+      const cid = `zlc-${zi}-${ri}-${pi}`;
+      defs.push(`<clipPath id="${cid}"><rect x="${zlFmt(ox0)}" y="${zlFmt(oy)}" width="${zlFmt(PW)}" height="${zlFmt(PH)}" rx="10"/></clipPath>`);
+      let s = `<g clip-path="url(#${cid})">`;
+      s += `<rect x="${zlFmt(ox0)}" y="${zlFmt(oy)}" width="${zlFmt(PW)}" height="${zlFmt(PH)}" fill="#F8FAFD"/>`;
+      let gg = '';
+      for (let gx = ox0 + 11; gx < ox0 + PW; gx += 22) gg += `<line x1="${zlFmt(gx)}" y1="${zlFmt(oy)}" x2="${zlFmt(gx)}" y2="${zlFmt(oy + PH)}" stroke="#E8EEF7" stroke-width="0.7"/>`;
+      for (let gy = oy + 11; gy < oy + PH; gy += 22) gg += `<line x1="${zlFmt(ox0)}" y1="${zlFmt(gy)}" x2="${zlFmt(ox0 + PW)}" y2="${zlFmt(gy)}" stroke="#E8EEF7" stroke-width="0.7"/>`;
+      s += gg;
+      const bayDirs = [];
+      if (pn.kind === 'ribbon') {
+        const g = u.g;
+        const sl = pn._slice;
+        const wp = zlWorldPts(g, sl.i0, sl.i1);
+        let poly = [];
+        for (const q of wp.L) poly.push(zlFmt(X(q[0])) + ',' + zlFmt(Y(q[1])));
+        for (let q = wp.R.length - 1; q >= 0; q--) poly.push(zlFmt(X(wp.R[q][0])) + ',' + zlFmt(Y(wp.R[q][1])));
+        s += `<polygon points="${poly.join(' ')}" fill="#FDECBA" stroke="#D6A83E" stroke-width="1.3" stroke-linejoin="round"/>`;
+        const cpts = wp.C.map(q => zlFmt(X(q[0])) + ',' + zlFmt(Y(q[1]))).join(' ');
+        s += `<polyline points="${cpts}" fill="none" stroke="#FFFFFF" stroke-width="1.3" stroke-dasharray="4.5 4.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+        // 도로명
+        const li = sl.li;
+        const nb = li.length;
+        if (nb >= 4 && z.l) {
+          const ts = li.map(q => g.t[q]).sort((a2, b2) => a2 - b2);
+          let bi = 1, bg = 0;
+          for (let q = 1; q < ts.length; q++) { const dlt = ts[q] - ts[q - 1]; if (dlt > bg) { bg = dlt; bi = q; } }
+          let tm = (ts[bi] + ts[bi - 1]) / 2;
+          if (bg < 14) tm = (ts[0] + ts[ts.length - 1]) / 2;
+          const mm = zlInterp(tm, g.tg, g.midg);
+          const wx = g.cx + tm * g.ux + mm * g.vx, wy = g.cy + tm * g.uy + mm * g.vy;
+          const pxm = X(wx), pym = Y(wy);
+          const m2 = zlInterp(tm + 2, g.tg, g.midg) - zlInterp(tm - 2, g.tg, g.midg);
+          const tx = g.ux + (m2 / 4) * g.vx, ty = g.uy + (m2 / 4) * g.vy;
+          let ang = Math.atan2(-ty, tx) * 180 / Math.PI;
+          if (ang > 90) ang -= 180; if (ang < -90) ang += 180;
+          const hwpx = zlInterp(tm, g.tg, g.hw) * S;
+          const fsR = Math.max(7, Math.min(10.5, hwpx * 1.1));
+          if (hwpx >= 5 && bg * S >= 30) {
+            s += `<text x="${zlFmt(pxm)}" y="${zlFmt(pym)}" transform="rotate(${zlFmt(ang)} ${zlFmt(pxm)} ${zlFmt(pym)})" text-anchor="middle" dominant-baseline="central" font-size="${zlFmt(fsR)}" font-weight="700" fill="#9A6B12" letter-spacing="0.5" style="font-family:inherit">${zlEsc(z.l)}</text>`;
+          }
+        }
+        // 라벨 크기: 같은 변 이웃 간격
+        let pitches = [];
+        for (const q of li) {
+          let bestD = Infinity;
+          for (const q2 of li) {
+            if (q2 === q || g.side[q2] !== g.side[q]) continue;
+            const dd = Math.abs(g.t[q2] - g.t[q]);
+            if (dd > 0.5 && dd < bestD) bestD = dd;
+          }
+          if (bestD < Infinity) pitches.push(bestD);
+        }
+        pitches.sort((a2, b2) => a2 - b2);
+        const pitchM = pitches.length ? pitches[Math.floor(pitches.length / 2)] : 5.5;
+        const F = Math.max(7.2, Math.min(12.5, pitchM * S * 0.92));
+        for (const q of li) {
+          const gi = u.idx[q];
+          const sdv = g.side[q];
+          bayDirs.push({ gi: gi, sx: X(P[gi].x), sy: Y(P[gi].y), ox: g.vx * sdv, oy: -g.vy * sdv, F: F });
+        }
+      } else {
+        for (const gi of u.idx) {
+          bayDirs.push({ gi: gi, sx: X(P[gi].x), sy: Y(P[gi].y), ox: 0.86, oy: -0.5, F: 12.5 });
+        }
+      }
+      // 깃발
+      let flags = '';
+      for (const bd of bayDirs) {
+        const F = bd.F;
+        const fh = F * 0.78, fw = F * 0.56, rr = Math.max(1.8, F * 0.2);
+        flags += `<g class="zl-bay" data-zl-bay="${zlEsc(P[bd.gi].b)}" data-zl-zi="${zi}">`;
+        flags += `<circle cx="${zlFmt(bd.sx)}" cy="${zlFmt(bd.sy)}" r="${zlFmt(rr)}" fill="#DC2626" stroke="#FFFFFF" stroke-width="0.9"/>`;
+        flags += `<line x1="${zlFmt(bd.sx)}" y1="${zlFmt(bd.sy)}" x2="${zlFmt(bd.sx)}" y2="${zlFmt(bd.sy - fh)}" stroke="#7F1D1D" stroke-width="1.3" stroke-linecap="round"/>`;
+        flags += `<path d="M${zlFmt(bd.sx)} ${zlFmt(bd.sy - fh)} L${zlFmt(bd.sx + fw * 1.7)} ${zlFmt(bd.sy - fh * 0.62)} L${zlFmt(bd.sx)} ${zlFmt(bd.sy - fh * 0.24)} Z" fill="#DC2626"/>`;
+        flags += `<circle cx="${zlFmt(bd.sx)}" cy="${zlFmt(bd.sy)}" r="${zlFmt(Math.max(9, F * 0.9))}" fill="transparent"/>`;
+        flags += `</g>`;
+      }
+      s += flags;
+      let labels = '';
+      for (const bd of bayDirs) {
+        const F = bd.F;
+        const dist = F * 0.55 + 5.2;
+        const lx = bd.sx + bd.ox * dist, ly = bd.sy + bd.oy * dist;
+        const num = zlBayNum(P[bd.gi].b);
+        labels += `<text class="zl-num" x="${zlFmt(lx)}" y="${zlFmt(ly + F * 0.35)}" text-anchor="middle" font-size="${zlFmt(F)}" font-weight="800" fill="#15803D" stroke="#FFFFFF" stroke-width="3" paint-order="stroke" stroke-linejoin="round" style="font-family:inherit;pointer-events:none">${zlEsc(num)}</text>`;
+      }
+      s += labels;
+      s += `</g>`;
+      s += `<rect x="${zlFmt(ox0 + 0.6)}" y="${zlFmt(oy + 0.6)}" width="${zlFmt(PW - 1.2)}" height="${zlFmt(PH - 1.2)}" rx="10" fill="none" stroke="#DCE5F0" stroke-width="1.2"/>`;
+      if (Pn > 1) {
+        const letter = String.fromCharCode(65 + (pi % 26));
+        s += `<circle cx="${zlFmt(ox0 + 13)}" cy="${zlFmt(oy + 13)}" r="7.6" fill="#0F2A5B"/>`;
+        s += `<text x="${zlFmt(ox0 + 13)}" y="${zlFmt(oy + 16.2)}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF" style="font-family:inherit">${letter}</text>`;
+      }
+      if (pn.kind === 'ribbon' && pn.K > 1) {
+        const chH = 12, chW = 52;
+        if (pn.hor) {
+          // 가로형(위아래 행): 다음 조각은 오른쪽(동쪽) → ▶ / 이전 조각은 왼쪽 → ◀
+          if (pn.k > 0) {
+            const ty2 = oy + PH / 2 - chH / 2;
+            s += `<rect x="${zlFmt(ox0 + 3)}" y="${zlFmt(ty2)}" width="${chW}" height="${chH}" rx="6" fill="#FFFFFF" stroke="#DCE5F0" stroke-width="0.8"/>`;
+            s += `<text x="${zlFmt(ox0 + 3 + chW / 2)}" y="${zlFmt(ty2 + 9.2)}" text-anchor="middle" font-size="8" font-weight="700" fill="#64748B" style="font-family:inherit">◀ 이어짐</text>`;
+          }
+          if (!pn.last) {
+            const ty2 = oy + PH / 2 - chH / 2;
+            s += `<rect x="${zlFmt(ox0 + PW - chW - 3)}" y="${zlFmt(ty2)}" width="${chW}" height="${chH}" rx="6" fill="#FFFFFF" stroke="#DCE5F0" stroke-width="0.8"/>`;
+            s += `<text x="${zlFmt(ox0 + PW - chW - 3 + chW / 2)}" y="${zlFmt(ty2 + 9.2)}" text-anchor="middle" font-size="8" font-weight="700" fill="#64748B" style="font-family:inherit">▶ 이어짐</text>`;
+          }
+        } else {
+          // 세로형(좌우 열): 다음 조각은 위쪽(북) → ▲ / 이전 조각은 아래 → ▼
+          if (pn.k > 0) {
+            const tx2 = ox0 + PW / 2;
+            s += `<rect x="${zlFmt(tx2 - 26)}" y="${zlFmt(oy + PH - chH - 4)}" width="${chW}" height="${chH}" rx="6" fill="#FFFFFF" stroke="#DCE5F0" stroke-width="0.8"/>`;
+            s += `<text x="${zlFmt(tx2)}" y="${zlFmt(oy + PH - chH + 5.2)}" text-anchor="middle" font-size="8" font-weight="700" fill="#64748B" style="font-family:inherit">▼ 이어짐</text>`;
+          }
+          if (!pn.last) {
+            const tx2 = ox0 + PW / 2;
+            s += `<rect x="${zlFmt(tx2 - 26)}" y="${zlFmt(oy + 4)}" width="${chW}" height="${chH}" rx="6" fill="#FFFFFF" stroke="#DCE5F0" stroke-width="0.8"/>`;
+            s += `<text x="${zlFmt(tx2)}" y="${zlFmt(oy + 4 + 9.2)}" text-anchor="middle" font-size="8" font-weight="700" fill="#64748B" style="font-family:inherit">▲ 이어짐</text>`;
+          }
+        }
+      }
+      parts.push(s);
+    }
+    oyBase += rowH + GAP;
+  }
+  parts.push(`</svg>`);
+  const svg = parts[0] + `<defs>${defs.join('')}</defs>` + parts.slice(1).join('');
+  return { W: W, H: H, svg: svg };
+}
+
+/* ---- 카드 안 HTML 래퍼 ---- */
+function zlLayoutHtml(zi) {
+  const res = zlBuildZone(zi);
+  if (!res) return '';
+  const z = ZONES[zi];
+  return `<div class="zd-layout" data-zi="${zi}">`
+    + `<div class="zl-head"><span class="zl-title">📍 ${zlEsc(z.n)} 위치 도면</span>`
+    + `<span class="zl-ctrls">`
+    + `<button type="button" class="zl-btn" data-zl-act="out" aria-label="축소">−</button>`
+    + `<button type="button" class="zl-btn" data-zl-act="in" aria-label="확대">+</button>`
+    + `<button type="button" class="zl-btn zl-wide" data-zl-act="reset">초기화</button>`
+    + `<button type="button" class="zl-btn zl-wide" data-zl-act="full">전체화면</button>`
+    + `</span></div>`
+    + `<div class="zl-stage" data-zi="${zi}"><div class="zl-pan">${res.svg}</div>`
+    + `<div class="zl-north" aria-hidden="true"><svg viewBox="0 0 30 30" width="26" height="26"><circle cx="15" cy="15" r="14" fill="#0F2A5B" stroke="#FFFFFF" stroke-width="1.5"/><path d="M15 5.5 L19.5 16 L15 13.6 L10.5 16 Z" fill="#FFFFFF"/><text x="15" y="24.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="#FFFFFF" style="font-family:inherit">N</text></svg></div>`
+    + `</div>`
+    + `<div class="zl-legend">🚩 빨간 깃발=구획 위치 · 녹색 숫자=뒷자리 · 두 손가락으로 확대/이동</div>`
+    + `</div>`;
+}
+
+
+  /* ===== 🗺️ 개별구획 위치 도면: 핀치 줌·패닝·전체화면 ===== */
+  let zlSuppressClick = 0;
+  function zlApplyZoom(stage) {
+    const st = stage.__zl;
+    if (!st) return;
+    const sw = stage.clientWidth, sh = stage.clientHeight;
+    const w = st.pw * st.z, h = st.ph * st.z;
+    if (w <= sw + 0.5) st.tx = (sw - w) / 2;
+    else { const mn = sw - w; if (st.tx > 0) st.tx = 0; if (st.tx < mn) st.tx = mn; }
+    if (h <= sh + 0.5) st.ty = (sh - h) / 2;
+    else { const mn = sh - h; if (st.ty > 0) st.ty = 0; if (st.ty < mn) st.ty = mn; }
+    st.pan.style.transform = 'translate(' + st.tx.toFixed(1) + 'px,' + st.ty.toFixed(1) + 'px) scale(' + st.z.toFixed(4) + ')';
+    stage.classList.toggle('is-zoomed', st.z > st.min + 0.01);
+  }
+  function zlZoomAt(stage, factor, cx, cy) {
+    const st = stage && stage.__zl;
+    if (!st) return;
+    const nz = Math.max(st.min, Math.min(st.max, st.z * factor));
+    if (Math.abs(nz - st.z) < 1e-4) return;
+    st.tx = cx - (cx - st.tx) * (nz / st.z);
+    st.ty = cy - (cy - st.ty) * (nz / st.z);
+    st.z = nz;
+    zlApplyZoom(stage);
+  }
+  function zlResetZoom(stage) {
+    const st = stage && stage.__zl;
+    if (!st) return;
+    st.z = st.min; st.tx = 0; st.ty = 0;
+    zlApplyZoom(stage);
+  }
+  function zlStageRect(stage) { return stage.getBoundingClientRect(); }
+  function zlBindStage(stage, opts) {
+    opts = opts || {};
+    const pan = stage.querySelector('.zl-pan');
+    if (!pan) return;
+    const modal = !!opts.modal;
+    const st = { pan: pan, z: 1, tx: 0, ty: 0, pw: Math.max(1, pan.offsetWidth), ph: Math.max(1, pan.offsetHeight), min: 1, max: modal ? 8 : 5, modal: modal };
+    if (modal) {
+      const fit = Math.min(1, (stage.clientWidth - 2) / st.pw, (stage.clientHeight - 2) / st.ph);
+      st.min = Math.max(0.2, fit);
+      st.z = st.min;
+    }
+    stage.__zl = st;
+    zlApplyZoom(stage);
+    let ts = null;
+    stage.addEventListener('touchstart', function (e) {
+      if (e.touches.length === 2) {
+        const a = e.touches[0], b = e.touches[1];
+        const d0 = Math.sqrt(Math.pow(a.clientX - b.clientX, 2) + Math.pow(a.clientY - b.clientY, 2)) || 1;
+        const r = zlStageRect(stage);
+        ts = { mode: 'pinch', d0: d0, mx: (a.clientX + b.clientX) / 2 - r.left, my: (a.clientY + b.clientY) / 2 - r.top, z0: st.z, tx0: st.tx, ty0: st.ty };
+        e.preventDefault();
+      } else if (e.touches.length === 1 && st.z > st.min + 0.01) {
+        ts = { mode: 'pan', x: e.touches[0].clientX, y: e.touches[0].clientY, tx0: st.tx, ty0: st.ty, moved: false };
+      } else { ts = null; }
+    }, { passive: false });
+    stage.addEventListener('touchmove', function (e) {
+      if (!ts) return;
+      if (ts.mode === 'pinch' && e.touches.length >= 2) {
+        e.preventDefault();
+        const a = e.touches[0], b = e.touches[1];
+        const d = Math.sqrt(Math.pow(a.clientX - b.clientX, 2) + Math.pow(a.clientY - b.clientY, 2)) || 1;
+        const r = zlStageRect(stage);
+        const mx = (a.clientX + b.clientX) / 2 - r.left, my = (a.clientY + b.clientY) / 2 - r.top;
+        let nz = ts.z0 * d / ts.d0;
+        if (nz < st.min) nz = st.min; if (nz > st.max) nz = st.max;
+        st.z = nz;
+        st.tx = mx - (ts.mx - ts.tx0) * (nz / ts.z0);
+        st.ty = my - (ts.my - ts.ty0) * (nz / ts.z0);
+        if (st.z <= st.min + 0.001) { st.tx = 0; st.ty = 0; }
+        zlApplyZoom(stage);
+      } else if (ts.mode === 'pan') {
+        e.preventDefault();
+        const t = e.touches[0];
+        const dx = t.clientX - ts.x, dy = t.clientY - ts.y;
+        if (Math.abs(dx) + Math.abs(dy) > 6) ts.moved = true;
+        st.tx = ts.tx0 + dx; st.ty = ts.ty0 + dy;
+        zlApplyZoom(stage);
+      }
+    }, { passive: false });
+    function tEnd(e) {
+      if (e.touches.length === 0) {
+        if (ts && ts.moved) zlSuppressClick = Date.now() + 400;
+        ts = null;
+      } else if (e.touches.length === 1 && ts && ts.mode === 'pinch') {
+        if (st.z > st.min + 0.01) ts = { mode: 'pan', x: e.touches[0].clientX, y: e.touches[0].clientY, tx0: st.tx, ty0: st.ty, moved: true };
+        else ts = null;
+      }
+    }
+    stage.addEventListener('touchend', tEnd);
+    stage.addEventListener('touchcancel', tEnd);
+    stage.addEventListener('mousedown', function (e) {
+      if (e.button !== 0 || st.z <= st.min + 0.01) return;
+      let dragging = false;
+      const sx = e.clientX, sy = e.clientY, tx0 = st.tx, ty0 = st.ty;
+      function mv(ev) {
+        const dx = ev.clientX - sx, dy = ev.clientY - sy;
+        if (!dragging) {
+          if (Math.abs(dx) + Math.abs(dy) < 4) return;
+          dragging = true; e.preventDefault();
+        }
+        st.tx = tx0 + dx; st.ty = ty0 + dy;
+        zlApplyZoom(stage);
+        ev.preventDefault();
+      }
+      function up() {
+        window.removeEventListener('mousemove', mv);
+        window.removeEventListener('mouseup', up);
+        if (dragging) zlSuppressClick = Date.now() + 400;
+      }
+      window.addEventListener('mousemove', mv);
+      window.addEventListener('mouseup', up);
+    });
+    stage.addEventListener('wheel', function (e) {
+      e.preventDefault();
+      const r = zlStageRect(stage);
+      zlZoomAt(stage, e.deltaY < 0 ? 1.18 : 1 / 1.18, e.clientX - r.left, e.clientY - r.top);
+    }, { passive: false });
+    stage.addEventListener('click', function (e) {
+      if (Date.now() < zlSuppressClick) return;
+      const g = e.target && e.target.closest ? e.target.closest('.zl-bay') : null;
+      if (!g) return;
+      const bay = g.getAttribute('data-zl-bay');
+      const zi = parseInt(g.getAttribute('data-zl-zi'), 10);
+      if (!bay || !isFinite(zi)) return;
+      if (st.modal) zlCloseFull();
+      selectBayOnMap(zi, bay);
+    });
+  }
+  function zlBindAll(root) {
+    if (!root) return;
+    const stages = root.querySelectorAll('.zl-stage');
+    for (let i = 0; i < stages.length; i++) zlBindStage(stages[i], { modal: false });
+  }
+  function zlCloseFull() {
+    const m = document.querySelector('.zl-modal');
+    if (m) {
+      if (m.__zlKey) document.removeEventListener('keydown', m.__zlKey);
+      if (m.parentNode) m.parentNode.removeChild(m);
+    }
+    document.documentElement.classList.remove('zl-lock');
+  }
+  function zlOpenFull(stage, layout) {
+    if (document.querySelector('.zl-modal')) return;
+    const svg = stage.querySelector('svg.zl-svg');
+    if (!svg) return;
+    const titleEl = layout ? layout.querySelector('.zl-title') : null;
+    const title = titleEl ? titleEl.textContent : '📍 위치 도면';
+    const northEl = stage.querySelector('.zl-north');
+    const m = document.createElement('div');
+    m.className = 'zl-modal';
+    m.setAttribute('role', 'dialog');
+    m.setAttribute('aria-modal', 'true');
+    m.innerHTML = '<div class="zl-modal-head"><span class="zl-modal-title">' + escapeHtml(title) + '</span>'
+      + '<button type="button" class="zl-btn zl-wide zl-mclose" data-zl-mclose="1" aria-label="전체화면 닫기">✕ 닫기</button></div>'
+      + '<div class="zl-modal-stage"><div class="zl-pan">' + svg.outerHTML.replace(/zlclip-/g, 'zlmclip-').replace(/zlc-/g, 'zlm-') + '</div>'
+      + '<div class="zl-north" aria-hidden="true">' + (northEl ? northEl.innerHTML : '') + '</div></div>'
+      + '<div class="zl-legend">🚩 빨간 깃발=구획 위치 · 녹색 숫자=뒷자리 · 두 손가락으로 확대/이동</div>';
+    document.body.appendChild(m);
+    document.documentElement.classList.add('zl-lock');
+    const ms = m.querySelector('.zl-modal-stage');
+    zlBindStage(ms, { modal: true });
+    m.querySelector('[data-zl-mclose]').addEventListener('click', zlCloseFull);
+    m.__zlKey = function (e) { if (e.key === 'Escape') zlCloseFull(); };
+    document.addEventListener('keydown', m.__zlKey);
+  }
+  zoneListEl.addEventListener('click', function (e) {
+    const btn = e.target && e.target.closest ? e.target.closest('.zl-btn') : null;
+    if (!btn) return;
+    const layout = btn.closest('.zd-layout');
+    const stage = layout ? layout.querySelector('.zl-stage') : null;
+    if (!stage) return;
+    const act = btn.getAttribute('data-zl-act');
+    if (act === 'in') zlZoomAt(stage, 1.7, stage.clientWidth / 2, stage.clientHeight / 2);
+    else if (act === 'out') zlZoomAt(stage, 1 / 1.7, stage.clientWidth / 2, stage.clientHeight / 2);
+    else if (act === 'reset') zlResetZoom(stage);
+    else if (act === 'full') zlOpenFull(stage, layout);
+  });
+
 
   renderZones(true);
 
