@@ -159,7 +159,7 @@ f.addEventListener('load', async () => {
       log.modal.zoomForShot = { z: Math.round(ms.__zl.z * 1000) / 1000, tx: Math.round(ms.__zl.tx), ty: Math.round(ms.__zl.ty) };
     }
     window.__step = '99full'; report();
-    await sleep(HOLD);
+    await sleep(22000);
 
     // 5) 모달 닫기 + 깃발 탭 → 지도·길찾기 이동
     const closeBtn = d.querySelector('.zl-modal [data-zl-mclose]');
@@ -172,10 +172,13 @@ f.addEventListener('load', async () => {
     const bname = bay.getAttribute('data-zl-bay');
     bay.dispatchEvent(new w.MouseEvent('click', { bubbles: true, cancelable: true, view: w }));
     await sleep(900);
+    const mapTopEarly = Math.round(d.getElementById('map-card').getBoundingClientRect().top);
+    await sleep(2400);
     log.flag = {
       clickedBay: bname,
       mapName: d.getElementById('map-name') ? d.getElementById('map-name').textContent : null,
       mapSub: d.getElementById('map-sub') ? d.getElementById('map-sub').textContent : null,
+      mapTopEarly: mapTopEarly,
       mapTop: Math.round(d.getElementById('map-card').getBoundingClientRect().top),
       mapFrame: (d.getElementById('map-frame').getAttribute('src') || '').slice(-60)
     };
