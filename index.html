@@ -3071,6 +3071,57 @@
     .zl-modal .zl-btn { background: #FFFFFF; color: #0F172A; border-color: #CBD5E1; }
   }
 </style>
+<style id="small-font">body{zoom:.85}</style>
+<style id="zl-bold-blink">
+/* 구간 위치 도면 안 글씨만 굵게 (크기·위치 유지) */
+.zl-title{font-size:15px !important;font-weight:900 !important}
+.zl-svg text{font-weight:900 !important}
+.zl-oneway-badge{font-weight:900 !important}
+/* 선택 구획 적색 깜박임 강화 (선택 구획 일반) */
+.zl-num-sel{fill:#FF0000 !important;font-weight:900 !important;animation:zl-num-blink-strong 1.8s ease-in-out infinite !important}
+.zl-title .zl-title-bay{color:#FF0000;font-weight:900;animation:zl-title-blink 1.8s ease-in-out infinite}
+.zl-road-badge{position:absolute;left:8px;top:8px;z-index:5;background:rgba(15,23,42,.85);color:#fff;font-size:13px;font-weight:900;letter-spacing:.02em;padding:4px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.55);pointer-events:none;white-space:nowrap}
+.zl-oneway-badge ~ .zl-road-badge{top:38px}
+@keyframes zl-title-blink{0%{opacity:1}50%{opacity:.35}100%{opacity:1}}
+@keyframes zl-num-blink-strong{0%{fill:#FF0000;opacity:1}50%{fill:#FF0000;opacity:.35}100%{fill:#FF0000;opacity:1}}
+.zl-dot-sel{animation:zl-dot-blink-strong .55s ease-in-out infinite alternate !important}
+@keyframes zl-dot-blink-strong{0%{fill:#FF0000;opacity:1;transform:scale(1.6)}100%{fill:#991B1B;opacity:.3;transform:scale(.95)}}
+.zl-pulse{stroke:#FF0000 !important}
+</style>
+<style id="photo-view">
+  /* 실제 사진뷰 버튼 (로드뷰·위성사진) */
+  .photo-links { display:flex; gap:8px; }
+  .photo-link {
+    flex:1 1 0; display:inline-flex; align-items:center; justify-content:center; gap:6px;
+    padding:9px 8px; border-radius:10px; font-size:14px; font-weight:900; line-height:1.2;
+    text-decoration:none; white-space:nowrap;
+    border:2px solid #0F2A5B; background:linear-gradient(180deg,#FFFFFF 0%,#E8EEF7 100%); color:#0F2A5B;
+    box-shadow:0 3px 0 #0F2A5B, 0 5px 12px rgba(15,23,42,.14);
+  }
+  .photo-link:active { transform:translateY(2px); box-shadow:0 1px 0 #0F2A5B; }
+  @media (prefers-color-scheme: dark) {
+    .photo-link { border-color:#60A5FA; background:linear-gradient(180deg,#1E293B 0%,#0F172A 100%); color:#DBEAFE; box-shadow:0 3px 0 #1D4ED8; }
+  }
+</style>
+<style id="quickbay-wide">
+/* 구획도면 자세히 보기 — 세련된 검색 영역 */
+.quick-bay-card{padding:14px 16px 16px;border-radius:18px}
+.quick-bay-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.quick-bay-title{font-size:15px;font-weight:900;letter-spacing:-.02em}
+.quick-bay-hint{font-size:11px;padding:3px 9px;border-radius:999px}
+.quick-bay-form{display:flex;align-items:stretch;justify-content:center;gap:10px}
+.quick-bay-tray{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:14px;background:#F1F5FB;border:1px solid #DCE6F2;box-shadow:inset 0 1px 3px rgba(15,23,42,.06)}
+.quick-bay-in{width:56px;height:40px;padding:0;border:1px solid #CBD8EA;border-radius:10px;background:#FFFFFF;font-size:17px;font-weight:800;text-align:center;box-shadow:0 1px 2px rgba(15,23,42,.05);transition:border-color .15s,box-shadow .15s}
+.quick-bay-in:focus{outline:none;border-color:#2563EB;box-shadow:0 0 0 3px rgba(37,99,235,.18)}
+.quick-bay-sep{width:10px;text-align:center;font-size:16px;font-weight:800;color:#94A3B8;line-height:40px}
+.quick-bay-btn{height:50px;padding:0 18px;border:none;border-radius:14px;background:linear-gradient(180deg,#3B82F6 0%,#2563EB 100%);color:#FFFFFF;font-size:14.5px;font-weight:900;letter-spacing:-.02em;white-space:nowrap;box-shadow:0 4px 12px -2px rgba(37,99,235,.45),inset 0 1px 0 rgba(255,255,255,.35);cursor:pointer}
+.quick-bay-btn:active{transform:translateY(1px);box-shadow:0 2px 6px -2px rgba(37,99,235,.45)}
+@media (max-width:360px){.quick-bay-in{width:48px}.quick-bay-btn{padding:0 12px}}
+@media (prefers-color-scheme:dark){
+.quick-bay-tray{background:#0F172A;border-color:#334155}
+.quick-bay-in{background:#1E293B;border-color:#475569;color:#F8FAFC}
+}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -3101,7 +3152,7 @@
     <button type="button" class="jump-zones-btn" id="jump-zones-btn">📍 구간·구획, 동별찾기 바로가기&nbsp; ↓</button>
     <div class="quick-bay-card" id="quick-bay-card">
       <div class="quick-bay-head">
-        <span class="quick-bay-title"><span aria-hidden="true">🗺️</span> 구획도면</span>
+        <span class="quick-bay-title"><span aria-hidden="true">🗺️</span> 구획도면 자세히 보기</span>
         <span class="quick-bay-hint">예: 12-18-8</span>
       </div>
       <form class="quick-bay-form" id="quick-bay-form" role="search" autocomplete="off" aria-label="구획위치도면 검색">
@@ -3112,7 +3163,7 @@
           <span class="quick-bay-sep" aria-hidden="true">-</span>
           <input class="quick-bay-in" id="quick-bay-c" type="text" inputmode="numeric" maxlength="4" placeholder="8" autocomplete="off" enterkeyhint="search" aria-label="구획 번호">
         </div>
-        <button type="submit" class="quick-bay-btn" id="quick-bay-btn">보기</button>
+        <button type="submit" class="quick-bay-btn" id="quick-bay-btn">자세히 보기</button>
       </form>
       <div class="quick-bay-err" id="quick-bay-err" role="alert" hidden></div>
     </div>
@@ -3341,6 +3392,10 @@
         </div>
         <div class="map-sub" id="map-sub">청운효자동 · 노상 · 구획제 · 53면</div>
         <div class="map-loc" id="map-loc">필운대로</div>
+      </div>
+      <div class="photo-links" id="photo-links">
+        <a class="photo-link" id="photo-roadview" href="https://map.kakao.com/link/roadview/37.579970,126.968715" target="_blank" rel="noopener noreferrer">📷 실제 사진(로드뷰)</a>
+        <a class="photo-link" id="photo-satellite" href="https://www.google.com/maps/@?api=1&amp;map_action=map&amp;center=37.579970,126.968715&amp;zoom=19&amp;basemap=satellite" target="_blank" rel="noopener noreferrer">🛰️ 위성사진</a>
       </div>
       <iframe id="map-frame" class="map-frame" src="https://www.openstreetmap.org/export/embed.html?bbox=126.964424%2C37.576568%2C126.973007%2C37.583372&amp;layer=mapnik&amp;marker=37.579970%2C126.968715" title="선택한 구간·구획 위치 지도"></iframe>
       <div id="map-zone-layout" class="map-zone-layout" hidden></div>
@@ -4349,6 +4404,8 @@
   const mapLocEl = document.getElementById('map-loc');
   const mapFrameEl = document.getElementById('map-frame');
   const mapLinksEl = document.getElementById('map-links');
+  const photoRoadviewEl = document.getElementById('photo-roadview');
+  const photoSatelliteEl = document.getElementById('photo-satellite');
   const mapZoneLayoutEl = document.getElementById('map-zone-layout');
   let activeLinkIdx = 0;
   let mapSel = null;
@@ -4382,6 +4439,8 @@
     mapSel = t;
     const lat = to6(t.lat), lng = to6(t.lng);
     mapFrameEl.setAttribute('src', mapEmbedUrl(lat, lng, t.zoom));
+    if (photoRoadviewEl) photoRoadviewEl.href = 'https://map.kakao.com/link/roadview/' + lat + ',' + lng;
+    if (photoSatelliteEl) photoSatelliteEl.href = 'https://www.google.com/maps/@?api=1&map_action=map&center=' + lat + ',' + lng + '&zoom=19&basemap=satellite';
     if (typeof t.zoneIdx === 'number' && mapLinksEl) {
       let matched = false;
       mapLinksEl.querySelectorAll('a[data-zroute]').forEach(a => {
@@ -4521,8 +4580,14 @@
       return -1;
     }
     function revealLayout() {
+      // '보기' 후 지도·길찾기 카드 상단(배지·카카오맵·지도·위치 도면)이 한 화면에 보이도록 카드로 스크롤.
+      // 키보드 닫힘/지도 iframe 로딩으로 위치가 밀릴 수 있어 한 번 더 맞춘다.
+      const card = document.getElementById('map-card');
       const el = document.getElementById('map-zone-layout');
-      if (el && !el.hidden && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (!card || !el || el.hidden) return;
+      const go = () => { try { card.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { card.scrollIntoView(); } };
+      requestAnimationFrame(go);
+      setTimeout(go, 380);
     }
     function goToMap(fn) {
       const zonesTab = document.querySelector('.tab-btn[data-tab="zones"]');
@@ -5400,7 +5465,7 @@ function zlBuildZone(zi, selBay) {
     // 도로명 배지 자리(화살표·중앙선과 겹치지 않게 먼저 계산)
     let badge = null;
     if (z.l) {
-      const FR = Math.max(8.0, Math.min(11, PXM * 2.2));
+      const FR = Math.max(9.5, Math.min(12.5, PXM * 2.6));
       const txt = String(z.l);
       let tw = 0;
       for (let q = 0; q < txt.length; q++) tw += (txt[q] === ' ' ? 0.42 : (/[0-9A-Za-z]/.test(txt[q]) ? 0.58 : 0.98));
@@ -5536,6 +5601,7 @@ function zlLayoutHtml(zi, opts) {
     + `<div class="zl-stage" data-zi="${zi}" data-w="${res.W}" data-h="${res.H}"${focusAttr}><div class="zl-pan">${res.svg}</div>`
     + (res.oneway ? `<div class="zl-oneway-badge" title="차량 진입(왼쪽) → 진출(오른쪽)">일방통행 →</div>` : '')
     + `<div class="zl-north" aria-hidden="true"><svg viewBox="0 0 30 30" width="26" height="26"><circle cx="15" cy="15" r="14" fill="#0F2A5B" stroke="#FFFFFF" stroke-width="1.5"/><g transform="rotate(${rot} 15 15)"><path d="M15 5.5 L19.5 16 L15 13.6 L10.5 16 Z" fill="#FFFFFF"/></g><text x="15" y="24.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="#FFFFFF" style="font-family:inherit">N</text></svg></div>`
+    + (z.l ? `<div class="zl-road-badge">🛣️ ${zlEsc(z.l)}</div>` : '')
     + `</div>`
     + zlPanBarHtml()
     + `<div class="zl-hint">← 좌우로 밀거나 손가락으로 확대 →</div>`
@@ -6581,6 +6647,20 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
     window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
   });
   update();
+})();
+</script>
+<script>
+(function(){
+  function mark(){
+    document.querySelectorAll('.zl-title').forEach(function(el){
+      if(el.querySelector('.zl-title-bay')) return;
+      var m=el.textContent.match(/(\d+-\d+-\d+)\s*$/);
+      if(!m) return;
+      el.innerHTML=el.textContent.replace(/(\d+-\d+-\d+)\s*$/,'<span class="zl-title-bay">$1</span>');
+    });
+  }
+  mark();
+  new MutationObserver(mark).observe(document.body,{childList:true,subtree:true,characterData:true});
 })();
 </script>
 </body>
