@@ -152,17 +152,10 @@ f.addEventListener('load', async () => {
       tar(ms, 'touchmove', [{ id: 1, x: mx - 600, y: my }, { id: 2, x: mx + 600, y: my }]);
       log.modal.afterPinchMax = { z: Math.round(ms.__zl.z * 1000) / 1000, max: ms.__zl.max };
       tar(ms, 'touchend', [{ id: 1, x: mx - 600, y: my }, { id: 2, x: mx + 600, y: my }]);
-      // 화면용: 초기화 후 핀치 2배(80→160) + 살짝 이동
-      ms.querySelector('.zl-pan'); // noop
-      const closeB = m.querySelector('[data-zl-mclose]');
-      // 초기화는 모달에 버튼이 없으니 상태 직접 초기화 대신 wheel로 축소
+      // 화면용: 최대 확대(8배) 상태에서 핀치 축소로 약 1.7배 맞추기 (중앙 위치는 유지)
       tar(ms, 'touchstart', [{ id: 1, x: mx - 300, y: my }, { id: 2, x: mx + 300, y: my }]);
-      tar(ms, 'touchmove', [{ id: 1, x: mx - 100, y: my }, { id: 2, x: mx + 100, y: my }]);
-      tar(ms, 'touchend', [{ id: 1, x: mx - 100, y: my }, { id: 2, x: mx + 100, y: my }]);
-      // 핀치로 2.2배 정도 맞추기
-      tar(ms, 'touchstart', [{ id: 1, x: mx - 100, y: my }, { id: 2, x: mx + 100, y: my }]);
-      tar(ms, 'touchmove', [{ id: 1, x: mx - 220, y: my }, { id: 2, x: mx + 220, y: my }]);
-      tar(ms, 'touchend', [{ id: 1, x: mx - 220, y: my }, { id: 2, x: mx + 220, y: my }]);
+      tar(ms, 'touchmove', [{ id: 1, x: mx - 64, y: my }, { id: 2, x: mx + 64, y: my }]);
+      tar(ms, 'touchend', [{ id: 1, x: mx - 64, y: my }, { id: 2, x: mx + 64, y: my }]);
       log.modal.zoomForShot = { z: Math.round(ms.__zl.z * 1000) / 1000, tx: Math.round(ms.__zl.tx), ty: Math.round(ms.__zl.ty) };
     }
     window.__step = '99full'; report();

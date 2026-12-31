@@ -4820,7 +4820,7 @@ function zlLayoutHtml(zi) {
     const sw = Math.max(1, stage.clientWidth), sh = Math.max(1, stage.clientHeight);
     const fitW = sw / st.W, fitH = sh / st.H;
     let base;
-    if (st.modal) base = (st.W <= sw * 1.25) ? Math.min(fitW, fitH) : Math.min(fitW, fitH * 0.45);
+    if (st.modal) base = (st.W <= sw * 1.25) ? Math.min(fitW, fitH) : fitH * 0.45;
     else base = (st.W <= sw * 1.15) ? Math.min(fitW, fitH) : fitH;
     st.base = Math.max(0.05, base);
     if (reset) { st.z = 1; st.tx = 0; st.ty = 0; }
