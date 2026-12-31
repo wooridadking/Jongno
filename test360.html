@@ -152,10 +152,16 @@ f.addEventListener('load', async () => {
       tar(ms, 'touchmove', [{ id: 1, x: mx - 600, y: my }, { id: 2, x: mx + 600, y: my }]);
       log.modal.afterPinchMax = { z: Math.round(ms.__zl.z * 1000) / 1000, max: ms.__zl.max };
       tar(ms, 'touchend', [{ id: 1, x: mx - 600, y: my }, { id: 2, x: mx + 600, y: my }]);
-      // 화면용: 최대 확대(8배) 상태에서 핀치 축소로 약 1.7배 맞추기 (중앙 위치는 유지)
+      // 화면용: 최대 확대(8배) 상태에서 핀치 축소로 약 1.25배 + 왼쪽 끝으로 이동
       tar(ms, 'touchstart', [{ id: 1, x: mx - 300, y: my }, { id: 2, x: mx + 300, y: my }]);
-      tar(ms, 'touchmove', [{ id: 1, x: mx - 64, y: my }, { id: 2, x: mx + 64, y: my }]);
-      tar(ms, 'touchend', [{ id: 1, x: mx - 64, y: my }, { id: 2, x: mx + 64, y: my }]);
+      tar(ms, 'touchmove', [{ id: 1, x: mx - 47, y: my }, { id: 2, x: mx + 47, y: my }]);
+      tar(ms, 'touchend', [{ id: 1, x: mx - 47, y: my }, { id: 2, x: mx + 47, y: my }]);
+      tar(ms, 'touchstart', [{ x: mx - 100, y: my }]);
+      tar(ms, 'touchmove', [{ x: mx + 120, y: my }]);
+      tar(ms, 'touchend', [{ x: mx + 120, y: my }]);
+      tar(ms, 'touchstart', [{ x: mx - 100, y: my }]);
+      tar(ms, 'touchmove', [{ x: mx + 120, y: my }]);
+      tar(ms, 'touchend', [{ x: mx + 120, y: my }]);
       log.modal.zoomForShot = { z: Math.round(ms.__zl.z * 1000) / 1000, tx: Math.round(ms.__zl.tx), ty: Math.round(ms.__zl.ty) };
     }
     window.__step = '99full'; report();
