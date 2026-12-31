@@ -2781,6 +2781,40 @@
   }
   .zl-bay { cursor: pointer; }
   .zl-bay-off { cursor: default; }
+  /* ---- 🗺️ 지도·길찾기 카드: 지도 바로 아래 검색·선택 도면 + 선택 구획 깜박임 ---- */
+  #map-zone-layout { margin-top: 1px; }
+  #map-zone-layout[hidden] { display: none; }
+  #map-zone-layout .zl-stage { height: 156px; }
+  .zl-pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    pointer-events: none;
+    animation: zl-pulse 1.1s ease-out infinite;
+  }
+  .zl-pulse2 { animation-delay: 0.55s; }
+  @keyframes zl-pulse {
+    0%   { transform: scale(0.85); opacity: 0.95; stroke-width: 2.4; }
+    65%  { opacity: 0.35; }
+    100% { transform: scale(3.1); opacity: 0; stroke-width: 0.6; }
+  }
+  .zl-dot-sel {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: zl-dot-blink 0.55s ease-in-out infinite alternate;
+  }
+  @keyframes zl-dot-blink {
+    0%   { fill: #EF4444; transform: scale(1.45); }
+    100% { fill: #991B1B; transform: scale(0.95); }
+  }
+  .zl-num-sel {
+    fill: #DC2626;
+    font-weight: 900;
+    animation: zl-num-blink 0.6s ease-in-out infinite alternate;
+  }
+  @keyframes zl-num-blink {
+    0%   { fill: #DC2626; stroke-width: 2.6; }
+    100% { fill: #991B1B; stroke-width: 1.8; }
+  }
   /* 전체화면 모달 */
   html.zl-lock, html.zl-lock body { overflow: hidden; }
   .zl-modal {
@@ -3085,6 +3119,7 @@
         <div class="map-loc" id="map-loc">필운대로</div>
       </div>
       <iframe id="map-frame" class="map-frame" src="https://www.openstreetmap.org/export/embed.html?bbox=126.964424%2C37.576568%2C126.973007%2C37.583372&amp;layer=mapnik&amp;marker=37.579970%2C126.968715" title="선택한 구간·구획 위치 지도"></iframe>
+      <div id="map-zone-layout" class="map-zone-layout" hidden></div>
     </div>
     <div class="card" id="zone-list-card">
       <div class="filter-row">
@@ -4010,6 +4045,7 @@
     diagramTrigger = 'search';
     renderZones(true);
     updateDiagram();
+    applySearchSelectionToMap(false);
   });
 
   // 찾기 버튼 / Enter(모바일 키보드 검색키 포함) → 검색 실행 후 키보드 내리고 결과 영역으로 스크롤
@@ -4020,6 +4056,9 @@
     renderZones(true);
     updateDiagram();
     try { zoneSearchEl.blur(); } catch (e) {}
+    // 구획번호 검색(예: 2-4-54)이면 지도·길찾기 카드(지도+깜박이는 도면)로 바로 스크롤
+    const picked = applySearchSelectionToMap(true);
+    if (picked && picked.bay) return;
     const resultAnchor = document.querySelector('.filter-line.kind-bar') || document.getElementById('kind-hint') || zoneListEl;
     setTimeout(() => {
       if (resultAnchor && resultAnchor.scrollIntoView) {
@@ -4086,8 +4125,11 @@
   const mapLocEl = document.getElementById('map-loc');
   const mapFrameEl = document.getElementById('map-frame');
   const mapLinksEl = document.getElementById('map-links');
+  const mapZoneLayoutEl = document.getElementById('map-zone-layout');
   let activeLinkIdx = 0;
   let mapSel = null;
+  let mapSelBay = null;        // 지도 카드에 표시 중인 구획(깜박임 강조 대상)
+  let mapLayoutReady = false;  // 위치 도면 생성기(ZL_* 상수) 초기화 후 true
 
   function to6(v) { return Number(v).toFixed(6); }
 
@@ -4139,7 +4181,7 @@
     if (scroll) mapCardEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
-  function selectZoneOnMap(i, scroll) {
+  function selectZoneOnMap(i, scroll, opts) {
     const z = ZONES[i];
     if (!z || z.la == null || z.lo == null) return;
     applyMapTarget({
@@ -4152,14 +4194,16 @@
       zoom: 16,
       fill: z.l ? `${z.n} · ${z.l}` : z.n
     }, scroll !== false);
-    if (scroll !== false) {
+    mapSelBay = null;
+    if (mapLayoutReady) renderMapLayout(i, null);
+    if (scroll !== false && !(opts && opts.skipDiagram)) {
       diagramTrigger = 'map';
       diagramMapZone = DIAGRAM_ZONE_NAMES[z.n] || null;
       updateDiagram();
     }
   }
 
-  function selectBayOnMap(i, bay) {
+  function selectBayOnMap(i, bay, scroll, opts) {
     const z = ZONES[i];
     if (!z) return;
     const ll = bayLatLng(bay) || (z.la != null ? { lat: z.la, lng: z.lo } : null);
@@ -4173,10 +4217,47 @@
       lng: ll.lng,
       zoom: 18,
       fill: z.l ? `${bay} · ${z.l}` : bay
-    }, true);
-    diagramTrigger = 'map';
-    diagramMapZone = DIAGRAM_ZONE_NAMES[z.n] || null;
-    updateDiagram();
+    }, scroll !== false);
+    mapSelBay = bay;
+    if (!(opts && opts.skipDiagram)) {
+      diagramTrigger = 'map';
+      diagramMapZone = DIAGRAM_ZONE_NAMES[z.n] || null;
+      updateDiagram();
+    }
+    if (mapLayoutReady) renderMapLayout(i, bay);
+  }
+
+  // 검색어가 구획번호(예: 2-4-54) 또는 한 구간으로 좁혀지면 지도·길찾기 카드와 그 아래 도면을 즉시 갱신
+  function resolveMapSelectionFromQuery() {
+    const toks = zoneQuery.split(/\s+/).filter(Boolean);
+    if (!toks.length) return null;
+    const bayTok = toks.find(t => /^\d+-\d+-\d+$/.test(t));
+    if (bayTok) {
+      let exact = null;
+      const pref = [];
+      for (let i = 0; i < ZONES.length; i++) {
+        const bays = ZONE_BAYS[i] || [];
+        for (let k = 0; k < bays.length; k++) {
+          if (bays[k] === bayTok) { exact = { zi: i, bay: bays[k] }; break; }
+          if (bays[k].indexOf(bayTok + '-') === 0) pref.push({ zi: i, bay: bays[k] });
+        }
+        if (exact) break;
+      }
+      if (exact) return exact;
+      if (pref.length === 1) return pref[0];
+      return null;
+    }
+    const res = zoneCollectMatches(toks, 'ALL', 'ALL');
+    if (res.matched.length === 1) return { zi: res.matched[0], bay: null };
+    return null;
+  }
+
+  function applySearchSelectionToMap(scroll) {
+    const sel = resolveMapSelectionFromQuery();
+    if (!sel) return null;
+    if (sel.bay) selectBayOnMap(sel.zi, sel.bay, !!scroll, { skipDiagram: true });
+    else selectZoneOnMap(sel.zi, false, { skipDiagram: true });
+    return sel;
   }
 
   // ---- 2-4 · 9-9 구간 구획도 (검색·선택 시에만 표시) ----
@@ -4600,7 +4681,7 @@ function zlSegPx(model, PXM, F) {
 }
 
 /* ---- 메인: 구간 하나의 SVG 생성 ---- */
-function zlBuildZone(zi) {
+function zlBuildZone(zi, selBay) {
   const z = ZONES[zi];
   const bays = ZONE_BAYS[zi] || [];
   const P = [];
@@ -4628,16 +4709,18 @@ function zlBuildZone(zi) {
     for (let gx = 11; gx < W; gx += 22) s += `<line x1="${gx}" y1="0" x2="${gx}" y2="${PH}" stroke="#E2E8F0" stroke-width="0.7"/>`;
     for (let gy = 11; gy < PH; gy += 22) s += `<line x1="0" y1="${gy}" x2="${W}" y2="${gy}" stroke="#E2E8F0" stroke-width="0.7"/>`;
     const num = P.length === 1 ? zlBayNum(P[0].b) : '';
-    s += `<g class="zl-bay${P.length === 1 ? '' : ' zl-bay-off'}"${P.length === 1 ? ` data-zl-bay="${zlEsc(P[0].b)}" data-zl-zi="${zi}"` : ''}>`;
-    s += `<circle cx="${cx}" cy="${cy}" r="2.3" fill="#DC2626" stroke="#FFFFFF" stroke-width="0.9"/>`;
-    if (num) s += `<text x="${cx + 10}" y="${cy + 4}" font-size="12" font-weight="700" fill="#15803D" stroke="#FFFFFF" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" style="font-family:inherit">${zlEsc(num)}</text>`;
+    const isSel = P.length === 1 && !!selBay && P[0].b === selBay;
+    s += `<g class="zl-bay${P.length === 1 ? '' : ' zl-bay-off'}${isSel ? ' zl-bay-sel' : ''}"${P.length === 1 ? ` data-zl-bay="${zlEsc(P[0].b)}" data-zl-zi="${zi}"` : ''}>`;
+    if (isSel) s += `<circle class="zl-pulse" cx="${cx}" cy="${cy}" r="5.5" fill="none" stroke="#DC2626" stroke-width="2.2"/><circle class="zl-pulse zl-pulse2" cx="${cx}" cy="${cy}" r="5.5" fill="none" stroke="#DC2626" stroke-width="2.2"/>`;
+    s += `<circle class="${isSel ? 'zl-dot zl-dot-sel' : 'zl-dot'}" cx="${cx}" cy="${cy}" r="${isSel ? '2.8' : '2.3'}" fill="${isSel ? '#EF4444' : '#DC2626'}" stroke="#FFFFFF" stroke-width="0.9"/>`;
+    if (num) s += `<text class="${isSel ? 'zl-num zl-num-sel' : 'zl-num'}" x="${cx + 10}" y="${cy + 4}" font-size="12" font-weight="${isSel ? '900' : '700'}" fill="${isSel ? '#DC2626' : '#15803D'}" stroke="#FFFFFF" stroke-width="${isSel ? '2.4' : '2.5'}" paint-order="stroke" stroke-linejoin="round" style="font-family:inherit">${zlEsc(num)}</text>`;
     s += `</g>`;
     s += `<text x="${W / 2}" y="${PH - 34}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0F2A5B" style="font-family:inherit">${P.length === 1 ? '구획 위치' : '구간 위치'}</text>`;
     s += `<text x="${W / 2}" y="${PH - 17}" text-anchor="middle" font-size="9.5" fill="#64748B" style="font-family:inherit">${P.length === 1 ? zlEsc(P[0].b) : '개별 구획번호 좌표는 제공되지 않습니다'}</text>`;
     s += `</g>`;
     s += `<rect x="0.6" y="0.6" width="${W - 1.2}" height="${PH - 1.2}" rx="11.5" fill="none" stroke="#D5DEE9" stroke-width="1.2"/>`;
     s += `</svg>`;
-    return { W: W, H: PH, svg: s, rot: 0, segs: 1, corridor: true };
+    return { W: W, H: PH, svg: s, rot: 0, segs: 1, corridor: true, focus: isSel ? { x: cx, y: cy } : null };
   }
 
   // 미터 좌표 (동→x, 북→y)
@@ -4780,47 +4863,56 @@ function zlBuildZone(zi) {
   }
 
   // 5) 위치 점 + 구획번호 (작은 점 먼저, 숫자는 맨 위)
+  let focus = null;
   for (const sg of segs) {
     const xo = sg.xOff, yo = yShift;
     for (const b of sg.bays) {
       const fx = xo + b.lx, fy = yo + b.dy;
+      const isSel = !!selBay && b.b === selBay;
+      if (isSel) focus = { x: fx, y: fy };
       const rr = 2.3;
-      parts.push(`<g class="zl-bay" data-zl-bay="${zlEsc(b.b)}" data-zl-zi="${zi}">`
+      parts.push(`<g class="zl-bay${isSel ? ' zl-bay-sel' : ''}" data-zl-bay="${zlEsc(b.b)}" data-zl-zi="${zi}">`
+        + (isSel ? `<circle class="zl-pulse" cx="${zlFmt(fx)}" cy="${zlFmt(fy)}" r="5.5" fill="none" stroke="#DC2626" stroke-width="2.2"/><circle class="zl-pulse zl-pulse2" cx="${zlFmt(fx)}" cy="${zlFmt(fy)}" r="5.5" fill="none" stroke="#DC2626" stroke-width="2.2"/>` : '')
         + `<circle cx="${zlFmt(fx)}" cy="${zlFmt(fy)}" r="${zlFmt(Math.max(9, F * 0.9))}" fill="transparent"/>`
-        + `<circle cx="${zlFmt(fx)}" cy="${zlFmt(fy)}" r="${rr}" fill="#DC2626" stroke="#FFFFFF" stroke-width="0.9"/>`
+        + `<circle class="${isSel ? 'zl-dot zl-dot-sel' : 'zl-dot'}" cx="${zlFmt(fx)}" cy="${zlFmt(fy)}" r="${isSel ? '2.8' : zlFmt(rr)}" fill="${isSel ? '#EF4444' : '#DC2626'}" stroke="#FFFFFF" stroke-width="0.9"/>`
         + `</g>`);
     }
     for (const b of sg.bays) {
-      parts.push(`<g class="zl-bay zl-num-hit" data-zl-bay="${zlEsc(b.b)}" data-zl-zi="${zi}">`
-        + `<text class="zl-num" x="${zlFmt(xo + b.lx)}" y="${zlFmt(yo + b.ly + b.fs * 0.35)}" text-anchor="middle" font-size="${zlFmt(b.fs)}" font-weight="700" fill="#15803D" stroke="#FFFFFF" stroke-width="1.8" paint-order="stroke" stroke-linejoin="round" letter-spacing="-0.15" style="font-family:inherit;cursor:pointer">${zlEsc(b.num)}</text>`
+      const isSel = !!selBay && b.b === selBay;
+      parts.push(`<g class="zl-bay zl-num-hit${isSel ? ' zl-bay-sel' : ''}" data-zl-bay="${zlEsc(b.b)}" data-zl-zi="${zi}">`
+        + `<text class="zl-num${isSel ? ' zl-num-sel' : ''}" x="${zlFmt(xo + b.lx)}" y="${zlFmt(yo + b.ly + b.fs * 0.35)}" text-anchor="middle" font-size="${zlFmt(b.fs)}" font-weight="${isSel ? '900' : '700'}" fill="${isSel ? '#DC2626' : '#15803D'}" stroke="#FFFFFF" stroke-width="${isSel ? '2.4' : '1.8'}" paint-order="stroke" stroke-linejoin="round" letter-spacing="-0.15" style="font-family:inherit;cursor:pointer">${zlEsc(b.num)}</text>`
         + `</g>`);
     }
   }
 
   parts.push(`<rect x="0.6" y="0.6" width="${Wv - 1.2}" height="${Hv - 1.2}" rx="12" fill="none" stroke="#D5DEE9" stroke-width="1.2"/>`);
   parts.push(`</svg>`);
-  return { W: Wv, H: Hv, svg: parts.join(''), rot: rot, segs: segs.length, corridor: corridor };
+  return { W: Wv, H: Hv, svg: parts.join(''), rot: rot, segs: segs.length, corridor: corridor, focus: focus };
 }
 
 /* ---- 카드 안 HTML 래퍼 ---- */
-function zlLayoutHtml(zi) {
-  const res = zlBuildZone(zi);
+function zlLayoutHtml(zi, opts) {
+  opts = opts || {};
+  const selBay = opts.selBay || null;
+  const res = zlBuildZone(zi, selBay);
   if (!res) return '';
   const z = ZONES[zi];
   const rot = Math.round((res.rot || 0) * 10) / 10;
-  return `<div class="zd-layout" data-zi="${zi}">`
-    + `<div class="zl-head"><span class="zl-title">📍 ${zlEsc(z.n)} 위치 도면</span>`
+  const title = `📍 ${zlEsc(z.n)} 위치 도면` + (selBay ? ` · ${zlEsc(selBay)}` : '');
+  const focusAttr = res.focus ? ` data-focus-x="${zlFmt(res.focus.x)}"` : '';
+  return `<div class="zd-layout" data-zi="${zi}"${selBay ? ` data-selbay="${zlEsc(selBay)}"` : ''}>`
+    + `<div class="zl-head"><span class="zl-title">${title}</span>`
     + `<span class="zl-ctrls">`
     + `<button type="button" class="zl-btn" data-zl-act="out" aria-label="축소">−</button>`
     + `<button type="button" class="zl-btn" data-zl-act="in" aria-label="확대">+</button>`
     + `<button type="button" class="zl-btn zl-wide" data-zl-act="reset">초기화</button>`
     + `<button type="button" class="zl-btn zl-wide" data-zl-act="full">전체화면</button>`
     + `</span></div>`
-    + `<div class="zl-stage" data-zi="${zi}" data-w="${res.W}" data-h="${res.H}"><div class="zl-pan">${res.svg}</div>`
+    + `<div class="zl-stage" data-zi="${zi}" data-w="${res.W}" data-h="${res.H}"${focusAttr}><div class="zl-pan">${res.svg}</div>`
     + `<div class="zl-north" aria-hidden="true"><svg viewBox="0 0 30 30" width="26" height="26"><circle cx="15" cy="15" r="14" fill="#0F2A5B" stroke="#FFFFFF" stroke-width="1.5"/><g transform="rotate(${rot} 15 15)"><path d="M15 5.5 L19.5 16 L15 13.6 L10.5 16 Z" fill="#FFFFFF"/></g><text x="15" y="24.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="#FFFFFF" style="font-family:inherit">N</text></svg></div>`
     + `</div>`
     + `<div class="zl-hint">← 좌우로 밀거나 손가락으로 확대 →</div>`
-    + `<div class="zl-legend">녹색 숫자=구획 뒷자리 · 작은 점=구획 위치 · 가로로 밀기/확대</div>`
+    + `<div class="zl-legend">${selBay ? '빨간 깜박임=선택 구획 · 녹색 숫자=구획 뒷자리 · 가로로 밀기/확대' : '녹색 숫자=구획 뒷자리 · 작은 점=구획 위치 · 가로로 밀기/확대'}</div>`
     + `</div>`;
 }
 
@@ -4834,7 +4926,19 @@ function zlLayoutHtml(zi) {
     st.s = st.base * st.z;
     const w = st.W * st.s, h = st.H * st.s;
     if (w <= sw + 0.5) st.tx = (sw - w) / 2;
-    else { const mn = sw - w; if (st.tx > 0) st.tx = 0; if (st.tx < mn) st.tx = mn; }
+    else {
+      const mn = sw - w;
+      let hi = 0, lo = mn;
+      // 선택 구획(data-focus-x)이 도로 양 끝에 가까워도 화면 정중앙에 올 수 있도록
+      // 좌/우로 스테이지 폭의 25%까지 빈 여백을 허용한다.
+      if (st.focusX != null && isFinite(st.focusX)) {
+        const want = sw / 2 - st.focusX * st.s;
+        const extra = sw * 0.25;
+        if (want > hi) hi = Math.min(want, extra);
+        if (want < lo) lo = Math.max(want, mn - extra);
+      }
+      if (st.tx > hi) st.tx = hi; if (st.tx < lo) st.tx = lo;
+    }
     if (h <= sh + 0.5) st.ty = (sh - h) / 2;
     else { const mn = sh - h; if (st.ty > 0) st.ty = 0; if (st.ty < mn) st.ty = mn; }
     st.pan.style.transform = 'translate(' + st.tx.toFixed(1) + 'px,' + st.ty.toFixed(1) + 'px) scale(' + st.s.toFixed(4) + ')';
@@ -4852,6 +4956,11 @@ function zlLayoutHtml(zi) {
     else base = (st.W <= sw * 1.15) ? Math.min(fitW, fitH) : Math.min(fitH, 1.75);
     st.base = Math.max(0.05, base);
     if (reset) { st.z = 1; st.tx = 0; st.ty = 0; }
+    // 선택 구획(data-focus-x)의 X 좌표가 화면 정중앙에 오도록 자동 수평 이동
+    if (reset && st.focusX != null && isFinite(st.focusX)) {
+      const w = st.W * st.base * st.z;
+      if (w > sw + 0.5) st.tx = sw / 2 - st.focusX * st.base * st.z;
+    }
     zlApplyStage(stage);
   }
   function zlZoomAt(stage, factor, cx, cy) {
@@ -4868,7 +4977,11 @@ function zlLayoutHtml(zi) {
   function zlResetZoom(stage) {
     const st = stage && stage.__zl;
     if (!st) return;
+    const sw = Math.max(1, stage.clientWidth);
     st.z = 1; st.tx = 0; st.ty = 0;
+    if (st.focusX != null && isFinite(st.focusX) && st.W * st.base > sw + 0.5) {
+      st.tx = sw / 2 - st.focusX * st.base;
+    }
     zlApplyStage(stage);
   }
   function zlStageRect(stage) { return stage.getBoundingClientRect(); }
@@ -4881,7 +4994,8 @@ function zlLayoutHtml(zi) {
       pan: pan,
       W: Math.max(1, +(stage.dataset.w || 0) || pan.offsetWidth || 1),
       H: Math.max(1, +(stage.dataset.h || 0) || pan.offsetHeight || 1),
-      z: 1, min: 1, max: modal ? 8 : 5, base: 1, s: 1, tx: 0, ty: 0, modal: modal
+      z: 1, min: 1, max: modal ? 8 : 5, base: 1, s: 1, tx: 0, ty: 0, modal: modal,
+      focusX: (stage.dataset.focusX != null && stage.dataset.focusX !== '' && isFinite(+stage.dataset.focusX)) ? +stage.dataset.focusX : null
     };
     stage.__zl = st;
     zlRelayoutStage(stage, true);
@@ -5015,7 +5129,7 @@ function zlLayoutHtml(zi) {
     m.setAttribute('aria-modal', 'true');
     m.innerHTML = '<div class="zl-modal-head"><span class="zl-modal-title">' + escapeHtml(title) + '</span>'
       + '<button type="button" class="zl-btn zl-wide zl-mclose" data-zl-mclose="1" aria-label="전체화면 닫기">✕ 닫기</button></div>'
-      + '<div class="zl-modal-stage" data-w="' + stage.dataset.w + '" data-h="' + stage.dataset.h + '" data-zi="' + (stage.dataset.zi || '') + '" data-modal="1"><div class="zl-pan">' + svg.outerHTML.replace(/zlx-/g, 'zlmx-').replace(/zlclip-/g, 'zlmclip-') + '</div>'
+      + '<div class="zl-modal-stage" data-w="' + stage.dataset.w + '" data-h="' + stage.dataset.h + '" data-zi="' + (stage.dataset.zi || '') + '" data-modal="1"' + (stage.dataset.focusX ? ' data-focus-x="' + stage.dataset.focusX + '"' : '') + '><div class="zl-pan">' + svg.outerHTML.replace(/zlx-/g, 'zlmx-').replace(/zlclip-/g, 'zlmclip-') + '</div>'
       + '<div class="zl-north" aria-hidden="true">' + (northEl ? northEl.innerHTML : '') + '</div></div>'
       + '<div class="zl-hint">← 좌우로 밀거나 손가락으로 확대 →</div>'
       + '<div class="zl-legend">녹색 숫자=구획 뒷자리 · 작은 점=구획 위치 · 가로로 밀기/확대</div>';
@@ -5027,9 +5141,7 @@ function zlLayoutHtml(zi) {
     m.__zlKey = function (e) { if (e.key === 'Escape') zlCloseFull(); };
     document.addEventListener('keydown', m.__zlKey);
   }
-  zoneListEl.addEventListener('click', function (e) {
-    const btn = e.target && e.target.closest ? e.target.closest('.zl-btn') : null;
-    if (!btn) return;
+  function zlHandleCtrl(btn) {
     const layout = btn.closest('.zd-layout');
     const stage = layout ? layout.querySelector('.zl-stage') : null;
     if (!stage) return;
@@ -5038,7 +5150,17 @@ function zlLayoutHtml(zi) {
     else if (act === 'out') zlZoomAt(stage, 1 / 1.7, stage.clientWidth / 2, stage.clientHeight / 2);
     else if (act === 'reset') zlResetZoom(stage);
     else if (act === 'full') zlOpenFull(stage, layout);
+  }
+  zoneListEl.addEventListener('click', function (e) {
+    const btn = e.target && e.target.closest ? e.target.closest('.zl-btn') : null;
+    if (btn) zlHandleCtrl(btn);
   });
+  if (mapZoneLayoutEl) {
+    mapZoneLayoutEl.addEventListener('click', function (e) {
+      const btn = e.target && e.target.closest ? e.target.closest('.zl-btn') : null;
+      if (btn) zlHandleCtrl(btn);
+    });
+  }
   window.addEventListener('resize', function () {
     const stages = document.querySelectorAll('.zl-stage');
     for (let i = 0; i < stages.length; i++) if (stages[i].__zl) zlRelayoutStage(stages[i], true);
@@ -5046,6 +5168,22 @@ function zlLayoutHtml(zi) {
     if (ms && ms.__zl) zlRelayoutStage(ms, true);
   });
 
+  // ---- 🗺️ 지도·길찾기 카드: 지도 바로 아래 검색·선택 도면(선택 구획은 깜박임 강조·자동 중앙 정렬) ----
+  function renderMapLayout(zi, bay) {
+    if (!mapZoneLayoutEl) return;
+    const z = ZONES[zi];
+    if (!z) { mapZoneLayoutEl.hidden = true; mapZoneLayoutEl.innerHTML = ''; return; }
+    const bays = ZONE_BAYS[zi] || [];
+    const sel = bay && bays.indexOf(bay) !== -1 ? bay : null;
+    const html = zlLayoutHtml(zi, { selBay: sel });
+    if (!html) { mapZoneLayoutEl.hidden = true; mapZoneLayoutEl.innerHTML = ''; return; }
+    mapZoneLayoutEl.innerHTML = html;
+    mapZoneLayoutEl.hidden = false;
+    const stage = mapZoneLayoutEl.querySelector('.zl-stage');
+    if (stage) zlBindStage(stage, { modal: false });
+  }
+  mapLayoutReady = true;
+  if (mapSel && typeof mapSel.zoneIdx === 'number') renderMapLayout(mapSel.zoneIdx, mapSelBay);
 
   renderZones(true);
 
