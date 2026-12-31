@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>zl 360px test (road strip v2)</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #ffffff; }
+  #f { display: block; width: 360px; height: 900px; border: 0; }
+  #out { position: fixed; left: 372px; top: 0; margin: 0; font: 12px/1.35 monospace; white-space: pre-wrap; max-width: 950px; color: #111; }
+</style>
+</head>
+<body>
+<iframe id="f" src="index.html?w=zlv2"></iframe>
+<pre id="out">loading</pre>
+<script>
+const f = document.getElementById('f');
+const out = document.getElementById('out');
+window.__err = [];
+window.__log = {};
+f.addEventListener('load', () => {
+  try {
+    f.contentWindow.addEventListener('error', e => {
+      window.__err.push(String(e.message) + ' @' + e.lineno + ':' + e.colno);
+      out.textContent = JSON.stringify({ err: window.__err }, null, 1);
+    });
+  } catch (e) {}
+});
+function Z() { return f.contentDocument; }
+function W() { return f.contentWindow; }
+function report() { out.textContent = JSON.stringify(Object.assign({ err: window.__err }, window.__log), null, 1); }
+window.h = {
+  report,
+  expand(name) {
+    const d = Z();
+    let btn = null;
+    d.querySelectorAll('.zone-open').forEach(b => { const nm = b.querySelector('.zone-name'); if (nm && nm.textContent.trim() === name) btn = b; });
+    if (!btn) return 'no-btn ' + name;
+    if (btn.getAttribute('aria-expanded') !== 'true') btn.click();
+    return 'ok';
+  },
+  collapse(name) {
+    const d = Z();
+    let btn = null;
+    d.querySelectorAll('.zone-open').forEach(b => { const nm = b.querySelector('.zone-name'); if (nm && nm.textContent.trim() === name) btn = b; });
+    if (btn && btn.getAttribute('aria-expanded') === 'true') btn.click();
+  },
+  scrollToZone(name, delta) {
+    const d = Z(), w = W();
+    const lay = h.layoutOf(name);
+    if (!lay) return 'no-layout';
+    lay.scrollIntoView({ block: 'start' });
+    w.scrollBy(0, delta == null ? -300 : delta);
+    return 'scrolled';
+  },
+  layoutOf(name) {
+    const d = Z();
+    let btn = null;
+    d.querySelectorAll('.zone-open').forEach(b => { const nm = b.querySelector('.zone-name'); if (nm && nm.textContent.trim() === name) btn = b; });
+    return btn ? btn.closest('.zone-item').querySelector('.zd-layout') : null;
+  },
+  info(name) {
+    const lay = h.layoutOf(name); if (!lay) return null;
+    const st = lay.querySelector('.zl-stage'); const svg = lay.querySelector('svg.zl-svg');
+    const uniq = {}; lay.querySelectorAll('svg.zl-svg [data-zl-bay]').forEach(g => { uniq[g.getAttribute('data-zl-bay')] = 1; });
+    return {
+      title: lay.querySelector('.zl-title').textContent,
+      hint: lay.querySelector('.zl-hint') ? lay.querySelector('.zl-hint').textContent : null,
+      legend: lay.querySelector('.zl-legend') ? lay.querySelector('.zl-legend').textContent : null,
+      viewBox: svg.getAttribute('viewBox'), svgW: svg.getAttribute('width'), svgH: svg.getAttribute('height'),
+      stageW: st.clientWidth, stageH: st.clientHeight, bays: Object.keys(uniq).length,
+      flags: lay.querySelectorAll('svg.zl-svg .zl-bay:not(.zl-num-hit)').length,
+      nums: lay.querySelectorAll('svg.zl-svg .zl-num').length,
+      z: st.__zl ? st.__zl.z : null, base: st.__zl ? +st.__zl.base.toFixed(3) : null, s: st.__zl ? +st.__zl.s.toFixed(3) : null,
+      tx: st.__zl ? Math.round(st.__zl.tx) : null, ty: st.__zl ? Math.round(st.__zl.ty) : null,
+      panx: st.classList.contains('is-panx'), transform: st.querySelector('.zl-pan').style.transform,
+      north: st.querySelector('.zl-north g') ? st.querySelector('.zl-north g').getAttribute('transform') : null,
+      asphaltFill: lay.querySelector('svg.zl-svg polygon[fill^="url(#zlx-as"]') ? 'yes' : 'no',
+      centerLine: lay.querySelectorAll('svg.zl-svg polyline[stroke="#FACC15"]').length,
+      edgeLines: lay.querySelectorAll('svg.zl-svg polyline[stroke="#F8FAFC"]').length,
+      roads: lay.querySelectorAll('svg.zl-svg text[dominant-baseline]').length
+    };
+  }
+};
+</script>
+</body>
+</html>
