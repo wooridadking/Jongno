@@ -7,21 +7,79 @@
 <style>
   html, body { margin: 0; padding: 0; background: #ffffff; }
   iframe { display: block; width: 360px; height: 900px; border: 0; }
+  #vo { margin: 0; padding: 8px; font: 12px/1.5 monospace; white-space: pre-wrap; word-break: break-all; }
 </style>
 </head>
 <body>
 <iframe id="f360" src="index.html" title="360px 확인용"></iframe>
+<pre id="vo" hidden></pre>
 <script>
-  document.getElementById('f360').addEventListener('load', function () {
-    var f = this;
-    var d = new URLSearchParams(location.search).get('d');
-    if (!d) return;
-    try {
-      var doc = f.contentDocument || f.contentWindow.document;
-      var inp = doc.getElementById('duty-date-input');
-      if (inp) { inp.value = d; inp.dispatchEvent(new Event('change', { bubbles: true })); }
-    } catch (e) {}
-  });
+  var E = {"2027-01-01":"삼청1,신교,옥인1;없음;창신소담;창일,이화;없음","2027-01-02":"삼청1,신교,옥인1;창2,창3,창신고개;창신소담;창일,도담;누상,효자,신문로,교남","2027-01-03":"삼청1,신교,옥인1;백동,동숭;창신소담;창일,무계원,이화;비봉,빛들,해누리","2027-01-04":"삼청1,신교,옥인1;없음;창신소담;창일,도담;동묘,숭인,낙산","2027-01-05":"삼청1,신교,옥인1;옥인2,유휴지1,유휴지2;창신소담;창일,무계원,이화;명1,명3,와룡","2027-01-06":"삼청1,신교,옥인1;삼청2,삼청주민센터;창신소담;창일,무계원,이화;비봉,홍지,부암","2027-01-07":"삼청1,신교,옥인1;사직,행촌,인왕산길;창신소담;창일,도담;누상,효자,신문로,교남","2027-01-08":"삼청1,신교,옥인1;백동,동숭;창신소담;창일,무계원,이화;명1,명3,와룡","2027-01-09":"삼청1,신교,옥인1;성대 상·하단;창신소담;창일,도담;동묘,숭인,낙산","2027-01-10":"삼청1,신교,옥인1;국제,선비재;창신소담;창일,무계원,이화;비봉,빛들,해누리","2027-01-11":"삼청1,신교,옥인1;삼청2,삼청주민센터;창신소담;창일,도담;누상,효자,신문로,교남","2027-01-12":"삼청1,신교,옥인1;창2,창3,창신고개;창신소담;창일,무계원,이화;명1,명3,와룡","2027-01-13":"삼청1,신교,옥인1;옥인2,유휴지1,유휴지2;창신소담;창일,도담;동묘,숭인,낙산","2027-01-14":"삼청1,신교,옥인1;사직,행촌,인왕산길;창신소담;창일,도담;누상,효자,신문로,교남","2027-01-15":"삼청1,신교,옥인1;없음;창신소담;창일,무계원,이화;비봉,홍지,부암","2027-01-16":"삼청1,신교,옥인1;백동,동숭;창신소담;창일,도담;동묘,숭인,낙산","2027-01-17":"삼청1,신교,옥인1;성대 상·하단;창신소담;창일,무계원,이화;비봉,빛들,해누리","2027-01-18":"삼청1,신교,옥인1;없음;창신소담;창일,무계원,이화;명1,명3,와룡","2027-01-19":"삼청1,신교,옥인1;삼청2,삼청주민센터;창신소담;창일,도담;동묘,숭인,낙산","2027-01-20":"삼청1,신교,옥인1;국제,선비재;창신소담;창일,도담;누상,효자,신문로,교남","2027-01-21":"삼청1,신교,옥인1;옥인2,유휴지1,유휴지2;창신소담;창일,무계원,이화;비봉,홍지,부암","2027-01-22":"삼청1,신교,옥인1;창2,창3,창신고개;창신소담;창일,도담;동묘,숭인,낙산","2027-01-23":"삼청1,신교,옥인1;사직,행촌,인왕산길;창신소담;창일,무계원,이화;명1,명3,와룡","2027-01-24":"삼청1,신교,옥인1;백동,동숭;창신소담;창일,무계원,이화;비봉,빛들,해누리","2027-01-25":"삼청1,신교,옥인1;국제,선비재;창신소담;창일,도담;누상,효자,신문로,교남","2027-01-26":"삼청1,신교,옥인1;옥인2,유휴지1,유휴지2;창신소담;창일,무계원,이화;명1,명3,와룡","2027-01-27":"삼청1,신교,옥인1;삼청2,삼청주민센터;창신소담;창일,도담;동묘,숭인,낙산","2027-01-28":"삼청1,신교,옥인1;성대 상·하단;창신소담;창일,무계원,이화;비봉,홍지,부암","2027-01-29":"삼청1,신교,옥인1;창2,창3,창신고개;창신소담;창일,도담;누상,효자,신문로,교남","2027-01-30":"삼청1,신교,옥인1;국제,선비재;창신소담;창일,도담;동묘,숭인,낙산","2027-01-31":"삼청1,신교,옥인1;없음;창신소담;창일,무계원,이화;명1,명3,와룡","2026-12-31":"삼청1,신교,옥인1,서인사;없음;창신소담;창일,무계원,도담;신문로,동묘,숭인,빛뜰,누상"};
+  var f = document.getElementById('f360');
+  function onLoad() {
+    var q = new URLSearchParams(location.search);
+    var doc = f.contentDocument, win = f.contentWindow;
+    var inp = doc.getElementById('duty-date-input');
+    if (q.get('d')) {
+      inp.value = q.get('d');
+      inp.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    if (!q.get('verify')) return;
+    function rd(el) {
+      var o = {};
+      el.querySelectorAll('.duty-patrol-line').forEach(function (r) {
+        o[r.querySelector('.duty-pk').textContent.trim()] = Array.prototype.map.call(r.querySelectorAll('.duty-pv > *'), function (x) { return x.textContent.trim(); }).join(',');
+      });
+      return o;
+    }
+    var dp = doc.getElementById('duty-day-patrol'), np = doc.getElementById('duty-night-patrol');
+    var bad = [];
+    Object.keys(E).forEach(function (iso) {
+      inp.value = iso;
+      inp.dispatchEvent(new Event('change', { bubbles: true }));
+      var day = rd(dp), n = rd(np);
+      var got = [day['필수'], day['추가'], n['고정'], n['필수'], n['추가']].join(';');
+      if (got !== E[iso]) bad.push(iso + ' got ' + got + ' exp ' + E[iso]);
+    });
+    inp.value = '2027-01-02';
+    inp.dispatchEvent(new Event('change', { bubbles: true }));
+    var chip = dp.querySelector('.patrol-item[data-patrol-key="' + 'jongno-patrol-done:2027-01-02:day:삼청1' + '"]');
+    var toggle = null;
+    if (chip) {
+      var s0 = chip.classList.contains('is-done');
+      chip.click();
+      var s1 = chip.classList.contains('is-done'), a1 = chip.getAttribute('aria-pressed');
+      chip.click();
+      var s2 = chip.classList.contains('is-done');
+      chip.click();
+      var s3 = chip.classList.contains('is-done'), a3 = chip.getAttribute('aria-pressed');
+      toggle = { before: s0, after1click: s1, aria1: a1, after1of2: s2, after2of2: s3, aria3: a3 };
+    }
+    var dd = doc.getElementById('dd-list');
+    var dt = dd ? dd.textContent.replace(/\s+/g, ' ') : '';
+    var bt = doc.body.innerText;
+    var res = {
+      checked: Object.keys(E).length,
+      bad: bad,
+      jan9single: (dp.querySelectorAll('.patrol-item[data-patrol-key$=":day:성대 상·하단"]').length),
+      toggle: toggle,
+      detailJanCard: dt.indexOf('순찰구역 (2027년 1월 동선표)') !== -1,
+      memo: ['1월 특이사항', '9·10일 명3 전기 검침', '창2 단속차량 지하 진입 금지', '화재수신기 8곳', '도담·이화는 현장 미방문일 원격점검', '창신소담은 야간 고정점검'].map(function (x) { return dt.indexOf(x) !== -1; }),
+      jan9noteCount: dt.split('※ 명3 전기 검침(주간 별도 업무)').length - 1,
+      jan2DayKeys: dd ? dd.querySelectorAll('.patrol-item[data-patrol-key^="jongno-patrol-done:2027-01-02:day:"]').length : 0,
+      jan2NightKeys: dd ? dd.querySelectorAll('.patrol-item[data-patrol-key^="jongno-patrol-done:2027-01-02:night:"]').length : 0,
+      noConfirmNote: bt.indexOf('확정 시 반영') === -1,
+      noMisuk: bt.indexOf('미정') === -1,
+      ddHintDisplay: dd && dd.querySelector('.dd-hint') ? getComputedStyle(dd.querySelector('.dd-hint')).display : null,
+      ddHintHtml: dd && dd.querySelector('.dd-hint') ? dd.querySelector('.dd-hint').innerHTML.slice(0, 120) : null
+    };
+    var out = document.getElementById('vo');
+    out.hidden = false;
+    out.textContent = JSON.stringify(res);
+    inp.value = '2027-01-01';
+    inp.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+  f.addEventListener('load', onLoad);
 </script>
 </body>
 </html>
