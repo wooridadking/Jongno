@@ -203,11 +203,13 @@ f.addEventListener('load', async () => {
       const zsearch = d.getElementById('zone-search');
       const lay = d.getElementById('map-zone-layout');
       let dispTotal = 0, zonesWithDisp = 0, chipOverlaps = 0, numOverlaps = 0, dotOverlaps = 0, outOfStage = 0, built = 0;
-      const per = {}; const target = {};
+      const per = {}; const target = {}; const mismatch = [];
       for (const [zn, bay] of ZONE_FIRST) {
         zsearch.value = bay;
         zsearch.dispatchEvent(new Event('input', { bubbles: true }));
-        if (lay.hidden) continue;
+        if (lay.hidden) { mismatch.push([zn, bay, 'hidden']); continue; }
+        const ttl = lay.querySelector('.zl-title') ? lay.querySelector('.zl-title').textContent : '';
+        if (ttl.indexOf(zn) === -1) { mismatch.push([zn, bay, ttl.slice(0, 40)]); continue; }
         const stage = lay.querySelector('.zl-stage');
         const svg = stage ? stage.querySelector('svg.zl-svg') : null;
         if (!svg) continue;
@@ -247,6 +249,7 @@ f.addEventListener('load', async () => {
       log.poi.target = target;
       log.poi.topZones = listKeys.map(k => [k, per[k]]).sort((a, b) => b[1] - a[1]).slice(0, 15);
       log.poi.dist = (function(){ const h = {}; listKeys.forEach(k => { const n = per[k]; h[n] = (h[n] || 0) + 1; }); return h; })();
+      log.poi.mismatch = mismatch.slice(0, 12); log.poi.mismatchN = mismatch.length;
       log.winErrors = window.__errs;
       window.__step = 'poi'; readyMark = 'POI'; report(); return;
     }
