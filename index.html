@@ -2787,7 +2787,7 @@
       <div class="brand-foot">
         <div class="brand-env">
           <span class="brand-dust" id="dustBadge" title="종로구 미세먼지" aria-label="종로구 미세먼지">🟡 미세 보통</span>
-          <span class="brand-weather" id="weatherBadge" title="종로구 오늘 날씨">☁️ 흐림 종로 -2°C</span>
+          <span class="brand-weather" id="weatherBadge" title="종로구 오늘 날씨">종로 -2°C ☁️ 흐림</span>
         </div>
         <span class="brand-views" id="visitBadge" hidden aria-label="누적 방문자 수">👁 누적 <strong id="visitNum">0</strong>회</span>
       </div>
@@ -4674,8 +4674,8 @@ const VISIT_KEY = "pageviews";
 
 /* ---------- 딥 네이비 배너 하단 — 종로구 오늘 날씨 (Open-Meteo, 무료·무인증·CORS 허용) ----------
    페이지를 열 때마다 종로구(37.5735, 126.9790)의 현재 기온·날씨와 오늘 최저/최고를 갱신합니다.
-   - 표시: ⛅ 구름 종로 -2°C · -8°/1°  (360px에서 넘치면 ⛅ 구름 -2°C → ⛅ 구름 순으로 간결 표시, 날씨 상태 단어는 유지)
-   - 로딩 전·네트워크 실패 시에는 정적 폴백(☁️ 흐림 종로 -2°C)을 그대로 보여 줍니다. ── */
+   - 표시: 종로 -2°C · -8°/1° ⛅ 구름  (360px에서 넘치면 -2°C ⛅ 구름 → ⛅ 구름 순으로 간결 표시, 날씨 상태 단어는 기온 오른쪽에 유지)
+   - 로딩 전·네트워크 실패 시에는 정적 폴백(종로 -2°C ☁️ 흐림)을 그대로 보여 줍니다. ── */
 const WEATHER_API = "https://api.open-meteo.com/v1/forecast?latitude=37.5735&longitude=126.9790&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=Asia%2FSeoul&forecast_days=1";
 (function initJongnoWeather() {
   const box = document.getElementById("weatherBadge");
@@ -4717,8 +4717,8 @@ const WEATHER_API = "https://api.open-meteo.com/v1/forecast?latitude=37.5735&lon
       if (!nowT) return;
       const lo = day && Array.isArray(day.temperature_2m_min) ? deg(day.temperature_2m_min[0]) : null;
       const hi = day && Array.isArray(day.temperature_2m_max) ? deg(day.temperature_2m_max[0]) : null;
-      const brief = w.ico + " " + w.text + " " + nowT + "C";
-      const full = (lo && hi) ? w.ico + " " + w.text + " 종로 " + nowT + "C · " + lo + "/" + hi : brief;
+      const brief = nowT + "C " + w.ico + " " + w.text;
+      const full = (lo && hi) ? "종로 " + nowT + "C · " + lo + "/" + hi + " " + w.ico + " " + w.text : brief;
       const tiny = w.ico + " " + w.text;
       BRAND_FOOT.weatherTiny = tiny;
       BRAND_FOOT.weatherBrief = brief;
