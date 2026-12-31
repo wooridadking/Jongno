@@ -76,6 +76,7 @@ async function readTab(d, w){
   return [a.value, b.value, c.value];
 }
 
+const ZONE_FIRST = [["1-4 구간", "1-4-1"], ["2-1 구간", "2-1-2"], ["2-4 구간", "2-4-3"], ["2-6 구간", "2-6-1"], ["2-7 구간", "2-7-1"], ["2-8 구간", "2-8-2"], ["2-12 구간", "2-12-1"], ["2-13 구간", "2-13-1"], ["2-14 연무관 남측", "2-14-1"], ["유휴지 옥인1", "유휴지 옥인1-1"], ["유휴지 옥인2", "유휴지 옥인2-1"], ["3-1 구간", "3-1-2"], ["3-2 구간", "3-2-2"], ["3-3 구간", "3-3-5"], ["3-4 구간", "3-4-2"], ["3-6 구간", "3-6-4"], ["3-8 구간", "3-8-1"], ["3-10 구간", "3-10-4"], ["3-11 구간", "3-11-5"], ["3-12 구간", "3-12-2"], ["3-14 구간", "3-14-8"], ["3-17 구간", "3-17-1"], ["4-2 구간", "4-2-1"], ["4-3 구간", "4-3-23"], ["4-4 구간", "4-4-1"], ["4-5 구간", "4-5-1"], ["4-7 구간", "4-7-2"], ["4-9 구간", "4-9-1"], ["4-11 구간", "4-11-1"], ["4-14 구간", "4-14-2"], ["4-15 구간", "4-15-3"], ["4-16 구간", "4-16-1"], ["4-17 구간", "4-17-1"], ["삼청동주민센터공영", "삼청동주민센터공영(1)"], ["삼청제3공영주차장", "삼청제3공영주차장-1"], ["5-1 구간", "5-1-3"], ["5-2 구간", "5-2-2"], ["5-3 구간", "5-3-1"], ["5-4 구간", "5-4-9"], ["5-5 구간", "5-5-11"], ["5-6 구간", "5-6-1"], ["5-8 구간", "5-8-3"], ["5-9 구간", "5-9-1"], ["6-2 구간", "6-2-1"], ["6-5 구간", "6-5-7"], ["6-6 구간", "6-6-12"], ["6-7 구간", "6-7-1"], ["6-8 구간", "6-8-1"], ["6-9 구간", "6-9-0"], ["6-10 구간", "6-10-1"], ["6-11 구간", "6-11-1"], ["6-12 구간", "6-12-1"], ["6-13 구간", "6-13-2"], ["6-14 구간", "6-14-2"], ["6-15 구간", "6-15-1"], ["6-17 구간", "6-17-1"], ["6-18 구간", "6-18-7"], ["6-19 구간", "6-19-1"], ["6-21 구간", "6-21-1"], ["6-22 구간", "6-22-1"], ["6-25 구간", "6-25-1"], ["6-26 구간", "6-26-5"], ["6-27 구간", "6-27-1"], ["평창 해누리주차장(전용)", "평창 해누리주차장-1"], ["평창빛들주차장", "평창빛들주차장-1"], ["8-4 구간", "8-4-1"], ["8-8 구간", "8-8-3"], ["8-12 구간", "8-12-1"], ["8-14 구간", "8-14-1"], ["8-18 구간", "8-18-1"], ["행촌공영주차장", "행촌공영주차장(1)"], ["9-2 구간", "9-2-2"], ["9-3 구간", "9-3-8"], ["9-4 구간", "9-4-1"], ["9-5 구간", "9-5-19"], ["9-6 구간", "9-6-1"], ["9-7 구간", "9-7-1"], ["9-8 구간", "9-8-1"], ["9-9 구간", "9-9-11"], ["9-10 구간", "9-10-1"], ["10-1 구간", "10-1-1"], ["10-4 구간", "10-4-5"], ["10-6 구간", "10-6-1"], ["10-8 구간", "10-8-1"], ["10-15 구간", "10-15-1"], ["10-17 구간", "10-17-1"], ["11-1 구간", "11-1-1"], ["11-2 구간", "11-2-7"], ["11-4 구간", "11-4-2"], ["11-5 구간", "11-5-3"], ["11-6 구간", "11-6-1"], ["11-8 구간", "11-8-10"], ["12-2 구간", "12-2-4"], ["12-3 구간", "12-3-1"], ["12-4 구간", "12-4-12"], ["12-8 구간", "12-8-2"], ["12-9 구간", "12-9-3"], ["12-12 구간", "12-12-1"], ["12-14 구간", "12-14-4"], ["12-18 구간", "12-18-1"], ["13-1 구간", "13-1-1"], ["13-2 구간", "13-2-26"], ["13-3 구간", "13-3-1"], ["13-6 구간", "13-6-1"], ["13-7 구간", "13-7-1"], ["14-1 구간", "14-1-11"], ["14-2 구간", "14-2-7"], ["14-5 구간", "14-5-1"], ["14-6 구간", "14-6-1"], ["15-4 구간", "15-4-4"], ["15-5 구간", "15-5-1"], ["16-1 구간", "16-1-1"], ["16-2 구간", "16-2-1"], ["16-3 구간", "16-3-1"], ["16-5 구간", "16-5-1"], ["16-6 구간", "16-6-20"], ["16-7 구간", "16-7-1"], ["16-8 구간", "16-8-1"], ["16-9 구간", "16-9-1"], ["17-1 구간", "17-1-1"], ["17-2 구간", "17-2-52"], ["창삼공영", "창삼공영주차장-23"], ["창신고개공영주차장", "창신고개공영주차장(1)"], ["18-1 구간", "18-1-3"], ["18-2 구간", "18-2-1"], ["18-3 구간", "18-3-1"], ["18-4 구간", "18-4-1"], ["19-3 구간", "19-3-14"], ["19-9 구간", "19-9-1"], ["19-10 구간", "19-10-1"], ["19-12 구간", "19-12-1"], ["숭인도담공영주차장(지상)", "숭인도담(지상)-1"]];
 f.addEventListener('load', async () => {
   await sleep(1000);
   const d = f.contentDocument, w = f.contentWindow;
@@ -197,24 +198,26 @@ f.addEventListener('load', async () => {
     }
 
     if (STEP === 'poi') {
-      const list = JSON.parse(w.eval('JSON.stringify(Object.keys(ZL_POI).map(function(k){return [k, ZL_POI[k].length];}))'));
-      const selZones = list.length, selTotal = list.reduce((s, x) => s + x[1], 0);
-      const n = w.eval('ZONES.length');
-      const parser = new DOMParser();
-      let dispTotal = 0, zonesWithDisp = 0, chipOverlaps = 0, numOverlaps = 0, dotOverlaps = 0, outOfStage = 0;
+      const zs = Array.from(d.querySelectorAll('.zone-item')).length;
+      // selected data from the page's ZL_POI block? closure-scoped → count via rendered zone chips instead.
+      const zsearch = d.getElementById('zone-search');
+      const lay = d.getElementById('map-zone-layout');
+      let dispTotal = 0, zonesWithDisp = 0, chipOverlaps = 0, numOverlaps = 0, dotOverlaps = 0, outOfStage = 0, built = 0;
       const per = {}; const target = {};
-      const detailNames = {};
-      for (let i = 0; i < n; i++) {
-        const res = w.eval('zlBuildZone(' + i + ', null)');
-        if (!res || !res.svg) continue;
-        const zname = w.eval('ZONES[' + i + '].n');
-        const doc = parser.parseFromString(res.svg, 'image/svg+xml');
-        const svg = doc.querySelector('svg');
+      for (const [zn, bay] of ZONE_FIRST) {
+        zsearch.value = bay;
+        zsearch.dispatchEvent(new Event('input', { bubbles: true }));
+        if (lay.hidden) continue;
+        const stage = lay.querySelector('.zl-stage');
+        const svg = stage ? stage.querySelector('svg.zl-svg') : null;
+        if (!svg) continue;
+        built++;
         const Wv = parseFloat(svg.getAttribute('width'));
-        const rects = Array.from(doc.querySelectorAll('.zl-pois > g > rect')).map(r => ({ x: +r.getAttribute('x'), y: +r.getAttribute('y'), w: +r.getAttribute('width'), h: +r.getAttribute('height') }));
-        const titles = Array.from(doc.querySelectorAll('.zl-pois > g > title')).map(t => t.textContent);
+        const chips = Array.from(stage.querySelectorAll('.zl-pois > g'));
+        const rects = chips.map(g => { const r = g.querySelector('rect'); return { x: +r.getAttribute('x'), y: +r.getAttribute('y'), w: +r.getAttribute('width'), h: +r.getAttribute('height') }; });
+        const titles = chips.map(g => (g.querySelector('title') ? g.querySelector('title').textContent : g.textContent));
         if (rects.length) { zonesWithDisp++; dispTotal += rects.length; }
-        per[zname] = rects.length;
+        per[zn] = rects.length;
         for (let a = 0; a < rects.length; a++) {
           const R = rects[a];
           if (R.x < -0.5 || R.x + R.w > Wv + 0.5) outOfStage++;
@@ -222,25 +225,28 @@ f.addEventListener('load', async () => {
             const S = rects[b];
             if (R.x < S.x + S.w - 0.05 && R.x + R.w > S.x + 0.05 && R.y < S.y + S.h - 0.05 && R.y + R.h > S.y + 0.05) chipOverlaps++;
           }
-          const nums = Array.from(doc.querySelectorAll('text.zl-num'));
+          const nums = Array.from(svg.querySelectorAll('text.zl-num'));
           for (const t of nums) {
             const tx = +t.getAttribute('x'), ty = +t.getAttribute('y'), fs = +t.getAttribute('font-size'), len = t.textContent.length;
             const half = len * fs * 0.58 / 2 + 0.5;
             const box = { x0: tx - half, x1: tx + half, y0: ty - fs * 0.8, y1: ty + fs * 0.2 };
             if (R.x < box.x1 - 0.05 && R.x + R.w > box.x0 + 0.05 && R.y < box.y1 - 0.05 && R.y + R.h > box.y0 + 0.05) numOverlaps++;
           }
-          const dots = Array.from(doc.querySelectorAll('circle.zl-dot'));
+          const dots = Array.from(svg.querySelectorAll('circle.zl-dot'));
           for (const c of dots) {
             const cx = +c.getAttribute('cx'), cy = +c.getAttribute('cy'), r = +c.getAttribute('r') || 2.3;
             if (R.x < cx + r && R.x + R.w > cx - r && R.y < cy + r && R.y + R.h > cy - r) dotOverlaps++;
           }
         }
-        if (zname === '2-4 구간' || zname === '9-9 구간' || zname === '12-18 구간') {
-          target[zname] = { selected: list.find(x => x[0] === zname) ? list.find(x => x[0] === zname)[1] : 0, displayed: rects.length, names: titles, Wv: Wv, Hv: parseFloat(svg.getAttribute('height')) };
+        if (zn === '2-4 구간' || zn === '9-9 구간' || zn === '12-18 구간' || zn === '2-1 구간') {
+          target[zn] = { displayed: rects.length, names: titles, Wv: Wv, Hv: parseFloat(svg.getAttribute('height')) };
         }
       }
-      log.poi = { zonesWithData: selZones, selectedTotal: selTotal, zonesWithDisplayed: zonesWithDisp, displayedTotal: dispTotal, chipOverlaps: chipOverlaps, numOverlaps: numOverlaps, dotOverlaps: dotOverlaps, outOfStage: outOfStage, target: target };
-      log.poi.topZones = Object.entries(per).filter(e => e[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 12);
+      const listKeys = Object.keys(per).filter(k => per[k] > 0);
+      log.poi = { zonesWithDisplayed: zonesWithDisp, displayedTotal: dispTotal, zonesChecked: built, chipOverlaps: chipOverlaps, numOverlaps: numOverlaps, dotOverlaps: dotOverlaps, outOfStage: outOfStage };
+      log.poi.target = target;
+      log.poi.topZones = listKeys.map(k => [k, per[k]]).sort((a, b) => b[1] - a[1]).slice(0, 15);
+      log.poi.dist = (function(){ const h = {}; listKeys.forEach(k => { const n = per[k]; h[n] = (h[n] || 0) + 1; }); return h; })();
       log.winErrors = window.__errs;
       window.__step = 'poi'; readyMark = 'POI'; report(); return;
     }
