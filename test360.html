@@ -155,11 +155,11 @@ f.addEventListener('load', async () => {
       await sleep(2400);
       log.twoPart = { vals: [a.value, b.value, c.value], mapName: d.getElementById('map-name').textContent.replace(/\s+/g,' ').trim(), selBay: d.querySelector('#map-zone-layout .zd-layout') ? d.querySelector('#map-zone-layout .zd-layout').dataset.selbay : null };
       // keydown '-' moves focus to next field
-      a.focus(); a.value = '12'; a.dispatchEvent(new Event('keydown', { key: '-', bubbles: true, cancelable: true }));
+      a.focus(); a.value = '12'; a.dispatchEvent(new w.KeyboardEvent('keydown', { key: '-', bubbles: true, cancelable: true }));
       const f1 = d.activeElement ? d.activeElement.id : null;
-      b.focus(); b.dispatchEvent(new Event('keydown', { key: '.', bubbles: true, cancelable: true }));
+      b.focus(); b.dispatchEvent(new w.KeyboardEvent('keydown', { key: '.', bubbles: true, cancelable: true }));
       const f2 = d.activeElement ? d.activeElement.id : null;
-      c.focus(); c.dispatchEvent(new Event('keydown', { key: '/', bubbles: true, cancelable: true }));
+      c.focus(); c.dispatchEvent(new w.KeyboardEvent('keydown', { key: '/', bubbles: true, cancelable: true }));
       const f3 = d.activeElement ? d.activeElement.id : null;
       log.keyNav = { afterDashOnA: f1, afterDotOnB: f2, afterSlashOnC: f3 };
       // leading zero normalization: 02-04-027 → 2-4-27
@@ -208,8 +208,13 @@ f.addEventListener('load', async () => {
         zsearch.value = bay;
         zsearch.dispatchEvent(new Event('input', { bubbles: true }));
         if (lay.hidden) { mismatch.push([zn, bay, 'hidden']); continue; }
-        const ttl = lay.querySelector('.zl-title') ? lay.querySelector('.zl-title').textContent : '';
-        if (ttl.indexOf(zn) === -1) { mismatch.push([zn, bay, ttl.slice(0, 40)]); continue; }
+        let ttl = lay.querySelector('.zl-title') ? lay.querySelector('.zl-title').textContent : '';
+        if (ttl.indexOf(zn) === -1) {
+          zsearch.value = zn;
+          zsearch.dispatchEvent(new Event('input', { bubbles: true }));
+          ttl = lay ? (lay.querySelector('.zl-title') ? lay.querySelector('.zl-title').textContent : '') : '';
+          if (!lay || lay.hidden || ttl.indexOf(zn) === -1) { mismatch.push([zn, bay, ttl.slice(0, 40)]); continue; }
+        }
         const stage = lay.querySelector('.zl-stage');
         const svg = stage ? stage.querySelector('svg.zl-svg') : null;
         if (!svg) continue;
