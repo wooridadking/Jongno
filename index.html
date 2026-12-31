@@ -3114,8 +3114,10 @@
 .quick-bay-in{width:56px;height:40px;padding:0;border:1px solid #CBD8EA;border-radius:10px;background:#FFFFFF;font-size:17px;font-weight:800;text-align:center;box-shadow:0 1px 2px rgba(15,23,42,.05);transition:border-color .15s,box-shadow .15s}
 .quick-bay-in:focus{outline:none;border-color:#2563EB;box-shadow:0 0 0 3px rgba(37,99,235,.18)}
 .quick-bay-sep{width:10px;text-align:center;font-size:16px;font-weight:800;color:#94A3B8;line-height:40px}
-.quick-bay-btn{height:50px;padding:0 18px;border:none;border-radius:14px;background:linear-gradient(180deg,#3B82F6 0%,#2563EB 100%);color:#FFFFFF;font-size:14.5px;font-weight:900;letter-spacing:-.02em;white-space:nowrap;box-shadow:0 4px 12px -2px rgba(37,99,235,.45),inset 0 1px 0 rgba(255,255,255,.35);cursor:pointer}
-.quick-bay-btn:active{transform:translateY(1px);box-shadow:0 2px 6px -2px rgba(37,99,235,.45)}
+.quick-bay-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:50px;padding:0 18px;border:1px solid rgba(255,255,255,.35);border-radius:14px;background:linear-gradient(160deg,#60A5FA 0%,#2563EB 55%,#1D4ED8 100%);color:#FFFFFF;font-size:14.5px;font-weight:900;letter-spacing:-.02em;white-space:nowrap;box-shadow:0 6px 16px -4px rgba(37,99,235,.55),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(30,58,138,.35);cursor:pointer;transition:transform .12s,box-shadow .12s,filter .12s}
+.quick-bay-btn:hover{filter:brightness(1.06)}
+.quick-bay-btn .qb-ico{flex:0 0 auto;width:19px;height:19px;filter:drop-shadow(0 1px 1px rgba(15,23,42,.35))}
+.quick-bay-btn:active{transform:translateY(1.5px) scale(.985);box-shadow:0 2px 8px -3px rgba(37,99,235,.5),inset 0 1px 0 rgba(255,255,255,.3)}
 @media (max-width:360px){.quick-bay-in{width:48px}.quick-bay-btn{padding:0 12px}}
 @media (prefers-color-scheme:dark){
 .quick-bay-tray{background:#0F172A;border-color:#334155}
@@ -3163,7 +3165,7 @@
           <span class="quick-bay-sep" aria-hidden="true">-</span>
           <input class="quick-bay-in" id="quick-bay-c" type="text" inputmode="numeric" maxlength="4" placeholder="8" autocomplete="off" enterkeyhint="search" aria-label="구획 번호">
         </div>
-        <button type="submit" class="quick-bay-btn" id="quick-bay-btn">자세히 보기</button>
+        <button type="submit" class="quick-bay-btn" id="quick-bay-btn"><svg class="qb-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-6.2-5.1-6.2-10A6.2 6.2 0 0 1 12 4.8 6.2 6.2 0 0 1 18.2 11c0 4.9-6.2 10-6.2 10Z" fill="rgba(255,255,255,.22)" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"/><circle cx="10.6" cy="10.4" r="3.1" fill="none" stroke="#FFFFFF" stroke-width="1.9"/><path d="m12.9 12.7 2.6 2.6" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round"/></svg><span>자세히 보기</span></button>
       </form>
       <div class="quick-bay-err" id="quick-bay-err" role="alert" hidden></div>
     </div>
