@@ -2,14 +2,130 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>360px 확인용 임시 페이지</title>
+<title>zl 360px test harness</title>
 <style>
   html, body { margin: 0; padding: 0; background: #ffffff; }
-  iframe { display: block; width: 360px; height: 900px; border: 0; }
+  #f { display: block; width: 360px; height: 900px; border: 0; }
+  #out { position: fixed; left: 372px; top: 0; margin: 0; font: 12px/1.35 monospace; white-space: pre-wrap; max-width: 1000px; color: #111; }
 </style>
 </head>
 <body>
-<iframe id="f360" src="index.html?w=zl1231" title="360px 확인용"></iframe>
+<iframe id="f" aria-hidden="true" tabindex="-1" src="index.html?w=zlh2"></iframe>
+<pre id="out">loading</pre>
+<script>
+const q = new URLSearchParams(location.search);
+const c = q.get('case') || '14';
+const f = document.getElementById('f');
+const out = document.getElementById('out');
+const log = {};
+function report(){ out.textContent = JSON.stringify(log, null, 1); }
+function sleep(ms){ return new Promise(r => setTimeout(r, ms)); }
+function findZoneBtn(d, name){
+  let res = null;
+  d.querySelectorAll('.zone-open').forEach(b => {
+    const nm = b.querySelector('.zone-name');
+    if (nm && nm.textContent.trim() === name) res = b;
+  });
+  return res;
+}
+function expand(d, name){ const b = findZoneBtn(d, name); if (b && b.getAttribute('aria-expanded') !== 'true') b.click(); }
+function layoutOf(d, name){ const btn = findZoneBtn(d, name); return btn.closest('.zone-item').querySelector('.zd-layout'); }
+function touch(target, type, pts){
+  const ts = pts.map((p, i) => new Touch({ identifier: p.id || i + 1, target: target, clientX: p.x, clientY: p.y, pageX: p.x, pageY: p.y, screenX: p.x, screenY: p.y, radiusX: 8, radiusY: 8, force: 1 }));
+  const ev = new TouchEvent(type, { touches: (type === 'touchend' ? [] : ts), targetTouches: (type === 'touchend' ? [] : ts), changedTouches: ts, bubbles: true, cancelable: true });
+  target.dispatchEvent(ev);
+}
+f.addEventListener('load', async () => {
+  await sleep(700);
+  const d = f.contentDocument, w = f.contentWindow;
+  try {
+    if (c === '14') {
+      expand(d, '1-4 구간'); await sleep(60);
+      const lay = layoutOf(d, '1-4 구간');
+      lay.scrollIntoView({ block: 'start' }); w.scrollBy(0, -330);
+      log.done = '14';
+    }
+    if (c === '24') {
+      expand(d, '2-4 구간'); await sleep(60);
+      const lay = layoutOf(d, '2-4 구간');
+      lay.scrollIntoView({ block: 'start' }); w.scrollBy(0, -70);
+      log.done = '24';
+    }
+    if (c === '99' || c === '99zoom' || c === '99full' || c === 'pinch' || c === 'flag') {
+      expand(d, '9-9 구간'); await sleep(80);
+      const lay = layoutOf(d, '9-9 구간'); const st = lay.querySelector('.zl-stage');
+      lay.scrollIntoView({ block: 'start' }); w.scrollBy(0, -110);
+      log.stage = { w: st.clientWidth, h: st.clientHeight };
+      log.initial = { z: st.__zl.z, tx: st.__zl.tx, ty: st.__zl.ty, cls: st.className };
+      log.svgBox = lay.querySelector('svg.zl-svg').getAttribute('viewBox');
+      log.bays = lay.querySelectorAll('svg.zl-svg .zl-bay').length;
+      if (c === '99zoom') {
+        const btnIn = lay.querySelector('.zl-btn[data-zl-act="in"]');
+        btnIn.click(); btnIn.click();
+        log.afterPlus2 = { z: Math.round(st.__zl.z * 1000) / 1000, tx: Math.round(st.__zl.tx), ty: Math.round(st.__zl.ty), cls: st.className, transform: st.querySelector('.zl-pan').style.transform };
+        const r = st.getBoundingClientRect();
+        const x = r.left + r.width / 2, y = r.top + r.height / 2;
+        touch(st, 'touchstart', [{ x: x, y: y }]);
+        touch(st, 'touchmove', [{ x: x - 30, y: y - 24 }]);
+        touch(st, 'touchend', [{ x: x - 30, y: y - 24 }]);
+        log.after1FingerPan = { tx: Math.round(st.__zl.tx), ty: Math.round(st.__zl.ty) };
+        lay.querySelector('.zl-btn[data-zl-act="reset"]').click();
+        log.afterReset = { z: st.__zl.z, tx: st.__zl.tx, ty: st.__zl.ty, cls: st.className };
+        btnIn.click(); btnIn.click(); btnIn.click();
+        log.zoomForShot = { z: Math.round(st.__zl.z * 1000) / 1000, tx: Math.round(st.__zl.tx), ty: Math.round(st.__zl.ty) };
+      }
+      if (c === 'pinch') {
+        const r = st.getBoundingClientRect();
+        const x = r.left + r.width / 2, y = r.top + r.height / 2;
+        touch(st, 'touchstart', [{ id: 1, x: x - 20, y: y }, { id: 2, x: x + 20, y: y }]);
+        touch(st, 'touchmove', [{ id: 1, x: x - 60, y: y }, { id: 2, x: x + 60, y: y }]);
+        log.afterPinch_40to120 = { z: Math.round(st.__zl.z * 1000) / 1000, tx: Math.round(st.__zl.tx), ty: Math.round(st.__zl.ty) };
+        touch(st, 'touchend', [{ id: 1, x: x - 60, y: y }, { id: 2, x: x + 60, y: y }]);
+        touch(st, 'touchstart', [{ id: 1, x: x - 60, y: y }, { id: 2, x: x + 60, y: y }]);
+        touch(st, 'touchmove', [{ id: 1, x: x - 200, y: y }, { id: 2, x: x + 200, y: y }]);
+        log.afterPinch_120to400 = { z: Math.round(st.__zl.z * 1000) / 1000 };
+        touch(st, 'touchend', [{ id: 1, x: x - 200, y: y }, { id: 2, x: x + 200, y: y }]);
+        // pinch in to shrink
+        touch(st, 'touchstart', [{ id: 1, x: x - 200, y: y }, { id: 2, x: x + 200, y: y }]);
+        touch(st, 'touchmove', [{ id: 1, x: x - 40, y: y }, { id: 2, x: x + 40, y: y }]);
+        log.afterPinchIn = { z: Math.round(st.__zl.z * 1000) / 1000 };
+        touch(st, 'touchend', [{ id: 1, x: x - 40, y: y }, { id: 2, x: x + 40, y: y }]);
+        lay.querySelector('.zl-btn[data-zl-act="reset"]').click();
+      }
+      if (c === '99full') {
+        lay.querySelector('.zl-btn[data-zl-act="full"]').click();
+        await sleep(150);
+        const m = d.querySelector('.zl-modal'); log.modal = !!m;
+        if (m) {
+          const ms = m.querySelector('.zl-modal-stage');
+          log.modalStage = { w: ms.clientWidth, h: ms.clientHeight };
+          log.modalZ0 = Math.round(ms.__zl.z * 1000) / 1000; log.modalMin = Math.round(ms.__zl.min * 1000) / 1000;
+          const r = ms.getBoundingClientRect(); const x = r.left + r.width / 2, y = r.top + r.height / 2;
+          touch(ms, 'touchstart', [{ id: 1, x: x - 30, y: y }, { id: 2, x: x + 30, y: y }]);
+          touch(ms, 'touchmove', [{ id: 1, x: x - 100, y: y }, { id: 2, x: x + 100, y: y }]);
+          log.modalAfterPinch = { z: Math.round(ms.__zl.z * 1000) / 1000, tx: Math.round(ms.__zl.tx), ty: Math.round(ms.__zl.ty) };
+          touch(ms, 'touchend', [{ id: 1, x: x - 100, y: y }, { id: 2, x: x + 100, y: y }]);
+        }
+      }
+      if (c === 'flag') {
+        const bay = lay.querySelector('svg.zl-svg .zl-bay[data-zl-bay="9-9-50"]') || lay.querySelector('svg.zl-svg .zl-bay');
+        const bname = bay.getAttribute('data-zl-bay');
+        bay.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: w }));
+        await sleep(500);
+        log.clickedBay = bname;
+        log.mapName = d.getElementById('map-name') ? d.getElementById('map-name').textContent : null;
+        log.mapSign = d.getElementById('map-sign-txt') ? d.getElementById('map-sign-txt').textContent : null;
+        log.mapSub = d.getElementById('map-sub') ? d.getElementById('map-sub').textContent : null;
+        log.mapTop = Math.round(d.getElementById('map-card').getBoundingClientRect().top);
+        log.scrollY = w.scrollY;
+      }
+    }
+  } catch (e) { log.error = String(e && e.stack || e); }
+  log.hasLayout = !!d.querySelector('.zd-layout');
+  log.layoutCount = d.querySelectorAll('.zd-layout').length;
+  report();
+});
+window.addEventListener('error', e => { log.pageError = String(e.message); report(); });
+</script>
 </body>
 </html>
