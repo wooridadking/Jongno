@@ -3575,7 +3575,7 @@
   // ▼▼ 날짜별 관리A조 근무자·순찰구역 (2026년 12월 · 2027년 1월 확정 근무표) ▼▼
   const DUTY_INFO = {
     team: '관리A조',
-    date: '2026-12-31',              // 처음 열릴 때 보여 줄 날짜(오늘)
+    date: '2026-12-31',              // (구) 고정 날짜 — 이제 초기 표시는 서울 오늘 날짜를 사용
     quote: '오늘의 끝맺음이 내일의 멋진 시작을 만듭니다.',  // 오늘의 명언 한 줄(매일 오전 6시 업데이트 때 교체)
     quoteBy: '',                                                   // 필요하면 출처 (비우면 표시 안 함)
     dayTime: '08:00~20:00', nightTime: '20:00~08:00',
@@ -3910,7 +3910,9 @@
     const idx = Math.floor(((t - dutyUtc(DUTY_FIRST)) / 86400000) % 4 + 4) % 4;
     return '참고(미확정) · 관리A조는 4일 주기로 주간 ' + DUTY_CYCLE_DAY[idx] + ' / 야간 ' + DUTY_CYCLE_DAY[(idx + 3) % 4] + ' 차례';
   }
-  let dutyCurrent = DUTY_INFO.date;
+  // 날짜 기준: 서울(Asia/Seoul) 자정. 처음 열 때와 '오늘' 버튼은 서울 오늘 날짜를 쓴다.
+  let dutyCurrent = dutySeoulNow().iso;
+  let dutyFollowingToday = true; // 오늘을 보고 있는 동안만 자정에 자동 전환(수동으로 다른 날짜를 보면 유지)
   function renderDuty(iso) {
     if (!dutyIsoParts(iso)) return;
     dutyCurrent = iso;
@@ -4005,6 +4007,11 @@
       hh = String(d.getUTCHours()).padStart(2, '0'); mm = String(d.getUTCMinutes()).padStart(2, '0'); ss = String(d.getUTCSeconds()).padStart(2, '0');
     }
     el.textContent = hh + ':' + mm + ':' + ss;
+    // 열어 둔 페이지: 서울 자정이 지나면 오늘 날짜·근무 표시로 자동 전환
+    if (dutyFollowingToday) {
+      const todayIso = dutySeoulNow().iso;
+      if (todayIso !== dutyCurrent) renderDuty(todayIso);
+    }
   }
   tickKoreaClock();
   setInterval(tickKoreaClock, 1000);
@@ -4019,11 +4026,11 @@
     }
     renderDuty(dutyCurrent);
     if (input) {
-      input.addEventListener('change', () => { if (dutyIsoParts(input.value)) renderDuty(input.value); });
+      input.addEventListener('change', () => { if (dutyIsoParts(input.value)) { dutyFollowingToday = input.value === dutySeoulNow().iso; renderDuty(input.value); } });
     }
-    if (prev) prev.addEventListener('click', () => renderDuty(dutyShift(dutyCurrent, -1)));
-    if (next) next.addEventListener('click', () => renderDuty(dutyShift(dutyCurrent, 1)));
-    if (today) today.addEventListener('click', () => renderDuty(DUTY_INFO.date));
+    if (prev) prev.addEventListener('click', () => { const iso = dutyShift(dutyCurrent, -1); dutyFollowingToday = iso === dutySeoulNow().iso; renderDuty(iso); });
+    if (next) next.addEventListener('click', () => { const iso = dutyShift(dutyCurrent, 1); dutyFollowingToday = iso === dutySeoulNow().iso; renderDuty(iso); });
+    if (today) today.addEventListener('click', () => { dutyFollowingToday = true; renderDuty(dutySeoulNow().iso); });
     // 열어 둔 페이지에서도 08:00·20:00 전환과 날짜 변경을 반영(30초마다)
     setInterval(() => applyDutyBlink(), 30000);
   })();
