@@ -3584,6 +3584,88 @@
     dayMust: '삼청1 · 신교 · 옥인1 · 서인사',   // 주간 공통 필수 4곳
     nightFixed: '창신소담'                        // 야간 고정(매일 점검)
   };
+  // ---- 오늘의 명언: 서울 날짜(자정 기준)마다 하루 하나씩 순환 ----
+  const DAILY_QUOTES = [
+    { q: '새해 첫날, 새로운 마음으로 힘차게 시작합시다.', by: '현장 격언' },
+    { q: '오늘의 끝맺음이 내일의 멋진 시작을 만듭니다.', by: '' },
+    { q: '천 리 길도 한 걸음부터 시작된다.', by: '노자' },
+    { q: '오늘 할 수 있는 일을 내일로 미루지 마라.', by: '벤저민 프랭클린' },
+    { q: '실패는 성공으로 가는 길의 이정표다.', by: '토머스 에디슨' },
+    { q: '노력은 배신하지 않는다.', by: '속담' },
+    { q: '작은 일에도 정성을 다하면 세상을 바꿀 수 있다.', by: '중용' },
+    { q: '하루를 아끼는 사람이 인생을 아낀다.', by: '속담' },
+    { q: '안전은 습관에서 나온다.', by: '현장 격언' },
+    { q: '급할수록 돌아가라.', by: '속담' },
+    { q: '준비된 사람에게 기회는 찾아온다.', by: '루이 파스퇴르' },
+    { q: '오늘의 땀이 내일의 웃음이 된다.', by: '현장 격언' },
+    { q: '말보다 행동이 먼저다.', by: '속담' },
+    { q: '꾸준함이 재능을 이긴다.', by: '속담' },
+    { q: '어제보다 나은 오늘이면 충분하다.', by: '현장 격언' },
+    { q: '친절은 가장 강한 힘이다.', by: '현장 격언' },
+    { q: '한 번의 확인이 큰 사고를 막는다.', by: '현장 격언' },
+    { q: '시작이 반이다.', by: '속담' },
+    { q: '포기하지 않는 한 실패는 없다.', by: '현장 격언' },
+    { q: '좋은 습관은 좋은 하루를 만든다.', by: '아리스토텔레스' },
+    { q: '시간은 누구에게나 공평하다.', by: '속담' },
+    { q: '마음이 가벼우면 발걸음도 가볍다.', by: '현장 격언' },
+    { q: '어려운 길일수록 천천히, 그러나 멈추지 말고.', by: '공자' },
+    { q: '성실함은 가장 오래가는 실력이다.', by: '현장 격언' },
+    { q: '오늘도 무사히, 그것이 최고의 성과다.', by: '현장 격언' },
+    { q: '웃는 얼굴에 복이 온다.', by: '속담' },
+    { q: '작은 친절이 큰 신뢰를 만든다.', by: '현장 격언' },
+    { q: '계획 없는 하루는 흔들리기 쉽다.', by: '현장 격언' },
+    { q: '몸이 건강해야 마음도 건강하다.', by: '속담' },
+    { q: '한 사람의 안전이 모두의 안전이다.', by: '현장 격언' },
+    { q: '배움에는 끝이 없다.', by: '공자' },
+    { q: '좋은 하루는 좋은 마음에서 시작된다.', by: '현장 격언' },
+    { q: '인내는 쓰고 그 열매는 달다.', by: '장 자크 루소' },
+    { q: '서두르지 말고, 그러나 쉬지도 말고.', by: '괴테' },
+    { q: '오늘의 작은 성공을 소중히 여겨라.', by: '현장 격언' },
+    { q: '신뢰는 쌓는 데 오래 걸리고 무너지는 데는 순간이다.', by: '속담' },
+    { q: '현장은 정직하다. 한 만큼 돌아온다.', by: '현장 격언' },
+    { q: '어둠이 깊을수록 새벽은 가깝다.', by: '속담' },
+    { q: '건강은 최고의 재산이다.', by: '속담' },
+    { q: '말 한마디로 천 냥 빚을 갚는다.', by: '속담' },
+    { q: '기본을 지키는 사람이 오래간다.', by: '현장 격언' },
+    { q: '오늘 걷지 않으면 내일은 뛰어야 한다.', by: '속담' },
+    { q: '마음먹은 대로 된다.', by: '속담' },
+    { q: '좋은 동료가 좋은 현장을 만든다.', by: '현장 격언' },
+    { q: '실수는 누구나 한다. 반복하지 않는 것이 중요하다.', by: '현장 격언' },
+    { q: '하루하루가 쌓여 인생이 된다.', by: '현장 격언' },
+    { q: '감사하는 마음이 행복을 부른다.', by: '현장 격언' },
+    { q: '안전모보다 먼저 챙길 것은 안전 의식이다.', by: '현장 격언' },
+    { q: '느리더라도 올바른 방향으로.', by: '현장 격언' },
+    { q: '오늘의 노력이 내일의 자랑이 된다.', by: '현장 격언' },
+    { q: '힘들 때일수록 기본으로 돌아가라.', by: '현장 격언' },
+    { q: '작은 약속을 지키는 사람이 큰일을 맡는다.', by: '현장 격언' },
+    { q: '웃으며 일하면 하루가 짧아진다.', by: '현장 격언' },
+    { q: '확인, 또 확인. 그것이 프로의 습관이다.', by: '현장 격언' },
+    { q: '내일의 나를 위해 오늘의 나를 다독여라.', by: '현장 격언' },
+    { q: '길은 걷는 자에게 열린다.', by: '속담' },
+    { q: '한 걸음씩, 그러나 꾸준히.', by: '현장 격언' },
+    { q: '좋은 말은 좋은 관계를 만든다.', by: '현장 격언' },
+    { q: '오늘도 수고한 당신, 충분히 잘하고 있습니다.', by: '현장 격언' },
+    { q: '피곤한 하루 끝에는 따뜻한 쉼이 기다린다.', by: '현장 격언' },
+    { q: '안전하게 출근해서 안전하게 퇴근하자.', by: '현장 격언' },
+    { q: '마음의 여유가 사고를 막는다.', by: '현장 격언' },
+    { q: '어제 배운 것을 오늘 써먹어라.', by: '현장 격언' },
+    { q: '꾸준한 사람이 결국 이긴다.', by: '속담' },
+    { q: '새로운 하루, 새로운 마음으로.', by: '현장 격언' },
+    { q: '작은 배려가 현장을 따뜻하게 만든다.', by: '현장 격언' },
+    { q: '오늘의 최선을 다하면 후회는 없다.', by: '현장 격언' },
+    { q: '함께하면 멀리 갈 수 있다.', by: '속담' },
+  ];
+  let lastQuoteIso = '';
+  function applyDailyQuote(iso) {
+    const el = document.getElementById('quote-text');
+    if (!el || !iso || iso === lastQuoteIso) return;
+    const p = iso.split('-').map(Number);
+    if (p.length !== 3 || p.some(isNaN)) return;
+    const dayNum = Math.floor(Date.UTC(p[0], p[1] - 1, p[2]) / 86400000);
+    const item = DAILY_QUOTES[(((dayNum + 57) % DAILY_QUOTES.length) + DAILY_QUOTES.length) % DAILY_QUOTES.length]; // 2027-01-01 새해 명언부터 시작
+    el.textContent = '“' + item.q + '”' + (item.by ? ' — ' + item.by : '');
+    lastQuoteIso = iso;
+  }
   // 12월 관리A조 주야비휴 + 12월 관리조 주간·야간 동선 운영 계획
   // day/night: 근무자(성만 남기고 마스킹) · dayExtra: 주간 추가 방문지 · nightMust: 야간 필수 방문지 · nightExtra: 야간 추가 방문지 ('' = 추가 없음)
   const DUTY_CALENDAR = {
@@ -4009,11 +4091,10 @@
       hh = String(d.getUTCHours()).padStart(2, '0'); mm = String(d.getUTCMinutes()).padStart(2, '0'); ss = String(d.getUTCSeconds()).padStart(2, '0');
     }
     el.textContent = hh + ':' + mm + ':' + ss;
-    // 열어 둔 페이지: 서울 자정이 지나면 오늘 날짜·근무 표시로 자동 전환
-    if (dutyFollowingToday) {
-      const todayIso = dutySeoulNow().iso;
-      if (todayIso !== dutyCurrent) renderDuty(todayIso);
-    }
+    // 열어 둔 페이지: 서울 자정이 지나면 오늘 날짜·근무 표시와 오늘의 명언이 자동 전환
+    const todayIso = dutySeoulNow().iso;
+    applyDailyQuote(todayIso);
+    if (dutyFollowingToday && todayIso !== dutyCurrent) renderDuty(todayIso);
   }
   tickKoreaClock();
   setInterval(tickKoreaClock, 1000);
@@ -4022,10 +4103,7 @@
     const prev = document.getElementById('duty-prev');
     const next = document.getElementById('duty-next');
     const today = document.getElementById('duty-today');
-    const quoteEl = document.getElementById('quote-text');
-    if (quoteEl && DUTY_INFO.quote) {
-      quoteEl.textContent = '“' + DUTY_INFO.quote + '”' + (DUTY_INFO.quoteBy ? ' — ' + DUTY_INFO.quoteBy : '');
-    }
+    applyDailyQuote(dutySeoulNow().iso);
     renderDuty(dutyCurrent);
     if (input) {
       input.addEventListener('change', () => { if (dutyIsoParts(input.value)) { dutyFollowingToday = input.value === dutySeoulNow().iso; renderDuty(input.value); } });
