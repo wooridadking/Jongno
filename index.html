@@ -2799,6 +2799,48 @@
     color: var(--quiet);
     padding: 0 1px;
   }
+  /* 도면 좌우 중앙 이동 바 (◀ 왼쪽 | 오른쪽 ▶) */
+  .zl-pan-bar {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    height: 36px;
+    margin-top: 6px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: linear-gradient(180deg, #FFFFFF 0%, #EAF2FF 100%);
+    border: 1.4px solid #1D4ED8;
+    box-shadow: 0 2px 5px rgba(29, 78, 216, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    -webkit-user-select: none;
+    user-select: none;
+    touch-action: manipulation;
+  }
+  .zl-pan-bar .zl-pb-btn {
+    flex: 1 1 50%;
+    min-width: 0;
+    appearance: none;
+    -webkit-appearance: none;
+    border: 0;
+    background: transparent;
+    color: #1E3A8A;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 0 8px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .zl-pan-bar .zl-pb-btn:active:not(:disabled) { background: #DBEAFE; }
+  .zl-pan-bar .zl-pb-divider { flex: 0 0 1px; width: 1px; background: #93C5FD; margin: 7px 0; }
+  .zl-pan-bar .zl-pb-btn:disabled { opacity: 0.38; cursor: default; }
+  .zl-pan-bar.is-static { border-color: #94A3B8; box-shadow: none; background: #F1F5F9; }
+  .zl-pan-bar.is-static .zl-pb-btn { color: #64748B; opacity: 0.4; }
+  .zl-modal .zl-pan-bar { flex: 0 0 auto; margin-top: 2px; }
   .zl-bay { cursor: pointer; }
   .zl-bay-off { cursor: default; }
   /* ---- 🗺️ 지도·길찾기 카드: 지도 바로 아래 검색·선택 도면 + 선택 구획 깜박임 ---- */
@@ -5151,6 +5193,15 @@ function zlBuildZone(zi, selBay) {
   return { W: Wv, H: Hv, svg: parts.join(''), rot: rot, segs: segs.length, corridor: corridor, focus: focus, oneway: !!owInfo, owFlip: owFlip };
 }
 
+/* ---- 도면 좌우 이동 바 (◀ 왼쪽 | 오른쪽 ▶) ---- */
+function zlPanBarHtml() {
+  return '<div class="zl-pan-bar" role="group" aria-label="도면 좌우 이동">'
+    + '<button type="button" class="zl-pb-btn zl-pb-left" data-zl-pan="left" aria-label="도면 왼쪽으로 이동">◀ 왼쪽</button>'
+    + '<span class="zl-pb-divider" aria-hidden="true"></span>'
+    + '<button type="button" class="zl-pb-btn zl-pb-right" data-zl-pan="right" aria-label="도면 오른쪽으로 이동">오른쪽 ▶</button>'
+    + '</div>';
+}
+
 /* ---- 카드 안 HTML 래퍼 ---- */
 function zlLayoutHtml(zi, opts) {
   opts = opts || {};
@@ -5173,6 +5224,7 @@ function zlLayoutHtml(zi, opts) {
     + (res.oneway ? `<div class="zl-oneway-badge" title="차량 진입(왼쪽) → 진출(오른쪽)">일방통행 →</div>` : '')
     + `<div class="zl-north" aria-hidden="true"><svg viewBox="0 0 30 30" width="26" height="26"><circle cx="15" cy="15" r="14" fill="#0F2A5B" stroke="#FFFFFF" stroke-width="1.5"/><g transform="rotate(${rot} 15 15)"><path d="M15 5.5 L19.5 16 L15 13.6 L10.5 16 Z" fill="#FFFFFF"/></g><text x="15" y="24.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="#FFFFFF" style="font-family:inherit">N</text></svg></div>`
     + `</div>`
+    + zlPanBarHtml()
     + `<div class="zl-hint">← 좌우로 밀거나 손가락으로 확대 →</div>`
     + `<div class="zl-legend">${(res.oneway ? '일방통행(좌→우 진입 방향) · ' : '') + (selBay ? '빨간 깜박임=선택 구획 · 녹색 숫자=구획 뒷자리 · 가로로 밀기/확대' : '녹색 숫자=구획 뒷자리 · 작은 점=구획 위치 · 가로로 밀기/확대')}</div>`
     + `</div>`;
@@ -5181,32 +5233,113 @@ function zlLayoutHtml(zi, opts) {
 
   /* ===== 🗺️ 개별구획 위치 도면: 가로 연속 스트립·핀치 줌·패닝·전체화면 ===== */
   let zlSuppressClick = 0;
+  function zlTxBounds(stage) {
+    const st = stage.__zl;
+    const sw = stage.clientWidth;
+    const w = st.W * st.s;
+    if (w <= sw + 0.5) return { lo: (sw - w) / 2, hi: (sw - w) / 2, scrollable: false };
+    let hi = 0, lo = sw - w;
+    // 선택 구획(data-focus-x)이 도로 양 끝에 가까워도 화면 정중앙에 올 수 있도록
+    // 좌/우로 스테이지 폭의 25%까지 빈 여백을 허용한다.
+    if (st.focusX != null && isFinite(st.focusX)) {
+      const want = sw / 2 - st.focusX * st.s;
+      const extra = sw * 0.25;
+      if (want > hi) hi = Math.min(want, extra);
+      if (want < lo) lo = Math.max(want, sw - w - extra);
+    }
+    return { lo: lo, hi: hi, scrollable: true };
+  }
   function zlApplyStage(stage) {
     const st = stage.__zl;
     if (!st) return;
     const sw = stage.clientWidth, sh = stage.clientHeight;
     st.s = st.base * st.z;
     const w = st.W * st.s, h = st.H * st.s;
-    if (w <= sw + 0.5) st.tx = (sw - w) / 2;
-    else {
-      const mn = sw - w;
-      let hi = 0, lo = mn;
-      // 선택 구획(data-focus-x)이 도로 양 끝에 가까워도 화면 정중앙에 올 수 있도록
-      // 좌/우로 스테이지 폭의 25%까지 빈 여백을 허용한다.
-      if (st.focusX != null && isFinite(st.focusX)) {
-        const want = sw / 2 - st.focusX * st.s;
-        const extra = sw * 0.25;
-        if (want > hi) hi = Math.min(want, extra);
-        if (want < lo) lo = Math.max(want, mn - extra);
-      }
-      if (st.tx > hi) st.tx = hi; if (st.tx < lo) st.tx = lo;
-    }
+    const bx = zlTxBounds(stage);
+    if (!bx.scrollable) st.tx = bx.hi;
+    else { if (st.tx > bx.hi) st.tx = bx.hi; if (st.tx < bx.lo) st.tx = bx.lo; }
     if (h <= sh + 0.5) st.ty = (sh - h) / 2;
     else { const mn = sh - h; if (st.ty > 0) st.ty = 0; if (st.ty < mn) st.ty = mn; }
     st.pan.style.transform = 'translate(' + st.tx.toFixed(1) + 'px,' + st.ty.toFixed(1) + 'px) scale(' + st.s.toFixed(4) + ')';
     stage.classList.toggle('is-zoomed', st.z > 1.01);
     stage.classList.toggle('is-panx', w > sw + 0.5);
     stage.classList.toggle('is-pany', h > sh + 0.5);
+    zlUpdatePanBar(stage);
+  }
+  function zlUpdatePanBar(stage) {
+    const st = stage && stage.__zl;
+    if (!st) return;
+    const bar = stage.__zlPanBar;
+    if (!bar) return;
+    const bx = zlTxBounds(stage);
+    const leftBtn = bar.querySelector('[data-zl-pan="left"]');
+    const rightBtn = bar.querySelector('[data-zl-pan="right"]');
+    bar.classList.toggle('is-static', !bx.scrollable);
+    if (leftBtn) leftBtn.disabled = !bx.scrollable || st.tx >= bx.hi - 0.6;
+    if (rightBtn) rightBtn.disabled = !bx.scrollable || st.tx <= bx.lo + 0.6;
+  }
+  function zlAnimateTx(stage, target, ms) {
+    const st = stage && stage.__zl;
+    if (!st) return;
+    if (st._animRaf) { cancelAnimationFrame(st._animRaf); st._animRaf = 0; }
+    const bx = zlTxBounds(stage);
+    if (!bx.scrollable) { zlUpdatePanBar(stage); return; }
+    target = Math.max(bx.lo, Math.min(bx.hi, target));
+    const t0 = st.tx, t1 = target;
+    if (Math.abs(t1 - t0) < 0.5) { zlUpdatePanBar(stage); return; }
+    const nowFn = (typeof performance !== 'undefined' && performance.now) ? function () { return performance.now(); } : function () { return Date.now(); };
+    const start = nowFn(), dur = ms || 230;
+    function frame() {
+      let k = (nowFn() - start) / dur; if (k > 1) k = 1;
+      const e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      st.tx = t0 + (t1 - t0) * e;
+      zlApplyStage(stage);
+      if (k < 1) st._animRaf = requestAnimationFrame(frame); else st._animRaf = 0;
+    }
+    st._animRaf = requestAnimationFrame(frame);
+  }
+  function zlBindPanBar(stage) {
+    const parent = stage.parentNode;
+    const bar = parent ? parent.querySelector('.zl-pan-bar') : null;
+    if (!bar) return;
+    stage.__zlPanBar = bar;
+    if (bar.__zlBound) { zlUpdatePanBar(stage); return; }
+    bar.__zlBound = true;
+    const btns = bar.querySelectorAll('[data-zl-pan]');
+    for (let bi = 0; bi < btns.length; bi++) {
+      (function (btn) {
+        const key = btn.getAttribute('data-zl-pan');
+        let holdTimer = 0, repeatTimer = 0, held = false;
+        function step(frac) {
+          const st = stage.__zl; if (!st) return;
+          const sw = stage.clientWidth;
+          const dir = key === 'left' ? 1 : -1; // 왼쪽 = 카메라 왼쪽(tx 증가), 오른쪽 = 카메라 오른쪽(tx 감소)
+          zlAnimateTx(stage, st.tx + dir * sw * frac, 240);
+        }
+        function stopHold() {
+          if (holdTimer) { clearTimeout(holdTimer); holdTimer = 0; }
+          if (repeatTimer) { clearInterval(repeatTimer); repeatTimer = 0; }
+        }
+        btn.addEventListener('pointerdown', function () {
+          if (btn.disabled) return;
+          held = false;
+          holdTimer = setTimeout(function () {
+            held = true;
+            repeatTimer = setInterval(function () {
+              if (btn.disabled) { stopHold(); return; }
+              step(0.34);
+            }, 240);
+          }, 380);
+        });
+        ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (ev) { btn.addEventListener(ev, stopHold); });
+        btn.addEventListener('click', function () {
+          if (held) { held = false; return; }
+          step(0.6);
+        });
+        btn.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+      })(btns[bi]);
+    }
+    zlUpdatePanBar(stage);
   }
   function zlRelayoutStage(stage, reset) {
     const st = stage && stage.__zl;
@@ -5217,7 +5350,7 @@ function zlLayoutHtml(zi, opts) {
     if (st.modal) base = (st.W <= sw * 1.25) ? Math.min(fitW, fitH) : Math.min(fitH * 0.45, 2.6);
     else base = (st.W <= sw * 1.15) ? Math.min(fitW, fitH) : Math.min(fitH, 1.75);
     st.base = Math.max(0.05, base);
-    if (reset) { st.z = 1; st.tx = 0; st.ty = 0; }
+    if (reset) { if (st._animRaf) { cancelAnimationFrame(st._animRaf); st._animRaf = 0; } st.z = 1; st.tx = 0; st.ty = 0; }
     // 선택 구획(data-focus-x)의 X 좌표가 화면 정중앙에 오도록 자동 수평 이동
     if (reset && st.focusX != null && isFinite(st.focusX)) {
       const w = st.W * st.base * st.z;
@@ -5228,6 +5361,7 @@ function zlLayoutHtml(zi, opts) {
   function zlZoomAt(stage, factor, cx, cy) {
     const st = stage && stage.__zl;
     if (!st) return;
+    if (st._animRaf) { cancelAnimationFrame(st._animRaf); st._animRaf = 0; }
     const nz = Math.max(st.min, Math.min(st.max, st.z * factor));
     if (Math.abs(nz - st.z) < 1e-4) return;
     const ratio = nz / st.z;
@@ -5239,6 +5373,7 @@ function zlLayoutHtml(zi, opts) {
   function zlResetZoom(stage) {
     const st = stage && stage.__zl;
     if (!st) return;
+    if (st._animRaf) { cancelAnimationFrame(st._animRaf); st._animRaf = 0; }
     const sw = Math.max(1, stage.clientWidth);
     st.z = 1; st.tx = 0; st.ty = 0;
     if (st.focusX != null && isFinite(st.focusX) && st.W * st.base > sw + 0.5) {
@@ -5261,9 +5396,11 @@ function zlLayoutHtml(zi, opts) {
     };
     stage.__zl = st;
     zlRelayoutStage(stage, true);
+    zlBindPanBar(stage);
     let ts = null;
     function ov() { return { x: st.W * st.s > stage.clientWidth + 0.5, y: st.H * st.s > stage.clientHeight + 0.5 }; }
     stage.addEventListener('touchstart', function (e) {
+      if (st._animRaf) { cancelAnimationFrame(st._animRaf); st._animRaf = 0; }
       if (e.touches.length === 2) {
         const a = e.touches[0], b = e.touches[1];
         const d0 = Math.sqrt(Math.pow(a.clientX - b.clientX, 2) + Math.pow(a.clientY - b.clientY, 2)) || 1;
@@ -5325,6 +5462,7 @@ function zlLayoutHtml(zi, opts) {
     stage.addEventListener('touchcancel', tEnd);
     stage.addEventListener('mousedown', function (e) {
       if (e.button !== 0) return;
+      if (st._animRaf) { cancelAnimationFrame(st._animRaf); st._animRaf = 0; }
       const o = ov();
       if (!o.x && !o.y) return;
       let dragging = false;
@@ -5397,6 +5535,7 @@ function zlLayoutHtml(zi, opts) {
       + '<div class="zl-modal-stage" data-w="' + stage.dataset.w + '" data-h="' + stage.dataset.h + '" data-zi="' + (stage.dataset.zi || '') + '" data-modal="1"' + (stage.dataset.focusX ? ' data-focus-x="' + stage.dataset.focusX + '"' : '') + '><div class="zl-pan">' + svg.outerHTML.replace(/zlx-/g, 'zlmx-').replace(/zlclip-/g, 'zlmclip-') + '</div>'
       + (owBadgeEl ? '<div class="zl-oneway-badge" title="차량 진입(왼쪽) → 진출(오른쪽)">' + owBadgeEl.textContent + '</div>' : '')
       + '<div class="zl-north" aria-hidden="true">' + (northEl ? northEl.innerHTML : '') + '</div></div>'
+      + zlPanBarHtml()
       + '<div class="zl-hint">← 좌우로 밀거나 손가락으로 확대 →</div>'
       + '<div class="zl-legend">' + legendHtml + '</div>';
     document.body.appendChild(m);
