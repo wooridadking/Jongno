@@ -283,6 +283,120 @@ f.addEventListener('load', async () => {
       window.__step = 'ow'; readyMark = 'OW'; report(); return;
     }
 
+    if (STEP === 'all') {
+      const a = d.getElementById('quick-bay-a'), b = d.getElementById('quick-bay-b'), c = d.getElementById('quick-bay-c');
+      const btn = d.getElementById('quick-bay-btn'), form = d.getElementById('quick-bay-form');
+      const nameOf = () => d.getElementById('map-name').textContent.replace(/\s+/g, ' ').trim();
+      const selOf = () => { const l = d.querySelector('#map-zone-layout .zd-layout'); return l ? l.dataset.selbay : null; };
+      // 1) 3칸 입력 → 보기
+      setInp(a, '12'); await sleep(50); setInp(b, '18'); await sleep(50); setInp(c, '8'); await sleep(50);
+      log.vals = [a.value, b.value, c.value];
+      btn.click(); await sleep(2700);
+      const ma = mapAudit(d, w);
+      log.run = { mapName: nameOf(), selBay: selOf(), layoutTitle: ma.layoutTitle, layoutHidden: ma.layoutHidden, mapCardTop: ma.mapCardTop, scrollY: ma.scrollY, pulseCount: ma.pulseCount, animNum: ma.animNum, animPulse: ma.animPulse, onewayBadge: ma.onewayBadge, panBar: ma.panBar, poiN: ma.poiChips.length, poiChips: ma.poiChips, errHidden: ma.errHidden, active: d.activeElement ? d.activeElement.tagName : null };
+      // 2) 잘못된 번호
+      setInp(a, '99'); await sleep(30); setInp(b, '99'); await sleep(30); setInp(c, '99'); await sleep(30);
+      btn.click(); await sleep(400);
+      log.bad = { errHidden: d.getElementById('quick-bay-err').hidden, errText: d.getElementById('quick-bay-err').textContent.trim(), mapName: nameOf() };
+      setInp(a, ''); setInp(b, ''); setInp(c, ''); await sleep(30); btn.click(); await sleep(150);
+      log.empty = { errHidden: d.getElementById('quick-bay-err').hidden, errText: d.getElementById('quick-bay-err').textContent.trim() };
+      setInp(a, '12'); await sleep(60); log.clearedOnInput = d.getElementById('quick-bay-err').hidden;
+      // 3) 붙여넣기 분할
+      a.value = '2-4-27'; a.dispatchEvent(new Event('input', { bubbles: true })); await sleep(80);
+      log.paste = { vals: [a.value, b.value, c.value], focus: d.activeElement ? d.activeElement.id : null };
+      btn.click(); await sleep(2600);
+      log.pasteResult = { mapName: nameOf(), selBay: selOf() };
+      // 2칸만 → 구간 첫 구획
+      setInp(a, '12'); await sleep(30); setInp(b, '18'); await sleep(30); setInp(c, ''); await sleep(30);
+      btn.click(); await sleep(2600);
+      log.twoPart = { mapName: nameOf(), selBay: selOf() };
+      // 키보드 '-' '.' '/' → 다음 칸
+      a.focus(); a.value = '12';
+      a.dispatchEvent(new w.KeyboardEvent('keydown', { key: '-', bubbles: true, cancelable: true })); const k1 = d.activeElement.id;
+      b.focus(); b.dispatchEvent(new w.KeyboardEvent('keydown', { key: '.', bubbles: true, cancelable: true })); const k2 = d.activeElement.id;
+      c.focus(); c.dispatchEvent(new w.KeyboardEvent('keydown', { key: '/', bubbles: true, cancelable: true })); const k3 = d.activeElement.id;
+      log.keyNav = { dash: k1, dot: k2, slash: k3 };
+      // 앞자리 0 정규화 02-04-027 → 2-4-27
+      setInp(a, '02'); await sleep(20); setInp(b, '04'); await sleep(20); setInp(c, '027'); await sleep(20);
+      form.requestSubmit(); await sleep(2500);
+      log.leadingZero = { mapName: nameOf(), selBay: selOf() };
+      // 다른 탭에서 보기 → 구간 탭 전환
+      const ft = d.querySelector('.tab-btn[data-tab="freeze"]'); if (ft) { ft.click(); await sleep(100); }
+      setInp(a, '9'); await sleep(20); setInp(b, '9'); await sleep(20); setInp(c, '14'); await sleep(20);
+      btn.click(); await sleep(2500);
+      log.otherTab = { zonesTab: d.querySelector('.tab-btn[data-tab="zones"]').classList.contains('active'), mapName: nameOf(), layoutHidden: d.getElementById('map-zone-layout').hidden, mapCardTop: Math.round(d.getElementById('map-card').getBoundingClientRect().top) };
+      // 4) 12-18 일방통행 + 좌우 이동 바
+      a.value = '12-18-8'; a.dispatchEvent(new Event('input', { bubbles: true })); await sleep(60);
+      btn.click(); await sleep(2600);
+      const lay = d.getElementById('map-zone-layout'), stage = lay.querySelector('.zl-stage');
+      const rb = lay.querySelector('.zl-pan-bar [data-zl-pan="right"]'), lb = lay.querySelector('.zl-pan-bar [data-zl-pan="left"]');
+      const ow = { badge: lay.querySelector('.zl-oneway-badge') ? lay.querySelector('.zl-oneway-badge').textContent.trim() : null, bar: lay.querySelector('.zl-pan-bar') ? lay.querySelector('.zl-pan-bar').textContent.replace(/\s+/g,' ').trim() : null, tx0: stage && stage.__zl ? +stage.__zl.tx.toFixed(1) : null, poi: Array.from(lay.querySelectorAll('.zl-pois > g > title')).map(t => t.textContent) };
+      if (rb && !rb.disabled) { rb.click(); await sleep(450); ow.txAfterRight = +stage.__zl.tx.toFixed(1); ow.leftDis = lb.disabled; ow.rightDis = rb.disabled; }
+      if (lb && !lb.disabled) { lb.click(); await sleep(450); ow.txAfterLeft = +stage.__zl.tx.toFixed(1); ow.leftDis2 = lb.disabled; ow.rightDis2 = rb.disabled; }
+      log.ow = ow;
+      // 5) 전체 구간 도면 칩 집계
+      const zsearch = d.getElementById('zone-search');
+      let dispTotal = 0, zonesWithDisp = 0, chipOverlaps = 0, numOverlaps = 0, dotOverlaps = 0, outOfStage = 0, built = 0;
+      const per = {}, target = {}, mismatch = [];
+      for (const [zn, bay] of ZONE_FIRST) {
+        zsearch.value = bay; zsearch.dispatchEvent(new Event('input', { bubbles: true }));
+        if (lay.hidden) { mismatch.push([zn, 'hidden']); continue; }
+        let ttl = lay.querySelector('.zl-title') ? lay.querySelector('.zl-title').textContent : '';
+        if (ttl.indexOf(zn) === -1) {
+          zsearch.value = zn; zsearch.dispatchEvent(new Event('input', { bubbles: true }));
+          ttl = lay.querySelector('.zl-title') ? lay.querySelector('.zl-title').textContent : '';
+          if (lay.hidden || ttl.indexOf(zn) === -1) { mismatch.push([zn, ttl.slice(0, 30)]); continue; }
+        }
+        const stg = lay.querySelector('.zl-stage'), svg = stg ? stg.querySelector('svg.zl-svg') : null;
+        if (!svg) continue;
+        built++;
+        const Wv = parseFloat(svg.getAttribute('width'));
+        const chips = Array.from(stg.querySelectorAll('.zl-pois > g'));
+        const rects = chips.map(g => { const r = g.querySelector('rect'); return { x: +r.getAttribute('x'), y: +r.getAttribute('y'), w: +r.getAttribute('width'), h: +r.getAttribute('height') }; });
+        const titles = chips.map(g => (g.querySelector('title') ? g.querySelector('title').textContent : g.textContent));
+        if (rects.length) { zonesWithDisp++; dispTotal += rects.length; }
+        per[zn] = rects.length;
+        for (let i = 0; i < rects.length; i++) {
+          const R = rects[i];
+          if (R.x < -0.5 || R.x + R.w > Wv + 0.5) outOfStage++;
+          for (let j = i + 1; j < rects.length; j++) {
+            const S = rects[j];
+            if (R.x < S.x + S.w - 0.05 && R.x + R.w > S.x + 0.05 && R.y < S.y + S.h - 0.05 && R.y + R.h > S.y + 0.05) chipOverlaps++;
+          }
+          const nums = Array.from(svg.querySelectorAll('text.zl-num'));
+          for (const t of nums) {
+            const tx = +t.getAttribute('x'), ty = +t.getAttribute('y'), fs = +t.getAttribute('font-size'), len = t.textContent.length;
+            const half = len * fs * 0.58 / 2 + 0.5;
+            if (R.x < tx + half - 0.05 && R.x + R.w > tx - half + 0.05 && R.y < ty + fs * 0.2 - 0.05 && R.y + R.h > ty - fs * 0.8 + 0.05) numOverlaps++;
+          }
+          const dots = Array.from(svg.querySelectorAll('circle.zl-dot'));
+          for (const cc of dots) {
+            const cx = +cc.getAttribute('cx'), cy = +cc.getAttribute('cy'), rr = +cc.getAttribute('r') || 2.3;
+            if (R.x < cx + rr && R.x + R.w > cx - rr && R.y < cy + rr && R.y + R.h > cy - rr) dotOverlaps++;
+          }
+        }
+        if (zn === '2-4 구간' || zn === '9-9 구간' || zn === '12-18 구간' || zn === '2-1 구간') {
+          target[zn] = { displayed: rects.length, names: titles, Wv: Wv, Hv: parseFloat(svg.getAttribute('height')) };
+        }
+      }
+      log.poi = { zonesWithDisplayed: zonesWithDisp, displayedTotal: dispTotal, zonesBuilt: built, chipOverlaps: chipOverlaps, numOverlaps: numOverlaps, dotOverlaps: dotOverlaps, outOfStage: outOfStage, mismatchN: mismatch.length, mismatch: mismatch.slice(0, 8), target: target, top: listOf(per).slice(0, 12) };
+      function listOf(p) { return Object.keys(p).filter(k => p[k] > 0).map(k => [k, p[k]]).sort((x, y) => y[1] - x[1]); }
+      log.winErrors = window.__errs;
+      window.__step = 'all'; readyMark = 'ALL'; report(); return;
+    }
+
+    if (STEP === 'leftshot') {
+      const a = d.getElementById('quick-bay-a');
+      a.value = '12-18-8'; a.dispatchEvent(new Event('input', { bubbles: true })); await sleep(60);
+      d.getElementById('quick-bay-btn').click(); await sleep(2700);
+      const lb = d.querySelector('#map-zone-layout .zl-pan-bar [data-zl-pan="left"]');
+      for (let i = 0; i < 5; i++) { if (lb && !lb.disabled) { lb.click(); await sleep(380); } }
+      freezeAnimations(d);
+      const lay = d.getElementById('map-zone-layout');
+      log.leftshot = { selBay: (lay.querySelector('.zd-layout') || {dataset:{}}).dataset.selbay || null, chips: Array.from(lay.querySelectorAll('.zl-pois > g > title')).map(t => t.textContent), tx: lay.querySelector('.zl-stage') && lay.querySelector('.zl-stage').__zl ? +lay.querySelector('.zl-stage').__zl.tx.toFixed(1) : null, winErrors: window.__errs };
+      window.__step = 'leftshot'; readyMark = 'LEFTSHOT'; report(); return;
+    }
+
     // default audit
     log.initial = mapAudit(d, w);
     log.winErrors = window.__errs;
