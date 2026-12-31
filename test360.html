@@ -10,14 +10,14 @@
 </style>
 </head>
 <body>
-<iframe id="f" aria-hidden="true" tabindex="-1" src="index.html?w=zlh2"></iframe>
+<iframe id="f" tabindex="-1" src="index.html?w=zlh3"></iframe>
 <pre id="out">loading</pre>
 <script>
-const q = new URLSearchParams(location.search);
-const c = q.get('case') || '14';
 const f = document.getElementById('f');
 const out = document.getElementById('out');
-const log = {};
+window.__step = 'boot';
+window.__res = {};
+const log = window.__res;
 function report(){ out.textContent = JSON.stringify(log, null, 1); }
 function sleep(ms){ return new Promise(r => setTimeout(r, ms)); }
 function findZoneBtn(d, name){
@@ -29,101 +29,135 @@ function findZoneBtn(d, name){
   return res;
 }
 function expand(d, name){ const b = findZoneBtn(d, name); if (b && b.getAttribute('aria-expanded') !== 'true') b.click(); }
+function collapse(d, name){ const b = findZoneBtn(d, name); if (b && b.getAttribute('aria-expanded') === 'true') b.click(); }
 function layoutOf(d, name){ const btn = findZoneBtn(d, name); return btn.closest('.zone-item').querySelector('.zd-layout'); }
-function touch(target, type, pts){
+function tar(target, type, pts){
   const ts = pts.map((p, i) => new Touch({ identifier: p.id || i + 1, target: target, clientX: p.x, clientY: p.y, pageX: p.x, pageY: p.y, screenX: p.x, screenY: p.y, radiusX: 8, radiusY: 8, force: 1 }));
   const ev = new TouchEvent(type, { touches: (type === 'touchend' ? [] : ts), targetTouches: (type === 'touchend' ? [] : ts), changedTouches: ts, bubbles: true, cancelable: true });
   target.dispatchEvent(ev);
+  return ev;
 }
 f.addEventListener('load', async () => {
-  await sleep(700);
+  await sleep(800);
   const d = f.contentDocument, w = f.contentWindow;
   try {
-    if (c === '14') {
-      expand(d, '1-4 구간'); await sleep(60);
-      const lay = layoutOf(d, '1-4 구간');
-      lay.scrollIntoView({ block: 'start' }); w.scrollBy(0, -330);
-      log.done = '14';
+    // ---------- 1) 1-4 구간 ----------
+    expand(d, '1-4 구간'); await sleep(80);
+    let lay = layoutOf(d, '1-4 구간');
+    lay.scrollIntoView({ block: 'start' }); w.scrollBy(0, -330);
+    log.c14 = { viewBox: lay.querySelector('svg.zl-svg').getAttribute('viewBox'), stageW: lay.querySelector('.zl-stage').clientWidth, stageH: lay.querySelector('.zl-stage').clientHeight, bays: lay.querySelectorAll('svg.zl-svg .zl-bay').length, title: lay.querySelector('.zl-title').textContent };
+    window.__step = '14'; report();
+    await sleep(6500);
+
+    // ---------- 2) 2-4 구간 ----------
+    collapse(d, '1-4 구간'); expand(d, '2-4 구간'); await sleep(120);
+    lay = layoutOf(d, '2-4 구간');
+    lay.scrollIntoView({ block: 'start' }); w.scrollBy(0, -70);
+    log.c24 = { viewBox: lay.querySelector('svg.zl-svg').getAttribute('viewBox'), stageW: lay.querySelector('.zl-stage').clientWidth, stageH: lay.querySelector('.zl-stage').clientHeight, bays: lay.querySelectorAll('svg.zl-svg .zl-bay').length, panels: lay.querySelectorAll('svg.zl-svg clipPath').length };
+    window.__step = '24'; report();
+    await sleep(6500);
+
+    // ---------- 3) 9-9 구간 + 확대/축소/초기화/1손가락 이동 ----------
+    collapse(d, '2-4 구간'); expand(d, '9-9 구간'); await sleep(150);
+    lay = layoutOf(d, '9-9 구간');
+    const st = lay.querySelector('.zl-stage');
+    lay.scrollIntoView({ block: 'start' }); w.scrollBy(0, -110);
+    log.c99 = { viewBox: lay.querySelector('svg.zl-svg').getAttribute('viewBox'), stageW: st.clientWidth, stageH: st.clientHeight, bays: lay.querySelectorAll('svg.zl-svg .zl-bay').length, initial: { z: st.__zl.z, tx: st.__zl.tx, ty: st.__zl.ty, cls: st.className } };
+    const btnIn = lay.querySelector('.zl-btn[data-zl-act="in"]');
+    const btnOut = lay.querySelector('.zl-btn[data-zl-act="out"]');
+    const btnReset = lay.querySelector('.zl-btn[data-zl-act="reset"]');
+    btnIn.click(); btnIn.click();
+    log.c99.afterPlus2 = { z: Math.round(st.__zl.z * 1000) / 1000, tx: Math.round(st.__zl.tx), ty: Math.round(st.__zl.ty), cls: st.className, transform: st.querySelector('.zl-pan').style.transform };
+    // 1손가락 드래그(확대 상태)
+    let r = st.getBoundingClientRect();
+    let x = r.left + r.width / 2, y = r.top + r.height / 2;
+    tar(st, 'touchstart', [{ x: x, y: y }]);
+    tar(st, 'touchmove', [{ x: x - 30, y: y - 24 }]);
+    tar(st, 'touchend', [{ x: x - 30, y: y - 24 }]);
+    log.c99.after1FingerPan = { tx: Math.round(st.__zl.tx), ty: Math.round(st.__zl.ty) };
+    // 축소 버튼
+    btnOut.click();
+    log.c99.afterMinus = { z: Math.round(st.__zl.z * 1000) / 1000 };
+    // 초기화
+    btnReset.click();
+    log.c99.afterReset = { z: st.__zl.z, tx: st.__zl.tx, ty: st.__zl.ty, cls: st.className };
+    // 두 손가락 핀치 줌 (40px → 120px, 120px → 400px)
+    tar(st, 'touchstart', [{ id: 1, x: x - 20, y: y }, { id: 2, x: x + 20, y: y }]);
+    tar(st, 'touchmove', [{ id: 1, x: x - 60, y: y }, { id: 2, x: x + 60, y: y }]);
+    log.c99.afterPinch_40to120 = { z: Math.round(st.__zl.z * 1000) / 1000, tx: Math.round(st.__zl.tx), ty: Math.round(st.__zl.ty) };
+    tar(st, 'touchend', [{ id: 1, x: x - 60, y: y }, { id: 2, x: x + 60, y: y }]);
+    tar(st, 'touchstart', [{ id: 1, x: x - 60, y: y }, { id: 2, x: x + 60, y: y }]);
+    tar(st, 'touchmove', [{ id: 1, x: x - 200, y: y }, { id: 2, x: x + 200, y: y }]);
+    log.c99.afterPinch_120to400 = { z: Math.round(st.__zl.z * 1000) / 1000 };
+    tar(st, 'touchend', [{ id: 1, x: x - 200, y: y }, { id: 2, x: x + 200, y: y }]);
+    // 핀치 축소 (400px → 80px)
+    tar(st, 'touchstart', [{ id: 1, x: x - 200, y: y }, { id: 2, x: x + 200, y: y }]);
+    tar(st, 'touchmove', [{ id: 1, x: x - 40, y: y }, { id: 2, x: x + 40, y: y }]);
+    log.c99.afterPinchIn = { z: Math.round(st.__zl.z * 1000) / 1000 };
+    tar(st, 'touchend', [{ id: 1, x: x - 40, y: y }, { id: 2, x: x + 40, y: y }]);
+    // 휠 확대
+    btnReset.click();
+    st.dispatchEvent(new WheelEvent('wheel', { deltaY: -100, clientX: x, clientY: y, bubbles: true, cancelable: true }));
+    log.c99.afterWheel = { z: Math.round(st.__zl.z * 1000) / 1000 };
+    // 화면용: 초기화 후 3번 확대 (≈ 1.7^3 ≈ 4.9 → 5배 상한)
+    btnReset.click();
+    btnIn.click(); btnIn.click();
+    log.c99.zoomForShot = { z: Math.round(st.__zl.z * 1000) / 1000, tx: Math.round(st.__zl.tx), ty: Math.round(st.__zl.ty) };
+    window.__step = '99zoom'; report();
+    await sleep(6500);
+
+    // ---------- 4) 전체화면 모달 + 핀치 ----------
+    btnReset.click();
+    lay.querySelector('.zl-btn[data-zl-act="full"]').click();
+    await sleep(200);
+    const m = d.querySelector('.zl-modal');
+    log.modal = { exists: !!m };
+    if (m) {
+      const ms = m.querySelector('.zl-modal-stage');
+      log.modal.stage = { w: ms.clientWidth, h: ms.clientHeight };
+      log.modal.z0 = Math.round(ms.__zl.z * 1000) / 1000;
+      log.modal.min = Math.round(ms.__zl.min * 1000) / 1000;
+      log.modal.max = ms.__zl.max;
+      log.modal.title = m.querySelector('.zl-modal-title').textContent;
+      const mr = ms.getBoundingClientRect(); const mx = mr.left + mr.width / 2, my = mr.top + mr.height / 2;
+      // 핀치 확대: 60px → 200px
+      tar(ms, 'touchstart', [{ id: 1, x: mx - 30, y: my }, { id: 2, x: mx + 30, y: my }]);
+      tar(ms, 'touchmove', [{ id: 1, x: mx - 100, y: my }, { id: 2, x: mx + 100, y: my }]);
+      log.modal.afterPinch = { z: Math.round(ms.__zl.z * 1000) / 1000, tx: Math.round(ms.__zl.tx), ty: Math.round(ms.__zl.ty) };
+      tar(ms, 'touchend', [{ id: 1, x: mx - 100, y: my }, { id: 2, x: mx + 100, y: my }]);
+      // 1손가락 이동
+      tar(ms, 'touchstart', [{ x: mx, y: my }]);
+      tar(ms, 'touchmove', [{ x: mx + 25, y: my + 40 }]);
+      tar(ms, 'touchend', [{ x: mx + 25, y: my + 40 }]);
+      log.modal.afterPan = { tx: Math.round(ms.__zl.tx), ty: Math.round(ms.__zl.ty) };
+      // 한 번 더 크게 확대해 스크린샷 (3배)
+      const q = ms.querySelector('.zl-modal-stage');
+      // 휠 두 번
+      ms.dispatchEvent(new WheelEvent('wheel', { deltaY: -100, clientX: mx, clientY: my, bubbles: true, cancelable: true }));
+      ms.dispatchEvent(new WheelEvent('wheel', { deltaY: -100, clientX: mx, clientY: my, bubbles: true, cancelable: true }));
+      log.modal.zoomForShot = { z: Math.round(ms.__zl.z * 1000) / 1000 };
     }
-    if (c === '24') {
-      expand(d, '2-4 구간'); await sleep(60);
-      const lay = layoutOf(d, '2-4 구간');
-      lay.scrollIntoView({ block: 'start' }); w.scrollBy(0, -70);
-      log.done = '24';
-    }
-    if (c === '99' || c === '99zoom' || c === '99full' || c === 'pinch' || c === 'flag') {
-      expand(d, '9-9 구간'); await sleep(80);
-      const lay = layoutOf(d, '9-9 구간'); const st = lay.querySelector('.zl-stage');
-      lay.scrollIntoView({ block: 'start' }); w.scrollBy(0, -110);
-      log.stage = { w: st.clientWidth, h: st.clientHeight };
-      log.initial = { z: st.__zl.z, tx: st.__zl.tx, ty: st.__zl.ty, cls: st.className };
-      log.svgBox = lay.querySelector('svg.zl-svg').getAttribute('viewBox');
-      log.bays = lay.querySelectorAll('svg.zl-svg .zl-bay').length;
-      if (c === '99zoom') {
-        const btnIn = lay.querySelector('.zl-btn[data-zl-act="in"]');
-        btnIn.click(); btnIn.click();
-        log.afterPlus2 = { z: Math.round(st.__zl.z * 1000) / 1000, tx: Math.round(st.__zl.tx), ty: Math.round(st.__zl.ty), cls: st.className, transform: st.querySelector('.zl-pan').style.transform };
-        const r = st.getBoundingClientRect();
-        const x = r.left + r.width / 2, y = r.top + r.height / 2;
-        touch(st, 'touchstart', [{ x: x, y: y }]);
-        touch(st, 'touchmove', [{ x: x - 30, y: y - 24 }]);
-        touch(st, 'touchend', [{ x: x - 30, y: y - 24 }]);
-        log.after1FingerPan = { tx: Math.round(st.__zl.tx), ty: Math.round(st.__zl.ty) };
-        lay.querySelector('.zl-btn[data-zl-act="reset"]').click();
-        log.afterReset = { z: st.__zl.z, tx: st.__zl.tx, ty: st.__zl.ty, cls: st.className };
-        btnIn.click(); btnIn.click(); btnIn.click();
-        log.zoomForShot = { z: Math.round(st.__zl.z * 1000) / 1000, tx: Math.round(st.__zl.tx), ty: Math.round(st.__zl.ty) };
-      }
-      if (c === 'pinch') {
-        const r = st.getBoundingClientRect();
-        const x = r.left + r.width / 2, y = r.top + r.height / 2;
-        touch(st, 'touchstart', [{ id: 1, x: x - 20, y: y }, { id: 2, x: x + 20, y: y }]);
-        touch(st, 'touchmove', [{ id: 1, x: x - 60, y: y }, { id: 2, x: x + 60, y: y }]);
-        log.afterPinch_40to120 = { z: Math.round(st.__zl.z * 1000) / 1000, tx: Math.round(st.__zl.tx), ty: Math.round(st.__zl.ty) };
-        touch(st, 'touchend', [{ id: 1, x: x - 60, y: y }, { id: 2, x: x + 60, y: y }]);
-        touch(st, 'touchstart', [{ id: 1, x: x - 60, y: y }, { id: 2, x: x + 60, y: y }]);
-        touch(st, 'touchmove', [{ id: 1, x: x - 200, y: y }, { id: 2, x: x + 200, y: y }]);
-        log.afterPinch_120to400 = { z: Math.round(st.__zl.z * 1000) / 1000 };
-        touch(st, 'touchend', [{ id: 1, x: x - 200, y: y }, { id: 2, x: x + 200, y: y }]);
-        // pinch in to shrink
-        touch(st, 'touchstart', [{ id: 1, x: x - 200, y: y }, { id: 2, x: x + 200, y: y }]);
-        touch(st, 'touchmove', [{ id: 1, x: x - 40, y: y }, { id: 2, x: x + 40, y: y }]);
-        log.afterPinchIn = { z: Math.round(st.__zl.z * 1000) / 1000 };
-        touch(st, 'touchend', [{ id: 1, x: x - 40, y: y }, { id: 2, x: x + 40, y: y }]);
-        lay.querySelector('.zl-btn[data-zl-act="reset"]').click();
-      }
-      if (c === '99full') {
-        lay.querySelector('.zl-btn[data-zl-act="full"]').click();
-        await sleep(150);
-        const m = d.querySelector('.zl-modal'); log.modal = !!m;
-        if (m) {
-          const ms = m.querySelector('.zl-modal-stage');
-          log.modalStage = { w: ms.clientWidth, h: ms.clientHeight };
-          log.modalZ0 = Math.round(ms.__zl.z * 1000) / 1000; log.modalMin = Math.round(ms.__zl.min * 1000) / 1000;
-          const r = ms.getBoundingClientRect(); const x = r.left + r.width / 2, y = r.top + r.height / 2;
-          touch(ms, 'touchstart', [{ id: 1, x: x - 30, y: y }, { id: 2, x: x + 30, y: y }]);
-          touch(ms, 'touchmove', [{ id: 1, x: x - 100, y: y }, { id: 2, x: x + 100, y: y }]);
-          log.modalAfterPinch = { z: Math.round(ms.__zl.z * 1000) / 1000, tx: Math.round(ms.__zl.tx), ty: Math.round(ms.__zl.ty) };
-          touch(ms, 'touchend', [{ id: 1, x: x - 100, y: y }, { id: 2, x: x + 100, y: y }]);
-        }
-      }
-      if (c === 'flag') {
-        const bay = lay.querySelector('svg.zl-svg .zl-bay[data-zl-bay="9-9-50"]') || lay.querySelector('svg.zl-svg .zl-bay');
-        const bname = bay.getAttribute('data-zl-bay');
-        bay.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: w }));
-        await sleep(500);
-        log.clickedBay = bname;
-        log.mapName = d.getElementById('map-name') ? d.getElementById('map-name').textContent : null;
-        log.mapSign = d.getElementById('map-sign-txt') ? d.getElementById('map-sign-txt').textContent : null;
-        log.mapSub = d.getElementById('map-sub') ? d.getElementById('map-sub').textContent : null;
-        log.mapTop = Math.round(d.getElementById('map-card').getBoundingClientRect().top);
-        log.scrollY = w.scrollY;
-      }
-    }
-  } catch (e) { log.error = String(e && e.stack || e); }
-  log.hasLayout = !!d.querySelector('.zd-layout');
-  log.layoutCount = d.querySelectorAll('.zd-layout').length;
-  report();
+    window.__step = '99full'; report();
+    await sleep(6500);
+
+    // ---------- 5) 모달 닫기 + 깃발 탭 → 지도·길찾기 이동 ----------
+    const closeBtn = d.querySelector('.zl-modal [data-zl-mclose]');
+    if (closeBtn) closeBtn.click();
+    await sleep(120);
+    log.afterClose = { modalGone: !d.querySelector('.zl-modal'), lock: d.documentElement.classList.contains('zl-lock') };
+    const bay = lay.querySelector('svg.zl-svg .zl-bay[data-zl-bay="9-9-50"]') || lay.querySelector('svg.zl-svg .zl-bay');
+    const bname = bay.getAttribute('data-zl-bay');
+    bay.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: w }));
+    await sleep(900);
+    log.flag = {
+      clickedBay: bname,
+      mapName: d.getElementById('map-name') ? d.getElementById('map-name').textContent : null,
+      mapSub: d.getElementById('map-sub') ? d.getElementById('map-sub').textContent : null,
+      mapTop: Math.round(d.getElementById('map-card').getBoundingClientRect().top),
+      mapFrame: (d.getElementById('map-frame').getAttribute('src') || '').slice(-60)
+    };
+    window.__step = 'done'; report();
+  } catch (e) { log.error = String(e && e.stack || e); report(); window.__step = 'error'; }
 });
 window.addEventListener('error', e => { log.pageError = String(e.message); report(); });
 </script>
