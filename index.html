@@ -1612,7 +1612,7 @@
     color: var(--faint);
   }
   /* 지도·길찾기 — 슬림 카드 + 구간명 행 오른쪽 카카오 노란 버튼 */
-  #map-card { padding: 12px 14px 13px; gap: 8px; }
+  #map-card { scroll-margin-top: 38px; padding: 12px 14px 13px; gap: 8px; }
   #map-card .map-card-title {
     display: inline-flex;
     align-items: center;
@@ -2362,6 +2362,22 @@
     line-height: 1.45;
     color: var(--quiet);
   }
+  /* 순찰구역 안내: ‘두 번’ 적색 깜박임 */
+  @keyframes patrol-twice-blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+  .patrol-twice {
+    color: #DC2626;
+    font-weight: 800;
+    animation: patrol-twice-blink 1.2s ease-in-out infinite;
+  }
+  @media (prefers-color-scheme: dark) {
+    .patrol-twice { color: #F87171; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .patrol-twice { animation: none; }
+  }
 
   /* ---- 관리조 근무상세내역 탭 ---- */
   .dd-chips {
@@ -2726,7 +2742,7 @@
             <div class="duty-patrol-line"><span class="duty-pk duty-pk-extra">추가</span><span class="duty-pv">신문로 · 동묘 · 숭인 · 빛뜰 · 누상</span></div>
           </div>
         </div>
-        <div class="duty-patrol-hint" id="duty-patrol-hint">💡 주차장 이름을 누르면 완료(회색), 다시 누르면 원래대로 돌아옵니다.</div>
+        <div class="duty-patrol-hint" id="duty-patrol-hint">💡 주차장 이름을 누르면 완료(회색), <span class="patrol-twice">두 번</span> 누르면 원래대로 돌아옵니다.</div>
       </div>
       <div class="duty-group duty-group-sit" id="duty-sit-group">
         <div class="duty-group-title">상황실 근무자</div>
@@ -3319,12 +3335,28 @@
       el.setAttribute('aria-pressed', done ? 'true' : 'false');
     });
   }
-  // 순찰구역 칩 클릭 → 회색 완료 토글(같은 날짜·조·구역명이면 화면의 모든 칩에 함께 반영)
+  // 순찰구역 칩 클릭: 미완료 → 1번 누르면 완료(회색) / 완료(회색) → 약 500ms 안에 두 번 눌러야 원래대로 해제
+  const PATROL_UNTAP_MS = 500;
+  const patrolLastTap = new Map();
   document.addEventListener('click', e => {
     const btn = e.target && e.target.closest ? e.target.closest('.patrol-item[data-patrol-key]') : null;
     if (!btn) return;
     const key = btn.dataset.patrolKey;
-    patrolSetDone(key, !patrolIsDone(key));
+    if (!key) return;
+    if (!patrolIsDone(key)) {
+      patrolSetDone(key, true);
+      patrolLastTap.delete(key);
+      applyPatrolDone();
+      return;
+    }
+    const now = Date.now();
+    const prev = patrolLastTap.get(key) || 0;
+    if (now - prev <= PATROL_UNTAP_MS) {
+      patrolLastTap.delete(key);
+      patrolSetDone(key, false);
+    } else {
+      patrolLastTap.set(key, now);
+    }
     applyPatrolDone();
   });
   function dutyIsoParts(iso) {
@@ -4223,7 +4255,7 @@
             ${patrolHtml({ fixed: DUTY_INFO.nightFixed })}
             <div class="dd-note">필수·추가 방문지는 날짜별로 달라 아래 일자별 근무표에 표시합니다.</div>
           </div>
-          <div class="dd-hint">💡 주차장 이름을 누르면 완료(회색), 다시 누르면 원래대로 돌아옵니다.</div>
+          <div class="dd-hint">💡 주차장 이름을 누르면 완료(회색), <span class="patrol-twice">두 번</span> 누르면 원래대로 돌아옵니다.</div>
         </div>
       </section>`);
 
