@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>360px 확인용 임시 페이지</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #ffffff; }
+  iframe { display: block; width: 360px; height: 900px; border: 0; }
+</style>
+</head>
+<body>
+<iframe id="f360" src="index.html" title="360px 확인용"></iframe>
+<script>
+  document.getElementById('f360').addEventListener('load', function () {
+    var f = this;
+    var d = new URLSearchParams(location.search).get('d');
+    if (!d) return;
+    try {
+      var doc = f.contentDocument || f.contentWindow.document;
+      var inp = doc.getElementById('duty-date-input');
+      if (inp) { inp.value = d; inp.dispatchEvent(new Event('change', { bubbles: true })); }
+    } catch (e) {}
+  });
+</script>
+</body>
+</html>
