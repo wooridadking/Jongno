@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>zl 360px test harness</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #ffffff; }
+  #f { display: block; width: 360px; height: 900px; border: 0; }
+  #out { position: fixed; left: 372px; top: 0; margin: 0; font: 12px/1.35 monospace; white-space: pre-wrap; max-width: 1000px; color: #111; }
+</style>
+</head>
+<body>
+<iframe id="f" tabindex="-1" src="index.html?w=zlh4"></iframe>
+<pre id="out">loading</pre>
+<script>
+const f = document.getElementById('f');
+const out = document.getElementById('out');
+window.__step = 'boot';
+window.__res = {};
+const log = window.__res;
+const HOLD = Math.max(2000, +(new URLSearchParams(location.search).get('hold') || 6500));
+function report(){ out.textContent = JSON.stringify(log, null, 1); }
+function sleep(ms){ return new Promise(r => setTimeout(r, ms)); }
+function findZoneBtn(d, name){
+  let res = null;
+  d.querySelectorAll('.zone-open').forEach(b => {
+    const nm = b.querySelector('.zone-name');
+    if (nm && nm.textContent.trim() === name) res = b;
+  });
+  return res;
+}
+function expand(d, name){ const b = findZoneBtn(d, name); if (b && b.getAttribute('aria-expanded') !== 'true') b.click(); }
+function collapse(d, name){ const b = findZoneBtn(d, name); if (b && b.getAttribute('aria-expanded') === 'true') b.click(); }
+function layoutOf(d, name){ const btn = findZoneBtn(d, name); return btn.closest('.zone-item').querySelector('.zd-layout'); }
+function labelAudit(lay){
+  const svg = lay.querySelector('svg.zl-svg');
+  const nums = Array.from(svg.querySelectorAll('text.zl-num'));
+  const dots = Array.from(svg.querySelectorAll('g.zl-bay:not(.zl-num-hit) circle[fill="#DC2626"]'));
+  const items = nums.map(t => {
+    const bb = t.getBBox();
+    return { txt: t.textContent, x: +t.getAttribute('x'), y: +t.getAttribute('y'), fs: +t.getAttribute('font-size'), sw: +t.getAttribute('stroke-width'), x0: bb.x, x1: bb.x + bb.width };
+  });
+  const ys = {};
+  items.forEach(it => { const k = it.y.toFixed(2); (ys[k] = ys[k] || []).push(it); });
+  let overlaps = 0, overlapExamples = [];
+  Object.values(ys).forEach(arr => {
+    arr.sort((a, b) => a.x - b.x);
+    for (let i = 1; i < arr.length; i++) {
+      if (arr[i].x0 < arr[i - 1].x1 - 0.05) { overlaps++; if (overlapExamples.length < 5) overlapExamples.push(arr[i - 1].txt + '~' + arr[i].txt); }
+    }
+  });
+  // dot ↔ number vertical alignment: every dot must share x with some number
+  let dotMisaligned = 0;
+  dots.forEach(c => {
+    const cx = +c.getAttribute('cx');
+    if (!items.some(it => Math.abs(it.x - cx) < 0.6)) dotMisaligned++;
+  });
+  return {
+    n: items.length,
+    rows: Object.values(ys).map(arr => ({ y: arr[0].y.toFixed(2), n: arr.length, fs: Array.from(new Set(arr.map(a => a.fs))).sort().join('/'), texts: arr.slice(0, 8).map(a => a.txt).join(',') })),
+    rowCount: Object.keys(ys).length,
+    overlaps: overlaps, overlapExamples: overlapExamples,
+    dotCount: dots.length, dotMisaligned: dotMisaligned,
+    strokeWidths: Array.from(new Set(items.map(a => a.sw))).join(','),
+    weight: nums.length ? nums[0].getAttribute('font-weight') : null
+  };
+}
+function tar(target, type, pts){
+  const ts = pts.map((p, i) => new Touch({ identifier: p.id || i + 1, target: target, clientX: p.x, clientY: p.y, pageX: p.x, pageY: p.y, screenX: p.x, screenY: p.y, radiusX: 8, radiusY: 8, force: 1 }));
+  const ev = new TouchEvent(type, { touches: (type === 'touchend' ? [] : ts), targetTouches: (type === 'touchend' ? [] : ts), changedTouches: ts, bubbles: true, cancelable: true });
+  target.dispatchEvent(ev);
+  return ev;
+}
+window.__errs = [];
+window.addEventListener('error', e => { log.pageError = String(e.message); report(); });
+f.addEventListener('load', async () => {
+  await sleep(800);
+  const d = f.contentDocument, w = f.contentWindow;
+  w.addEventListener('error', e => { window.__errs.push(String(e.message)); });
+  try {
+    // ---------- 1) 1-4 구간 ----------
+    expand(d, '1-4 구간'); await sleep(80);
+    let lay = layoutOf(d, '1-4 구간');
+    lay.scrollIntoView({ block: 'start' }); w.scrollBy(0, -330);
+    log.c14 = { viewBox: lay.querySelector('svg.zl-svg').getAttribute('viewBox'), stageW: lay.querySelector('.zl-stage').clientWidth, stageH: lay.querySelector('.zl-stage').clientHeight, title: lay.querySelector('.zl-title').textContent, audit: labelAudit(lay) };
+    window.__step = '14'; report();
+    await sleep(HOLD);
+
+    // ---------- 2) 2-4 구간 ----------
+    collapse(d, '1-4 구간'); expand(d, '2-4 구간'); await sleep(120);
+    lay = layoutOf(d, '2-4 구간');
+    lay.scrollIntoView({ block: 'start' }); w.scrollBy(0, -70);
+    log.c24 = { viewBox: lay.querySelector('svg.zl-svg').getAttribute('viewBox'), stageW: lay.querySelector('.zl-stage').clientWidth, stageH: lay.querySelector('.zl-stage').clientHeight, audit: labelAudit(lay) };
+    window.__step = '24'; report();
+    await sleep(HOLD);
+
+    // ---------- 3) 9-9 구간 ----------
+    collapse(d, '2-4 구간'); expand(d, '9-9 구간'); await sleep(150);
+    lay = layoutOf(d, '9-9 구간');
+    const st = lay.querySelector('.zl-stage');
+    lay.scrollIntoView({ block: 'start' }); w.scrollBy(0, -110);
+    log.c99 = { viewBox: lay.querySelector('svg.zl-svg').getAttribute('viewBox'), stageW: st.clientWidth, stageH: st.clientHeight, initial: { z: st.__zl.z, tx: st.__zl.tx, ty: st.__zl.ty, cls: st.className }, audit: labelAudit(lay) };
+    const btnIn = lay.querySelector('.zl-btn[data-zl-act="in"]');
+    const btnOut = lay.querySelector('.zl-btn[data-zl-act="out"]');
+    const btnReset = lay.querySelector('.zl-btn[data-zl-act="reset"]');
+    btnIn.click(); btnIn.click();
+    log.c99.afterPlus2 = { z: Math.round(st.__zl.z * 1000) / 1000, tx: Math.round(st.__zl.tx), ty: Math.round(st.__zl.ty) };
+    btnReset.click();
+    log.c99.afterReset = { z: st.__zl.z, tx: st.__zl.tx, ty: st.__zl.ty };
+    // 핀치 줌 40→120
+    let r = st.getBoundingClientRect();
+    let x = r.left + r.width / 2, y = r.top + r.height / 2;
+    tar(st, 'touchstart', [{ id: 1, x: x - 20, y: y }, { id: 2, x: x + 20, y: y }]);
+    tar(st, 'touchmove', [{ id: 1, x: x - 60, y: y }, { id: 2, x: x + 60, y: y }]);
+    log.c99.afterPinch = { z: Math.round(st.__zl.z * 1000) / 1000 };
+    tar(st, 'touchend', [{ id: 1, x: x - 60, y: y }, { id: 2, x: x + 60, y: y }]);
+    btnReset.click();
+
+    // ---------- 4) 9-9 전체화면 모달 ----------
+    lay.querySelector('.zl-btn[data-zl-act="full"]').click();
+    await sleep(250);
+    const m = d.querySelector('.zl-modal');
+    log.modal = { exists: !!m };
+    if (m) {
+      const ms = m.querySelector('.zl-modal-stage');
+      log.modal.stage = { w: ms.clientWidth, h: ms.clientHeight };
+      log.modal.z0 = Math.round(ms.__zl.z * 1000) / 1000;
+      log.modal.max = ms.__zl.max;
+      log.modal.title = m.querySelector('.zl-modal-title').textContent;
+      log.modal.audit = labelAudit(m);
+      const mr = ms.getBoundingClientRect(); const mx = mr.left + mr.width / 2, my = mr.top + mr.height / 2;
+      // 확대(휠) 2회 — 숫자가 선명히 보이는 배율로
+      ms.dispatchEvent(new WheelEvent('wheel', { deltaY: -100, clientX: mx, clientY: my, bubbles: true, cancelable: true }));
+      ms.dispatchEvent(new WheelEvent('wheel', { deltaY: -100, clientX: mx, clientY: my, bubbles: true, cancelable: true }));
+      log.modal.zoomForShot = { z: Math.round(ms.__zl.z * 1000) / 1000, tx: Math.round(ms.__zl.tx), ty: Math.round(ms.__zl.ty) };
+    }
+    window.__step = '99full'; report();
+    await sleep(HOLD);
+
+    // ---------- 5) 모달 닫기 + 숫자 탭 → 지도·길찾기 이동 ----------
+    const closeBtn = d.querySelector('.zl-modal [data-zl-mclose]');
+    if (closeBtn) closeBtn.click();
+    await sleep(120);
+    log.afterClose = { modalGone: !d.querySelector('.zl-modal'), lock: d.documentElement.classList.contains('zl-lock') };
+    const bay = lay.querySelector('svg.zl-svg .zl-bay[data-zl-bay="9-9-50"]') || lay.querySelector('svg.zl-svg .zl-bay');
+    const bname = bay.getAttribute('data-zl-bay');
+    bay.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: w }));
+    await sleep(900);
+    log.tap = {
+      clickedBay: bname,
+      mapName: d.getElementById('map-name') ? d.getElementById('map-name').textContent : null,
+      mapTop: Math.round(d.getElementById('map-card').getBoundingClientRect().top)
+    };
+    log.winErrors = window.__errs;
+    window.__step = 'done'; report();
+  } catch (e) { log.error = String(e && e.stack || e); report(); window.__step = 'error'; }
+});
+</script>
+</body>
+</html>

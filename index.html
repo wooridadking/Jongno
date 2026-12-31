@@ -4534,37 +4534,67 @@ function zlSegPx(model, PXM, F) {
   }
   const bays = model.bays.map(b => ({
     gi: b.gi, b: b.b, x: (b.t - model.R0) * PXM, y: b.y * PXM,
-    side: b.d > 0 ? 1 : -1, num: zlBayNum(b.b), row: 0, lx: 0, ly: 0
+    side: b.d > 0 ? 1 : -1, num: zlBayNum(b.b), lx: 0, ly: 0, dy: 0, fs: F
   }));
-  // 라벨 정렬: 도로 가장자리 기준으로 줄을 맞춘다(기본 한 줄, 가로로 겹칠 때만 두 번째 줄)
+  // 라벨 정렬: 위쪽 구획은 도로 위 한 줄, 아래쪽 구획은 도로 아래 한 줄(1줄 일렬).
+  // 같은 줄에서 가로로 겹치는 극소수 구획만 x를 최소한으로 밀어 겹침 없이 배치한다.
   let maxHw = 0;
   for (const q of samples) if (q.hw > maxHw) maxHw = q.hw;
   const edgeY = maxHw + 4.5; // 연석 바깥
+  const rowY = edgeY + 2.4 + F * 0.55;
+  const nS = samples.length;
   for (const sd of [1, -1]) {
     const list = bays.filter(b => b.side === sd).sort((a, b) => a.x - b.x);
-    const lastRight = [-1e9, -1e9];
-    let lastRow = 0;
-    for (let k = 0; k < list.length; k++) {
+    const nL = list.length;
+    if (!nL) continue;
+    const half = new Array(nL), px = new Array(nL);
+    for (let k = 0; k < nL; k++) {
+      half[k] = (Math.max(1, list[k].num.length) * (F * 0.58) + 1.8 + 0.45) / 2;
+      px[k] = list[k].x;
+    }
+    // 왼쪽→오른쪽으로 밀고, 오른쪽→왼쪽으로 당겨 원래 위치 가까이에서 균형을 맞춘다
+    for (let it = 0; it < 6; it++) {
+      for (let k = 1; k < nL; k++) {
+        const mn = px[k - 1] + half[k - 1] + half[k];
+        if (px[k] < mn) px[k] = mn;
+      }
+      for (let k = nL - 2; k >= 0; k--) {
+        const mx = px[k + 1] - half[k + 1] - half[k];
+        if (px[k] > mx) px[k] = mx;
+      }
+    }
+    // 도면 좌우 여백(ZL_PADX) 안까지는 밖으로 나오는 것을 허용하고, 넘치면 안쪽으로 당긴다
+    const loX = -(ZL_PADX - 1.5), hiX = W + (ZL_PADX - 1.5);
+    if (px[0] - half[0] < loX) { const dx = loX - (px[0] - half[0]); for (let k = 0; k < nL; k++) px[k] += dx; }
+    if (px[nL - 1] + half[nL - 1] > hiX) { const dx = hiX - (px[nL - 1] + half[nL - 1]); for (let k = 0; k < nL; k++) px[k] += dx; }
+    // 그래도 양쪽을 넘치면(아주 밀집된 구간) 중심을 유지한 채 간격을 균등 비율로 압축
+    const span = (px[nL - 1] + half[nL - 1]) - (px[0] - half[0]);
+    const avail = hiX - loX;
+    if (span > avail) {
+      const c = ((px[0] - half[0]) + (px[nL - 1] + half[nL - 1])) / 2, f = avail / span;
+      for (let k = 0; k < nL; k++) { px[k] = c + (px[k] - c) * f; list[k].fs = Math.max(4.8, F * f); }
+      const nLf = px[0] - half[0] * f, nRt = px[nL - 1] + half[nL - 1] * f;
+      const dx2 = nLf < loX ? loX - nLf : (nRt > hiX ? hiX - nRt : 0);
+      if (dx2) for (let k = 0; k < nL; k++) px[k] += dx2;
+    }
+    for (let k = 0; k < nL; k++) {
       const b = list[k];
-      const w = Math.max(1, b.num.length) * F * 0.64 + 3;
-      const half = w / 2 + 1.5;
-      let row = 0;
-      if (b.x - half <= lastRight[0]) {
-        if (b.x - half > lastRight[1]) row = 1;
-        else { lastRow = 1 - lastRow; row = lastRow; }
-      } else lastRow = 0;
-      b.row = row;
-      lastRight[row] = b.x + half;
-      const cy = edgeY + 3 + F * 0.55 + row * F * 1.35;
-      b.lx = b.x;
-      b.ly = sd === 1 ? -cy : cy;
+      b.lx = px[k];
+      b.ly = sd === 1 ? -rowY : rowY;
+      // 빨간 점: 숫자 바로 안쪽(연석 쪽) 같은 x 열에 일렬로
+      const g = Math.max(0, Math.min(W, px[k])) / Math.max(1, W) * (nS - 1);
+      const i0 = Math.min(nS - 2, Math.floor(g));
+      const fr = g - i0;
+      const cyS = samples[i0].yc + (samples[i0 + 1].yc - samples[i0].yc) * fr;
+      const hwS = samples[i0].hw + (samples[i0 + 1].hw - samples[i0].hw) * fr;
+      b.dy = cyS + (sd === 1 ? -1 : 1) * (hwS + 2.2);
     }
   }
   let minY = 1e9, maxY = -1e9;
   for (const s of samples) { minY = Math.min(minY, s.yc - s.hw - 6); maxY = Math.max(maxY, s.yc + s.hw + 6); }
   for (const b of bays) {
-    minY = Math.min(minY, b.y - 4, b.ly - F * 0.6);
-    maxY = Math.max(maxY, b.y + 4, b.ly + F * 0.6);
+    minY = Math.min(minY, b.y - 4, b.dy - 3, b.ly - F * 0.75);
+    maxY = Math.max(maxY, b.y + 4, b.dy + 3, b.ly + F * 0.75);
   }
   return { model: model, W: W, samples: samples, bays: bays, minY: minY, maxY: maxY };
 }
@@ -4654,7 +4684,7 @@ function zlBuildZone(zi) {
   for (const m of models) totalLen += m.lenM;
   totalLen += (models.length - 1) * (ZL_SEG_GAP / ZL_PXM_LONG);
   const PXM = Math.max(ZL_PXM_LONG, Math.min(ZL_PXM_MAX, (ZL_TARGET_W - 2 * ZL_PADX) / Math.max(1, totalLen)));
-  const F = Math.max(9.5, Math.min(11.5, PXM * 1.35));
+  const F = Math.max(6.5, Math.min(7.5, PXM * 0.95));
 
   const segs = models.map(m => zlSegPx(m, PXM, F));
   let gMinY = 1e9, gMaxY = -1e9, sumW = 0;
@@ -4753,7 +4783,7 @@ function zlBuildZone(zi) {
   for (const sg of segs) {
     const xo = sg.xOff, yo = yShift;
     for (const b of sg.bays) {
-      const fx = xo + b.x, fy = yo + b.y;
+      const fx = xo + b.lx, fy = yo + b.dy;
       const rr = 2.3;
       parts.push(`<g class="zl-bay" data-zl-bay="${zlEsc(b.b)}" data-zl-zi="${zi}">`
         + `<circle cx="${zlFmt(fx)}" cy="${zlFmt(fy)}" r="${zlFmt(Math.max(9, F * 0.9))}" fill="transparent"/>`
@@ -4762,7 +4792,7 @@ function zlBuildZone(zi) {
     }
     for (const b of sg.bays) {
       parts.push(`<g class="zl-bay zl-num-hit" data-zl-bay="${zlEsc(b.b)}" data-zl-zi="${zi}">`
-        + `<text class="zl-num" x="${zlFmt(xo + b.lx)}" y="${zlFmt(yo + b.ly + F * 0.35)}" text-anchor="middle" font-size="${zlFmt(F)}" font-weight="700" fill="#15803D" stroke="#FFFFFF" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" style="font-family:inherit;cursor:pointer">${zlEsc(b.num)}</text>`
+        + `<text class="zl-num" x="${zlFmt(xo + b.lx)}" y="${zlFmt(yo + b.ly + b.fs * 0.35)}" text-anchor="middle" font-size="${zlFmt(b.fs)}" font-weight="700" fill="#15803D" stroke="#FFFFFF" stroke-width="1.8" paint-order="stroke" stroke-linejoin="round" letter-spacing="-0.15" style="font-family:inherit;cursor:pointer">${zlEsc(b.num)}</text>`
         + `</g>`);
     }
   }
