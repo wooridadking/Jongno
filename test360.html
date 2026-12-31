@@ -154,7 +154,17 @@ f.addEventListener('load', async () => {
     if (STEP === 'shot') {
       const bay = qs.get('bay') || '10-1-12';
       await search(d, w, bay, qs.get('wait') ? +(qs.get('wait')) : 2600);
-      log.step = STEP; log.bay = bay;
+      const panPx = parseFloat(qs.get('pan') || '0');
+      if (panPx) {
+        const stage = d.querySelector('#map-zone-layout .zl-stage');
+        const r = stage.getBoundingClientRect();
+        const x0 = r.left + r.width * 0.5, y0 = r.top + r.height * 0.5;
+        tar(stage, 'touchstart', [{ id: 1, x: x0, y: y0 }]);
+        tar(stage, 'touchmove', [{ id: 1, x: x0 + panPx, y: y0 }]);
+        tar(stage, 'touchend', [{ id: 1, x: x0 + panPx, y: y0 }]);
+        await sleep(180);
+      }
+      log.step = STEP; log.bay = bay; log.panPx = panPx;
       log.audit = auditMapLayout(d, w);
       log.winErrors = window.__errs;
       freezeAnimations(d);
@@ -199,6 +209,65 @@ f.addEventListener('load', async () => {
       readyMark = 'FULL';
       report();
       return;
+    }
+
+    if (STEP === 'panbar') {
+      await search(d, w, '12-18-5', 1500);
+      const lay = d.getElementById('map-zone-layout');
+      const stage = lay.querySelector('.zl-stage');
+      const bar = lay.querySelector('.zl-pan-bar');
+      const lb = bar ? bar.querySelector('[data-zl-pan="left"]') : null;
+      const rb = bar ? bar.querySelector('[data-zl-pan="right"]') : null;
+      const rec = {};
+      rec.barText = bar ? bar.textContent : null;
+      rec.leftText = lb ? lb.textContent : null;
+      rec.rightText = rb ? rb.textContent : null;
+      rec.initial = { tx: +stage.__zl.tx.toFixed(1), leftDis: lb ? lb.disabled : null, rightDis: rb ? rb.disabled : null, staticCls: bar ? bar.classList.contains('is-static') : null, barH: bar ? Math.round(bar.getBoundingClientRect().height) : null };
+      rb.click(); await sleep(500);
+      rec.afterRight = { tx: +stage.__zl.tx.toFixed(1), leftDis: lb.disabled, rightDis: rb.disabled };
+      lb.click(); await sleep(500);
+      rec.afterLeft = { tx: +stage.__zl.tx.toFixed(1), leftDis: lb.disabled, rightDis: rb.disabled };
+      for (let k = 0; k < 6; k++) { if (!rb.disabled) { rb.click(); await sleep(320); } }
+      await sleep(400);
+      rec.atRightEnd = { tx: +stage.__zl.tx.toFixed(1), leftDis: lb.disabled, rightDis: rb.disabled };
+      // long-press (pointerdown hold) on left button
+      if (lb && !lb.disabled) {
+        const btx0 = stage.__zl.tx;
+        lb.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+        await sleep(950);
+        lb.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }));
+        await sleep(300);
+        rec.holdLeft = { tx0: +btx0.toFixed(1), tx1: +stage.__zl.tx.toFixed(1) };
+      }
+      // short zone 1-4
+      await search(d, w, '1-4-2', 1500);
+      const lay2 = d.getElementById('map-zone-layout');
+      const stage2 = lay2.querySelector('.zl-stage');
+      const bar2 = lay2.querySelector('.zl-pan-bar');
+      const lb2 = bar2 ? bar2.querySelector('[data-zl-pan="left"]') : null;
+      const rb2 = bar2 ? bar2.querySelector('[data-zl-pan="right"]') : null;
+      rec.shortZone = { title: lay2.querySelector('.zl-title') ? lay2.querySelector('.zl-title').textContent : null, leftDis: lb2 ? lb2.disabled : null, rightDis: rb2 ? rb2.disabled : null, staticCls: bar2 ? bar2.classList.contains('is-static') : null, stageW: stage2.clientWidth, W: stage2.__zl.W, base: +stage2.__zl.base.toFixed(3), tx: +stage2.__zl.tx.toFixed(1) };
+      await search(d, w, '12-18-5', 1600);
+      rec.zoneListBars = d.querySelectorAll('.zone-item .zd-layout .zl-pan-bar').length;
+      rec.allBars = d.querySelectorAll('.zl-pan-bar').length;
+      const fullBtn = d.querySelector('#map-zone-layout .zl-btn[data-zl-act="full"]');
+      if (fullBtn) fullBtn.click();
+      await sleep(400);
+      const modal = d.querySelector('.zl-modal');
+      const ms = modal ? modal.querySelector('.zl-modal-stage') : null;
+      const mb = modal ? modal.querySelector('.zl-pan-bar') : null;
+      const mlb = mb ? mb.querySelector('[data-zl-pan="left"]') : null;
+      const mrb = mb ? mb.querySelector('[data-zl-pan="right"]') : null;
+      rec.modal = { exists: !!modal, bar: !!mb, barText: mb ? mb.textContent : null, leftText: mlb ? mlb.textContent : null, rightText: mrb ? mrb.textContent : null };
+      if (ms && mb && mrb) {
+        rec.modal.before = { tx: +ms.__zl.tx.toFixed(1), leftDis: mlb.disabled, rightDis: mrb.disabled };
+        mrb.click(); await sleep(500);
+        rec.modal.afterRight = { tx: +ms.__zl.tx.toFixed(1), leftDis: mlb.disabled, rightDis: mrb.disabled };
+        mlb.click(); await sleep(500);
+        rec.modal.afterLeft = { tx: +ms.__zl.tx.toFixed(1), leftDis: mlb.disabled, rightDis: mrb.disabled };
+      }
+      log.step = STEP; log.rec = rec; log.winErrors = window.__errs;
+      readyMark = 'PANBAR'; report(); return;
     }
 
     // ---------- 전체 기능 감사 ----------
