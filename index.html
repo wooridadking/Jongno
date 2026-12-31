@@ -3041,6 +3041,72 @@
 .quick-bay-in{background:#1E293B;border-color:#475569;color:#F8FAFC}
 }
 </style>
+<style id="banner-map">
+.banner-card{position:relative;margin:12px 0;padding:0 14px 14px;border-radius:22px;background:linear-gradient(180deg,#FFFFFF,#F3F7FD);border:1px solid #D8E4F3;box-shadow:0 14px 32px -14px rgba(15,42,91,.35),inset 0 1px 0 #fff;overflow:hidden}
+.banner-head{margin:0 -14px;padding:16px 16px 14px;background:linear-gradient(120deg,#0B2350 0%,#123B82 55%,#1D5FD1 100%);position:relative;overflow:hidden}
+.banner-head::after{content:"";position:absolute;right:-34px;top:-44px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(255,225,0,.38),rgba(255,225,0,0) 68%)}
+.banner-head-row{display:flex;align-items:flex-start;gap:11px;position:relative;z-index:1}
+.banner-flag{flex:0 0 auto;width:42px;height:42px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:22px;background:linear-gradient(145deg,rgba(255,255,255,.28),rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.45);box-shadow:0 6px 14px -4px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.6)}
+.banner-title{font-size:17.5px;font-weight:900;color:#fff;margin:0;line-height:1.32;letter-spacing:-.3px;text-shadow:0 2px 8px rgba(0,0,0,.35);word-break:keep-all}
+.banner-sub{margin-top:3px;font-size:12px;color:#BCD3F7;font-weight:800}
+.banner-progress{margin-top:12px;position:relative;z-index:1;padding:11px 12px 12px;border-radius:16px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 18px -10px rgba(0,0,0,.55)}
+.banner-progress-top{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:8px}
+.banner-progress-label{font-size:13.5px;font-weight:900;color:#fff;line-height:1.3;text-shadow:0 1px 4px rgba(0,0,0,.35)}
+.banner-progress-remain{display:block;margin-top:1px;font-size:11.5px;font-weight:800;color:#BCD3F7}
+.banner-progress-pct{flex:0 0 auto;font-size:30px;font-weight:900;line-height:1;color:#A3E635;letter-spacing:-1px;text-shadow:0 2px 10px rgba(163,230,53,.45)}
+.banner-progress-pct small{font-size:16px;letter-spacing:0}
+.banner-progress-track{height:15px;border-radius:999px;background:rgba(2,10,30,.45);box-shadow:inset 0 2px 5px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.18);overflow:hidden}
+.banner-progress-fill{height:100%;width:0;border-radius:999px;background:repeating-linear-gradient(115deg,rgba(255,255,255,.28) 0 10px,rgba(255,255,255,0) 10px 20px),linear-gradient(90deg,#22C55E,#84CC16 70%,#A3E635);box-shadow:0 0 14px rgba(132,204,22,.85),inset 0 1.5px 0 rgba(255,255,255,.65);transition:width .55s cubic-bezier(.22,1,.36,1)}
+.banner-progress.is-complete .banner-progress-fill{background:repeating-linear-gradient(115deg,rgba(255,255,255,.35) 0 10px,rgba(255,255,255,0) 10px 20px),linear-gradient(90deg,#F59E0B,#FACC15 65%,#FDE68A);box-shadow:0 0 18px rgba(250,204,21,.95),inset 0 1.5px 0 rgba(255,255,255,.8)}
+.banner-progress.is-complete .banner-progress-pct{color:#FDE047;text-shadow:0 2px 12px rgba(253,224,71,.65)}
+.banner-progress.is-complete .banner-progress-remain{color:#FDE68A}
+.banner-search{width:100%;margin-top:13px;padding:12px 14px 12px 40px;border:1.5px solid #C4D5EC;border-radius:999px;font-size:14px;font-weight:800;box-sizing:border-box;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231D5FD1' stroke-width='2.6' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.8-3.8'/%3E%3C/svg%3E") no-repeat 13px center/18px;box-shadow:0 4px 12px -6px rgba(15,42,91,.28),inset 0 1px 2px rgba(15,42,91,.06);outline:none;transition:border-color .2s,box-shadow .2s}
+.banner-search:focus{border-color:#1D5FD1;box-shadow:0 0 0 4px rgba(29,95,209,.16)}
+.banner-list{margin-top:11px;max-height:348px;overflow:auto;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:2px 2px 4px;scrollbar-width:thin}
+.banner-item{position:relative;display:flex;gap:8px;align-items:flex-start;text-align:left;padding:10px 22px 10px 10px;border:1.5px solid #DCE6F2;border-radius:15px;background:linear-gradient(180deg,#FFFFFF,#F6F9FE);box-shadow:0 5px 12px -7px rgba(15,42,91,.35),inset 0 1px 0 #fff;cursor:pointer;font-family:inherit;transition:transform .13s ease,box-shadow .13s ease,border-color .13s ease;-webkit-tap-highlight-color:transparent}
+.banner-item::after{content:"›";position:absolute;right:8px;top:50%;transform:translateY(-54%);font-size:19px;font-weight:900;color:#B9CBE4}
+.banner-item:hover{border-color:#9DBDE8;box-shadow:0 9px 18px -8px rgba(15,42,91,.42),inset 0 1px 0 #fff}
+.banner-item:active{transform:scale(.965);box-shadow:0 2px 6px -3px rgba(15,42,91,.4);border-color:#1D5FD1}
+.banner-item:focus-visible,.banner-done-btn:focus-visible,.banner-actions a:focus-visible,.banner-close:focus-visible{outline:3px solid rgba(29,95,209,.55);outline-offset:2px}
+.banner-no{flex:0 0 auto;min-width:26px;height:26px;line-height:26px;text-align:center;border-radius:9px;background:linear-gradient(145deg,#F87171,#DC2626 60%,#B91C1C);color:#fff;font-weight:900;font-size:13px;box-shadow:0 4px 9px -3px rgba(220,38,38,.65),inset 0 1px 0 rgba(255,255,255,.55);text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.banner-place{font-weight:900;font-size:13.5px;color:#0F172A;line-height:1.25;word-break:keep-all}
+.banner-addr{font-size:11.5px;color:#64748B;font-weight:700;line-height:1.32;margin-top:2px;word-break:keep-all}
+.banner-empty{grid-column:1/-1;text-align:center;color:#64748B;font-weight:800;padding:18px}
+.banner-modal{position:fixed;inset:0;z-index:999;background:rgba(2,6,23,.66);backdrop-filter:blur(3px);display:flex;align-items:flex-end;justify-content:center}
+.banner-modal[hidden]{display:none}
+.banner-sheet{background:linear-gradient(180deg,#FFFFFF,#F5F8FD);width:100%;max-width:560px;max-height:93vh;overflow:auto;border-radius:24px 24px 0 0;padding:10px 16px 18px;box-sizing:border-box;box-shadow:0 -18px 44px rgba(2,6,23,.45);animation:banner-sheet-up .28s cubic-bezier(.22,1,.36,1)}
+@keyframes banner-sheet-up{from{transform:translateY(46px);opacity:.4}to{transform:none;opacity:1}}
+.banner-sheet::before{content:"";display:block;width:46px;height:5px;border-radius:999px;background:#CBD5E1;margin:2px auto 12px}
+.banner-sheet-head{display:flex;align-items:flex-start;gap:10px}
+.banner-sheet-title{font-size:18px;font-weight:900;color:#0F2A5B;flex:1;line-height:1.32;word-break:keep-all}
+.banner-close{flex:0 0 auto;border:1px solid #E2E8F0;background:linear-gradient(180deg,#fff,#EDF2F8);border-radius:50%;width:38px;height:38px;font-size:16px;font-weight:900;color:#334155;cursor:pointer;box-shadow:0 5px 12px -5px rgba(15,42,91,.45);transition:transform .15s}
+.banner-close:active{transform:scale(.9) rotate(90deg)}
+.banner-photo{width:100%;border-radius:17px;margin-top:12px;display:block;box-shadow:0 12px 26px -12px rgba(15,23,42,.55);border:1px solid #E2E8F0}
+.banner-mapframe{width:100%;height:260px;border:1px solid #E2E8F0;border-radius:17px;margin-top:12px;box-shadow:0 10px 22px -14px rgba(15,23,42,.5)}
+.banner-actions{display:flex;gap:9px;margin-top:12px}
+.banner-actions a{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;min-height:56px;box-sizing:border-box;text-align:center;text-decoration:none;padding:10px 6px;border-radius:17px;font-weight:900;font-size:15px;line-height:1.2;color:#191919;background:linear-gradient(145deg,#FFE95C,#FEE500 55%,#F5C400);border:1px solid #E0B400;box-shadow:0 10px 20px -8px rgba(245,196,0,.85),inset 0 1.5px 0 rgba(255,255,255,.85);transition:transform .13s,box-shadow .13s;-webkit-tap-highlight-color:transparent;word-break:keep-all}
+.banner-actions a.alt{background:linear-gradient(145deg,#3B82F6,#2563EB 55%,#7C3AED);color:#fff;border-color:#1D4ED8;box-shadow:0 10px 20px -8px rgba(59,90,246,.8),inset 0 1.5px 0 rgba(255,255,255,.5);text-shadow:0 1px 3px rgba(0,0,0,.3)}
+.banner-actions a:active{transform:scale(.96) translateY(1px);box-shadow:0 3px 8px -4px rgba(15,23,42,.5)}
+.banner-btn-ico{flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:16px;background:rgba(255,255,255,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 2px 5px -2px rgba(0,0,0,.35)}
+.banner-actions a.alt .banner-btn-ico{background:rgba(255,255,255,.24)}
+.banner-item.is-done{background:linear-gradient(180deg,#F4F6F9,#E9EDF3);border-color:#D3DAE4;box-shadow:inset 0 1px 3px rgba(100,116,139,.14)}
+.banner-item.is-done::after{color:#C3CEDD}
+.banner-item.is-done .banner-no{background:linear-gradient(145deg,#B6C2D2,#94A3B8);box-shadow:none}
+.banner-item.is-done .banner-place{color:#94A3B8;text-decoration:line-through;text-decoration-thickness:1.5px}
+.banner-item.is-done .banner-addr{color:#AAB8C9}
+.banner-done-badge{display:none;margin-left:5px;padding:1.5px 7px;border-radius:999px;background:linear-gradient(145deg,#A8B7C9,#8496AC);color:#fff;font-size:10.5px;font-weight:900;vertical-align:1px;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.banner-item.is-done .banner-done-badge{display:inline-block}
+.banner-done-btn{position:relative;overflow:hidden;width:100%;min-height:60px;margin-top:13px;padding:13px;border-radius:18px;border:1px solid #15803D;background:linear-gradient(145deg,#4ADE80,#16A34A 58%,#15803D);color:#fff;font-size:17px;font-weight:900;letter-spacing:-.2px;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:9px;box-shadow:0 13px 24px -9px rgba(22,163,74,.85),inset 0 1.5px 0 rgba(255,255,255,.55);text-shadow:0 1.5px 3px rgba(0,0,0,.28);transition:transform .13s,box-shadow .13s;-webkit-tap-highlight-color:transparent}
+.banner-done-btn::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.34) 48%,transparent 62%);transform:translateX(-110%);animation:banner-shine 2.8s ease-in-out infinite;pointer-events:none}
+@keyframes banner-shine{0%,55%{transform:translateX(-110%)}85%,100%{transform:translateX(110%)}}
+.banner-done-btn:active{transform:scale(.97) translateY(1px);box-shadow:0 4px 10px -5px rgba(22,163,74,.8)}
+.banner-done-btn .banner-btn-ico{width:32px;height:32px;font-size:17px;background:rgba(255,255,255,.26);color:#fff}
+.banner-done-btn.is-done{background:linear-gradient(145deg,#E7ECF2,#CBD5E1);border-color:#A8B7C9;color:#64748B;box-shadow:0 8px 16px -9px rgba(100,116,139,.7),inset 0 1.5px 0 #fff;text-shadow:none}
+.banner-done-btn.is-done::after{display:none}
+@media(max-width:430px){.banner-title{font-size:16.5px}.banner-place{font-size:13px}.banner-actions a{font-size:14.5px}}
+@media(prefers-reduced-motion:reduce){.banner-sheet,.banner-done-btn::after{animation:none}.banner-item,.banner-actions a,.banner-done-btn{transition:none}}
+@media(prefers-color-scheme:dark){.banner-card{background:linear-gradient(180deg,#16233A,#101A2C);border-color:#2B3D5C}.banner-search{background-color:#1E293B;color:#F8FAFC;border-color:#3B4F6E}.banner-item{background:linear-gradient(180deg,#22314C,#1B2942);border-color:#33465F}.banner-place{color:#F8FAFC}.banner-addr{color:#9FB2CB}.banner-sheet{background:linear-gradient(180deg,#18263F,#111C2E)}.banner-sheet-title{color:#DCE9FD}.banner-item.is-done{background:linear-gradient(180deg,#1C293D,#172335)}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -3150,6 +3216,21 @@
     </div>
   </header>
 
+
+  <section class="banner-card" id="banner-card" aria-label="2026년 하반기 거주자우선주차 현수막 게첩 위치도">
+    <div class="banner-head"><div class="banner-head-row"><span class="banner-flag" aria-hidden="true">🏳️</span><div><h2 class="banner-title">2026년 하반기 거주자우선주차 현수막 게첩 위치도</h2><div class="banner-sub">총 40곳 · 누르면 현장사진·지도</div></div></div><div class="banner-progress" id="banner-progress"><div class="banner-progress-top"><div class="banner-progress-label"><span id="banner-progress-label">게첩완료 0/40곳</span><span class="banner-progress-remain" id="banner-progress-remain">남은 곳 40곳</span></div><div class="banner-progress-pct" id="banner-progress-pct">0<small>%</small></div></div><div class="banner-progress-track" role="progressbar" aria-label="게첩완료 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="banner-progress-track"><div class="banner-progress-fill" id="banner-progress-fill"></div></div></div></div>
+    <input class="banner-search" id="banner-search" type="search" placeholder="장소·주소 검색 (예: 창신, 공영, 혜화)" aria-label="현수막 위치 검색">
+    <div class="banner-list" id="banner-list"><button type="button" class="banner-item" data-banner="1"><span class="banner-no">1</span><span><span class="banner-place">창이공영</span><span class="banner-done-badge">완료</span><div class="banner-addr">창신동 23-611</div></span></button><button type="button" class="banner-item" data-banner="2"><span class="banner-no">2</span><span><span class="banner-place">창삼공영</span><span class="banner-done-badge">완료</span><div class="banner-addr">창신동 23-346</div></span></button><button type="button" class="banner-item" data-banner="3"><span class="banner-no">3</span><span><span class="banner-place">숭인공영</span><span class="banner-done-badge">완료</span><div class="banner-addr">숭인동 57-18</div></span></button><button type="button" class="banner-item" data-banner="4"><span class="banner-no">4</span><span><span class="banner-place">숭인도담공영</span><span class="banner-done-badge">완료</span><div class="banner-addr">숭인동 462</div></span></button><button type="button" class="banner-item" data-banner="5"><span class="banner-no">5</span><span><span class="banner-place">효자공영</span><span class="banner-done-badge">완료</span><div class="banner-addr">효자동 68-1</div></span></button><button type="button" class="banner-item" data-banner="6"><span class="banner-no">6</span><span><span class="banner-place">신교공영</span><span class="banner-done-badge">완료</span><div class="banner-addr">신교동 66</div></span></button><button type="button" class="banner-item" data-banner="7"><span class="banner-no">7</span><span><span class="banner-place">동묘공영</span><span class="banner-done-badge">완료</span><div class="banner-addr">숭인동 277-8</div></span></button><button type="button" class="banner-item" data-banner="8"><span class="banner-no">8</span><span><span class="banner-place">숭인2동</span><span class="banner-done-badge">완료</span><div class="banner-addr">종로65길 12-28</div></span></button><button type="button" class="banner-item" data-banner="9"><span class="banner-no">9</span><span><span class="banner-place">창신1동</span><span class="banner-done-badge">완료</span><div class="banner-addr">창신1동주민센터</div></span></button><button type="button" class="banner-item" data-banner="10"><span class="banner-no">10</span><span><span class="banner-place">창일공영</span><span class="banner-done-badge">완료</span><div class="banner-addr">창신동 82</div></span></button><button type="button" class="banner-item" data-banner="11"><span class="banner-no">11</span><span><span class="banner-place">숭인1동</span><span class="banner-done-badge">완료</span><div class="banner-addr">숭인1동주민센터</div></span></button><button type="button" class="banner-item" data-banner="12"><span class="banner-no">12</span><span><span class="banner-place">낙산공영</span><span class="banner-done-badge">완료</span><div class="banner-addr">창신동 23-343</div></span></button><button type="button" class="banner-item" data-banner="13"><span class="banner-no">13</span><span><span class="banner-place">사직공영</span><span class="banner-done-badge">완료</span><div class="banner-addr">사직동 262-84</div></span></button><button type="button" class="banner-item" data-banner="14"><span class="banner-no">14</span><span><span class="banner-place">백동공영</span><span class="banner-done-badge">완료</span><div class="banner-addr">동숭동 2-2</div></span></button><button type="button" class="banner-item" data-banner="15"><span class="banner-no">15</span><span><span class="banner-place">동숭공영</span><span class="banner-done-badge">완료</span><div class="banner-addr">동숭동 31-35</div></span></button><button type="button" class="banner-item" data-banner="16"><span class="banner-no">16</span><span><span class="banner-place">혜화동</span><span class="banner-done-badge">완료</span><div class="banner-addr">대학로 86 방송통신대학교</div></span></button><button type="button" class="banner-item" data-banner="17"><span class="banner-no">17</span><span><span class="banner-place">혜화동</span><span class="banner-done-badge">완료</span><div class="banner-addr">혜화로 19-1</div></span></button><button type="button" class="banner-item" data-banner="18"><span class="banner-no">18</span><span><span class="banner-place">명륜국제공영</span><span class="banner-done-badge">완료</span><div class="banner-addr">명륜1가 7-69</div></span></button><button type="button" class="banner-item" data-banner="19"><span class="banner-no">19</span><span><span class="banner-place">선비재공영</span><span class="banner-done-badge">완료</span><div class="banner-addr">명륜1가 7-32</div></span></button><button type="button" class="banner-item" data-banner="20"><span class="banner-no">20</span><span><span class="banner-place">명륜3가공영</span><span class="banner-done-badge">완료</span><div class="banner-addr">명륜3가 1-29</div></span></button><button type="button" class="banner-item" data-banner="21"><span class="banner-no">21</span><span><span class="banner-place">인왕산길공영</span><span class="banner-done-badge">완료</span><div class="banner-addr">사직동 산1-11</div></span></button><button type="button" class="banner-item" data-banner="22"><span class="banner-no">22</span><span><span class="banner-place">평창빛들공영</span><span class="banner-done-badge">완료</span><div class="banner-addr">평창동 260-4</div></span></button><button type="button" class="banner-item" data-banner="23"><span class="banner-no">23</span><span><span class="banner-place">홍지공영</span><span class="banner-done-badge">완료</span><div class="banner-addr">홍지동 129-33</div></span></button><button type="button" class="banner-item" data-banner="24"><span class="banner-no">24</span><span><span class="banner-place">가회동</span><span class="banner-done-badge">완료</span><div class="banner-addr">와룡동 2-84 인근</div></span></button><button type="button" class="banner-item" data-banner="25"><span class="banner-no">25</span><span><span class="banner-place">삼청동</span><span class="banner-done-badge">완료</span><div class="banner-addr">삼청로 90-1</div></span></button><button type="button" class="banner-item" data-banner="26"><span class="banner-no">26</span><span><span class="banner-place">옥인제1공영</span><span class="banner-done-badge">완료</span><div class="banner-addr">옥인동 47-16</div></span></button><button type="button" class="banner-item" data-banner="27"><span class="banner-no">27</span><span><span class="banner-place">누상공영</span><span class="banner-done-badge">완료</span><div class="banner-addr">누상동 166-50</div></span></button><button type="button" class="banner-item" data-banner="28"><span class="banner-no">28</span><span><span class="banner-place">행촌공영</span><span class="banner-done-badge">완료</span><div class="banner-addr">행촌동 210-35</div></span></button><button type="button" class="banner-item" data-banner="29"><span class="banner-no">29</span><span><span class="banner-place">교남공영</span><span class="banner-done-badge">완료</span><div class="banner-addr">행촌동 1-53</div></span></button><button type="button" class="banner-item" data-banner="30"><span class="banner-no">30</span><span><span class="banner-place">1~4가동</span><span class="banner-done-badge">완료</span><div class="banner-addr">삼일대로 30길 47</div></span></button><button type="button" class="banner-item" data-banner="31"><span class="banner-no">31</span><span><span class="banner-place">서울예술고등학교 앞</span><span class="banner-done-badge">완료</span><div class="banner-addr">주소 없음</div></span></button><button type="button" class="banner-item" data-banner="32"><span class="banner-no">32</span><span><span class="banner-place">5~6가동</span><span class="banner-done-badge">완료</span><div class="banner-addr">5~6가동주민센터</div></span></button><button type="button" class="banner-item" data-banner="33"><span class="banner-no">33</span><span><span class="banner-place">평창해누리공영</span><span class="banner-done-badge">완료</span><div class="banner-addr">평창동 462-3</div></span></button><button type="button" class="banner-item" data-banner="34"><span class="banner-no">34</span><span><span class="banner-place">부암동</span><span class="banner-done-badge">완료</span><div class="banner-addr">세검정초등학교 앞</div></span></button><button type="button" class="banner-item" data-banner="35"><span class="banner-no">35</span><span><span class="banner-place">가회동</span><span class="banner-done-badge">완료</span><div class="banner-addr">북촌로4길 재동초 앞</div></span></button><button type="button" class="banner-item" data-banner="36"><span class="banner-no">36</span><span><span class="banner-place">부암공영</span><span class="banner-done-badge">완료</span><div class="banner-addr">부암동 369-15</div></span></button><button type="button" class="banner-item" data-banner="37"><span class="banner-no">37</span><span><span class="banner-place">부암주민센터 앞</span><span class="banner-done-badge">완료</span><div class="banner-addr">주소 없음</div></span></button><button type="button" class="banner-item" data-banner="38"><span class="banner-no">38</span><span><span class="banner-place">사직동</span><span class="banner-done-badge">완료</span><div class="banner-addr">사직공원 교차로</div></span></button><button type="button" class="banner-item" data-banner="39"><span class="banner-no">39</span><span><span class="banner-place">이화동</span><span class="banner-done-badge">완료</span><div class="banner-addr">이화동주민센터 앞</div></span></button><button type="button" class="banner-item" data-banner="40"><span class="banner-no">40</span><span><span class="banner-place">혜화동</span><span class="banner-done-badge">완료</span><div class="banner-addr">성균관로 91 생활관 앞</div></span></button><div class="banner-empty" id="banner-empty" hidden>검색 결과가 없습니다.</div></div>
+  </section>
+  <div class="banner-modal" id="banner-modal" hidden role="dialog" aria-modal="true" aria-label="현수막 위치 상세">
+    <div class="banner-sheet">
+      <div class="banner-sheet-head"><div class="banner-sheet-title" id="banner-sheet-title"></div><button type="button" class="banner-close" id="banner-close" aria-label="닫기">✕</button></div>
+      <img class="banner-photo" id="banner-photo" alt="현수막 현장사진">
+      <button type="button" class="banner-done-btn" id="banner-done-btn"><span class="banner-btn-ico" aria-hidden="true">✅</span>게첩완료</button>
+      <iframe class="banner-mapframe" id="banner-mapframe" title="찾아가는 위치 지도" loading="lazy"></iframe>
+      <div class="banner-actions"><a id="banner-kakao" href="#" target="_blank" rel="noopener"><span class="banner-btn-ico" aria-hidden="true">🧭</span>카카오맵 연결</a><a class="alt" id="banner-road" href="#" target="_blank" rel="noopener"><span class="banner-btn-ico" aria-hidden="true">📷</span>로드뷰·길찾기</a></div>
+    </div>
+  </div>
   <div class="tabs-divider" aria-hidden="true"></div>
   <nav class="tabs" role="tablist" aria-label="메뉴">
     <button class="tab-btn active" data-tab="zones" type="button" role="tab" aria-selected="true">
@@ -6416,6 +6497,76 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
   }
   mark();
   new MutationObserver(mark).observe(document.body,{childList:true,subtree:true,characterData:true});
+})();
+</script>
+<script>
+(function(){
+  var BANNERS=[[1, "창이공영", "창신동 23-611"], [2, "창삼공영", "창신동 23-346"], [3, "숭인공영", "숭인동 57-18"], [4, "숭인도담공영", "숭인동 462"], [5, "효자공영", "효자동 68-1"], [6, "신교공영", "신교동 66"], [7, "동묘공영", "숭인동 277-8"], [8, "숭인2동", "종로65길 12-28"], [9, "창신1동", "창신1동주민센터"], [10, "창일공영", "창신동 82"], [11, "숭인1동", "숭인1동주민센터"], [12, "낙산공영", "창신동 23-343"], [13, "사직공영", "사직동 262-84"], [14, "백동공영", "동숭동 2-2"], [15, "동숭공영", "동숭동 31-35"], [16, "혜화동", "대학로 86 방송통신대학교"], [17, "혜화동", "혜화로 19-1"], [18, "명륜국제공영", "명륜1가 7-69"], [19, "선비재공영", "명륜1가 7-32"], [20, "명륜3가공영", "명륜3가 1-29"], [21, "인왕산길공영", "사직동 산1-11"], [22, "평창빛들공영", "평창동 260-4"], [23, "홍지공영", "홍지동 129-33"], [24, "가회동", "와룡동 2-84 인근"], [25, "삼청동", "삼청로 90-1"], [26, "옥인제1공영", "옥인동 47-16"], [27, "누상공영", "누상동 166-50"], [28, "행촌공영", "행촌동 210-35"], [29, "교남공영", "행촌동 1-53"], [30, "1~4가동", "삼일대로 30길 47"], [31, "서울예술고등학교 앞", ""], [32, "5~6가동", "5~6가동주민센터"], [33, "평창해누리공영", "평창동 462-3"], [34, "부암동", "세검정초등학교 앞"], [35, "가회동", "북촌로4길 재동초 앞"], [36, "부암공영", "부암동 369-15"], [37, "부암주민센터 앞", ""], [38, "사직동", "사직공원 교차로"], [39, "이화동", "이화동주민센터 앞"], [40, "혜화동", "성균관로 91 생활관 앞"]];
+  var modal=document.getElementById('banner-modal');
+  var DONE_KEY='jongno-banner-done-v1'; var currentBanner=null;
+  function loadDone(){ try{ var v=JSON.parse(localStorage.getItem(DONE_KEY)||'[]'); return Array.isArray(v)?v:[]; }catch(e){ return []; } }
+  function saveDone(v){ try{ localStorage.setItem(DONE_KEY,JSON.stringify(v)); }catch(e){} }
+  function applyDone(){
+    var done=loadDone();
+    document.querySelectorAll('[data-banner]').forEach(function(el){ el.classList.toggle('is-done',done.indexOf(Number(el.getAttribute('data-banner')))>=0); });
+    // 미완료는 위에 번호순, 게첩완료(회색)는 맨 아래에 번호순으로 모은다.
+    // 완료 해제하면 원래 번호 위치로 돌아온다.
+    var list=document.getElementById('banner-list');
+    if(list){
+      var items=Array.prototype.slice.call(list.querySelectorAll('[data-banner]'));
+      items.sort(function(a,b){
+        var da=done.indexOf(Number(a.getAttribute('data-banner')))>=0?1:0;
+        var db=done.indexOf(Number(b.getAttribute('data-banner')))>=0?1:0;
+        if(da!==db) return da-db;
+        return Number(a.getAttribute('data-banner'))-Number(b.getAttribute('data-banner'));
+      });
+      items.forEach(function(el){ list.appendChild(el); });
+      var empty=document.getElementById('banner-empty');
+      if(empty) list.appendChild(empty);
+    }
+    var btn=document.getElementById('banner-done-btn');
+    var isDone=currentBanner!==null&&done.indexOf(currentBanner)>=0;
+    btn.classList.toggle('is-done',isDone);
+    btn.innerHTML=isDone?'<span class="banner-btn-ico" aria-hidden="true">↩️</span>게첩완료 해제':'<span class="banner-btn-ico" aria-hidden="true">✅</span>게첩완료';
+    var pct=done.length/40*100; var pctText=(pct%1===0?String(pct):pct.toFixed(1));
+    var fill=document.getElementById('banner-progress-fill'); if(fill) fill.style.width=pct+'%';
+    var label=document.getElementById('banner-progress-label'); if(label) label.textContent='게첩완료 '+done.length+'/40곳';
+    var remain=document.getElementById('banner-progress-remain'); if(remain) remain.textContent=done.length>=40?'🎉 40곳 전부 게첩완료! 수고하셨습니다':'남은 곳 '+(40-done.length)+'곳';
+    var pctEl=document.getElementById('banner-progress-pct'); if(pctEl) pctEl.innerHTML=pctText+'<small>%</small>';
+    var prog=document.getElementById('banner-progress'); if(prog) prog.classList.toggle('is-complete',done.length>=40);
+    var track=document.getElementById('banner-progress-track'); if(track) track.setAttribute('aria-valuenow',pctText);
+  }
+  document.getElementById('banner-done-btn').addEventListener('click',function(){
+    if(currentBanner===null) return;
+    var done=loadDone(); var i=done.indexOf(currentBanner);
+    if(i>=0) done.splice(i,1); else done.push(currentBanner);
+    saveDone(done); applyDone();
+  });
+  applyDone();
+  function q(n,p,a){ return '서울특별시 종로구 '+((a&&a.indexOf('앞')<0&&a.indexOf('인근')<0&&a.indexOf('교차로')<0)?a:(p+' '+(a||''))).trim(); }
+  function openBanner(n){
+    var b=BANNERS[n-1]; if(!b) return; currentBanner=n; applyDone();
+    var query=q(b[0],b[1],b[2]);
+    document.getElementById('banner-sheet-title').textContent=b[0]+'. '+b[1]+(b[2]?' · '+b[2]:'');
+    document.getElementById('banner-photo').src='banner/'+String(b[0]).padStart(2,'0')+'.svg';
+    document.getElementById('banner-mapframe').src='https://maps.google.com/maps?q='+encodeURIComponent(query)+'&z=17&output=embed';
+    document.getElementById('banner-kakao').href='https://map.kakao.com/link/search/'+encodeURIComponent(query);
+    document.getElementById('banner-road').href='https://map.kakao.com/link/search/'+encodeURIComponent(query);
+    modal.hidden=false; document.body.style.overflow='hidden';
+  }
+  function closeBanner(){ modal.hidden=true; document.body.style.overflow=''; document.getElementById('banner-mapframe').src='about:blank'; }
+  document.querySelectorAll('[data-banner]').forEach(function(el){ el.addEventListener('click',function(){ openBanner(Number(el.getAttribute('data-banner'))); }); });
+  document.getElementById('banner-close').addEventListener('click',closeBanner);
+  modal.addEventListener('click',function(e){ if(e.target===modal) closeBanner(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!modal.hidden) closeBanner(); });
+  var search=document.getElementById('banner-search');
+  search.addEventListener('input',function(){
+    var v=search.value.trim(); var shown=0;
+    document.querySelectorAll('[data-banner]').forEach(function(el){
+      var ok=!v||el.textContent.indexOf(v)>=0; el.style.display=ok?'':'none'; if(ok) shown++;
+    });
+    document.getElementById('banner-empty').hidden=shown>0;
+  });
 })();
 </script>
 </body>
