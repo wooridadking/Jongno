@@ -2697,10 +2697,13 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 6px;
+    flex-wrap: wrap;
+    gap: 4px 6px;
     padding: 0 1px;
   }
   .zl-title {
+    flex: 1 1 auto;
+    min-width: 0;
     font-size: 12.5px;
     font-weight: 800;
     color: var(--text);
@@ -2709,7 +2712,7 @@
     text-overflow: ellipsis;
     letter-spacing: -0.01em;
   }
-  .zl-ctrls { display: flex; gap: 4px; flex: 0 0 auto; }
+  .zl-ctrls { display: flex; gap: 4px; flex: 0 0 auto; margin-left: auto; }
   .zl-btn {
     appearance: none;
     -webkit-appearance: none;
@@ -2764,6 +2767,7 @@
     padding: 0 1px;
   }
   .zl-bay { cursor: pointer; }
+  .zl-bay-off { cursor: default; }
   /* 전체화면 모달 */
   html.zl-lock, html.zl-lock body { overflow: hidden; }
   .zl-modal {
