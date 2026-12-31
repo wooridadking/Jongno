@@ -4536,23 +4536,23 @@ function zlSegPx(model, PXM, F) {
     gi: b.gi, b: b.b, x: (b.t - model.R0) * PXM, y: b.y * PXM,
     side: b.d > 0 ? 1 : -1, num: zlBayNum(b.b), row: 0, lx: 0, ly: 0
   }));
-  // 라벨 2단 교대 배치 (같은 변에서 가로로 겹치면 바깥쪽 두 번째 줄로)
+  // 라벨 정렬: 기본은 한 줄, 가로로 겹칠 때만 두 번째 줄로 (일관된 높이·여백)
   for (const sd of [1, -1]) {
     const list = bays.filter(b => b.side === sd).sort((a, b) => a.x - b.x);
     const lastRight = [-1e9, -1e9];
+    let lastRow = 0;
     for (let k = 0; k < list.length; k++) {
       const b = list[k];
-      const w = Math.max(1, b.num.length) * F * 0.64 + 4;
-      const half = w / 2 + 2;
-      // 2단 교대(지그재그) 기본 + 같은 줄 충돌 시 반대 줄로 회피
-      let row = k % 2;
-      if (b.x - half <= lastRight[row]) {
-        const alt = 1 - row;
-        if (b.x - half > lastRight[alt]) row = alt;
-      }
+      const w = Math.max(1, b.num.length) * F * 0.64 + 3;
+      const half = w / 2 + 1.5;
+      let row = 0;
+      if (b.x - half <= lastRight[0]) {
+        if (b.x - half > lastRight[1]) row = 1;
+        else { lastRow = 1 - lastRow; row = lastRow; }
+      } else lastRow = 0;
       b.row = row;
       lastRight[row] = b.x + half;
-      const dist = F * 1.0 + 6 + row * F * 1.08;
+      const dist = F * 1.15 + 5 + row * F * 1.3;
       b.lx = b.x;
       b.ly = b.y - sd * dist;
     }
@@ -4560,8 +4560,8 @@ function zlSegPx(model, PXM, F) {
   let minY = 1e9, maxY = -1e9;
   for (const s of samples) { minY = Math.min(minY, s.yc - s.hw - 6); maxY = Math.max(maxY, s.yc + s.hw + 6); }
   for (const b of bays) {
-    minY = Math.min(minY, b.y - F * 0.95, b.ly - F * 0.6);
-    maxY = Math.max(maxY, b.y + 2.5, b.ly + F * 0.6);
+    minY = Math.min(minY, b.y - 4, b.ly - F * 0.6);
+    maxY = Math.max(maxY, b.y + 4, b.ly + F * 0.6);
   }
   return { model: model, W: W, samples: samples, bays: bays, minY: minY, maxY: maxY };
 }
@@ -4596,10 +4596,8 @@ function zlBuildZone(zi) {
     for (let gy = 11; gy < PH; gy += 22) s += `<line x1="0" y1="${gy}" x2="${W}" y2="${gy}" stroke="#E2E8F0" stroke-width="0.7"/>`;
     const num = P.length === 1 ? zlBayNum(P[0].b) : '';
     s += `<g class="zl-bay${P.length === 1 ? '' : ' zl-bay-off'}"${P.length === 1 ? ` data-zl-bay="${zlEsc(P[0].b)}" data-zl-zi="${zi}"` : ''}>`;
-    s += `<circle cx="${cx}" cy="${cy}" r="2.6" fill="#DC2626" stroke="#fff" stroke-width="1"/>`;
-    s += `<line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy - 13}" stroke="#7F1D1D" stroke-width="2" stroke-linecap="round"/>`;
-    s += `<path d="M${cx} ${cy - 13} L${cx + 10} ${cy - 9} L${cx} ${cy - 5} Z" fill="#DC2626" stroke="#FFFFFF" stroke-width="0.8" stroke-linejoin="round"/>`;
-    if (num) s += `<text x="${cx + 15}" y="${cy + 1}" font-size="15" font-weight="900" fill="#15803D" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" stroke-linejoin="round" style="font-family:inherit">${zlEsc(num)}</text>`;
+    s += `<circle cx="${cx}" cy="${cy}" r="2.3" fill="#DC2626" stroke="#FFFFFF" stroke-width="0.9"/>`;
+    if (num) s += `<text x="${cx + 10}" y="${cy + 4}" font-size="12" font-weight="700" fill="#15803D" stroke="#FFFFFF" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" style="font-family:inherit">${zlEsc(num)}</text>`;
     s += `</g>`;
     s += `<text x="${W / 2}" y="${PH - 34}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0F2A5B" style="font-family:inherit">${P.length === 1 ? '구획 위치' : '구간 위치'}</text>`;
     s += `<text x="${W / 2}" y="${PH - 17}" text-anchor="middle" font-size="9.5" fill="#64748B" style="font-family:inherit">${P.length === 1 ? zlEsc(P[0].b) : '개별 구획번호 좌표는 제공되지 않습니다'}</text>`;
@@ -4653,7 +4651,7 @@ function zlBuildZone(zi) {
   for (const m of models) totalLen += m.lenM;
   totalLen += (models.length - 1) * (ZL_SEG_GAP / ZL_PXM_LONG);
   const PXM = Math.max(ZL_PXM_LONG, Math.min(ZL_PXM_MAX, (ZL_TARGET_W - 2 * ZL_PADX) / Math.max(1, totalLen)));
-  const F = Math.max(12.5, Math.min(21, PXM * 2.7));
+  const F = Math.max(9.5, Math.min(11.5, PXM * 1.35));
 
   const segs = models.map(m => zlSegPx(m, PXM, F));
   let gMinY = 1e9, gMaxY = -1e9, sumW = 0;
@@ -4721,7 +4719,7 @@ function zlBuildZone(zi) {
     }
     // 7) 도로명 배지 (아스팔트 위)
     if (z.l) {
-      const FR = Math.max(8.5, Math.min(12.5, PXM * 2.7));
+      const FR = Math.max(8.0, Math.min(11, PXM * 2.2));
       const txt = String(z.l);
       let tw = 0;
       for (let q = 0; q < txt.length; q++) tw += (txt[q] === ' ' ? 0.42 : (/[0-9A-Za-z]/.test(txt[q]) ? 0.58 : 0.98));
@@ -4748,23 +4746,20 @@ function zlBuildZone(zi) {
     parts.push(`<path d="M${zlFmt(x1)} ${zlFmt(y1)} C${zlFmt(cx1)} ${zlFmt(y1)} ${zlFmt(cx2)} ${zlFmt(y2)} ${zlFmt(x2)} ${zlFmt(y2)}" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="3 4" stroke-linecap="round"/>`);
   }
 
-  // 5) 깃발 + 구획번호 (같은 군집 안에서 깃발 먼저, 숫자는 맨 위)
+  // 5) 위치 점 + 구획번호 (작은 점 먼저, 숫자는 맨 위)
   for (const sg of segs) {
     const xo = sg.xOff, yo = yShift;
     for (const b of sg.bays) {
       const fx = xo + b.x, fy = yo + b.y;
-      const fh = F * 0.80, fw = F * 0.62;
-      const rr = Math.max(2.0, F * 0.17);
+      const rr = 2.3;
       parts.push(`<g class="zl-bay" data-zl-bay="${zlEsc(b.b)}" data-zl-zi="${zi}">`
-        + `<circle cx="${zlFmt(fx)}" cy="${zlFmt(fy)}" r="${zlFmt(Math.max(11, F * 0.85))}" fill="transparent"/>`
-        + `<line x1="${zlFmt(fx)}" y1="${zlFmt(fy)}" x2="${zlFmt(fx)}" y2="${zlFmt(fy - fh)}" stroke="#7F1D1D" stroke-width="${zlFmt(Math.max(1.1, Math.min(1.8, F * 0.12)))}" stroke-linecap="round"/>`
-        + `<path d="M${zlFmt(fx)} ${zlFmt(fy - fh)} L${zlFmt(fx + fw)} ${zlFmt(fy - fh * 0.64)} L${zlFmt(fx)} ${zlFmt(fy - fh * 0.26)} Z" fill="#DC2626" stroke="#FFFFFF" stroke-width="0.9" stroke-linejoin="round"/>`
-        + `<circle cx="${zlFmt(fx)}" cy="${zlFmt(fy)}" r="${zlFmt(rr)}" fill="#DC2626" stroke="#FFFFFF" stroke-width="1.1"/>`
+        + `<circle cx="${zlFmt(fx)}" cy="${zlFmt(fy)}" r="${zlFmt(Math.max(9, F * 0.9))}" fill="transparent"/>`
+        + `<circle cx="${zlFmt(fx)}" cy="${zlFmt(fy)}" r="${rr}" fill="#DC2626" stroke="#FFFFFF" stroke-width="0.9"/>`
         + `</g>`);
     }
     for (const b of sg.bays) {
       parts.push(`<g class="zl-bay zl-num-hit" data-zl-bay="${zlEsc(b.b)}" data-zl-zi="${zi}">`
-        + `<text class="zl-num" x="${zlFmt(xo + b.lx)}" y="${zlFmt(yo + b.ly + F * 0.35)}" text-anchor="middle" font-size="${zlFmt(F)}" font-weight="900" fill="#15803D" stroke="#FFFFFF" stroke-width="4" paint-order="stroke" stroke-linejoin="round" style="font-family:inherit;cursor:pointer">${zlEsc(b.num)}</text>`
+        + `<text class="zl-num" x="${zlFmt(xo + b.lx)}" y="${zlFmt(yo + b.ly + F * 0.35)}" text-anchor="middle" font-size="${zlFmt(F)}" font-weight="700" fill="#15803D" stroke="#FFFFFF" stroke-width="2.5" paint-order="stroke" stroke-linejoin="round" style="font-family:inherit;cursor:pointer">${zlEsc(b.num)}</text>`
         + `</g>`);
     }
   }
@@ -4792,7 +4787,7 @@ function zlLayoutHtml(zi) {
     + `<div class="zl-north" aria-hidden="true"><svg viewBox="0 0 30 30" width="26" height="26"><circle cx="15" cy="15" r="14" fill="#0F2A5B" stroke="#FFFFFF" stroke-width="1.5"/><g transform="rotate(${rot} 15 15)"><path d="M15 5.5 L19.5 16 L15 13.6 L10.5 16 Z" fill="#FFFFFF"/></g><text x="15" y="24.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="#FFFFFF" style="font-family:inherit">N</text></svg></div>`
     + `</div>`
     + `<div class="zl-hint">← 좌우로 밀거나 손가락으로 확대 →</div>`
-    + `<div class="zl-legend">🚩 빨간 깃발=구획 위치 · 녹색 숫자=뒷자리 · 가로로 밀기/확대</div>`
+    + `<div class="zl-legend">녹색 숫자=구획 뒷자리 · 작은 점=구획 위치 · 가로로 밀기/확대</div>`
     + `</div>`;
 }
 
@@ -4820,8 +4815,8 @@ function zlLayoutHtml(zi) {
     const sw = Math.max(1, stage.clientWidth), sh = Math.max(1, stage.clientHeight);
     const fitW = sw / st.W, fitH = sh / st.H;
     let base;
-    if (st.modal) base = (st.W <= sw * 1.25) ? Math.min(fitW, fitH) : fitH * 0.45;
-    else base = (st.W <= sw * 1.15) ? Math.min(fitW, fitH) : fitH;
+    if (st.modal) base = (st.W <= sw * 1.25) ? Math.min(fitW, fitH) : Math.min(fitH * 0.45, 2.6);
+    else base = (st.W <= sw * 1.15) ? Math.min(fitW, fitH) : Math.min(fitH, 1.75);
     st.base = Math.max(0.05, base);
     if (reset) { st.z = 1; st.tx = 0; st.ty = 0; }
     zlApplyStage(stage);
@@ -4990,7 +4985,7 @@ function zlLayoutHtml(zi) {
       + '<div class="zl-modal-stage" data-w="' + stage.dataset.w + '" data-h="' + stage.dataset.h + '" data-zi="' + (stage.dataset.zi || '') + '" data-modal="1"><div class="zl-pan">' + svg.outerHTML.replace(/zlx-/g, 'zlmx-').replace(/zlclip-/g, 'zlmclip-') + '</div>'
       + '<div class="zl-north" aria-hidden="true">' + (northEl ? northEl.innerHTML : '') + '</div></div>'
       + '<div class="zl-hint">← 좌우로 밀거나 손가락으로 확대 →</div>'
-      + '<div class="zl-legend">🚩 빨간 깃발=구획 위치 · 녹색 숫자=뒷자리 · 가로로 밀기/확대</div>';
+      + '<div class="zl-legend">녹색 숫자=구획 뒷자리 · 작은 점=구획 위치 · 가로로 밀기/확대</div>';
     document.body.appendChild(m);
     document.documentElement.classList.add('zl-lock');
     const ms = m.querySelector('.zl-modal-stage');
