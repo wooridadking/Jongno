@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>quick bay scroll 360px harness</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #ffffff; }
+  #f { display: block; width: 360px; height: 900px; border: 0; }
+  #out { position: fixed; left: 372px; top: 0; margin: 0; font: 12px/1.35 monospace; white-space: pre-wrap; max-width: 1520px; color: #111; }
+</style>
+</head>
+<body>
+<iframe id="f" tabindex="-1"></iframe>
+<pre id="out">loading</pre>
+<script>
+const f = document.getElementById('f');
+const out = document.getElementById('out');
+const qs = new URLSearchParams(location.search);
+const STEP = qs.get('step') || 'run';
+const log = window.__res = {};
+let readyMark = '';
+function report(){ out.textContent = JSON.stringify(log, null, 1) + (readyMark ? '\nREADY_' + readyMark : ''); }
+function sleep(ms){ return new Promise(r => setTimeout(r, ms)); }
+window.__errs = [];
+window.addEventListener('error', e => { log.parentError = String(e.message); report(); });
+function freezeAnimations(d){
+  try {
+    const anims = d.getAnimations ? d.getAnimations() : [];
+    let n = 0;
+    anims.forEach(a => {
+      const nm = a.animationName || '';
+      if (nm.indexOf('zl-') === 0) { const dur = (a.effect && a.effect.getTiming ? a.effect.getTiming().duration : 600) || 600; a.pause(); a.currentTime = dur * 0.14; n++; }
+    });
+    log.frozenAnims = n;
+  } catch (e) { log.freezeErr = String(e); }
+}
+function setInp(inp, v){ inp.focus(); inp.value = v; inp.dispatchEvent(new Event('input', { bubbles: true })); }
+f.addEventListener('load', async () => {
+  await sleep(1000);
+  const d = f.contentDocument, w = f.contentWindow;
+  w.addEventListener('error', e => { window.__errs.push(String(e.message)); });
+  try {
+    if (STEP === 'top') {
+      const q = d.getElementById('quick-bay-card'), j = d.getElementById('jump-zones-btn'), duty = d.getElementById('duty-banner');
+      const qr = q.getBoundingClientRect(), jr = j.getBoundingClientRect(), dr = duty.getBoundingClientRect();
+      const ins = Array.from(q.querySelectorAll('.quick-bay-in')).map(el => el.getBoundingClientRect());
+      const btn = d.getElementById('quick-bay-btn').getBoundingClientRect();
+      log.top = { cardH: Math.round(qr.height), cardW: Math.round(qr.width), jumpB: Math.round(jr.bottom), cardT: Math.round(qr.top), cardB: Math.round(qr.bottom), dutyT: Math.round(dr.top), orderOk: (jr.bottom <= qr.top + 0.5) && (qr.bottom <= dr.top + 0.5), inputW: ins.map(r => Math.round(r.width)), inputH: Math.round(ins[0].height), btnW: Math.round(btn.width), btnH: Math.round(btn.height), sameRow: Math.max(ins[0].top, ins[1].top, ins[2].top, btn.top) - Math.min(ins[0].top, ins[1].top, ins[2].top, btn.top) <= 1, overflow: [q.scrollWidth, q.clientWidth, d.documentElement.scrollWidth, w.innerWidth], title: q.querySelector('.quick-bay-title').textContent.trim(), hint: q.querySelector('.quick-bay-hint').textContent.trim(), winErrors: window.__errs };
+      window.__step = 'top'; readyMark = 'TOP'; report(); return;
+    }
+    // run: 12 / 18 / 8 → 보기
+    const a = d.getElementById('quick-bay-a'), b = d.getElementById('quick-bay-b'), c = d.getElementById('quick-bay-c');
+    setInp(a, '12'); await sleep(50); setInp(b, '18'); await sleep(50); setInp(c, '8'); await sleep(50);
+    d.getElementById('quick-bay-btn').click();
+    await sleep(2800);
+    const lay = d.getElementById('map-zone-layout'), stage = lay.querySelector('.zl-stage'), card = d.getElementById('map-card');
+    const lr = lay.getBoundingClientRect(), cr = card.getBoundingClientRect(), sr = stage ? stage.getBoundingClientRect() : null;
+    const panbar = lay.querySelector('.zl-pan-bar');
+    log.run = {
+      vals: [a.value, b.value, c.value],
+      mapName: d.getElementById('map-name').textContent.replace(/\s+/g, ' ').trim(),
+      layoutHidden: lay.hidden,
+      layoutTitle: lay.querySelector('.zl-title') ? lay.querySelector('.zl-title').textContent.trim() : null,
+      selBay: lay.querySelector('.zd-layout') ? lay.querySelector('.zd-layout').dataset.selbay : null,
+      mapCardTop: Math.round(cr.top), mapCardBottom: Math.round(cr.bottom),
+      layoutTop: Math.round(lr.top), layoutBottom: Math.round(lr.bottom), layoutCenter: Math.round((lr.top + lr.bottom) / 2),
+      viewportCenter: Math.round(w.innerHeight / 2),
+      stageTop: sr ? Math.round(sr.top) : null, stageBottom: sr ? Math.round(sr.bottom) : null,
+      panBarTop: panbar ? Math.round(panbar.getBoundingClientRect().top) : null,
+      panBarBottom: panbar ? Math.round(panbar.getBoundingClientRect().bottom) : null,
+      panBarText: panbar ? panbar.textContent.replace(/\s+/g, ' ').trim() : null,
+      pulseCount: stage ? stage.querySelectorAll('.zl-pulse').length : 0,
+      hasSelNum: stage ? !!stage.querySelector('.zl-num-sel') : false,
+      onewayBadge: lay.querySelector('.zl-oneway-badge') ? lay.querySelector('.zl-oneway-badge').textContent.trim() : null,
+      poiChips: Array.from(lay.querySelectorAll('.zl-pois > g > title')).map(t => t.textContent),
+      inViewport: (lr.top >= 0 && lr.bottom <= w.innerHeight && (sr ? sr.top >= 0 && sr.bottom <= w.innerHeight : true)),
+      errHidden: d.getElementById('quick-bay-err').hidden,
+      active: d.activeElement ? d.activeElement.tagName : null,
+      scrollY: Math.round(w.scrollY)
+    };
+    // 2-4-27도 같은지 확인 (보기 → 도면 중앙)
+    a.value = '2'; b.value = '4'; c.value = '27'; await sleep(20);
+    d.getElementById('quick-bay-btn').click();
+    await sleep(2800);
+    const lr2 = lay.getBoundingClientRect();
+    log.second = { mapName: d.getElementById('map-name').textContent.replace(/\s+/g, ' ').trim(), layoutTop: Math.round(lr2.top), layoutBottom: Math.round(lr2.bottom), layoutCenter: Math.round((lr2.top + lr2.bottom) / 2), selBay: lay.querySelector('.zd-layout') ? lay.querySelector('.zd-layout').dataset.selbay : null, poiN: lay.querySelectorAll('.zl-pois > g').length, scrollY: Math.round(w.scrollY) };
+    // 원래 12-18-8로 되돌려 스크린샷용 상태 만들기
+    a.value = '12'; b.value = '18'; c.value = '8'; await sleep(20);
+    d.getElementById('quick-bay-btn').click();
+    await sleep(2800);
+    freezeAnimations(d);
+    log.winErrors = window.__errs;
+    window.__step = 'run'; readyMark = 'RUN'; report();
+  } catch (e) { log.error = String(e && e.stack || e); report(); window.__step = 'error'; }
+});
+f.src = 'index.html?w=qbs' + Date.now();
+</script>
+</body>
+</html>

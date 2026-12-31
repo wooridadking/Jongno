@@ -4526,6 +4526,10 @@
       }
       return -1;
     }
+    function revealLayout() {
+      const el = document.getElementById('map-zone-layout');
+      if (el && !el.hidden && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
     function goToMap(fn) {
       const zonesTab = document.querySelector('.tab-btn[data-tab="zones"]');
       const needTab = zonesTab && !zonesTab.classList.contains('active');
@@ -4541,7 +4545,7 @@
         const zi = findBay(bay);
         if (zi === -1) { showErr('없는 구획번호입니다 (예: 12-18-8)'); return; }
         clearErr();
-        goToMap(() => selectBayOnMap(zi, bay, true));
+        goToMap(() => { selectBayOnMap(zi, bay, false); revealLayout(); });
         return;
       }
       if (a && b && !c) {
@@ -4551,9 +4555,15 @@
         const bays = ZONE_BAYS[zi] || [];
         if (bays.length) {
           const firstBay = bays[0];
-          goToMap(() => selectBayOnMap(zi, firstBay, true));
+          goToMap(() => { selectBayOnMap(zi, firstBay, false); revealLayout(); });
         } else {
-          goToMap(() => selectZoneOnMap(zi, true));
+          goToMap(() => {
+            selectZoneOnMap(zi, false, { skipDiagram: true });
+            diagramTrigger = 'map';
+            diagramMapZone = DIAGRAM_ZONE_NAMES[ZONES[zi].n] || null;
+            updateDiagram();
+            revealLayout();
+          });
         }
         return;
       }
