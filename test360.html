@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>quick bay + poi 360px harness</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #ffffff; }
+  #f { display: block; width: 360px; height: 900px; border: 0; }
+  #out { position: fixed; left: 372px; top: 0; margin: 0; font: 12px/1.35 monospace; white-space: pre-wrap; max-width: 1520px; color: #111; }
+</style>
+</head>
+<body>
+<iframe id="f" tabindex="-1"></iframe>
+<pre id="out">loading</pre>
+<script>
+const f = document.getElementById('f');
+const out = document.getElementById('out');
+const qs = new URLSearchParams(location.search);
+const STEP = qs.get('step') || 'top';
+const log = window.__res = {};
+let readyMark = '';
+function report(){ out.textContent = JSON.stringify(log, null, 1) + (readyMark ? '\nREADY_' + readyMark : ''); }
+function sleep(ms){ return new Promise(r => setTimeout(r, ms)); }
+window.__errs = [];
+window.addEventListener('error', e => { log.parentError = String(e.message); report(); });
+
+function freezeAnimations(d){
+  try {
+    const anims = d.getAnimations ? d.getAnimations() : [];
+    let n = 0;
+    anims.forEach(a => {
+      const nm = a.animationName || '';
+      if (nm.indexOf('zl-') === 0) {
+        const dur = (a.effect && a.effect.getTiming ? a.effect.getTiming().duration : 600) || 600;
+        a.pause(); a.currentTime = dur * 0.14; n++;
+      }
+    });
+    log.frozenAnims = n;
+  } catch (e) { log.freezeErr = String(e); }
+}
+function rectObj(r){ return { t: Math.round(r.top), b: Math.round(r.bottom), l: Math.round(r.left), r: Math.round(r.right), w: Math.round(r.width), h: Math.round(r.height) }; }
+function mapAudit(d, w){
+  const lay = d.getElementById('map-zone-layout');
+  const stage = lay ? lay.querySelector('.zl-stage') : null;
+  const res = {};
+  res.mapName = d.getElementById('map-name') ? d.getElementById('map-name').textContent.replace(/\s+/g, ' ').trim() : null;
+  res.mapSub = d.getElementById('map-sub') ? d.getElementById('map-sub').textContent.trim() : null;
+  res.mapCardTop = Math.round(d.getElementById('map-card').getBoundingClientRect().top);
+  res.scrollY = Math.round(w.scrollY);
+  res.layoutHidden = lay ? lay.hidden : null;
+  res.layoutTitle = lay && lay.querySelector('.zl-title') ? lay.querySelector('.zl-title').textContent.trim() : null;
+  res.selBay = lay && lay.querySelector('.zd-layout') ? (lay.querySelector('.zd-layout').dataset.selbay || null) : null;
+  res.selMaybe = (function(){ const b = lay ? lay.querySelector('.zl-bay-sel') : null; return b ? (b.dataset.zlBay || b.textContent.trim()) : null; })();
+  res.pulseCount = stage ? stage.querySelectorAll('.zl-pulse').length : 0;
+  res.hasSelNum = stage ? !!stage.querySelector('.zl-num-sel') : false;
+  if (stage && stage.querySelector('.zl-num-sel')) {
+    const cs = w.getComputedStyle(stage.querySelector('.zl-num-sel'));
+    res.animNum = cs.animationName + ' ' + cs.animationDuration;
+    const cp = w.getComputedStyle(stage.querySelector('.zl-pulse'));
+    res.animPulse = cp.animationName + ' ' + cp.animationDuration;
+  }
+  res.onewayBadge = lay && lay.querySelector('.zl-oneway-badge') ? lay.querySelector('.zl-oneway-badge').textContent.trim() : null;
+  res.panBar = lay && lay.querySelector('.zl-pan-bar') ? lay.querySelector('.zl-pan-bar').textContent.replace(/\s+/g, ' ').trim() : null;
+  res.poiChips = stage ? Array.from(stage.querySelectorAll('.zl-pois > g')).map(g => (g.querySelector('title') ? g.querySelector('title').textContent : g.textContent)) : [];
+  res.stageRect = stage ? rectObj(stage.getBoundingClientRect()) : null;
+  res.stageSize = stage ? { w: stage.clientWidth, h: stage.clientHeight } : null;
+  res.errHidden = d.getElementById('quick-bay-err').hidden;
+  res.errText = d.getElementById('quick-bay-err').textContent;
+  res.activeTag = d.activeElement ? (d.activeElement.tagName + '#' + (d.activeElement.id || '')) : null;
+  return res;
+}
+function setInp(inp, v){ inp.focus(); inp.value = v; inp.dispatchEvent(new Event('input', { bubbles: true })); }
+
+async function readTab(d, w){
+  const a = d.getElementById('quick-bay-a'), b = d.getElementById('quick-bay-b'), c = d.getElementById('quick-bay-c');
+  return [a.value, b.value, c.value];
+}
+
+f.addEventListener('load', async () => {
+  await sleep(1000);
+  const d = f.contentDocument, w = f.contentWindow;
+  w.addEventListener('error', e => { window.__errs.push(String(e.message)); });
+  try {
+    if (STEP === 'top') {
+      await sleep(500);
+      const q = d.getElementById('quick-bay-card'), j = d.getElementById('jump-zones-btn'), duty = d.getElementById('duty-banner');
+      const qr = q.getBoundingClientRect(), jr = j.getBoundingClientRect(), dr = duty.getBoundingClientRect();
+      log.layout = {
+        jump: rectObj(jr), card: rectObj(qr), duty: rectObj(dr),
+        orderOk: (jr.bottom <= qr.top + 0.5) && (qr.bottom <= dr.top + 0.5),
+        gapAbove: Math.round(qr.top - jr.bottom), gapBelow: Math.round(dr.top - qr.bottom)
+      };
+      const ins = Array.from(q.querySelectorAll('.quick-bay-in')).map(el => rectObj(el.getBoundingClientRect()));
+      const btn = rectObj(d.getElementById('quick-bay-btn').getBoundingClientRect());
+      log.inputs = ins; log.btn = btn;
+      log.sameRow = Math.max(ins[0].t, ins[1].t, ins[2].t, btn.t) - Math.min(ins[0].t, ins[1].t, ins[2].t, btn.t) <= 1;
+      log.inputW = ins.map(x => x.w);
+      log.overflow = { card: [q.scrollWidth, q.clientWidth], form: [d.getElementById('quick-bay-form').scrollWidth, d.getElementById('quick-bay-form').clientWidth], doc: [d.documentElement.scrollWidth, w.innerWidth] };
+      log.title = q.querySelector('.quick-bay-title').textContent.trim();
+      log.hint = q.querySelector('.quick-bay-hint').textContent.trim();
+      log.placeholders = Array.from(q.querySelectorAll('.quick-bay-in')).map(el => el.placeholder);
+      log.errHidden = d.getElementById('quick-bay-err').hidden;
+      log.errH = Math.round(d.getElementById('quick-bay-err').getBoundingClientRect().height);
+      log.winErrors = window.__errs;
+      window.__step = 'top'; readyMark = 'TOP'; report(); return;
+    }
+
+    if (STEP === 'run') {
+      const a = d.getElementById('quick-bay-a'), b = d.getElementById('quick-bay-b'), c = d.getElementById('quick-bay-c');
+      log.before = { scrollY: Math.round(w.scrollY), mapName: d.getElementById('map-name').textContent.replace(/\s+/g,' ').trim() };
+      setInp(a, '12'); await sleep(60);
+      setInp(b, '18'); await sleep(60);
+      setInp(c, '8'); await sleep(60);
+      log.filled = await readTab(d, w);
+      d.getElementById('quick-bay-btn').click();
+      await sleep(650);
+      log.midScrollY = Math.round(w.scrollY);
+      await sleep(2200);
+      log.after = mapAudit(d, w);
+      log.activeTag2 = d.activeElement ? (d.activeElement.tagName + '#' + (d.activeElement.id || '')) : null;
+      freezeAnimations(d);
+      log.winErrors = window.__errs;
+      window.__step = 'run'; readyMark = 'RUN'; report(); return;
+    }
+
+    if (STEP === 'bad') {
+      const a = d.getElementById('quick-bay-a'), b = d.getElementById('quick-bay-b'), c = d.getElementById('quick-bay-c');
+      setInp(a, '99'); await sleep(40); setInp(b, '99'); await sleep(40); setInp(c, '99'); await sleep(40);
+      d.getElementById('quick-bay-btn').click();
+      await sleep(450);
+      log.bad = { errHidden: d.getElementById('quick-bay-err').hidden, errText: d.getElementById('quick-bay-err').textContent.trim(), errDisplay: w.getComputedStyle(d.getElementById('quick-bay-err')).display, mapName: d.getElementById('map-name').textContent.replace(/\s+/g,' ').trim(), scrollY: Math.round(w.scrollY) };
+      // empty submit
+      setInp(a, ''); setInp(b, ''); setInp(c, ''); await sleep(40);
+      d.getElementById('quick-bay-btn').click(); await sleep(200);
+      log.empty = { errHidden: d.getElementById('quick-bay-err').hidden, errText: d.getElementById('quick-bay-err').textContent.trim() };
+      // typing clears error
+      setInp(a, '12'); await sleep(80);
+      log.clearedOnInput = d.getElementById('quick-bay-err').hidden;
+      log.winErrors = window.__errs;
+      window.__step = 'bad'; readyMark = 'BAD'; report(); return;
+    }
+
+    if (STEP === 'paste') {
+      const a = d.getElementById('quick-bay-a'), b = d.getElementById('quick-bay-b'), c = d.getElementById('quick-bay-c');
+      a.value = '2-4-27'; a.dispatchEvent(new Event('input', { bubbles: true }));
+      await sleep(120);
+      log.paste = { vals: [a.value, b.value, c.value], focused: d.activeElement ? d.activeElement.id : null };
+      d.getElementById('quick-bay-btn').click();
+      await sleep(2500);
+      log.pasteResult = { mapName: d.getElementById('map-name').textContent.replace(/\s+/g,' ').trim(), layoutTitle: d.querySelector('#map-zone-layout .zl-title') ? d.querySelector('#map-zone-layout .zl-title').textContent.trim() : null, selBay: d.querySelector('#map-zone-layout .zd-layout') ? d.querySelector('#map-zone-layout .zd-layout').dataset.selbay : null };
+      // 2-part zone only → first bay
+      setInp(a, '12'); await sleep(40); setInp(b, '18'); await sleep(40); setInp(c, ''); await sleep(40);
+      d.getElementById('quick-bay-btn').click();
+      await sleep(2400);
+      log.twoPart = { vals: [a.value, b.value, c.value], mapName: d.getElementById('map-name').textContent.replace(/\s+/g,' ').trim(), selBay: d.querySelector('#map-zone-layout .zd-layout') ? d.querySelector('#map-zone-layout .zd-layout').dataset.selbay : null };
+      // keydown '-' moves focus to next field
+      a.focus(); a.value = '12'; a.dispatchEvent(new Event('keydown', { key: '-', bubbles: true, cancelable: true }));
+      const f1 = d.activeElement ? d.activeElement.id : null;
+      b.focus(); b.dispatchEvent(new Event('keydown', { key: '.', bubbles: true, cancelable: true }));
+      const f2 = d.activeElement ? d.activeElement.id : null;
+      c.focus(); c.dispatchEvent(new Event('keydown', { key: '/', bubbles: true, cancelable: true }));
+      const f3 = d.activeElement ? d.activeElement.id : null;
+      log.keyNav = { afterDashOnA: f1, afterDotOnB: f2, afterSlashOnC: f3 };
+      // leading zero normalization: 02-04-027 → 2-4-27
+      setInp(a, '02'); await sleep(30); setInp(b, '04'); await sleep(30); setInp(c, '027'); await sleep(30);
+      d.getElementById('quick-bay-form').requestSubmit();
+      await sleep(2300);
+      log.leadingZero = { mapName: d.getElementById('map-name').textContent.replace(/\s+/g,' ').trim(), selBay: d.querySelector('#map-zone-layout .zd-layout') ? d.querySelector('#map-zone-layout .zd-layout').dataset.selbay : null };
+      // non-active tab: go to freeze tab then quick bay
+      const ft = d.querySelector('.tab-btn[data-tab="freeze"]');
+      if (ft) { ft.click(); await sleep(120); }
+      setInp(a, '9'); await sleep(30); setInp(b, '9'); await sleep(30); setInp(c, '14'); await sleep(30);
+      d.getElementById('quick-bay-btn').click();
+      await sleep(2600);
+      log.fromOtherTab = { zonesTabActive: d.querySelector('.tab-btn[data-tab="zones"]').classList.contains('active'), mapName: d.getElementById('map-name').textContent.replace(/\s+/g,' ').trim(), layoutHidden: d.getElementById('map-zone-layout').hidden, mapCardTop: Math.round(d.getElementById('map-card').getBoundingClientRect().top) };
+      log.winErrors = window.__errs;
+      window.__step = 'paste'; readyMark = 'PASTE'; report(); return;
+    }
+
+    if (STEP === 'bay') {
+      const bay = qs.get('bay') || '12-18-8';
+      const a = d.getElementById('quick-bay-a');
+      a.value = bay; a.dispatchEvent(new Event('input', { bubbles: true }));
+      await sleep(120);
+      log.vals = await readTab(d, w);
+      d.getElementById('quick-bay-btn').click();
+      await sleep(qs.get('wait') ? +qs.get('wait') : 2800);
+      log.after = mapAudit(d, w);
+      if (qs.get('pan')) {
+        const stage = d.querySelector('#map-zone-layout .zl-stage');
+        const rb = d.querySelector('#map-zone-layout .zl-pan-bar [data-zl-pan="right"]');
+        if (rb) { for (let k = 0; k < +qs.get('pan'); k++) { if (!rb.disabled) { rb.click(); await sleep(220); } } await sleep(350); }
+      }
+      freezeAnimations(d);
+      log.winErrors = window.__errs;
+      window.__step = 'bay'; readyMark = 'SHOT'; report(); return;
+    }
+
+    if (STEP === 'poi') {
+      const list = JSON.parse(w.eval('JSON.stringify(Object.keys(ZL_POI).map(function(k){return [k, ZL_POI[k].length];}))'));
+      const selZones = list.length, selTotal = list.reduce((s, x) => s + x[1], 0);
+      const n = w.eval('ZONES.length');
+      const parser = new DOMParser();
+      let dispTotal = 0, zonesWithDisp = 0, chipOverlaps = 0, numOverlaps = 0, dotOverlaps = 0, outOfStage = 0;
+      const per = {}; const target = {};
+      const detailNames = {};
+      for (let i = 0; i < n; i++) {
+        const res = w.eval('zlBuildZone(' + i + ', null)');
+        if (!res || !res.svg) continue;
+        const zname = w.eval('ZONES[' + i + '].n');
+        const doc = parser.parseFromString(res.svg, 'image/svg+xml');
+        const svg = doc.querySelector('svg');
+        const Wv = parseFloat(svg.getAttribute('width'));
+        const rects = Array.from(doc.querySelectorAll('.zl-pois > g > rect')).map(r => ({ x: +r.getAttribute('x'), y: +r.getAttribute('y'), w: +r.getAttribute('width'), h: +r.getAttribute('height') }));
+        const titles = Array.from(doc.querySelectorAll('.zl-pois > g > title')).map(t => t.textContent);
+        if (rects.length) { zonesWithDisp++; dispTotal += rects.length; }
+        per[zname] = rects.length;
+        for (let a = 0; a < rects.length; a++) {
+          const R = rects[a];
+          if (R.x < -0.5 || R.x + R.w > Wv + 0.5) outOfStage++;
+          for (let b = a + 1; b < rects.length; b++) {
+            const S = rects[b];
+            if (R.x < S.x + S.w - 0.05 && R.x + R.w > S.x + 0.05 && R.y < S.y + S.h - 0.05 && R.y + R.h > S.y + 0.05) chipOverlaps++;
+          }
+          const nums = Array.from(doc.querySelectorAll('text.zl-num'));
+          for (const t of nums) {
+            const tx = +t.getAttribute('x'), ty = +t.getAttribute('y'), fs = +t.getAttribute('font-size'), len = t.textContent.length;
+            const half = len * fs * 0.58 / 2 + 0.5;
+            const box = { x0: tx - half, x1: tx + half, y0: ty - fs * 0.8, y1: ty + fs * 0.2 };
+            if (R.x < box.x1 - 0.05 && R.x + R.w > box.x0 + 0.05 && R.y < box.y1 - 0.05 && R.y + R.h > box.y0 + 0.05) numOverlaps++;
+          }
+          const dots = Array.from(doc.querySelectorAll('circle.zl-dot'));
+          for (const c of dots) {
+            const cx = +c.getAttribute('cx'), cy = +c.getAttribute('cy'), r = +c.getAttribute('r') || 2.3;
+            if (R.x < cx + r && R.x + R.w > cx - r && R.y < cy + r && R.y + R.h > cy - r) dotOverlaps++;
+          }
+        }
+        if (zname === '2-4 구간' || zname === '9-9 구간' || zname === '12-18 구간') {
+          target[zname] = { selected: list.find(x => x[0] === zname) ? list.find(x => x[0] === zname)[1] : 0, displayed: rects.length, names: titles, Wv: Wv, Hv: parseFloat(svg.getAttribute('height')) };
+        }
+      }
+      log.poi = { zonesWithData: selZones, selectedTotal: selTotal, zonesWithDisplayed: zonesWithDisp, displayedTotal: dispTotal, chipOverlaps: chipOverlaps, numOverlaps: numOverlaps, dotOverlaps: dotOverlaps, outOfStage: outOfStage, target: target };
+      log.poi.topZones = Object.entries(per).filter(e => e[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 12);
+      log.winErrors = window.__errs;
+      window.__step = 'poi'; readyMark = 'POI'; report(); return;
+    }
+
+    if (STEP === 'ow') {
+      // 12-18 oneway + panbar + quick bay all together
+      const a = d.getElementById('quick-bay-a');
+      a.value = '12-18-8'; a.dispatchEvent(new Event('input', { bubbles: true }));
+      await sleep(100);
+      d.getElementById('quick-bay-btn').click();
+      await sleep(2600);
+      const lay = d.getElementById('map-zone-layout');
+      const stage = lay.querySelector('.zl-stage');
+      const bar = lay.querySelector('.zl-pan-bar');
+      const lb = bar ? bar.querySelector('[data-zl-pan="left"]') : null;
+      const rb = bar ? bar.querySelector('[data-zl-pan="right"]') : null;
+      const rec = { barText: bar ? bar.textContent.replace(/\s+/g, ' ').trim() : null, tx0: stage && stage.__zl ? +stage.__zl.tx.toFixed(1) : null };
+      if (rb) { rb.click(); await sleep(450); rec.txAfterRight = +stage.__zl.tx.toFixed(1); rec.leftDis = lb.disabled; rec.rightDis = rb.disabled; }
+      if (lb) { lb.click(); await sleep(450); rec.txAfterLeft = +stage.__zl.tx.toFixed(1); rec.leftDis2 = lb.disabled; rec.rightDis2 = rb.disabled; }
+      rec.onewayBadge = lay.querySelector('.zl-oneway-badge') ? lay.querySelector('.zl-oneway-badge').textContent.trim() : null;
+      rec.poiChips = Array.from(lay.querySelectorAll('.zl-pois > g > title')).map(t => t.textContent);
+      rec.selBay = lay.querySelector('.zd-layout') ? lay.querySelector('.zd-layout').dataset.selbay : null;
+      rec.pulseCount = stage.querySelectorAll('.zl-pulse').length;
+      rec.mapName = d.getElementById('map-name').textContent.replace(/\s+/g, ' ').trim();
+      log.ow = rec; log.winErrors = window.__errs;
+      window.__step = 'ow'; readyMark = 'OW'; report(); return;
+    }
+
+    // default audit
+    log.initial = mapAudit(d, w);
+    log.winErrors = window.__errs;
+    window.__step = 'done'; readyMark = 'AUDIT'; report();
+  } catch (e) { log.error = String(e && e.stack || e); report(); window.__step = 'error'; }
+});
+f.src = 'index.html?w=qb' + Date.now();
+</script>
+</body>
+</html>
