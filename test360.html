@@ -142,10 +142,10 @@ function freezeForShot(d){
   log.frozen = { badgeFrozen: badgeFrozen, zlFrozen: zlFrozen };
 }
 
-f.addEventListener('load', async () => {
-  await sleep(1000);
+async function runHarness() {
   const d = f.contentDocument, w = f.contentWindow;
   w.addEventListener('error', e => { window.__errs.push(String(e.message)); });
+  await sleep(500);
   try {
     if (STEP === 'zone') {
       const inp = d.getElementById('zone-search');
@@ -177,8 +177,21 @@ f.addEventListener('load', async () => {
     await sleep(80);
     window.__step = 'shot'; readyMark = 'SHOT'; report();
   } catch (e) { log.error = String(e && e.stack || e); report(); window.__step = 'error'; }
-});
+}
+async function boot(){
+  try {
+    for (let i = 0; i < 300; i++) {
+      const d = f.contentDocument;
+      if (d && d.getElementById && d.getElementById('quick-bay-btn') && d.readyState !== 'loading') break;
+      await sleep(100);
+    }
+    log.domReadyAfter = Math.round(performance.now());
+    await sleep(1200);
+    await runHarness();
+  } catch (e) { log.bootError = String(e && e.stack || e); report(); }
+}
 f.src = 'index.html?w=bb' + Date.now();
+boot();
 </script>
 </body>
 </html>
