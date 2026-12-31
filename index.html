@@ -199,79 +199,6 @@
   @media (prefers-reduced-motion: reduce) {
     .bell-mark { animation: none; }
   }
-  /* 종 입구에서 실제 5만 원권 모양 지폐가 3D로 팔랑이며 천천히 떨어지는 효과 — 글자 뒤(z-index 0) 레이어 */
-  .bell-money {
-    position: absolute;
-    left: 0;
-    top: 100%;
-    width: 38px;
-    height: 0;
-    z-index: 0;
-    perspective: 120px;
-    pointer-events: none;
-  }
-  .bell-money .bill50 {
-    position: absolute;
-    top: 0;
-    width: 34px;
-    height: 16px;
-    margin-left: -17px;
-    opacity: 0;
-    transform-style: preserve-3d;
-    filter: drop-shadow(0 1px 1.2px rgba(2, 6, 23, 0.5));
-    animation: bill50-fall-a 5.3s ease-in-out infinite;
-    will-change: transform, opacity;
-  }
-  .bell-money .bill50 svg { display: block; width: 100%; height: 100%; }
-  .bell-money .bill50.b1 { left: 13px; animation-name: bill50-fall-a; animation-duration: 5.3s; animation-delay: -0.3s; }
-  .bell-money .bill50.b2 { left: 23px; animation-name: bill50-fall-b; animation-duration: 5.9s; animation-delay: -1.5s; }
-  .bell-money .bill50.b3 { left: 10px; animation-name: bill50-fall-a; animation-duration: 6.1s; animation-delay: -2.6s; }
-  .bell-money .bill50.b4 { left: 26px; animation-name: bill50-fall-b; animation-duration: 4.7s; animation-delay: -3.4s; }
-  .bell-money .bill50.b5 { left: 18px; animation-name: bill50-fall-a; animation-duration: 4.5s; animation-delay: -4.1s; }
-  .bell-money .coin {
-    position: absolute;
-    top: 0;
-    width: 6px;
-    height: 6px;
-    margin-left: -3px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #FEF9C3, #FACC15 55%, #CA8A04);
-    box-shadow: 0 0 4px rgba(250, 204, 21, 0.85);
-    opacity: 0;
-    animation: coin50-fall 4.8s ease-in-out infinite;
-    will-change: transform, opacity;
-  }
-  .bell-money .coin.c1 { left: 15px; animation-delay: -0.9s; }
-  .bell-money .coin.c2 { left: 25px; animation-delay: -2.7s; animation-duration: 5.4s; }
-  @keyframes bill50-fall-a {
-    0%   { opacity: 0; transform: translate3d(0, -4px, 0) rotateX(0deg) rotateY(0deg) rotateZ(-14deg) scale(0.8); }
-    8%   { opacity: 1; transform: translate3d(-3px, 2px, 0) rotateX(24deg) rotateY(-14deg) rotateZ(8deg) scale(0.9); }
-    22%  { transform: translate3d(-12px, 18px, 0) rotateX(42deg) rotateY(24deg) rotateZ(-12deg) scale(1); }
-    40%  { transform: translate3d(11px, 38px, 0) rotateX(-34deg) rotateY(-26deg) rotateZ(12deg) scale(1); }
-    58%  { transform: translate3d(-12px, 58px, 0) rotateX(38deg) rotateY(22deg) rotateZ(-11deg) scale(1); }
-    76%  { opacity: 0.85; transform: translate3d(10px, 78px, 0) rotateX(-30deg) rotateY(-20deg) rotateZ(10deg) scale(1); }
-    90%  { opacity: 0.5; transform: translate3d(-8px, 92px, 0) rotateX(22deg) rotateY(16deg) rotateZ(-8deg) scale(0.98); }
-    100% { opacity: 0; transform: translate3d(5px, 102px, 0) rotateX(-12deg) rotateY(-10deg) rotateZ(6deg) scale(0.96); }
-  }
-  @keyframes bill50-fall-b {
-    0%   { opacity: 0; transform: translate3d(0, -4px, 0) rotateX(0deg) rotateY(0deg) rotateZ(14deg) scale(0.8); }
-    8%   { opacity: 1; transform: translate3d(3px, 2px, 0) rotateX(-22deg) rotateY(14deg) rotateZ(-8deg) scale(0.9); }
-    22%  { transform: translate3d(12px, 18px, 0) rotateX(40deg) rotateY(-24deg) rotateZ(12deg) scale(1); }
-    40%  { transform: translate3d(-11px, 38px, 0) rotateX(-34deg) rotateY(26deg) rotateZ(-12deg) scale(1); }
-    58%  { transform: translate3d(12px, 58px, 0) rotateX(38deg) rotateY(-22deg) rotateZ(11deg) scale(1); }
-    76%  { opacity: 0.85; transform: translate3d(-10px, 78px, 0) rotateX(-30deg) rotateY(20deg) rotateZ(-10deg) scale(1); }
-    90%  { opacity: 0.5; transform: translate3d(8px, 92px, 0) rotateX(22deg) rotateY(-16deg) rotateZ(8deg) scale(0.98); }
-    100% { opacity: 0; transform: translate3d(-5px, 102px, 0) rotateX(-12deg) rotateY(10deg) rotateZ(-6deg) scale(0.96); }
-  }
-  @keyframes coin50-fall {
-    0%   { opacity: 0; transform: translate(0, 0) scale(0.6); }
-    12%  { opacity: 1; transform: translate(-2px, 10px) scale(1); }
-    50%  { opacity: 0.9; transform: translate(6px, 48px) scale(1); }
-    100% { opacity: 0; transform: translate(-4px, 96px) scale(0.7); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .bell-money .bill50, .bell-money .coin { animation: none; opacity: 0; }
-  }
   .brand-badge {
     display: inline-flex;
     align-items: center;
@@ -2741,37 +2668,6 @@
 </style>
 </head>
 <body>
-<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
-  <defs>
-    <linearGradient id="b50g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#F9E9B4"/>
-      <stop offset="0.34" stop-color="#F2D583"/>
-      <stop offset="0.68" stop-color="#E8C05A"/>
-      <stop offset="0.88" stop-color="#DDAE45"/>
-      <stop offset="1" stop-color="#D4A136"/>
-    </linearGradient>
-    <linearGradient id="b50h" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#FFF9DC"/>
-      <stop offset="0.5" stop-color="#FFE9A6"/>
-      <stop offset="1" stop-color="#EFCB72"/>
-    </linearGradient>
-  </defs>
-  <symbol id="bill50k" viewBox="0 0 96 44">
-    <rect x="0.8" y="0.8" width="94.4" height="42.4" rx="5" fill="url(#b50g)" stroke="#FDF6D8" stroke-width="1.6"/>
-    <rect x="3.6" y="3.6" width="88.8" height="36.8" rx="3" fill="none" stroke="#A9772A" stroke-width="1" opacity="0.5"/>
-    <ellipse cx="29" cy="26" rx="10.2" ry="11.6" fill="#F3D894" stroke="#96702A" stroke-width="1.2"/>
-    <circle cx="29" cy="22" r="4.4" fill="#B07A2E"/>
-    <path d="M21.7 37.4c1.2-5.4 3.9-8.1 7.3-8.1s6.1 2.7 7.3 8.1z" fill="#B07A2E"/>
-    <g fill="none" stroke="#A9772A" stroke-width="0.9" opacity="0.5">
-      <path d="M46 7.6c3.2-2 6.2 2 9.4 0s6.2 2 9.4 0 6.2 2 9.4 0 4.2 1.2 6.2 0"/>
-      <path d="M46 10.8c3.2-2 6.2 2 9.4 0s6.2 2 9.4 0 6.2 2 9.4 0 4.2 1.2 6.2 0"/>
-    </g>
-    <text x="90" y="25.2" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="16.5" fill="#5A3906">50000</text>
-    <rect x="44" y="28.6" width="28" height="4" rx="2" fill="url(#b50h)" stroke="#96702A" stroke-width="0.5" opacity="0.95"/>
-    <text x="5.4" y="12.8" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="11.5" fill="#5A3906">50000</text>
-    <text x="90.6" y="40.6" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="9.5" fill="#5A3906">50000</text>
-  </symbol>
-</svg>
 <div class="wrap">
   <header class="header">
     <div class="brand-card">
@@ -2783,15 +2679,6 @@
       <path d="M25 42.4c4.1 4.4 9.9 4.4 14 0" fill="none" stroke="#231815" stroke-width="2.3" stroke-linecap="round"/>
     </svg>
         <span class="brand-badge">종로구시설관리공단 · 현장관리 포털</span>
-        <span class="bell-money" aria-hidden="true">
-          <span class="bill50 b1"><svg viewBox="0 0 96 44" aria-hidden="true" focusable="false"><use href="#bill50k"></use></svg></span>
-          <span class="bill50 b2"><svg viewBox="0 0 96 44" aria-hidden="true" focusable="false"><use href="#bill50k"></use></svg></span>
-          <span class="bill50 b3"><svg viewBox="0 0 96 44" aria-hidden="true" focusable="false"><use href="#bill50k"></use></svg></span>
-          <span class="bill50 b4"><svg viewBox="0 0 96 44" aria-hidden="true" focusable="false"><use href="#bill50k"></use></svg></span>
-          <span class="bill50 b5"><svg viewBox="0 0 96 44" aria-hidden="true" focusable="false"><use href="#bill50k"></use></svg></span>
-          <span class="coin c1"></span>
-          <span class="coin c2"></span>
-        </span>
       </div>
       <h1 class="brand-title">종로 거주자부정주차관리</h1>
       <div class="brand-quote" id="quote-banner" role="note" aria-label="오늘의 명언">
