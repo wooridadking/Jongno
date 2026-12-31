@@ -2357,11 +2357,16 @@
   .patrol-item-plain { padding: 3px 0; font-size: 13px; font-weight: 600; color: var(--quiet); }
 
   .duty-patrol-hint, .dd-hint {
+    display: flex;
+    align-items: flex-start;
+    gap: 5px;
     margin-top: 2px;
     font-size: 12px;
     line-height: 1.45;
     color: var(--quiet);
   }
+  .duty-hint-ico { flex: 0 0 auto; line-height: 1.45; }
+  .duty-hint-text { flex: 1 1 auto; min-width: 0; }
   /* 순찰구역 안내: ‘두 번’ 적색 깜박임 */
   @keyframes patrol-twice-blink {
     0%, 100% { opacity: 1; }
@@ -2742,7 +2747,7 @@
             <div class="duty-patrol-line"><span class="duty-pk duty-pk-extra">추가</span><span class="duty-pv">신문로 · 동묘 · 숭인 · 빛뜰 · 누상</span></div>
           </div>
         </div>
-        <div class="duty-patrol-hint" id="duty-patrol-hint">💡 주차장 이름을 누르면 완료(회색), <span class="patrol-twice">두 번</span> 누르면 원래대로 돌아옵니다.</div>
+        <div class="duty-patrol-hint" id="duty-patrol-hint"><span class="duty-hint-ico" aria-hidden="true">💡</span><span class="duty-hint-text">주차장 이름을 누르면 완료(회색), <span class="patrol-twice">두 번</span> 누르면 원래대로 돌아옵니다.</span></div>
       </div>
       <div class="duty-group duty-group-sit" id="duty-sit-group">
         <div class="duty-group-title">상황실 근무자</div>
@@ -4246,7 +4251,7 @@
             ${patrolHtml({ fixed: DUTY_JAN_PATROL.nightFixed })}
             <div class="dd-note">날짜별 첫 줄은 필수 방문지, 둘째·셋째 줄은 추가 방문지입니다.</div>
           </div>
-          <div class="dd-hint">💡 주차장 이름을 누르면 완료(회색), <span class="patrol-twice">두 번</span> 누르면 원래대로 돌아옵니다.</div>
+          <div class="dd-hint"><span class="duty-hint-ico" aria-hidden="true">💡</span><span class="duty-hint-text">주차장 이름을 누르면 완료(회색), <span class="patrol-twice">두 번</span> 누르면 원래대로 돌아옵니다.</span></div>
           <div class="dd-note"><strong>1월 특이사항</strong><br>${DUTY_JAN_MEMO.map(escapeHtml).join('<br>')}</div>
         </div>
       </section>`);
@@ -4280,7 +4285,7 @@
             ${patrolHtml({ fixed: DUTY_INFO.nightFixed })}
             <div class="dd-note">필수·추가 방문지는 날짜별로 달라 아래 일자별 근무표에 표시합니다.</div>
           </div>
-          <div class="dd-hint">💡 주차장 이름을 누르면 완료(회색), <span class="patrol-twice">두 번</span> 누르면 원래대로 돌아옵니다.</div>
+          <div class="dd-hint"><span class="duty-hint-ico" aria-hidden="true">💡</span><span class="duty-hint-text">주차장 이름을 누르면 완료(회색), <span class="patrol-twice">두 번</span> 누르면 원래대로 돌아옵니다.</span></div>
         </div>
       </section>`);
 
