@@ -2490,6 +2490,82 @@
     .site-footer-main { font-size: 13px; }
     .site-footer-sub { font-size: 11px; }
   }
+  /* ⬆️ 맨 위로 플로팅 버튼 — 우측 하단, 스크롤 260px 이상일 때만 표시 */
+  .to-top-btn {
+    position: fixed;
+    right: 16px;
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+    z-index: 40;
+    width: 48px;
+    height: 48px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.30);
+    background: linear-gradient(180deg, #2563EB 0%, #1D4ED8 58%, #1E3A8A 100%);
+    color: #FFFFFF;
+    font-family: inherit;
+    line-height: 1;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(10px);
+    transition: opacity 220ms ease, transform 220ms ease, box-shadow 180ms ease;
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.30), 0 2px 5px rgba(15, 23, 42, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.38);
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    user-select: none;
+  }
+  .to-top-btn.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+  .to-top-arrow {
+    display: block;
+    font-size: 19px;
+    font-weight: 900;
+    line-height: 1;
+    text-shadow: 0 1px 1px rgba(15, 23, 42, 0.45);
+  }
+  .to-top-label {
+    display: block;
+    margin-top: 1px;
+    font-size: 8.5px;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    line-height: 1;
+    color: rgba(255, 255, 255, 0.92);
+  }
+  .to-top-btn:active {
+    transform: translateY(2px) scale(0.94);
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  }
+  .to-top-btn:focus-visible {
+    outline: 3px solid rgba(147, 197, 253, 0.95);
+    outline-offset: 2px;
+  }
+  @media (hover: hover) {
+    .to-top-btn.is-visible:hover {
+      box-shadow: 0 10px 22px rgba(29, 78, 216, 0.42), 0 2px 5px rgba(15, 23, 42, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.42);
+    }
+  }
+  @media (prefers-color-scheme: dark) {
+    .to-top-btn {
+      border-color: rgba(191, 219, 254, 0.45);
+      background: linear-gradient(180deg, #3B82F6 0%, #2563EB 58%, #1E3A8A 100%);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(2, 6, 23, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.40);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .to-top-btn { transition: opacity 120ms linear; }
+  }
 
 </style>
 </head>
@@ -2912,6 +2988,12 @@
     <p class="site-footer-sub">종로 거주자부정주차관리 · 매일 00:00 자동 업데이트</p>
   </footer>
 </div>
+
+<!-- ⬆️ 맨 위로 플로팅 버튼 -->
+<button type="button" class="to-top-btn" id="to-top-btn" aria-label="맨 위로" aria-hidden="true" tabindex="-1" title="맨 위로">
+  <span class="to-top-arrow" aria-hidden="true">↑</span>
+  <span class="to-top-label" aria-hidden="true">TOP</span>
+</button>
 
 <script>
   // ▼▼ 날짜별 관리A조 근무자·순찰구역 (2026년 12월 · 2027년 1월 확정 근무표) ▼▼
@@ -4471,6 +4553,31 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
       fitBrandFoot();
     })
     .catch(function () { if (timer) clearTimeout(timer); });
+})();
+
+/* ---------- ⬆️ 맨 위로 플로팅 버튼: 260px 이상 내려가면 표시, 탭하면 최상단으로 부드럽게 ---------- */
+(function initToTopButton() {
+  const btn = document.getElementById('to-top-btn');
+  if (!btn) return;
+  let ticking = false;
+  function update() {
+    ticking = false;
+    const y = window.scrollY || window.pageYOffset || 0;
+    const show = y >= 260;
+    btn.classList.toggle('is-visible', show);
+    btn.setAttribute('aria-hidden', show ? 'false' : 'true');
+    btn.tabIndex = show ? 0 : -1;
+  }
+  function onScroll() {
+    if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  btn.addEventListener('click', function () {
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  });
+  update();
 })();
 </script>
 </body>
