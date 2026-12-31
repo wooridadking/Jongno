@@ -1777,11 +1777,32 @@
   @media (prefers-reduced-motion: reduce) {
     .map-name { animation: none; }
   }
-  .map-sub { font-size: 13.5px; font-weight: 600; color: #3D434C; line-height: 1.4; }
+  /* 배지 아래 설명 행 — 위 여유 + 첫 줄(6-2 구간 · …) 앞 적색 세로 바 */
+  .map-sub {
+    position: relative;
+    margin-top: 10px;
+    padding-left: 12px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #3D434C;
+    line-height: 1.5;
+  }
+  .map-sub::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 1.15em;
+    border-radius: 2px;
+    background: #DC2626;
+  }
   @media (prefers-color-scheme: dark) {
     .map-sub { color: #C9CDD6; }
+    .map-sub::before { background: #F87171; }
   }
-  .map-loc { font-size: 14px; font-weight: 700; line-height: 1.35; color: #1F2937; }
+  .map-loc { margin-top: 3px; font-size: 14px; font-weight: 700; line-height: 1.45; color: #1F2937; }
   @media (prefers-color-scheme: dark) {
     .map-loc { color: #E2E8F0; }
   }
