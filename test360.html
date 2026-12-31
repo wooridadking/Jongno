@@ -18,6 +18,7 @@ const out = document.getElementById('out');
 window.__step = 'boot';
 window.__res = {};
 const log = window.__res;
+const HOLD = Math.max(2000, +(new URLSearchParams(location.search).get('hold') || 6500));
 function report(){ out.textContent = JSON.stringify(log, null, 1); }
 function sleep(ms){ return new Promise(r => setTimeout(r, ms)); }
 function findZoneBtn(d, name){
@@ -47,7 +48,7 @@ f.addEventListener('load', async () => {
     lay.scrollIntoView({ block: 'start' }); w.scrollBy(0, -330);
     log.c14 = { viewBox: lay.querySelector('svg.zl-svg').getAttribute('viewBox'), stageW: lay.querySelector('.zl-stage').clientWidth, stageH: lay.querySelector('.zl-stage').clientHeight, bays: lay.querySelectorAll('svg.zl-svg .zl-bay').length, title: lay.querySelector('.zl-title').textContent };
     window.__step = '14'; report();
-    await sleep(6500);
+    await sleep(HOLD);
 
     // ---------- 2) 2-4 구간 ----------
     collapse(d, '1-4 구간'); expand(d, '2-4 구간'); await sleep(120);
@@ -55,7 +56,7 @@ f.addEventListener('load', async () => {
     lay.scrollIntoView({ block: 'start' }); w.scrollBy(0, -70);
     log.c24 = { viewBox: lay.querySelector('svg.zl-svg').getAttribute('viewBox'), stageW: lay.querySelector('.zl-stage').clientWidth, stageH: lay.querySelector('.zl-stage').clientHeight, bays: lay.querySelectorAll('svg.zl-svg .zl-bay').length, panels: lay.querySelectorAll('svg.zl-svg clipPath').length };
     window.__step = '24'; report();
-    await sleep(6500);
+    await sleep(HOLD);
 
     // ---------- 3) 9-9 구간 + 확대/축소/초기화/1손가락 이동 ----------
     collapse(d, '2-4 구간'); expand(d, '9-9 구간'); await sleep(150);
@@ -104,7 +105,7 @@ f.addEventListener('load', async () => {
     btnIn.click(); btnIn.click();
     log.c99.zoomForShot = { z: Math.round(st.__zl.z * 1000) / 1000, tx: Math.round(st.__zl.tx), ty: Math.round(st.__zl.ty) };
     window.__step = '99zoom'; report();
-    await sleep(6500);
+    await sleep(HOLD);
 
     // ---------- 4) 전체화면 모달 + 핀치 ----------
     btnReset.click();
@@ -138,7 +139,7 @@ f.addEventListener('load', async () => {
       log.modal.zoomForShot = { z: Math.round(ms.__zl.z * 1000) / 1000 };
     }
     window.__step = '99full'; report();
-    await sleep(6500);
+    await sleep(HOLD);
 
     // ---------- 5) 모달 닫기 + 깃발 탭 → 지도·길찾기 이동 ----------
     const closeBtn = d.querySelector('.zl-modal [data-zl-mclose]');
