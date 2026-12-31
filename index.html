@@ -4234,7 +4234,7 @@
 /* ===== 종로 개별구획 위치 도면 (인라인 SVG, BAY_LL 좌표 → 실시간 생성) ===== */
 const ZL_PXM_LONG = 3.0;      // 긴 구간: 1m → 세계 px
 const ZL_PXM_MAX = 11.5;      // 짧은 구간 확대 상한
-const ZL_TARGET_W = 286;      // 짧은 구간이 카드 폭에 차는 세계 px
+const ZL_TARGET_W = 244;      // 짧은 구간이 카드 폭(360px 화면 248px)에 딱 차는 세계 px
 const ZL_PADX = 12;
 const ZL_PADY = 8;
 const ZL_SEG_GAP = 46;        // 물리적으로 떨어진 군집 사이 점선 연결 간격(px)
@@ -4705,7 +4705,7 @@ function zlBuildZone(zi) {
     parts.push(`<circle cx="${zlFmt(xo + s0.x)}" cy="${zlFmt(yo + s0.yc)}" r="${zlFmt(s0.hw + 4.5)}" fill="#CBD5E1" stroke="#94A3B8" stroke-width="0.8"/><circle cx="${zlFmt(xo + s1.x)}" cy="${zlFmt(yo + s1.yc)}" r="${zlFmt(s1.hw + 4.5)}" fill="#CBD5E1" stroke="#94A3B8" stroke-width="0.8"/>`);
     // 4) 아스팔트 노면
     parts.push(`<polygon points="${bandPoly(0)}" fill="url(#zlx-as-${zi})" stroke="#334155" stroke-width="0.6" stroke-linejoin="round"/>`);
-    parts.push(`<circle cx="${zlFmt(xo + s0.x)}" cy="${zlFmt(yo + s0.yc)}" r="${zlFmt(s0.hw)}" fill="url(#zlx-as-${zi})" stroke="#334155" stroke-width="0.6"/><circle cx="${zlFmt(xo + s1.x)}" cy="${zlFmt(yo + s1.yc)}" r="${zlFmt(s1.hw)}" fill="url(#zlx-as-${zi})" stroke="#334155" stroke-width="0.6"/>`);
+    parts.push(`<circle cx="${zlFmt(xo + s0.x)}" cy="${zlFmt(yo + s0.yc)}" r="${zlFmt(s0.hw)}" fill="url(#zlx-as-${zi})"/><circle cx="${zlFmt(xo + s1.x)}" cy="${zlFmt(yo + s1.yc)}" r="${zlFmt(s1.hw)}" fill="url(#zlx-as-${zi})"/>`);
     // 5) 흰색 가장자리 실선
     if (avgHw >= 8) {
       const inset = Math.max(2.0, Math.min(4.6, avgHw * 0.16));
@@ -4728,7 +4728,7 @@ function zlBuildZone(zi) {
       const bw = tw * FR + 12, bh = FR + 5;
       const bxs = [];
       if (sg.W < 170) bxs.push(sg.W / 2);
-      else for (let bx = Math.min(150, sg.W / 2); bx <= sg.W - 46; bx += 360) bxs.push(bx);
+      else for (let bx = Math.min(104, sg.W / 2); bx <= sg.W - 46; bx += 360) bxs.push(bx);
       for (const bx of bxs) {
         let bi = Math.round(bx / Math.max(1, sg.W) * (nS - 1));
         if (bi < 0) bi = 0; if (bi > nS - 1) bi = nS - 1;
