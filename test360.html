@@ -63,8 +63,8 @@ f.addEventListener('load', async () => {
     return ev;
   };
   try {
-    // 0) 전체 구간 생성 진단
-    log.all = JSON.parse(w.eval(`(function(){ var errs=0, corridor=0, multi=[], nulls=0, bad=0, maxW=0, maxH=0; for (var zi=0; zi<ZONES.length; zi++){ try { var r=zlBuildZone(zi); if(!r){nulls++;continue;} if(/NaN|undefined|Infinity/.test(r.svg)) bad++; if(r.corridor) corridor++; if(r.segs>1) multi.push([ZONES[zi].n, r.segs, r.W, r.H]); if(r.W>maxW)maxW=r.W; if(r.H>maxH)maxH=r.H; } catch(e){ errs++; } } return JSON.stringify({errs:errs,corridor:corridor,multi:multi,nulls:nulls,bad:bad,maxW:maxW,maxH:maxH}); })()`));
+    // 0) 접근 가능한 전역 함수 확인 (전체 구간 생성은 QuickJS로 별도 검증)
+    log.env = { hasBuild: typeof w.zlBuildZone === 'function', hasBind: typeof w.zlBindAll === 'function', errs0: (window.__err || []).length };
 
     // 1) 1-4 구간
     expand(d, '1-4 구간'); await sleep(100);
