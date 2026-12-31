@@ -1838,8 +1838,6 @@
     background: linear-gradient(180deg, #FFFFFF 0%, #F1F5F9 100%);
     box-shadow: 0 3px 0 #1E3A8A, 0 5px 12px rgba(15, 23, 42, 0.16), inset 0 1px 0 #FFFFFF;
     opacity: 1;
-    animation: map-sign-pulse 2s ease-in-out infinite;
-    will-change: box-shadow, border-color;
   }
   .map-sign-p {
     flex: 0 0 auto;
@@ -1871,24 +1869,23 @@
     text-overflow: ellipsis;
     opacity: 1;
   }
-  .map-sign-txt .mn-pre { color: #0F172A; }
-  .map-sign-txt .mn-num { color: #DC2626; }
+  /* 🔴 배지 안 구획번호 글자 자체(앞 구간 번호 + 마지막 번호) 선명한 적색 깜박임 — P 마크·흰 배지 배경/테두리는 고정 */
+  .map-sign-txt .mn-pre,
+  .map-sign-txt .mn-num {
+    color: #DC2626;
+    opacity: 1;
+    animation: mapBayTextBlink 1.1s ease-in-out infinite;
+  }
+  @keyframes mapBayTextBlink {
+    0%, 100% { color: #DC2626; opacity: 1; }
+    50% { color: #EF4444; opacity: 0.25; }
+  }
   .map-sign-txt .mn-tail {
     margin-left: 3px;
     font-size: 0.66em;
     font-weight: 800;
     letter-spacing: -0.01em;
     color: #1E3A8A;
-  }
-  @keyframes map-sign-pulse {
-    0%, 100% {
-      border-color: #1E3A8A;
-      box-shadow: 0 3px 0 #1E3A8A, 0 5px 12px rgba(15, 23, 42, 0.16), 0 0 0 0 rgba(37, 99, 235, 0), inset 0 1px 0 #FFFFFF;
-    }
-    50% {
-      border-color: #2563EB;
-      box-shadow: 0 3px 0 #1E3A8A, 0 5px 14px rgba(220, 38, 38, 0.20), 0 0 0 3px rgba(59, 130, 246, 0.24), inset 0 1px 0 #FFFFFF;
-    }
   }
   .map-name.is-long .map-sign-txt { font-size: 19px; letter-spacing: -0.03em; }
   .map-name.is-xlong .map-sign-txt { font-size: 16.5px; letter-spacing: -0.03em; }
@@ -1904,29 +1901,26 @@
     .map-name.is-long .map-sign-txt { font-size: 18px; }
     .map-name.is-xlong .map-sign-txt { font-size: 15.5px; }
   }
-  @keyframes map-sign-pulse-dark {
-    0%, 100% {
-      border-color: #60A5FA;
-      box-shadow: 0 3px 0 #1D4ED8, 0 5px 12px rgba(0, 0, 0, 0.45), 0 0 0 0 rgba(96, 165, 250, 0), inset 0 1px 0 rgba(255, 255, 255, 0.10);
-    }
-    50% {
-      border-color: #93C5FD;
-      box-shadow: 0 3px 0 #1D4ED8, 0 5px 14px rgba(251, 113, 133, 0.28), 0 0 0 3px rgba(96, 165, 250, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.10);
-    }
+  @keyframes mapBayTextBlinkDark {
+    0%, 100% { color: #F87171; opacity: 1; }
+    50% { color: #FCA5A5; opacity: 0.3; }
   }
   @media (prefers-color-scheme: dark) {
     .map-name {
       border-color: #60A5FA;
       background: linear-gradient(180deg, #1E293B 0%, #0F172A 100%);
       box-shadow: 0 3px 0 #1D4ED8, 0 5px 12px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.10);
-      animation-name: map-sign-pulse-dark;
     }
-    .map-sign-txt .mn-pre { color: #F1F5F9; }
-    .map-sign-txt .mn-num { color: #FB7185; }
+    .map-sign-txt .mn-pre,
+    .map-sign-txt .mn-num {
+      color: #F87171;
+      animation-name: mapBayTextBlinkDark;
+    }
     .map-sign-txt .mn-tail { color: #93C5FD; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .map-name { animation: none; }
+    .map-sign-txt .mn-pre,
+    .map-sign-txt .mn-num { animation: none; opacity: 1; }
   }
   /* 배지 아래 설명 행 — 위 여유 + 첫 줄(6-2 구간 · …) 앞 적색 세로 바 */
   .map-sub {
