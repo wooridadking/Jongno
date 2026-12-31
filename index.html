@@ -4728,7 +4728,7 @@ function zlBuildZone(zi) {
       const bw = tw * FR + 12, bh = FR + 5;
       const bxs = [];
       if (sg.W < 170) bxs.push(sg.W / 2);
-      else for (let bx = Math.min(78, sg.W / 2); bx <= sg.W - 46; bx += 360) bxs.push(bx);
+      else for (let bx = Math.min(68, sg.W / 2); bx <= sg.W - 46; bx += 360) bxs.push(bx);
       for (const bx of bxs) {
         let bi = Math.round(bx / Math.max(1, sg.W) * (nS - 1));
         if (bi < 0) bi = 0; if (bi > nS - 1) bi = nS - 1;
