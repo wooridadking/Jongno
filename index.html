@@ -8473,18 +8473,18 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
 
 <style id="search-sheet-style">
   /* 검색 별도 창: 구간·구획/주차장 검색 결과를 별도 창에 표시, 맨 아래 닫기 */
-  .search-sheet-modal{position:fixed;inset:0;z-index:1250;display:none;align-items:flex-end;justify-content:center;padding:0 8px calc(8px + env(safe-area-inset-bottom));box-sizing:border-box;background:rgba(15,23,42,.58);backdrop-filter:blur(3px)}
+  .search-sheet-modal{position:fixed;inset:0;height:100dvh;height:calc(100svh / .85);max-height:calc(100svh / .85);z-index:1250;display:none;align-items:flex-end;justify-content:center;padding:0 8px calc(8px + env(safe-area-inset-bottom));box-sizing:border-box;background:rgba(15,23,42,.58);backdrop-filter:blur(3px)}
   .search-sheet-modal.open{display:flex}
-  .search-sheet{width:min(520px,100%);max-height:92dvh;display:flex;flex-direction:column;background:var(--card,#fff);color:var(--text,#0F172A);border:2px solid rgba(37,99,235,.55);border-radius:20px;box-shadow:0 18px 48px rgba(15,23,42,.42);overflow:hidden;animation:workerSheetUp .28s ease}
+  .search-sheet{width:min(520px,100%);max-height:92dvh;max-height:calc(92svh / .85);min-height:0;display:flex;flex-direction:column;background:var(--card,#fff);color:var(--text,#0F172A);border:2px solid rgba(37,99,235,.55);border-radius:20px;box-shadow:0 18px 48px rgba(15,23,42,.42);overflow:hidden;animation:workerSheetUp .28s ease}
   .search-sheet-grip{width:40px;height:4px;border-radius:999px;background:#CBD5E1;margin:8px auto 0;flex:0 0 auto}
   .search-sheet-head{flex:0 0 auto;padding:10px 14px 11px;border-bottom:2px solid rgba(37,99,235,.45);background:linear-gradient(135deg,#DBEAFE,#EFF6FF)}
   .search-sheet-title{font-size:19px;font-weight:900;color:#1E3A8A;letter-spacing:-.02em}
-  .search-sheet-body{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:10px;background:#EFF6FF}
+  .search-sheet-body{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:10px;background:#EFF6FF}
   .search-sheet-body>.card{margin:0 0 10px}
   .search-sheet-body>.card:last-child{margin-bottom:0}
   .search-sheet-body>.panel{margin:0}
   #search-sheet-storage{display:none!important}
-  .search-sheet-foot{flex:0 0 auto;padding:8px 12px 12px;background:#EFF6FF;border-top:1px solid rgba(37,99,235,.35)}
+  .search-sheet-foot{position:relative;z-index:2;flex:0 0 auto;padding:8px 12px 12px;background:#EFF6FF;border-top:1px solid rgba(37,99,235,.35)}
   .search-sheet-close{width:100%;height:54px;border:0;border-radius:13px;background:linear-gradient(135deg,#EF4444,#B91C1C);color:#fff;font-size:18px;font-weight:900;letter-spacing:-.02em;cursor:pointer;box-shadow:0 8px 20px rgba(220,38,38,.35)}
   .search-sheet-close:active{transform:scale(.98)}
   body.search-sheet-open{overflow:hidden}
