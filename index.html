@@ -4110,6 +4110,15 @@ button{min-height:40px}
 .zone-detail.is-off .bay-btn{background:linear-gradient(180deg,#3D3527,#322B20);color:#E4D3AC;box-shadow:inset 0 0 0 1px #5A4E36}
 }
 </style>
+
+<style id="patrol-extra-color">
+/* 순찰구역 추가 주차장 색 변경: 필수 녹색과 구분되는 은은한 파랑 */
+.duty-pk-extra{color:#315F8F!important;background:#E3EEF8!important;font-weight:800}
+.duty-pv-extra{color:#315F8F;font-weight:750}
+.duty-pv-extra .patrol-item{background:linear-gradient(180deg,#EEF5FC,#DCEAF7);color:#315F8F;border-color:#A9C6E2;box-shadow:0 2px 7px -4px rgba(49,95,143,.42)}
+.duty-pv-extra .patrol-item.is-done{background:#EEF1F4;color:#8A97A6;border-color:#DDE4EA}
+@media(prefers-color-scheme:dark){.duty-pk-extra{color:#A9CDF2!important;background:rgba(59,130,246,.22)!important}.duty-pv-extra{color:#A9CDF2}.duty-pv-extra .patrol-item{background:rgba(59,105,151,.34);color:#B9D6F4;border-color:rgba(147,190,232,.55)}.duty-pv-extra .patrol-item.is-done{background:var(--fill);color:var(--quiet);border-color:transparent}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -4215,7 +4224,7 @@ button{min-height:40px}
             <div class="duty-patrol-title">☆ 순찰구역</div>
             <div class="duty-patrol-line"><span class="duty-pk">고정</span><span class="duty-pv">창신소담</span></div>
             <div class="duty-patrol-line"><span class="duty-pk duty-pk-must">필수</span><span class="duty-pv duty-pv-must">창일 · 무계원 · 도담</span></div>
-            <div class="duty-patrol-line"><span class="duty-pk duty-pk-extra">추가</span><span class="duty-pv">신문로 · 동묘 · 숭인 · 빛뜰 · 누상</span></div>
+            <div class="duty-patrol-line"><span class="duty-pk duty-pk-extra">추가</span><span class="duty-pv duty-pv-extra">신문로 · 동묘 · 숭인 · 빛뜰 · 누상</span></div>
           </div>
         </div>
         <div class="duty-patrol-hint" id="duty-patrol-hint"><span class="duty-hint-ico" aria-hidden="true">💡</span><span class="duty-hint-text">주차장 이름을 누르면 완료(회색), <span class="patrol-twice">두 번</span> 누르면 원래대로 돌아옵니다.</span></div>
@@ -4983,7 +4992,7 @@ button{min-height:40px}
     if (!p) return '';
     const rows = [['fixed', '고정'], ['must', '필수'], ['extra', '추가']]
       .filter(([k]) => p[k])
-      .map(([k, label]) => `<div class="duty-patrol-line"><span class="duty-pk${k === 'must' ? ' duty-pk-must' : ''}${k === 'extra' ? ' duty-pk-extra' : ''}">${label}</span><span class="duty-pv duty-pv-list${k === 'must' ? ' duty-pv-must' : ''}">${patrolItemsHtml(p[k], iso, shift)}</span></div>`);
+      .map(([k, label]) => `<div class="duty-patrol-line"><span class="duty-pk${k === 'must' ? ' duty-pk-must' : ''}${k === 'extra' ? ' duty-pk-extra' : ''}">${label}</span><span class="duty-pv duty-pv-list${k === 'must' ? ' duty-pv-must' : ''}${k === 'extra' ? ' duty-pv-extra' : ''}">${patrolItemsHtml(p[k], iso, shift)}</span></div>`);
     return rows.length ? `<div class="duty-patrol-title">☆ 순찰구역</div>` + rows.join('') : '';
   }
   function patrolBlock(p, iso, shift) {
