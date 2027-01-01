@@ -336,7 +336,7 @@
   }
   .top-search-card::before { content:''; position:absolute; left:0; right:0; top:0; height:2.5px; background:linear-gradient(90deg,#0F172A 0%,#1E3A8A 46%,#2563EB 100%); opacity:.92; }
   .top-search-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px; align-items:start; }
-  .top-search-grid .quick-bay-card { padding:0; border:none; border-radius:0; background:transparent; box-shadow:none; overflow:visible; min-width:0; }
+  .top-search-grid .quick-bay-card { padding:0 0 0 14px; border:none; border-left:1px solid #E2E8F0; border-radius:0; background:transparent; box-shadow:none; overflow:visible; min-width:0; }
   .top-search-grid .quick-bay-card::before { display:none; }
   .top-search-grid .quick-bay-head { margin-bottom:6px; }
   .top-search-grid .quick-bay-title { font-size:12.5px; font-weight:900; }
@@ -345,7 +345,7 @@
   .top-search-grid .quick-bay-tray { justify-content:space-between; padding:3px; }
   .top-search-grid .quick-bay-in { flex:1 1 0; width:auto; min-width:0; height:36px; font-size:15px; }
   .top-search-grid .quick-bay-btn { height:36px; justify-content:center; display:inline-flex; align-items:center; gap:4px; }
-  .top-search-grid .worker-search { padding:0 0 0 14px; border:none; border-left:1px solid #E2E8F0; border-radius:0; background:transparent; box-shadow:none; gap:6px; min-width:0; }
+  .top-search-grid .worker-search { padding:0; border:none; border-radius:0; background:transparent; box-shadow:none; gap:6px; min-width:0; }
   .top-search-grid .worker-search-label { font-size:13px; line-height:1.15; padding:2px 0 3px 2px; }
   .top-search-grid .worker-search-row { flex-direction:column; gap:6px; }
   .top-search-grid .worker-search-input { min-height:42px; padding:7px 10px; font-size:13px; border-width:1.5px; }
@@ -353,7 +353,7 @@
   .top-search-hint { margin-top:8px; padding-top:7px; border-top:1px dashed #DBEAFE; font-size:11.5px; text-align:center; }
   @media (prefers-color-scheme: dark) {
     .top-search-card { background:linear-gradient(180deg,#1E293B 0%,#16233A 100%); border-color:rgba(96,165,250,.28); box-shadow:0 6px 16px -6px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.06); }
-    .top-search-grid .worker-search { border-left-color:rgba(148,163,184,.3); }
+    .top-search-grid .quick-bay-card { border-left-color:rgba(148,163,184,.3); }
     .top-search-hint { border-top-color:rgba(96,165,250,.3); }
   }
   /* 🎨 버튼 모양·색 추천: 알약 대신 카드와 맞춘 둥근 사각(스쿼클), 기능별 색 구분 + 행 간격 축소 */
@@ -380,7 +380,8 @@
     background:linear-gradient(160deg,#60A5FA 0%,#2563EB 55%,#1D4ED8 100%);
     box-shadow:0 5px 12px -4px rgba(37,99,235,.55),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(30,58,138,.35);
   }
-  .top-search-grid .worker-search { gap:5px; padding-left:11px; }
+  .top-search-grid .worker-search { gap:5px; }
+  .top-search-grid .quick-bay-card { padding-left:11px; }
   .top-search-grid .worker-search-label { padding:1px 0 2px 2px; }
   .top-search-grid .worker-search-row { gap:5px; }
   .top-search-grid .worker-search-input { min-height:40px; }
@@ -4168,6 +4169,13 @@ button{min-height:40px}
     </div>
     <div class="top-search-card">
       <div class="top-search-grid">
+        <div class="worker-search" id="worker-search">
+          <div class="worker-search-label" id="worker-search-label">[근무자 찾기]</div>
+          <form class="worker-search-row" id="worker-search-form" role="search" autocomplete="off" aria-labelledby="worker-search-label">
+            <input class="worker-search-input" id="worker-search-input" type="search" placeholder="근무자명 입력 (예: 홍길동)" aria-label="근무자명 입력" enterkeyhint="search">
+            <button type="submit" class="worker-search-btn">찾기</button>
+          </form>
+        </div>
       <div class="quick-bay-card" id="quick-bay-card">
         <div class="quick-bay-head">
           <span class="quick-bay-title"><span aria-hidden="true">🗺️</span> 구간·구획 찾아가기</span>
@@ -4185,13 +4193,6 @@ button{min-height:40px}
         </form>
         <div class="quick-bay-err" id="quick-bay-err" role="alert" hidden></div>
       </div>
-        <div class="worker-search" id="worker-search">
-          <div class="worker-search-label" id="worker-search-label">[근무자 찾기]</div>
-          <form class="worker-search-row" id="worker-search-form" role="search" autocomplete="off" aria-labelledby="worker-search-label">
-            <input class="worker-search-input" id="worker-search-input" type="search" placeholder="근무자명 입력 (예: 홍길동)" aria-label="근무자명 입력" enterkeyhint="search">
-            <button type="submit" class="worker-search-btn">찾기</button>
-          </form>
-        </div>
       </div>
       <div class="worker-search-hint top-search-hint">성, 이름을 정확히 입력해야만 검색됩니다. 표시는 성○○으로 나오고, 근무지 · 근무시간 · 휴일이 표시됩니다. (2027년 1월 근무명령 기준)</div>
     </div>
