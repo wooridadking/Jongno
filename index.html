@@ -3755,12 +3755,12 @@ button,a{overflow-wrap:anywhere}
 .red-design-line{--rdl-stop1:46%;--rdl-stop2:64%;--rdl-dur:24s;position:relative;height:38px;margin:-14px 8px -2px;overflow:hidden;z-index:2;pointer-events:none}
 .red-design-line::before{content:"";position:absolute;left:0;right:0;bottom:4px;height:3px;border-radius:999px;background:linear-gradient(90deg,rgba(34,197,94,0),#22C55E 4%,#16A34A 96%,rgba(34,197,94,0));box-shadow:0 1px 4px rgba(22,163,74,.55)}
 .red-design-line::after{content:none}
-.red-design-line .rdl-car{position:absolute;left:-46px;bottom:5px;width:42px;height:19px;z-index:1;animation:rdl-car-drive var(--rdl-dur) linear infinite;filter:drop-shadow(0 2px 2px rgba(15,23,42,.35));will-change:left}
+.red-design-line .rdl-car{position:absolute;left:-46px;bottom:5px;width:38px;height:17px;z-index:1;animation:rdl-car-drive var(--rdl-dur) linear infinite;filter:drop-shadow(0 2px 2px rgba(15,23,42,.35));will-change:left}
 .red-design-line .rdl-car svg{display:block;width:100%;height:100%;overflow:visible;animation:rdl-car-settle var(--rdl-dur) linear infinite}
 /* 차량 종류도 같은 랜덤 패턴으로 SUV·세단·승합차·픽업 중 하나가 정해진다. */
-.red-design-line.rdl-vehicle-sedan .rdl-car{width:44px;height:18px}
-.red-design-line.rdl-vehicle-van .rdl-car{width:44px;height:20px}
-.red-design-line.rdl-vehicle-pickup .rdl-car{width:46px;height:19px}
+.red-design-line.rdl-vehicle-sedan .rdl-car{width:40px;height:16px}
+.red-design-line.rdl-vehicle-van .rdl-car{width:40px;height:18px}
+.red-design-line.rdl-vehicle-pickup .rdl-car{width:42px;height:17px}
 /* 1번 단속: 서서히(14.4초) 랜덤 위치까지 → 5초 정지(단속중) → 빠르게(2.7초) 나감 → 잠시 쉼 (24초 주기) */
 @keyframes rdl-car-drive{
 0%{left:-46px;animation-timing-function:cubic-bezier(.35,.05,.3,1)}
