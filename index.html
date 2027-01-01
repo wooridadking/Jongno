@@ -2294,15 +2294,17 @@
   .duty-patrol {
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: 2px;
     width: 100%;
     padding-left: 2px;
   }
   .duty-patrol-title {
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 800;
+    letter-spacing: -0.01em;
     color: var(--quiet);
-    line-height: 1.4;
+    line-height: 1.25;
+    margin-bottom: 1px;
   }
   .duty-patrol-note {
     font-size: 12.5px;
@@ -2311,18 +2313,27 @@
   }
   .duty-patrol-line {
     display: flex;
-    align-items: baseline;
-    gap: 6px;
+    align-items: center;
+    gap: 7px;
     font-size: 13.5px;
-    line-height: 1.45;
+    line-height: 1.25;
     color: var(--text);
   }
   .duty-pk {
     flex: 0 0 auto;
-    min-width: 26px;
-    font-size: 12px;
-    font-weight: 700;
+    min-width: 34px;
+    padding: 2px 0;
+    border-radius: 999px;
+    background: var(--fill);
+    text-align: center;
+    font-size: 11.5px;
+    font-weight: 800;
+    line-height: 1.25;
     color: var(--quiet);
+  }
+  .duty-pk-extra { color: #2563EB; background: #EFF6FF; }
+  @media (prefers-color-scheme: dark) {
+    .duty-pk-extra { color: #93C5FD; background: rgba(37, 99, 235, 0.18); }
   }
   .duty-pv {
     flex: 1 1 auto;
@@ -2634,7 +2645,7 @@
   }
 
   /* ---- 필수 순찰구역 선명한 녹색 강조 (#15803D · #F0FDF4 · #22C55E) ---- */
-  .duty-pk-must { color: #15803D; font-weight: 800; }
+  .duty-pk-must { color: #15803D; background: #DCFCE7; font-weight: 800; }
   .duty-pv-must { color: #15803D; font-weight: 800; }
   .duty-pv-must .patrol-item {
     color: #15803D;
@@ -2681,21 +2692,24 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 4px 5px;
+    gap: 3px 4px;
   }
   .patrol-item {
     appearance: none;
     -webkit-appearance: none;
     margin: 0;
-    padding: 3px 8px;
+    min-height: 28px;
+    padding: 2px 10px;
     border: 1px solid rgba(128, 128, 128, 0.28);
-    border-radius: 8px;
-    background: var(--card);
+    border-radius: 999px;
+    background: linear-gradient(180deg, var(--card), var(--fill));
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
     color: inherit;
     font-family: inherit;
     font-size: 13px;
-    font-weight: 600;
-    line-height: 1.4;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
     cursor: pointer;
     transition: background 120ms ease-out, color 120ms ease-out, transform 120ms ease-out;
     -webkit-tap-highlight-color: transparent;
@@ -2709,7 +2723,7 @@
     text-decoration-thickness: 1.5px;
     font-weight: 500;
   }
-  .patrol-item-plain { padding: 3px 0; font-size: 13px; font-weight: 600; color: var(--quiet); }
+  .patrol-item-plain { padding: 2px 0; font-size: 13px; font-weight: 600; line-height: 1.25; color: var(--quiet); }
 
   .duty-patrol-hint, .dd-hint {
     display: flex;
