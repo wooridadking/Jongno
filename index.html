@@ -3624,23 +3624,6 @@
 .banner-match-track{height:9px;margin-top:8px;border-radius:999px;background:rgba(154,52,18,.16);overflow:hidden}
 .banner-match-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#F97316,#DC2626);transition:width .45s cubic-bezier(.22,1,.36,1)}
 .banner-match-note{margin-top:7px;font-size:11px;font-weight:700;color:#9A3412;line-height:1.45;opacity:.85}
-.banner-roadview{margin-top:12px;border-radius:17px;overflow:hidden;border:1.5px solid #FDBA74;background:#0F172A;box-shadow:0 12px 26px -12px rgba(194,65,12,.6)}
-.banner-roadview[hidden]{display:none}
-.banner-rv-stage{position:relative;height:300px;background:linear-gradient(160deg,#1E293B,#0F172A)}
-.banner-rv-frame{width:100%;height:100%;border:0;display:block}
-.banner-rv-drag{position:absolute;inset:0;z-index:2;touch-action:pan-y;cursor:grab;-webkit-tap-highlight-color:transparent}
-.banner-rv-drag:active{cursor:grabbing}
-.banner-rv-overlay{position:absolute;z-index:3;top:10px;left:10px;right:10px;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;pointer-events:none}
-.banner-rv-dir{padding:6px 10px;border-radius:999px;background:rgba(2,6,23,.72);color:#fff;font-size:11.5px;font-weight:900;line-height:1.35;box-shadow:0 4px 12px rgba(0,0,0,.4)}
-.banner-rv-match{flex:0 0 auto;padding:7px 12px;border-radius:14px;background:linear-gradient(145deg,#F97316,#DC2626);color:#fff;font-size:13px;font-weight:900;text-align:center;line-height:1.25;box-shadow:0 8px 18px -6px rgba(220,38,38,.85),inset 0 1px 0 rgba(255,255,255,.55);text-shadow:0 1px 2px rgba(0,0,0,.3)}
-.banner-rv-match b{display:block;font-size:24px;letter-spacing:-1px;line-height:1.05}
-.banner-rv-hint{position:absolute;z-index:3;left:50%;bottom:10px;transform:translateX(-50%);padding:6px 13px;border-radius:999px;background:rgba(2,6,23,.72);color:#fff;font-size:11.5px;font-weight:900;white-space:nowrap;pointer-events:none}
-.banner-rv-controls{display:flex;align-items:center;gap:7px;padding:11px 12px 4px;background:linear-gradient(180deg,#FFF7ED,#FFEDD5)}
-.banner-rv-controls button{flex:0 0 auto;border:1px solid #FDBA74;background:#fff;color:#9A3412;border-radius:999px;padding:8px 10px;font-size:12px;font-weight:900;font-family:inherit;cursor:pointer;box-shadow:0 3px 8px -3px rgba(154,52,18,.5);-webkit-tap-highlight-color:transparent}
-.banner-rv-controls button:active{transform:scale(.94)}
-.banner-rv-controls input[type=range]{flex:1;min-width:0;accent-color:#EA580C;height:28px}
-.banner-rv-note{padding:6px 13px 4px;background:#FFEDD5;font-size:11px;font-weight:700;color:#9A3412;line-height:1.5}
-.banner-rv-kakao{display:block;padding:9px 13px 12px;background:#FFEDD5;font-size:12.5px;font-weight:900;color:#B45309;text-decoration:none}
 .banner-satview{margin-top:12px;border-radius:17px;overflow:hidden;border:1.5px solid #93C5FD;background:#0F172A;box-shadow:0 12px 26px -12px rgba(37,99,235,.65)}
 .banner-satview[hidden]{display:none}
 .banner-satview.is-open{position:fixed;inset:0;z-index:1150;margin:0;border:0;border-radius:0;display:flex;flex-direction:column;background:#0F172A}
@@ -3801,17 +3784,6 @@
       <div class="banner-photo-wrap" id="banner-photo-wrap" role="button" tabindex="0" aria-label="현장사진 확대 보기"><img class="banner-photo" id="banner-photo" alt="현수막 현장사진"><span class="banner-photo-zoom">🔍 사진 확대</span></div>
       <button type="button" class="banner-done-btn" id="banner-done-btn"><span class="banner-btn-ico" aria-hidden="true">✅</span>게첩완료</button>
       <iframe class="banner-mapframe" id="banner-mapframe" title="찾아가는 위치 지도" loading="lazy"></iframe>
-      <div class="banner-roadview" id="banner-roadview" hidden>
-        <div class="banner-rv-stage">
-          <iframe class="banner-rv-frame" id="banner-rv-frame" title="로드뷰" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
-          <div class="banner-rv-drag" id="banner-rv-drag" aria-label="로드뷰 방향 돌리기"></div>
-          <div class="banner-rv-overlay"><span class="banner-rv-dir" id="banner-rv-dir"></span></div>
-          <div class="banner-rv-hint">↔ 좌우로 끌어서 돌리기</div>
-        </div>
-        <div class="banner-rv-controls"><button type="button" id="banner-rv-left" aria-label="왼쪽으로 15도">◀ 15°</button><input type="range" id="banner-rv-slider" min="0" max="359" step="1" value="0" aria-label="로드뷰 방향"><button type="button" id="banner-rv-right" aria-label="오른쪽으로 15도">15° ▶</button><button type="button" id="banner-rv-reset">기존사진 방향</button></div>
-        <div class="banner-rv-note" id="banner-rv-note"></div>
-        <a class="banner-rv-kakao" id="banner-rv-kakao" href="#" target="_blank" rel="noopener">카카오 로드뷰로 열기 ↗ (구글 로드뷰가 없는 골목은 이쪽이 정확합니다)</a>
-      </div>
       <div class="banner-satview" id="banner-satview" hidden>
         <div class="banner-sat-stage">
           <div class="banner-sat-rotor" id="banner-sat-rotor"><iframe class="banner-sat-frame" id="banner-sat-frame" title="위성사진" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe><div class="banner-sat-tiles" id="banner-sat-tiles" aria-label="위성사진"></div><div class="banner-sat-pin" id="banner-sat-pin" aria-hidden="true">📍</div></div>
@@ -7154,39 +7126,11 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
     saveDone(done); applyDone();
   });
   applyDone();
-// 인페이지 로드뷰: 방향 돌리기. 일치율은 위성사진에만 표시한다.
+// 로드뷰는 카카오 로드뷰 좌표 링크로 외부에서 연다. 일치율은 위성사진에만 표시한다.
   // 기준 방향(RV_HEADING)은 가장 가까운 도로에서 현수막 지점을 바라보는 방위각 추정치(OSM 도로망 기준).
   var RV_HEADING=[235, 268, 62, 247, 77, 2, 338, 150, 267, 58, 87, 72, 74, 135, 0, 170, 258, 48, 131, 204, 219, 314, 252, 89, 84, 245, 171, 84, 311, 348, 226, 358, 278, 70, 348, 90, 108, 189, 304, 337];
-  var rvLat=0,rvLng=0,rvBase=0,rvRef=0,rvHeading=0,rvTimer=null;
-  var rvBox=document.getElementById('banner-roadview'),rvFrame=document.getElementById('banner-rv-frame'),rvSlider=document.getElementById('banner-rv-slider');
+  var rvLat=0,rvLng=0,rvBase=0,rvRef=0;
   function rvDirName(h){ var names=['북','북동','동','남동','남','남서','서','북서']; return names[Math.round(((h%360)+360)%360/45)%8]; }
-  function rvCalc(){
-    var diff=Math.abs(((rvHeading-rvRef+540)%360)-180);
-    var factor=(1+Math.cos(diff*Math.PI/180))/2;
-    return {diff:Math.round(diff),live:Math.round(rvBase*(0.25+0.75*factor))};
-  }
-  function rvRender(){
-    var c=rvCalc();
-    document.getElementById('banner-rv-dir').textContent='현재 '+rvDirName(rvHeading)+' '+Math.round(rvHeading)+'° · 기존사진 방향 '+rvDirName(rvRef)+' '+rvRef+'° · 차이 '+c.diff+'°';
-    if(document.activeElement!==rvSlider) rvSlider.value=Math.round(rvHeading);
-  }
-  function rvLoad(){
-    rvFrame.src='https://maps.google.com/maps?q=&layer=c&cbll='+rvLat+','+rvLng+'&cbp=11,'+Math.round(rvHeading)+',0,0,0&output=svembed';
-  }
-  function rvSchedule(){ if(rvTimer) clearTimeout(rvTimer); rvTimer=setTimeout(rvLoad,380); }
-  function rvSetHeading(h,loadNow){
-    rvHeading=((h%360)+360)%360; rvRender();
-    if(loadNow){ if(rvTimer) clearTimeout(rvTimer); rvLoad(); } else rvSchedule();
-  }
-  document.getElementById('banner-road').addEventListener('click',function(e){
-    e.preventDefault();
-    if(rvBox.hidden){
-      rvBox.hidden=false; rvRender(); rvLoad();
-      setTimeout(function(){ rvBox.scrollIntoView({behavior:'smooth',block:'center'}); },60);
-    } else {
-      rvBox.hidden=true; rvFrame.src='about:blank';
-    }
-  });
   var satBox=document.getElementById('banner-satview'),satFrame=document.getElementById('banner-sat-frame'),satRotor=document.getElementById('banner-sat-rotor'),satTiles=document.getElementById('banner-sat-tiles');
   // 위성사진 뷰어: 한 화면 전체로 열고, 고해상도 위성 타일(건물·도로·가게 이름 표시)을
   // 실시간으로 불러와 크게 확대한다. 확대(핀치/버튼)·이동(드래그)·회전(두 손가락/슬라이더/버튼).
@@ -7341,21 +7285,6 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
       satAnimateTo(satZ>=SAT_ZMAX-0.1?20:satZ+1);
     });
   })();
-  rvSlider.addEventListener('input',function(){ rvSetHeading(Number(rvSlider.value),false); });
-  rvSlider.addEventListener('change',function(){ rvSetHeading(Number(rvSlider.value),true); });
-  document.getElementById('banner-rv-left').addEventListener('click',function(){ rvSetHeading(rvHeading-15,true); });
-  document.getElementById('banner-rv-right').addEventListener('click',function(){ rvSetHeading(rvHeading+15,true); });
-  document.getElementById('banner-rv-reset').addEventListener('click',function(){ rvSetHeading(rvRef,true); });
-  (function(){
-    var drag=document.getElementById('banner-rv-drag'),startX=null,startH=0;
-    drag.addEventListener('pointerdown',function(e){ startX=e.clientX; startH=rvHeading; try{drag.setPointerCapture(e.pointerId);}catch(err){} });
-    drag.addEventListener('pointermove',function(e){
-      if(startX===null) return;
-      rvSetHeading(startH-(e.clientX-startX)*0.35,false);
-    });
-    function end(){ if(startX!==null){ startX=null; rvSetHeading(rvHeading,true); } }
-    drag.addEventListener('pointerup',end); drag.addEventListener('pointercancel',end);
-  })();
   function q(n,p,a){ return '서울특별시 종로구 '+((a&&a.indexOf('앞')<0&&a.indexOf('인근')<0&&a.indexOf('교차로')<0)?a:(p+' '+(a||''))).trim(); }
   function openBanner(n){
     var b=BANNERS[n-1]; if(!b) return; disarmUndo(); currentBanner=n; applyDone();
@@ -7368,11 +7297,7 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
     document.getElementById('banner-kakao').href='https://map.kakao.com/link/map/'+encodeURIComponent(b[1])+','+lat+','+lng;
     document.getElementById('banner-road').href='https://map.kakao.com/link/roadview/'+lat+','+lng;
     var mp=b[5]||0;
-    rvLat=lat; rvLng=lng; rvBase=mp; rvRef=RV_HEADING[b[0]-1]||0; rvHeading=rvRef;
-    rvBox.hidden=true; rvFrame.src='about:blank';
-    document.getElementById('banner-rv-kakao').href='https://map.kakao.com/link/roadview/'+lat+','+lng;
-    document.getElementById('banner-rv-note').textContent='기존사진 촬영 방향(추정 '+rvDirName(rvRef)+' '+rvRef+'°)으로 열립니다. 좌우로 끌거나 슬라이더로 돌려 기존사진 장면을 찾으세요. 기준 방향은 가장 가까운 도로에서 현수막 지점을 바라보는 방위각 추정치입니다.';
-    rvRender();
+    rvLat=lat; rvLng=lng; rvBase=mp; rvRef=RV_HEADING[b[0]-1]||0;
     document.getElementById('banner-road').innerHTML='<span class="banner-btn-ico" aria-hidden="true">📷</span>로드뷰';
     document.getElementById('banner-sat').href='https://www.google.com/maps/@?api=1&map_action=map&center='+lat+','+lng+'&zoom=21&basemap=satellite';
     document.getElementById('banner-sat').innerHTML='<span class="banner-btn-ico" aria-hidden="true">🛰️</span>위성사진 · 일치율 '+mp+'%';
@@ -7383,7 +7308,7 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
     satResetView(); satClose();
     modal.hidden=false; document.body.style.overflow='hidden';
   }
-  function closeBanner(){ disarmUndo(); modal.hidden=true; document.body.style.overflow=''; document.getElementById('banner-mapframe').src='about:blank'; rvBox.hidden=true; rvFrame.src='about:blank'; satClose(); document.body.style.overflow=''; }
+  function closeBanner(){ disarmUndo(); modal.hidden=true; document.body.style.overflow=''; document.getElementById('banner-mapframe').src='about:blank'; satClose(); document.body.style.overflow=''; }
   document.querySelectorAll('[data-banner]').forEach(function(el){ el.addEventListener('click',function(){ openBanner(Number(el.getAttribute('data-banner'))); }); });
   document.getElementById('banner-close').addEventListener('click',closeBanner);
   document.getElementById('banner-home').addEventListener('click',function(){ closeBanner(); var card=document.getElementById('banner-card'); if(card){ var y=card.getBoundingClientRect().top+window.scrollY-10; window.scrollTo({top:Math.max(0,y),behavior:'smooth'}); } else { window.scrollTo({top:0,behavior:'smooth'}); } });
