@@ -325,6 +325,37 @@
     .quick-bay-sep { color: #94A3B8; }
     .quick-bay-btn { background: linear-gradient(180deg, #60A5FA 0%, #2563EB 48%, #1D4ED8 100%); box-shadow: 0 2.5px 0 #1E3A8A, 0 4px 8px rgba(0, 0, 0, 0.45); }
   }
+  /* 🧭 상단 정리: 바로가기 한 줄 두 칸 + 구간·구획/근무자 찾기 한 카드 두 칸 */
+  .jump-row { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:10px 0 2px; }
+  .jump-row .jump-zones-btn { margin:0; min-height:46px; padding:9px 4px; font-size:12.5px; letter-spacing:-0.03em; line-height:1.25; white-space:nowrap; }
+  .top-search-card {
+    position:relative; overflow:hidden; padding:10px 12px 9px; border-radius:16px;
+    border:1px solid rgba(37,99,235,.16);
+    background:linear-gradient(180deg,#FFFFFF 0%,#F8FAFF 100%);
+    box-shadow:0 1px 2px rgba(15,23,42,.05),0 6px 16px -6px rgba(30,58,138,.20),inset 0 1px 0 #FFFFFF;
+  }
+  .top-search-card::before { content:''; position:absolute; left:0; right:0; top:0; height:2.5px; background:linear-gradient(90deg,#0F172A 0%,#1E3A8A 46%,#2563EB 100%); opacity:.92; }
+  .top-search-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px; align-items:start; }
+  .top-search-grid .quick-bay-card { padding:0; border:none; border-radius:0; background:transparent; box-shadow:none; overflow:visible; min-width:0; }
+  .top-search-grid .quick-bay-card::before { display:none; }
+  .top-search-grid .quick-bay-head { margin-bottom:6px; }
+  .top-search-grid .quick-bay-title { font-size:12.5px; font-weight:900; }
+  .top-search-grid .quick-bay-hint { display:none; }
+  .top-search-grid .quick-bay-form { flex-direction:column; align-items:stretch; gap:6px; }
+  .top-search-grid .quick-bay-tray { justify-content:space-between; padding:3px; }
+  .top-search-grid .quick-bay-in { flex:1 1 0; width:auto; min-width:0; height:36px; font-size:15px; }
+  .top-search-grid .quick-bay-btn { height:36px; justify-content:center; display:inline-flex; align-items:center; gap:4px; }
+  .top-search-grid .worker-search { padding:0 0 0 14px; border:none; border-left:1px solid #E2E8F0; border-radius:0; background:transparent; box-shadow:none; gap:6px; min-width:0; }
+  .top-search-grid .worker-search-label { font-size:13px; line-height:1.15; padding:2px 0 3px 2px; }
+  .top-search-grid .worker-search-row { flex-direction:column; gap:6px; }
+  .top-search-grid .worker-search-input { min-height:42px; padding:7px 10px; font-size:13px; border-width:1.5px; }
+  .top-search-grid .worker-search-btn { min-height:36px; padding:7px 12px; font-size:14px; }
+  .top-search-hint { margin-top:8px; padding-top:7px; border-top:1px dashed #DBEAFE; font-size:11.5px; text-align:center; }
+  @media (prefers-color-scheme: dark) {
+    .top-search-card { background:linear-gradient(180deg,#1E293B 0%,#16233A 100%); border-color:rgba(96,165,250,.28); box-shadow:0 6px 16px -6px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.06); }
+    .top-search-grid .worker-search { border-left-color:rgba(148,163,184,.3); }
+    .top-search-hint { border-top-color:rgba(96,165,250,.3); }
+  }
   .brand-card {
     position: relative;
     overflow: hidden;
@@ -3917,38 +3948,44 @@ button{min-height:40px}
         <span class="brand-views" id="visitBadge" hidden aria-label="누적 방문자 수">👁 누적 <strong id="visitNum">0</strong>회</span>
       </div>
     </div>
-    <button type="button" class="jump-zones-btn" id="jump-zones-btn">📍 구간·구획, 동별찾기 바로가기&nbsp; ↓</button>
-    <button type="button" class="jump-zones-btn jump-parking-btn" id="jump-parking-btn">🅿️ 노상·노외주차장 검색 바로가기&nbsp; ↓</button>
-    <div class="quick-bay-card" id="quick-bay-card">
-      <div class="quick-bay-head">
-        <span class="quick-bay-title"><span aria-hidden="true">🗺️</span> 구간·구획 입력하여 찾아가기</span>
-        <span class="quick-bay-hint">예: 12-18-8</span>
-      </div>
-      <form class="quick-bay-form" id="quick-bay-form" role="search" autocomplete="off" aria-label="구간·구획 입력하여 찾아가기 검색">
-        <div class="quick-bay-tray">
-          <input class="quick-bay-in" id="quick-bay-a" type="text" inputmode="numeric" maxlength="4" placeholder="12" autocomplete="off" enterkeyhint="next" aria-label="구간 번호 앞자리">
-          <span class="quick-bay-sep" aria-hidden="true">-</span>
-          <input class="quick-bay-in" id="quick-bay-b" type="text" inputmode="numeric" maxlength="4" placeholder="18" autocomplete="off" enterkeyhint="next" aria-label="구간 번호 뒷자리">
-          <span class="quick-bay-sep" aria-hidden="true">-</span>
-          <input class="quick-bay-in" id="quick-bay-c" type="text" inputmode="numeric" maxlength="4" placeholder="8" autocomplete="off" enterkeyhint="search" aria-label="구획 번호">
+    <div class="jump-row">
+      <button type="button" class="jump-zones-btn" id="jump-zones-btn">📍 구간·구획 동별찾기</button>
+      <button type="button" class="jump-zones-btn jump-parking-btn" id="jump-parking-btn">🅿️ 노상·노외주차장 검색</button>
+    </div>
+    <div class="top-search-card">
+      <div class="top-search-grid">
+      <div class="quick-bay-card" id="quick-bay-card">
+        <div class="quick-bay-head">
+          <span class="quick-bay-title"><span aria-hidden="true">🗺️</span> 구간·구획 찾아가기</span>
+          <span class="quick-bay-hint">예: 12-18-8</span>
         </div>
-        <button type="submit" class="quick-bay-btn" id="quick-bay-btn"><svg class="qb-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-6.2-5.1-6.2-10A6.2 6.2 0 0 1 12 4.8 6.2 6.2 0 0 1 18.2 11c0 4.9-6.2 10-6.2 10Z" fill="rgba(255,255,255,.22)" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"/><circle cx="10.6" cy="10.4" r="3.1" fill="none" stroke="#FFFFFF" stroke-width="1.9"/><path d="m12.9 12.7 2.6 2.6" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round"/></svg><span>찾아가기</span></button>
-      </form>
-      <div class="quick-bay-err" id="quick-bay-err" role="alert" hidden></div>
+        <form class="quick-bay-form" id="quick-bay-form" role="search" autocomplete="off" aria-label="구간·구획 입력하여 찾아가기 검색">
+          <div class="quick-bay-tray">
+            <input class="quick-bay-in" id="quick-bay-a" type="text" inputmode="numeric" maxlength="4" placeholder="12" autocomplete="off" enterkeyhint="next" aria-label="구간 번호 앞자리">
+            <span class="quick-bay-sep" aria-hidden="true">-</span>
+            <input class="quick-bay-in" id="quick-bay-b" type="text" inputmode="numeric" maxlength="4" placeholder="18" autocomplete="off" enterkeyhint="next" aria-label="구간 번호 뒷자리">
+            <span class="quick-bay-sep" aria-hidden="true">-</span>
+            <input class="quick-bay-in" id="quick-bay-c" type="text" inputmode="numeric" maxlength="4" placeholder="8" autocomplete="off" enterkeyhint="search" aria-label="구획 번호">
+          </div>
+          <button type="submit" class="quick-bay-btn" id="quick-bay-btn"><svg class="qb-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-6.2-5.1-6.2-10A6.2 6.2 0 0 1 12 4.8 6.2 6.2 0 0 1 18.2 11c0 4.9-6.2 10-6.2 10Z" fill="rgba(255,255,255,.22)" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"/><circle cx="10.6" cy="10.4" r="3.1" fill="none" stroke="#FFFFFF" stroke-width="1.9"/><path d="m12.9 12.7 2.6 2.6" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round"/></svg><span>찾아가기</span></button>
+        </form>
+        <div class="quick-bay-err" id="quick-bay-err" role="alert" hidden></div>
+      </div>
+        <div class="worker-search" id="worker-search">
+          <div class="worker-search-label" id="worker-search-label">[근무자 찾기]</div>
+          <form class="worker-search-row" id="worker-search-form" role="search" autocomplete="off" aria-labelledby="worker-search-label">
+            <input class="worker-search-input" id="worker-search-input" type="search" placeholder="근무자명 입력 (예: 홍길동)" aria-label="근무자명 입력" enterkeyhint="search">
+            <button type="submit" class="worker-search-btn">찾기</button>
+          </form>
+        </div>
+      </div>
+      <div class="worker-search-hint top-search-hint">성, 이름을 정확히 입력해야만 검색됩니다. 표시는 성○○으로 나오고, 근무지 · 근무시간 · 휴일이 표시됩니다. (2027년 1월 근무명령 기준)</div>
     </div>
     <div class="red-design-line" aria-hidden="true"><span class="rdl-car"><svg viewBox="0 0 92 48" xmlns="http://www.w3.org/2000/svg"><rect class="rdl-light-red" x="34" y="1" width="11" height="6" rx="2.5" fill="#EF4444"/><rect class="rdl-light-blue" x="46" y="1" width="11" height="6" rx="2.5" fill="#2563EB"/><path d="M24 22 33 10c1.4-1.8 3.4-2.8 5.8-2.8h15c2.6 0 5 1.2 6.5 3.3L67 20l14 3.2c4.4 1 7.5 4.9 7.5 9.4v3.9H3.5v-4.2c0-4.7 3.4-8.7 8-9.5Z" fill="#F8FAFC" stroke="#0F2A5B" stroke-width="2.4" stroke-linejoin="round"/><path d="M31 20.5 37.5 11h8v9.5Z" fill="#93C5FD"/><path d="M48.5 11h5.2c1.6 0 3.1.8 4 2.1l5 7.4H48.5Z" fill="#93C5FD"/><path d="M4 29h84.5v4.5H4Z" fill="#1D4ED8"/><text x="34" y="32.8" font-size="7.5" font-weight="900" fill="#FFFFFF" font-family="inherit">단속</text><circle cx="22" cy="38" r="7" fill="#111827"/><circle cx="22" cy="38" r="3" fill="#E5E7EB"/><circle cx="70" cy="38" r="7" fill="#111827"/><circle cx="70" cy="38" r="3" fill="#E5E7EB"/><circle cx="86" cy="27" r="2.2" fill="#FDE68A"/></svg></span></div>
     <div class="duty-banner" id="duty-banner" aria-label="날짜별 관리A조 근무자·순찰구역">
       <div class="duty-head">
         <div class="duty-date" id="duty-date">🐴 2026년 12월 31일 (목)</div>
         <span class="duty-clock" id="duty-clock" role="timer" aria-label="현재 시간 (한국)"><span class="duty-clock-ico" aria-hidden="true">🕒</span><span class="duty-clock-time" id="duty-clock-time">--:--:--</span></span>
-      </div>
-      <div class="worker-search" id="worker-search">
-        <div class="worker-search-label" id="worker-search-label">[근무자 찾기]</div>
-        <form class="worker-search-row" id="worker-search-form" role="search" autocomplete="off" aria-labelledby="worker-search-label">
-          <input class="worker-search-input" id="worker-search-input" type="search" placeholder="근무자명 입력 (예: 홍길동)" aria-label="근무자명 입력" enterkeyhint="search">
-          <button type="submit" class="worker-search-btn">찾기</button>
-        </form>
-        <div class="worker-search-hint">성, 이름을 정확히 입력해야만 검색됩니다. 표시는 성○○으로 나오고, 근무지 · 근무시간 · 휴일이 표시됩니다. (2027년 1월 근무명령 기준)</div>
       </div>
       <div class="duty-search">
         <div class="duty-search-label" id="duty-search-label">[관리조 근무일자 검색]</div>
