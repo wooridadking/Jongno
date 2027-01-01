@@ -356,6 +356,47 @@
     .top-search-grid .worker-search { border-left-color:rgba(148,163,184,.3); }
     .top-search-hint { border-top-color:rgba(96,165,250,.3); }
   }
+  /* 🎨 버튼 모양·색 추천: 알약 대신 카드와 맞춘 둥근 사각(스쿼클), 기능별 색 구분 + 행 간격 축소 */
+  .jump-row { gap:7px; margin:6px 0 -4px; }
+  .jump-row .jump-zones-btn {
+    min-height:42px; padding:7px 4px; border-radius:15px;
+    border:1px solid rgba(255,255,255,.38);
+    background:linear-gradient(160deg,#3B82F6 0%,#2563EB 52%,#1E40AF 100%);
+    box-shadow:0 5px 13px -4px rgba(37,99,235,.55),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(30,58,138,.4);
+    font-weight:900;
+  }
+  .jump-row .jump-parking-btn {
+    background:linear-gradient(160deg,#34D399 0%,#059669 52%,#065F46 100%);
+    box-shadow:0 5px 13px -4px rgba(5,150,105,.55),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(6,78,59,.4);
+  }
+  .jump-row .jump-zones-btn:active { transform:translateY(1px) scale(.985); filter:brightness(1.05); }
+  .top-search-card { padding:8px 11px 7px; }
+  .top-search-grid { gap:10px; }
+  .top-search-grid .quick-bay-head { margin-bottom:4px; }
+  .top-search-grid .quick-bay-form { gap:5px; }
+  .top-search-grid .quick-bay-in { height:34px; }
+  .top-search-grid .quick-bay-btn {
+    height:34px; border-radius:12px;
+    background:linear-gradient(160deg,#60A5FA 0%,#2563EB 55%,#1D4ED8 100%);
+    box-shadow:0 5px 12px -4px rgba(37,99,235,.55),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(30,58,138,.35);
+  }
+  .top-search-grid .worker-search { gap:5px; padding-left:11px; }
+  .top-search-grid .worker-search-label { padding:1px 0 2px 2px; }
+  .top-search-grid .worker-search-row { gap:5px; }
+  .top-search-grid .worker-search-input { min-height:40px; }
+  .top-search-grid .worker-search-btn {
+    min-height:34px; padding:6px 12px; border-radius:12px;
+    border:1px solid rgba(255,255,255,.38);
+    background:linear-gradient(160deg,#818CF8 0%,#4F46E5 55%,#3730A3 100%);
+    box-shadow:0 5px 12px -4px rgba(79,70,229,.55),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(49,46,129,.4);
+  }
+  .top-search-grid .worker-search-btn:active { transform:translateY(1px) scale(.985); filter:brightness(1.05); }
+  .top-search-hint { margin-top:6px; padding-top:5px; line-height:1.35; }
+  @media (prefers-color-scheme: dark) {
+    .jump-row .jump-zones-btn { background:linear-gradient(160deg,#2563EB 0%,#1D4ED8 55%,#1E3A8A 100%); }
+    .jump-row .jump-parking-btn { background:linear-gradient(160deg,#059669 0%,#047857 55%,#064E3B 100%); }
+    .top-search-grid .worker-search-btn { background:linear-gradient(160deg,#6366F1 0%,#4338CA 55%,#312E81 100%); }
+  }
   .brand-card {
     position: relative;
     overflow: hidden;
