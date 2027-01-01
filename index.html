@@ -3529,12 +3529,20 @@
 .quick-bay-tray{background:#0F172A;border-color:#334155}
 .quick-bay-in{background:#1E293B;border-color:#475569;color:#F8FAFC}
 }
-/* 구획도면 카드 아래 적색 디자인 구분선 — 도로 차선 리본, 카드에 붙여 배치 */
-.red-design-line{position:relative;height:16px;margin:-7px 10px -2px;display:flex;align-items:center;justify-content:center;z-index:2}
-.red-design-line::before{content:"";position:absolute;left:0;right:0;top:50%;height:9px;transform:translateY(-50%);border-radius:999px;background:linear-gradient(180deg,#EF4444 0%,#DC2626 45%,#991B1B 100%);box-shadow:0 3px 9px -2px rgba(185,28,28,.55),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(69,10,10,.45);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 4%,#000 96%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 4%,#000 96%,transparent 100%)}
-.red-design-line::after{content:"";position:absolute;left:1.5%;right:1.5%;top:50%;height:2.5px;transform:translateY(-50%);border-radius:999px;background:repeating-linear-gradient(90deg,#FFF7ED 0 14px,transparent 14px 24px);opacity:.95}
-.red-design-line .rdl-pin{position:relative;z-index:1;width:17px;height:17px;border-radius:50% 50% 50% 3px;transform:rotate(-45deg);background:linear-gradient(145deg,#FCA5A5,#DC2626 55%,#7F1D1D);border:2px solid #FFF1F2;box-shadow:0 3px 9px rgba(185,28,28,.6),inset 0 1px 0 rgba(255,255,255,.7)}
-.red-design-line .rdl-pin::after{content:"";position:absolute;left:50%;top:50%;width:5px;height:5px;transform:translate(-50%,-50%);border-radius:50%;background:#FFF7ED;box-shadow:inset 0 1px 2px rgba(127,29,29,.5)}
+/* 구획도면 카드 아래 얇은 차도 — 단속차가 왼쪽에서 오른쪽으로 이동, 카드에 붙여 배치 */
+.red-design-line{position:relative;height:32px;margin:-9px 8px -2px;overflow:hidden;z-index:2;pointer-events:none}
+.red-design-line::before{content:"";position:absolute;left:0;right:0;bottom:3px;height:11px;border-radius:999px;background:linear-gradient(180deg,#4B5563 0%,#1F2937 45%,#111827 100%);box-shadow:0 3px 8px -2px rgba(15,23,42,.55),inset 0 1.5px 0 #EF4444,inset 0 -1.5px 0 #EF4444;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 2.5%,#000 97.5%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 2.5%,#000 97.5%,transparent 100%)}
+.red-design-line::after{content:"";position:absolute;left:1.5%;right:1.5%;bottom:7.2px;height:2.4px;border-radius:999px;background:repeating-linear-gradient(90deg,#FDE68A 0 14px,transparent 14px 25px);opacity:.95;animation:rdl-lane-move .7s linear infinite}
+@keyframes rdl-lane-move{from{background-position:0 0}to{background-position:-25px 0}}
+.red-design-line .rdl-car{position:absolute;left:-60px;bottom:5px;width:54px;height:28px;z-index:1;animation:rdl-car-drive 7s linear infinite;filter:drop-shadow(0 3px 3px rgba(15,23,42,.4))}
+.red-design-line .rdl-car svg{display:block;width:100%;height:100%;overflow:visible;animation:rdl-car-bob .45s ease-in-out infinite alternate}
+@keyframes rdl-car-drive{0%{left:-60px}100%{left:100%}}
+@keyframes rdl-car-bob{from{transform:translateY(0)}to{transform:translateY(-.8px)}}
+.red-design-line .rdl-light-red{animation:rdl-flash-red .55s steps(1,end) infinite}
+.red-design-line .rdl-light-blue{animation:rdl-flash-blue .55s steps(1,end) infinite}
+@keyframes rdl-flash-red{0%,49%{opacity:1}50%,100%{opacity:.25}}
+@keyframes rdl-flash-blue{0%,49%{opacity:.25}50%,100%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.red-design-line::after,.red-design-line .rdl-car,.red-design-line .rdl-car svg,.red-design-line .rdl-light-red,.red-design-line .rdl-light-blue{animation:none}.red-design-line .rdl-car{left:12px}}
 </style>
 <style id="banner-map">
 .banner-card{position:relative;margin:12px 0;padding:0 14px 14px;border-radius:22px;background:linear-gradient(180deg,#FFFFFF,#F3F7FD);border:1px solid #D8E4F3;box-shadow:0 14px 32px -14px rgba(15,42,91,.35),inset 0 1px 0 #fff;overflow:hidden}
@@ -3655,7 +3663,7 @@
       </form>
       <div class="quick-bay-err" id="quick-bay-err" role="alert" hidden></div>
     </div>
-    <div class="red-design-line" aria-hidden="true"><span class="rdl-pin"></span></div>
+    <div class="red-design-line" aria-hidden="true"><span class="rdl-car"><svg viewBox="0 0 92 48" xmlns="http://www.w3.org/2000/svg"><rect class="rdl-light-red" x="34" y="1" width="11" height="6" rx="2.5" fill="#EF4444"/><rect class="rdl-light-blue" x="46" y="1" width="11" height="6" rx="2.5" fill="#2563EB"/><path d="M24 22 33 10c1.4-1.8 3.4-2.8 5.8-2.8h15c2.6 0 5 1.2 6.5 3.3L67 20l14 3.2c4.4 1 7.5 4.9 7.5 9.4v3.9H3.5v-4.2c0-4.7 3.4-8.7 8-9.5Z" fill="#F8FAFC" stroke="#0F2A5B" stroke-width="2.4" stroke-linejoin="round"/><path d="M31 20.5 37.5 11h8v9.5Z" fill="#93C5FD"/><path d="M48.5 11h5.2c1.6 0 3.1.8 4 2.1l5 7.4H48.5Z" fill="#93C5FD"/><path d="M4 29h84.5v4.5H4Z" fill="#1D4ED8"/><text x="34" y="32.8" font-size="7.5" font-weight="900" fill="#FFFFFF" font-family="inherit">단속</text><circle cx="22" cy="38" r="7" fill="#111827"/><circle cx="22" cy="38" r="3" fill="#E5E7EB"/><circle cx="70" cy="38" r="7" fill="#111827"/><circle cx="70" cy="38" r="3" fill="#E5E7EB"/><circle cx="86" cy="27" r="2.2" fill="#FDE68A"/></svg></span></div>
     <div class="duty-banner" id="duty-banner" aria-label="날짜별 관리A조 근무자·순찰구역">
       <div class="duty-head">
         <div class="duty-date" id="duty-date">🐴 2026년 12월 31일 (목)</div>
