@@ -8421,5 +8421,105 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
   if(dateInput) dateInput.addEventListener('change',render);
 })();
 </script>
+
+<style id="search-sheet-style">
+  /* 검색 별도 창: 구간·구획/주차장 검색 결과를 별도 창에 표시, 맨 아래 닫기 */
+  .search-sheet-modal{position:fixed;inset:0;z-index:1250;display:none;align-items:flex-end;justify-content:center;padding:0 8px calc(8px + env(safe-area-inset-bottom));box-sizing:border-box;background:rgba(15,23,42,.58);backdrop-filter:blur(3px)}
+  .search-sheet-modal.open{display:flex}
+  .search-sheet{width:min(520px,100%);max-height:92dvh;display:flex;flex-direction:column;background:var(--card,#fff);color:var(--text,#0F172A);border:2px solid rgba(37,99,235,.55);border-radius:20px;box-shadow:0 18px 48px rgba(15,23,42,.42);overflow:hidden;animation:workerSheetUp .28s ease}
+  .search-sheet-grip{width:40px;height:4px;border-radius:999px;background:#CBD5E1;margin:8px auto 0;flex:0 0 auto}
+  .search-sheet-head{flex:0 0 auto;padding:10px 14px 11px;border-bottom:2px solid rgba(37,99,235,.45);background:linear-gradient(135deg,#DBEAFE,#EFF6FF)}
+  .search-sheet-title{font-size:19px;font-weight:900;color:#1E3A8A;letter-spacing:-.02em}
+  .search-sheet-body{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:10px;background:#EFF6FF}
+  .search-sheet-body>.card{margin:0}
+  .search-sheet-foot{flex:0 0 auto;padding:8px 12px 12px;background:#EFF6FF;border-top:1px solid rgba(37,99,235,.35)}
+  .search-sheet-close{width:100%;height:54px;border:0;border-radius:13px;background:linear-gradient(135deg,#EF4444,#B91C1C);color:#fff;font-size:18px;font-weight:900;letter-spacing:-.02em;cursor:pointer;box-shadow:0 8px 20px rgba(220,38,38,.35)}
+  .search-sheet-close:active{transform:scale(.98)}
+  body.search-sheet-open{overflow:hidden}
+  @media (prefers-color-scheme:dark){
+    .search-sheet{background:#0F172A}
+    .search-sheet-head{background:linear-gradient(135deg,rgba(37,99,235,.28),rgba(14,165,233,.16))}
+    .search-sheet-title{color:#BFDBFE}
+    .search-sheet-body,.search-sheet-foot{background:rgba(37,99,235,.10)}
+  }
+</style>
+<div class="search-sheet-modal" id="search-sheet-modal" role="dialog" aria-modal="true" aria-labelledby="search-sheet-title" hidden>
+  <div class="search-sheet">
+    <div class="search-sheet-grip" aria-hidden="true"></div>
+    <div class="search-sheet-head"><div class="search-sheet-title" id="search-sheet-title">검색 결과</div></div>
+    <div class="search-sheet-body" id="search-sheet-body"></div>
+    <div class="search-sheet-foot"><button type="button" class="search-sheet-close" id="search-sheet-close">✕ 닫기</button></div>
+  </div>
+</div>
+<script>
+(function(){
+  var modal=document.getElementById('search-sheet-modal');
+  var body=document.getElementById('search-sheet-body');
+  var title=document.getElementById('search-sheet-title');
+  var closeBtn=document.getElementById('search-sheet-close');
+  if(!modal||!body||!closeBtn) return;
+  var current=null, placeholder=null;
+  function restore(){
+    if(current&&placeholder&&placeholder.parentNode){
+      placeholder.parentNode.insertBefore(current,placeholder);
+      placeholder.remove();
+    }
+    current=null; placeholder=null;
+  }
+  function openSheet(cardId,heading){
+    var card=document.getElementById(cardId);
+    if(!card) return;
+    if(current===card&&modal.classList.contains('open')){ body.scrollTop=0; return; }
+    restore();
+    placeholder=document.createComment('search-sheet:'+cardId);
+    card.parentNode.insertBefore(placeholder,card);
+    body.appendChild(card);
+    current=card;
+    if(title) title.textContent=heading||'검색 결과';
+    modal.hidden=false;
+    modal.classList.add('open');
+    document.body.classList.add('search-sheet-open');
+    body.scrollTop=0;
+  }
+  function closeSheet(){
+    modal.classList.remove('open');
+    modal.hidden=true;
+    document.body.classList.remove('search-sheet-open');
+    restore();
+  }
+  closeBtn.addEventListener('click',closeSheet);
+  modal.addEventListener('click',function(e){ if(e.target===modal) closeSheet(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&modal.classList.contains('open')) closeSheet(); });
+  window.__openSearchSheet=openSheet;
+
+  function later(fn,ms){ setTimeout(fn,ms||160); }
+  // 상단 바로가기: 구간·구획 / 주차장 검색을 별도 창으로
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    if(t.closest&&t.closest('#jump-zones-btn')) later(function(){ openSheet('zone-list-card','📍 구간·구획 검색'); },200);
+    else if(t.closest&&t.closest('#jump-parking-btn')) later(function(){ openSheet('public-parking-card','🅿️ 노상·노외주차장 검색'); },200);
+    else if(t.closest&&t.closest('[data-map-bay],[data-map-zone]')) later(function(){ openSheet('map-card','🗺️ 지도·길찾기'); },220);
+  },true);
+  // 검색 실행(찾아가기/찾기) 결과를 별도 창으로
+  document.addEventListener('submit',function(e){
+    var id=e.target&&e.target.id;
+    if(id==='quick-bay-form'){
+      later(function(){
+        var err=document.getElementById('quick-bay-err');
+        if(err&&!err.hidden) return; // 오류면 창 열지 않음
+        openSheet('map-card','🗺️ 구간·구획 찾아가기');
+      },260);
+    }else if(id==='zone-search-form'){
+      later(function(){
+        var q=(document.getElementById('zone-search')||{}).value||'';
+        if(/^\s*\d+\s*-\s*\d+\s*-\s*\d+\s*$/.test(q)) openSheet('map-card','🗺️ 구간·구획 검색 결과');
+        else openSheet('zone-list-card','📍 구간·구획 검색 결과');
+      },240);
+    }else if(id==='pp-search-form'){
+      later(function(){ openSheet('public-parking-card','🅿️ 노상·노외주차장 검색 결과'); },160);
+    }
+  },true);
+})();
+</script>
 </body>
 </html>
