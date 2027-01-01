@@ -3643,13 +3643,23 @@
 .banner-rv-kakao{display:block;padding:9px 13px 12px;background:#FFEDD5;font-size:12.5px;font-weight:900;color:#B45309;text-decoration:none}
 .banner-satview{margin-top:12px;border-radius:17px;overflow:hidden;border:1.5px solid #93C5FD;background:#0F172A;box-shadow:0 12px 26px -12px rgba(37,99,235,.65)}
 .banner-satview[hidden]{display:none}
-.banner-sat-stage{position:relative;height:320px;background:linear-gradient(160deg,#1E293B,#0F172A)}
-.banner-sat-frame{width:100%;height:100%;border:0;display:block}
+.banner-sat-stage{position:relative;height:340px;overflow:hidden;background:linear-gradient(160deg,#1E293B,#0F172A)}
+.banner-sat-rotor{position:absolute;inset:-45%;will-change:transform}
+.banner-sat-frame{width:100%;height:100%;border:0;display:block;pointer-events:none}
+.banner-sat-drag{position:absolute;inset:0;z-index:2;touch-action:none;cursor:grab;-webkit-tap-highlight-color:transparent}
+.banner-sat-drag:active{cursor:grabbing}
+.banner-sat-dir{position:absolute;z-index:3;left:10px;bottom:42px;max-width:calc(100% - 20px);padding:6px 10px;border-radius:999px;background:rgba(2,6,23,.72);color:#fff;font-size:11.5px;font-weight:900;line-height:1.35;box-shadow:0 4px 12px rgba(0,0,0,.4);pointer-events:none}
+.banner-sat-hint{position:absolute;z-index:3;right:10px;bottom:10px;padding:6px 11px;border-radius:999px;background:rgba(2,6,23,.72);color:#fff;font-size:11px;font-weight:900;white-space:nowrap;pointer-events:none}
+.banner-sat-controls{display:flex;align-items:center;gap:6px;padding:11px 12px 4px;background:linear-gradient(180deg,#EFF6FF,#DBEAFE);flex-wrap:wrap}
+.banner-sat-controls button{flex:0 0 auto;border:1px solid #93C5FD;background:#fff;color:#1E40AF;border-radius:999px;padding:8px 10px;font-size:12px;font-weight:900;font-family:inherit;cursor:pointer;box-shadow:0 3px 8px -3px rgba(37,99,235,.5);-webkit-tap-highlight-color:transparent}
+.banner-sat-controls button:active{transform:scale(.94)}
+.banner-sat-controls input[type=range]{flex:1;min-width:90px;accent-color:#2563EB;height:28px}
+.banner-sat-zoomlbl{flex:0 0 auto;font-size:11.5px;font-weight:900;color:#1E40AF}
 .banner-sat-overlay{position:absolute;z-index:3;top:10px;left:10px;right:10px;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;pointer-events:none}
 .banner-sat-label{padding:6px 10px;border-radius:999px;background:rgba(2,6,23,.72);color:#fff;font-size:11.5px;font-weight:900;line-height:1.35;box-shadow:0 4px 12px rgba(0,0,0,.4)}
 .banner-sat-match{flex:0 0 auto;padding:7px 12px;border-radius:14px;background:linear-gradient(145deg,#2563EB,#7C3AED);color:#fff;font-size:13px;font-weight:900;text-align:center;line-height:1.25;box-shadow:0 8px 18px -6px rgba(37,99,235,.85),inset 0 1px 0 rgba(255,255,255,.55);text-shadow:0 1px 2px rgba(0,0,0,.3)}
 .banner-sat-match b{display:block;font-size:24px;letter-spacing:-1px;line-height:1.05}
-.banner-sat-pin{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-100%);font-size:34px;line-height:1;pointer-events:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.55))}
+.banner-sat-pin{position:absolute;z-index:3;left:50%;top:50%;font-size:34px;line-height:1;pointer-events:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.55))}
 .banner-sat-note{padding:9px 13px 4px;background:linear-gradient(180deg,#EFF6FF,#DBEAFE);font-size:11px;font-weight:700;color:#1E40AF;line-height:1.5}
 .banner-sat-ext{display:block;padding:7px 13px 12px;background:#DBEAFE;font-size:12.5px;font-weight:900;color:#1D4ED8;text-decoration:none}
 .banner-zoom{position:fixed;inset:0;z-index:1200;background:rgba(0,0,0,.96);display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none}
@@ -3797,10 +3807,13 @@
       </div>
       <div class="banner-satview" id="banner-satview" hidden>
         <div class="banner-sat-stage">
-          <iframe class="banner-sat-frame" id="banner-sat-frame" title="위성사진" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <div class="banner-sat-rotor" id="banner-sat-rotor"><iframe class="banner-sat-frame" id="banner-sat-frame" title="위성사진" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe><div class="banner-sat-pin" id="banner-sat-pin" aria-hidden="true">📍</div></div>
+          <div class="banner-sat-drag" id="banner-sat-drag" aria-label="위성사진 확대·이동·회전"></div>
           <div class="banner-sat-overlay"><span class="banner-sat-label" id="banner-sat-label">🛰️ 위성사진 · 기존사진 위치</span><span class="banner-sat-match">기존사진 일치율<b id="banner-sat-match">-</b></span></div>
-          <div class="banner-sat-pin" aria-hidden="true">📍</div>
+          <div class="banner-sat-dir" id="banner-sat-dir"></div>
+          <div class="banner-sat-hint">핀치 확대·회전 · 끌어서 이동</div>
         </div>
+        <div class="banner-sat-controls"><button type="button" id="banner-sat-zout" aria-label="위성사진 축소">－ 축소</button><span class="banner-sat-zoomlbl" id="banner-sat-zoomlbl">확대 19</span><button type="button" id="banner-sat-zin" aria-label="위성사진 확대">＋ 확대</button><button type="button" id="banner-sat-rleft" aria-label="왼쪽으로 15도 회전">⟲ 15°</button><input type="range" id="banner-sat-slider" min="-180" max="180" step="1" value="0" aria-label="위성사진 회전 방향"><button type="button" id="banner-sat-rright" aria-label="오른쪽으로 15도 회전">15° ⟳</button><button type="button" id="banner-sat-reset">기존사진 방향</button><button type="button" id="banner-sat-north">북쪽 위로</button></div>
         <div class="banner-sat-note" id="banner-sat-note"></div>
         <a class="banner-sat-ext" id="banner-sat-ext" href="#" target="_blank" rel="noopener">구글 위성사진으로 크게 열기 ↗</a>
       </div>
@@ -7168,16 +7181,97 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
     }
   });
   var satBox=document.getElementById('banner-satview'),satFrame=document.getElementById('banner-sat-frame');
+  // 위성사진 뷰어: 확대(지도 줌+핀치)·이동(드래그)·회전(두 손가락/슬라이더/버튼).
+  // 처음 열면 기존사진 방향이 위로 오게 맞추고, 돌릴수록 일치율이 실시간 계산된다.
+  var satZoom=19,satScale=1,satX=0,satY=0,satRot=0; // satRot: 기존사진 방향에서 돌린 각도(도, 시계방향 +)
+  var satSlider=document.getElementById('banner-sat-slider');
+  function satHeading(){ return ((rvRef-satRot)%360+360)%360; }
+  function satCalc(){
+    var diff=Math.abs(((satRot+540)%360)-180);
+    var factor=(1+Math.cos(diff*Math.PI/180))/2;
+    return {diff:Math.round(diff),live:Math.round(rvBase*(0.25+0.75*factor))};
+  }
+  function satRender(){
+    var c=satCalc(),h=satHeading();
+    var cssRot=-(rvRef)+satRot; // 지도 회전각: 기존사진 방향이 위로 오게
+    document.getElementById('banner-sat-rotor').style.transform='translate('+satX+'px,'+satY+'px) rotate('+cssRot+'deg) scale('+satScale+')';
+    document.getElementById('banner-sat-pin').style.transform='translate(-50%,-100%) rotate('+(-cssRot)+'deg)';
+    document.getElementById('banner-sat-match').textContent=c.live+'%';
+    document.getElementById('banner-sat-dir').textContent='현재 방향 '+rvDirName(h)+' '+Math.round(h)+'° · 기존사진 방향 '+rvDirName(rvRef)+' '+rvRef+'° · 차이 '+c.diff+'°';
+    document.getElementById('banner-sat-zoomlbl').textContent='확대 '+satZoom+(satScale>1.01?' ×'+satScale.toFixed(1):'');
+    if(document.activeElement!==satSlider) satSlider.value=Math.round(((satRot+540)%360)-180);
+  }
+  function satLoad(){
+    satFrame.src='https://maps.google.com/maps?q='+rvLat+','+rvLng+'&t=k&z='+satZoom+'&output=embed';
+  }
+  function satResetView(){ satZoom=19; satScale=1; satX=0; satY=0; satRot=0; }
   document.getElementById('banner-sat').addEventListener('click',function(e){
     e.preventDefault();
     if(satBox.hidden){
-      satBox.hidden=false;
-      satFrame.src='https://maps.google.com/maps?q='+rvLat+','+rvLng+'&t=k&z=19&output=embed';
+      satBox.hidden=false; satResetView(); satRender(); satLoad();
       setTimeout(function(){ satBox.scrollIntoView({behavior:'smooth',block:'center'}); },60);
     } else {
       satBox.hidden=true; satFrame.src='about:blank';
     }
   });
+  document.getElementById('banner-sat-zin').addEventListener('click',function(){
+    if(satScale<2.4){ satScale=Math.min(2.4,satScale*1.3); }
+    else if(satZoom<21){ satZoom++; satScale=1; satLoad(); }
+    satRender();
+  });
+  document.getElementById('banner-sat-zout').addEventListener('click',function(){
+    if(satScale>1.01){ satScale=Math.max(1,satScale/1.3); }
+    else if(satZoom>16){ satZoom--; satLoad(); }
+    satRender();
+  });
+  document.getElementById('banner-sat-rleft').addEventListener('click',function(){ satRot-=15; satRender(); });
+  document.getElementById('banner-sat-rright').addEventListener('click',function(){ satRot+=15; satRender(); });
+  document.getElementById('banner-sat-reset').addEventListener('click',function(){ satRot=0; satX=0; satY=0; satRender(); });
+  document.getElementById('banner-sat-north').addEventListener('click',function(){ satRot=rvRef; satRender(); });
+  satSlider.addEventListener('input',function(){ satRot=Number(satSlider.value); satRender(); });
+  (function(){
+    var drag=document.getElementById('banner-sat-drag'),pts={},lastDist=0,lastAng=0,lastX=0,lastY=0;
+    function dist(a,b){ var dx=a.x-b.x,dy=a.y-b.y; return Math.sqrt(dx*dx+dy*dy); }
+    function ang(a,b){ return Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI; }
+    drag.addEventListener('pointerdown',function(e){
+      try{drag.setPointerCapture(e.pointerId);}catch(err){}
+      pts[e.pointerId]={x:e.clientX,y:e.clientY};
+      var ks=Object.keys(pts);
+      if(ks.length===1){ lastX=e.clientX; lastY=e.clientY; }
+      if(ks.length===2){ lastDist=dist(pts[ks[0]],pts[ks[1]]); lastAng=ang(pts[ks[0]],pts[ks[1]]); }
+    });
+    drag.addEventListener('pointermove',function(e){
+      if(!pts[e.pointerId]) return;
+      pts[e.pointerId]={x:e.clientX,y:e.clientY};
+      var ks=Object.keys(pts);
+      if(ks.length===1){
+        satX+=e.clientX-lastX; satY+=e.clientY-lastY; lastX=e.clientX; lastY=e.clientY;
+      } else if(ks.length===2){
+        var d=dist(pts[ks[0]],pts[ks[1]]),a=ang(pts[ks[0]],pts[ks[1]]);
+        if(lastDist>0) satScale=Math.max(0.6,Math.min(3,satScale*d/lastDist));
+        var da=a-lastAng; if(da>180)da-=360; if(da<-180)da+=360;
+        satRot+=da; lastDist=d; lastAng=a;
+      }
+      satRender();
+    });
+    function end(e){
+      delete pts[e.pointerId];
+      var ks=Object.keys(pts);
+      if(ks.length===1){ lastX=pts[ks[0]].x; lastY=pts[ks[0]].y; }
+      lastDist=0;
+      // 핀치로 많이 확대하면 지도 줌 단계를 올려 선명하게
+      if(satScale>=2.2&&satZoom<21){ satZoom++; satScale=Math.max(1,satScale/1.8); satLoad(); satRender(); }
+    }
+    drag.addEventListener('pointerup',end); drag.addEventListener('pointercancel',end);
+    drag.addEventListener('wheel',function(e){
+      e.preventDefault();
+      satScale=Math.max(0.6,Math.min(3,satScale*(e.deltaY<0?1.12:0.89)));
+      satRender();
+    },{passive:false});
+    drag.addEventListener('dblclick',function(){
+      satScale=satScale>1.2?1:1.8; satRender();
+    });
+  })();
   rvSlider.addEventListener('input',function(){ rvSetHeading(Number(rvSlider.value),false); });
   rvSlider.addEventListener('change',function(){ rvSetHeading(Number(rvSlider.value),true); });
   document.getElementById('banner-rv-left').addEventListener('click',function(){ rvSetHeading(rvHeading-15,true); });
@@ -7215,8 +7309,9 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
     document.getElementById('banner-sat').innerHTML='<span class="banner-btn-ico" aria-hidden="true">🛰️</span>위성사진 · 일치율 '+mp+'%';
     document.getElementById('banner-sat-match').textContent=mp+'%';
     document.getElementById('banner-sat-label').textContent='🛰️ 위성사진 · '+b[0]+'. '+b[1];
-    document.getElementById('banner-sat-note').textContent='가운데 📍가 기존사진이 찍힌 현수막 게첩 지점입니다. 일치율 '+mp+'%는 주소 정확도와 교차 검증을 반영한, 위성사진 위치가 기존사진 위치와 맞는 정도의 추정치입니다.';
+    document.getElementById('banner-sat-note').textContent='가운데 📍가 기존사진이 찍힌 현수막 게첩 지점입니다. 처음 열면 기존사진 방향(추정 '+rvDirName(rvRef)+' '+rvRef+'°)이 위로 오게 맞춰지고, 돌릴수록 방향 차이만큼 일치율이 실시간으로 계산됩니다. 핀치로 확대·회전, 끌어서 이동할 수 있습니다. 일치율 '+mp+'%는 주소 정확도와 교차 검증을 반영한 추정치입니다.';
     document.getElementById('banner-sat-ext').href='https://www.google.com/maps/@?api=1&map_action=map&center='+lat+','+lng+'&zoom=19&basemap=satellite';
+    satResetView(); satRender();
     satBox.hidden=true; satFrame.src='about:blank';
     modal.hidden=false; document.body.style.overflow='hidden';
   }
