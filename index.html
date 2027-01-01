@@ -3682,10 +3682,10 @@
     <button type="button" class="jump-zones-btn" id="jump-zones-btn">📍 구간·구획, 동별찾기 바로가기&nbsp; ↓</button>
     <div class="quick-bay-card" id="quick-bay-card">
       <div class="quick-bay-head">
-        <span class="quick-bay-title"><span aria-hidden="true">🗺️</span> 구획도면 자세히 보기</span>
+        <span class="quick-bay-title"><span aria-hidden="true">🗺️</span> 구간·구획 입력하여 찾아가기</span>
         <span class="quick-bay-hint">예: 12-18-8</span>
       </div>
-      <form class="quick-bay-form" id="quick-bay-form" role="search" autocomplete="off" aria-label="구획위치도면 검색">
+      <form class="quick-bay-form" id="quick-bay-form" role="search" autocomplete="off" aria-label="구간·구획 입력하여 찾아가기 검색">
         <div class="quick-bay-tray">
           <input class="quick-bay-in" id="quick-bay-a" type="text" inputmode="numeric" maxlength="4" placeholder="12" autocomplete="off" enterkeyhint="next" aria-label="구간 번호 앞자리">
           <span class="quick-bay-sep" aria-hidden="true">-</span>
@@ -3693,7 +3693,7 @@
           <span class="quick-bay-sep" aria-hidden="true">-</span>
           <input class="quick-bay-in" id="quick-bay-c" type="text" inputmode="numeric" maxlength="4" placeholder="8" autocomplete="off" enterkeyhint="search" aria-label="구획 번호">
         </div>
-        <button type="submit" class="quick-bay-btn" id="quick-bay-btn"><svg class="qb-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-6.2-5.1-6.2-10A6.2 6.2 0 0 1 12 4.8 6.2 6.2 0 0 1 18.2 11c0 4.9-6.2 10-6.2 10Z" fill="rgba(255,255,255,.22)" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"/><circle cx="10.6" cy="10.4" r="3.1" fill="none" stroke="#FFFFFF" stroke-width="1.9"/><path d="m12.9 12.7 2.6 2.6" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round"/></svg><span>자세히 보기</span></button>
+        <button type="submit" class="quick-bay-btn" id="quick-bay-btn"><svg class="qb-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-6.2-5.1-6.2-10A6.2 6.2 0 0 1 12 4.8 6.2 6.2 0 0 1 18.2 11c0 4.9-6.2 10-6.2 10Z" fill="rgba(255,255,255,.22)" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"/><circle cx="10.6" cy="10.4" r="3.1" fill="none" stroke="#FFFFFF" stroke-width="1.9"/><path d="m12.9 12.7 2.6 2.6" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round"/></svg><span>찾아가기</span></button>
       </form>
       <div class="quick-bay-err" id="quick-bay-err" role="alert" hidden></div>
     </div>
@@ -5853,6 +5853,7 @@ function zlSegPx(model, PXM, F) {
   }
   return { model: model, W: W, samples: samples, bays: bays, minY: minY, maxY: maxY, rowY: rowY };
 }
+
 
 /* ---- 메인: 구간 하나의 SVG 생성 ---- */
 function zlBuildZone(zi, selBay) {
