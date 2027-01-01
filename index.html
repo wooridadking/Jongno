@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>종로구 거주자부정주차관리 — 구간·구획 조회 및 공단 안내</title>
-<meta name="description" content="종로구 거주자우선주차 전체 194개 구간·1,753개 구획 검색, 위치 지도·네이버지도 길찾기, 종로구시설관리공단 부정주차·견인·요금 안내.">
+<meta name="description" content="종로구 거주자우선주차 전체 194개 구간·1,753개 구획 검색, 위치 지도·카카오맵 길찾기, 종로구시설관리공단 부정주차·견인·요금 안내.">
 <meta name="keywords" content="종로구 거주자우선주차, 종로구 부정주차, 종로구시설관리공단, 거주자우선주차 구획 조회, 종로 주차 단속, 홍제 견인보관소">
 <meta name="robots" content="index, follow">
 <meta name="naver-site-verification" content="10671614fe211e48e14a8980be0a9df15cdf7166" />
@@ -16,7 +16,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="종로구 거주자부정주차관리">
 <meta property="og:title" content="종로구 거주자부정주차관리 — 구간·구획 조회 및 공단 안내">
-<meta property="og:description" content="종로구 거주자우선주차 전체 194개 구간·1,753개 구획 검색, 위치 지도·네이버지도 길찾기, 종로구시설관리공단 부정주차·견인·요금 안내.">
+<meta property="og:description" content="종로구 거주자우선주차 전체 194개 구간·1,753개 구획 검색, 위치 지도·카카오맵 길찾기, 종로구시설관리공단 부정주차·견인·요금 안내.">
 <meta property="og:url" content="https://wooridadking.github.io/Jongno/">
 <meta property="og:locale" content="ko_KR">
 <script type="application/ld+json">
@@ -27,7 +27,7 @@
       "@type": "WebApplication",
       "name": "종로구 거주자부정주차관리",
       "url": "https://wooridadking.github.io/Jongno/",
-      "description": "종로구 거주자우선주차 전체 194개 구간·1,753개 구획 검색, 위치 지도·네이버지도 길찾기, 종로구시설관리공단 부정주차·견인·요금 안내.",
+      "description": "종로구 거주자우선주차 전체 194개 구간·1,753개 구획 검색, 위치 지도·카카오맵 길찾기, 종로구시설관리공단 부정주차·견인·요금 안내.",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "Any (웹 브라우저)",
       "inLanguage": "ko",
@@ -168,7 +168,7 @@
   .pp-meta { margin-top: 2px; font-size: 12.5px; color: #64748B; line-height: 1.45; }
   .pp-actions { display: flex; gap: 6px; margin-top: 8px; }
   .pp-actions a { flex: 1 1 0; text-align: center; text-decoration: none; font-size: 13px; font-weight: 900; padding: 9px 4px; border-radius: 10px; }
-  .pp-map { background: linear-gradient(135deg,#03C75A,#029B47); color: #FFF; }
+  .pp-map { background: #FEE500; color: #191919; }
   .pp-route { background: linear-gradient(135deg,#2563EB,#1D4ED8); color: #FFF; }
   .pp-source { margin-top: 10px; font-size: 11.5px; line-height: 1.55; color: #64748B; }
   .pp-empty { padding: 18px 8px; text-align: center; font-size: 13.5px; font-weight: 700; color: #64748B; }
@@ -1927,7 +1927,7 @@
     line-height: 1.5;
     color: var(--faint);
   }
-  /* 지도·길찾기 — 슬림 카드 + 구간명 행 오른쪽 네이버 초록 버튼 */
+  /* 지도·길찾기 — 슬림 카드 + 구간명 행 오른쪽 카카오 노란 버튼 */
   #map-card { scroll-margin-top: 38px; padding: 12px 14px 13px; gap: 8px; }
   #map-card .map-card-title {
     display: inline-flex;
@@ -1959,7 +1959,7 @@
     gap: 8px;
     min-width: 0;
   }
-  /* 구간/구획명 → 네이버지도 버튼 동선 화살표 (───▶) */
+  /* 구간/구획명 → 카카오맵 버튼 동선 화살표 (───▶) */
   .map-arrow {
     flex: 0 0 auto;
     display: inline-flex;
@@ -2122,7 +2122,7 @@
     border: 0;
     border-radius: 12px;
     background: var(--fill);
-    cursor: pointer; /* 네이버지도 패널을 누르면 좌표 위치를 크게 연다 */
+    cursor: pointer; /* 카카오맵 패널을 누르면 좌표 위치를 크게 연다 */
   }
   .map-links { display: flex; align-items: center; flex: 0 0 auto; }
   .map-link {
@@ -2133,9 +2133,9 @@
     gap: 4px;
     padding: 8px 11px;
     border-radius: 10px;
-    border: 1px solid #029B47;
-    background: linear-gradient(135deg,#03C75A,#029B47);
-    color: #FFFFFF;
+    border: 1px solid #E5CE00;
+    background: #FEE500;
+    color: #191919;
     text-decoration: none;
     font-size: 12.5px;
     font-weight: 800;
@@ -2147,9 +2147,9 @@
     transition: transform 120ms ease-out, background-color 150ms ease-out;
     -webkit-tap-highlight-color: transparent;
   }
-  .map-link:active { transform: scale(0.97); background: #029B47; }
+  .map-link:active { transform: scale(0.97); background: #F5C400; }
   .ml-ico { font-size: 12px; line-height: 1; }
-  .map-link-primary { background: linear-gradient(135deg,#03C75A,#029B47); color: #FFFFFF; border-color: #029B47; }
+  .map-link-primary { background: #FEE500; color: #191919; border-color: #E5CE00; }
   .map-link[hidden] { display: none; }
   .map-fill-btn {
     appearance: none;
@@ -3612,7 +3612,7 @@ button,a{overflow-wrap:anywhere}
 .zl-pulse{stroke:#FF0000 !important}
 </style>
 <style id="photo-view">
-  /* 실제 사진뷰 버튼 (네이버 거리뷰·항공뷰) */
+  /* 실제 사진뷰 버튼 (카카오 로드뷰·스카이뷰) */
   .photo-links { display:flex; gap:8px; }
   .photo-link {
     flex:1 1 0; display:inline-flex; align-items:center; justify-content:center; gap:6px;
@@ -3729,7 +3729,7 @@ button,a{overflow-wrap:anywhere}
 .banner-photo{width:100%;border-radius:17px;margin-top:12px;display:block;box-shadow:0 12px 26px -12px rgba(15,23,42,.55);border:1px solid #E2E8F0}
 .banner-mapframe{width:100%;height:260px;border:1px solid #E2E8F0;border-radius:17px;margin-top:12px;box-shadow:0 10px 22px -14px rgba(15,23,42,.5)}
 .banner-actions{display:flex;gap:9px;margin-top:12px}
-.banner-actions a{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;min-height:56px;box-sizing:border-box;text-align:center;text-decoration:none;padding:10px 6px;border-radius:17px;font-weight:900;font-size:15px;line-height:1.2;color:#FFFFFF;background:linear-gradient(145deg,#04D964,#03C75A 55%,#029B47);border:1px solid #027A38;box-shadow:0 10px 20px -8px rgba(3,199,90,.72),inset 0 1.5px 0 rgba(255,255,255,.45);transition:transform .13s,box-shadow .13s;-webkit-tap-highlight-color:transparent;word-break:keep-all}
+.banner-actions a{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;min-height:56px;box-sizing:border-box;text-align:center;text-decoration:none;padding:10px 6px;border-radius:17px;font-weight:900;font-size:15px;line-height:1.2;color:#191919;background:linear-gradient(145deg,#FFE95C,#FEE500 55%,#F5C400);border:1px solid #E0B400;box-shadow:0 10px 20px -8px rgba(245,196,0,.85),inset 0 1.5px 0 rgba(255,255,255,.45);transition:transform .13s,box-shadow .13s;-webkit-tap-highlight-color:transparent;word-break:keep-all}
 .banner-actions a.alt{background:linear-gradient(145deg,#3B82F6,#2563EB 55%,#7C3AED);color:#fff;border-color:#1D4ED8;box-shadow:0 10px 20px -8px rgba(59,90,246,.8),inset 0 1.5px 0 rgba(255,255,255,.5);text-shadow:0 1px 3px rgba(0,0,0,.3)}
 .banner-actions a:active{transform:scale(.96) translateY(1px);box-shadow:0 3px 8px -4px rgba(15,23,42,.5)}
 .banner-btn-ico{flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:16px;background:rgba(255,255,255,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 2px 5px -2px rgba(0,0,0,.35)}
@@ -3781,18 +3781,18 @@ button,a{overflow-wrap:anywhere}
 button, a[class*="btn"], [role="button"]{zoom:1.12}
 button{min-height:40px}
 </style>
-<style id="naver-map-panel">
-  .naver-map-panel{position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;text-decoration:none;color:#0F2A5B;background:linear-gradient(145deg,#EAF7EF 0%,#F8FCF9 48%,#E8F1FF 100%);border:1px solid #BFE7CF;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  .naver-map-panel::before{content:"";position:absolute;inset:-35%;background:repeating-linear-gradient(28deg,transparent 0 34px,rgba(3,199,90,.13) 34px 37px,transparent 37px 72px),repeating-linear-gradient(112deg,transparent 0 42px,rgba(37,99,235,.11) 42px 45px,transparent 45px 86px);transform:rotate(-3deg)}
-  .naver-map-panel::after{content:"";position:absolute;left:-8%;right:-8%;top:58%;height:18px;border-radius:999px;background:rgba(255,255,255,.92);box-shadow:0 0 0 1px rgba(100,116,139,.18),0 8px 18px rgba(15,42,91,.12);transform:rotate(-7deg)}
-  .naver-map-inner{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;padding:14px 18px;border-radius:18px;background:rgba(255,255,255,.88);box-shadow:0 12px 28px -16px rgba(15,42,91,.55);backdrop-filter:blur(3px)}
-  .naver-map-pin{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50% 50% 50% 8px;transform:rotate(-45deg);background:linear-gradient(145deg,#04D964,#029B47);color:#fff;font-size:21px;font-weight:900;box-shadow:0 8px 18px -7px rgba(2,155,71,.85)}
-  .naver-map-pin span{transform:rotate(45deg)}
-  .naver-map-title{font-size:16px;font-weight:900;letter-spacing:-.02em;color:#087A3B}
-  .naver-map-place{max-width:300px;font-size:13px;font-weight:800;line-height:1.35;color:#334155;word-break:keep-all}
-  .naver-map-open{margin-top:2px;padding:7px 13px;border-radius:999px;background:#03C75A;color:#fff;font-size:13px;font-weight:900;box-shadow:0 7px 16px -8px rgba(3,199,90,.95)}
-  .naver-map-panel:active .naver-map-inner{transform:scale(.985)}
-  @media(prefers-color-scheme:dark){.naver-map-panel{background:linear-gradient(145deg,#123324,#17263F);border-color:#256B43;color:#E7F6EC}.naver-map-inner{background:rgba(15,23,42,.88)}.naver-map-place{color:#E2E8F0}.naver-map-title{color:#4ADE80}}
+<style id="kakao-map-panel">
+  .kakao-map-panel{position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;text-decoration:none;color:#0F2A5B;background:linear-gradient(145deg,#FFF9DB 0%,#FFFEF5 48%,#E8F1FF 100%);border:1px solid #F5D90A;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  .kakao-map-panel::before{content:"";position:absolute;inset:-35%;background:repeating-linear-gradient(28deg,transparent 0 34px,rgba(245,196,0,.20) 34px 37px,transparent 37px 72px),repeating-linear-gradient(112deg,transparent 0 42px,rgba(37,99,235,.11) 42px 45px,transparent 45px 86px);transform:rotate(-3deg)}
+  .kakao-map-panel::after{content:"";position:absolute;left:-8%;right:-8%;top:58%;height:18px;border-radius:999px;background:rgba(255,255,255,.92);box-shadow:0 0 0 1px rgba(100,116,139,.18),0 8px 18px rgba(15,42,91,.12);transform:rotate(-7deg)}
+  .kakao-map-inner{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;padding:14px 18px;border-radius:18px;background:rgba(255,255,255,.88);box-shadow:0 12px 28px -16px rgba(15,42,91,.55);backdrop-filter:blur(3px)}
+  .kakao-map-pin{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50% 50% 50% 8px;transform:rotate(-45deg);background:linear-gradient(145deg,#FFE95C,#FEE500);color:#191919;font-size:21px;font-weight:900;box-shadow:0 8px 18px -7px rgba(245,196,0,.9)}
+  .kakao-map-pin span{transform:rotate(45deg)}
+  .kakao-map-title{font-size:16px;font-weight:900;letter-spacing:-.02em;color:#191919}
+  .kakao-map-place{max-width:300px;font-size:13px;font-weight:800;line-height:1.35;color:#334155;word-break:keep-all}
+  .kakao-map-open{margin-top:2px;padding:7px 13px;border-radius:999px;background:#FEE500;color:#191919;font-size:13px;font-weight:900;box-shadow:0 7px 16px -8px rgba(245,196,0,.95)}
+  .kakao-map-panel:active .kakao-map-inner{transform:scale(.985)}
+  @media(prefers-color-scheme:dark){.kakao-map-panel{background:linear-gradient(145deg,#3A3205,#17263F);border-color:#8A7300;color:#FFF7CC}.kakao-map-inner{background:rgba(15,23,42,.88)}.kakao-map-place{color:#E2E8F0}.kakao-map-title{color:#FEE500}}
 </style>
 </head>
 <body>
@@ -3941,9 +3941,9 @@ button{min-height:40px}
       <div class="banner-photo-wrap" id="banner-photo-wrap" role="button" tabindex="0" aria-label="현장사진 확대 보기"><img class="banner-photo" id="banner-photo" alt="현수막 현장사진"><span class="banner-photo-zoom">🔍 사진 확대</span></div>
       <button type="button" class="banner-done-btn" id="banner-done-btn"><span class="banner-btn-ico" aria-hidden="true">✅</span>게첩완료</button>
       <div class="banner-done-hint">게첩이 완료되면 버튼을 누르세요</div>
-      <a class="banner-mapframe naver-map-panel" id="banner-mapframe" href="https://map.naver.com/p" target="_blank" rel="noopener noreferrer" aria-label="네이버지도에서 현수막 위치 크게 보기"><span class="naver-map-inner"><span class="naver-map-pin" aria-hidden="true"><span>N</span></span><span class="naver-map-title">네이버지도</span><span class="naver-map-place" id="banner-map-place">현수막 게첩 위치</span><span class="naver-map-open">지도 크게 보기 ↗</span></span></a>
-      <div class="banner-match"><div class="banner-match-top"><span class="banner-match-label">📷 기존사진 위치와 네이버 항공뷰 일치율</span><span class="banner-match-pct" id="banner-match-pct">-</span></div><div class="banner-match-track"><div class="banner-match-fill" id="banner-match-fill" style="width:0%"></div></div><div class="banner-match-note" id="banner-match-note"></div></div>
-      <div class="banner-actions"><a class="alt" id="banner-sat" href="#" target="_blank" rel="noopener noreferrer"><span class="banner-btn-ico" aria-hidden="true">🛰️</span>네이버 항공뷰</a><a class="road" id="banner-road" href="#" target="_blank" rel="noopener noreferrer" data-naver-street><span class="banner-btn-ico" aria-hidden="true">📷</span>네이버 거리뷰</a></div><div class="banner-actions banner-actions-sub"><a id="banner-naver" href="#" target="_blank" rel="noopener noreferrer"><span class="banner-btn-ico" aria-hidden="true">🧭</span>네이버지도 연결</a></div>
+      <a class="banner-mapframe kakao-map-panel" id="banner-mapframe" href="https://map.kakao.com/" target="_blank" rel="noopener noreferrer" aria-label="카카오맵에서 현수막 위치 크게 보기"><span class="kakao-map-inner"><span class="kakao-map-pin" aria-hidden="true"><span>K</span></span><span class="kakao-map-title">카카오맵</span><span class="kakao-map-place" id="banner-map-place">현수막 게첩 위치</span><span class="kakao-map-open">지도 크게 보기 ↗</span></span></a>
+      <div class="banner-match"><div class="banner-match-top"><span class="banner-match-label">📷 기존사진 위치와 카카오 스카이뷰 일치율</span><span class="banner-match-pct" id="banner-match-pct">-</span></div><div class="banner-match-track"><div class="banner-match-fill" id="banner-match-fill" style="width:0%"></div></div><div class="banner-match-note" id="banner-match-note"></div></div>
+      <div class="banner-actions"><a class="alt" id="banner-sat" href="#" target="_blank" rel="noopener noreferrer"><span class="banner-btn-ico" aria-hidden="true">🛰️</span>카카오 스카이뷰</a><a class="road" id="banner-road" href="#" target="_blank" rel="noopener noreferrer"><span class="banner-btn-ico" aria-hidden="true">📷</span>로드뷰</a></div><div class="banner-actions banner-actions-sub"><a id="banner-kakao" href="#" target="_blank" rel="noopener noreferrer"><span class="banner-btn-ico" aria-hidden="true">🧭</span>카카오맵 연결</a></div>
     </div>
     <button type="button" class="banner-scroll-indicator" id="banner-scroll-indicator" aria-label="상세 창 맨 위로 올리기" title="맨 위로"><span class="banner-scroll-hint"><span class="banner-scroll-label-down">스크롤</span><span class="banner-scroll-label-up">맨위로</span><span class="banner-scroll-arrow" aria-hidden="true">↓</span></span></button>
     </div>
@@ -3994,107 +3994,107 @@ button{min-height:40px}
           <div class="map-name" id="map-name" title="2-4 구간"><span class="map-sign-p" aria-hidden="true">P</span><span class="map-sign-txt" id="map-sign-txt"><span class="mn-pre">2-</span><span class="mn-num">4</span><span class="mn-tail">구간</span></span></div>
           <span class="map-arrow" id="map-arrow" aria-hidden="true"><svg viewBox="0 0 44 17" preserveAspectRatio="none" focusable="false"><rect x="1" y="6.5" width="27" height="4" rx="2" fill="currentColor"/><path d="M27 1.2 L42.5 8.5 L27 15.8 Z" fill="currentColor"/></svg></span>
           <div class="map-links" id="map-links">
-            <a class="map-link map-link-primary" id="map-generic" href="https://map.naver.com/p" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버지도 열기</a>
-            <a class="map-link map-link-primary" data-zroute="2" href="https://map.naver.com/p/directions/-/126.968715,37.579970,2-4%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer"><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="106" href="https://map.naver.com/p/directions/-/126.985155,37.583732,9-9%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="0" href="https://map.naver.com/p/directions/-/126.971649,37.585782,1-4%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="1" href="https://map.naver.com/p/directions/-/126.964934,37.582186,2-1%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="3" href="https://map.naver.com/p/directions/-/126.971017,37.583317,2-6%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="4" href="https://map.naver.com/p/directions/-/126.972442,37.583184,2-7%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="5" href="https://map.naver.com/p/directions/-/126.972101,37.581034,2-8%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="6" href="https://map.naver.com/p/directions/-/126.972137,37.579616,2-11%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="7" href="https://map.naver.com/p/directions/-/126.973297,37.580113,2-12%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="8" href="https://map.naver.com/p/directions/-/126.973086,37.580134,2-13%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="9" href="https://map.naver.com/p/directions/-/126.971703,37.582938,2-14%20%EC%97%B0%EB%AC%B4%EA%B4%80%20%EB%82%A8%EC%B8%A1,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="18" href="https://map.naver.com/p/directions/-/126.968553,37.578111,3-1%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="19" href="https://map.naver.com/p/directions/-/126.969282,37.577127,3-2%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="20" href="https://map.naver.com/p/directions/-/126.973786,37.572843,3-3%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="21" href="https://map.naver.com/p/directions/-/126.968326,37.572711,3-4%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="22" href="https://map.naver.com/p/directions/-/126.965306,37.572877,3-6%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="23" href="https://map.naver.com/p/directions/-/126.966199,37.575463,3-8%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="24" href="https://map.naver.com/p/directions/-/126.971020,37.577705,3-10%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="25" href="https://map.naver.com/p/directions/-/126.974873,37.570796,3-11%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="26" href="https://map.naver.com/p/directions/-/126.968862,37.577461,3-12%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="27" href="https://map.naver.com/p/directions/-/126.973917,37.572041,3-14%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="28" href="https://map.naver.com/p/directions/-/126.972429,37.577295,3-16%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="29" href="https://map.naver.com/p/directions/-/126.964446,37.573928,3-17%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="34" href="https://map.naver.com/p/directions/-/126.983719,37.585608,4-2%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="35" href="https://map.naver.com/p/directions/-/126.983613,37.577973,4-3%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="36" href="https://map.naver.com/p/directions/-/126.980392,37.582307,4-4%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="37" href="https://map.naver.com/p/directions/-/126.980647,37.583890,4-5%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="38" href="https://map.naver.com/p/directions/-/126.984987,37.577397,4-7%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="39" href="https://map.naver.com/p/directions/-/126.984777,37.586613,4-9%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="40" href="https://map.naver.com/p/directions/-/126.983882,37.579585,4-10%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="41" href="https://map.naver.com/p/directions/-/126.982123,37.588559,4-11%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="42" href="https://map.naver.com/p/directions/-/126.983673,37.587265,4-14%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="43" href="https://map.naver.com/p/directions/-/126.983720,37.585993,4-15%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="44" href="https://map.naver.com/p/directions/-/126.983965,37.586733,4-16%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="45" href="https://map.naver.com/p/directions/-/126.981556,37.588211,4-17%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="51" href="https://map.naver.com/p/directions/-/126.964038,37.593632,5-1%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="52" href="https://map.naver.com/p/directions/-/126.963658,37.593754,5-2%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="53" href="https://map.naver.com/p/directions/-/126.961858,37.601028,5-3%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="54" href="https://map.naver.com/p/directions/-/126.962932,37.590933,5-4%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="55" href="https://map.naver.com/p/directions/-/126.957567,37.603629,5-5%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="56" href="https://map.naver.com/p/directions/-/126.965798,37.593261,5-6%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="57" href="https://map.naver.com/p/directions/-/126.968931,37.594446,5-8%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="58" href="https://map.naver.com/p/directions/-/126.966364,37.594214,5-9%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="66" href="https://map.naver.com/p/directions/-/126.958171,37.612533,6-2%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="67" href="https://map.naver.com/p/directions/-/126.963145,37.606322,6-5%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="68" href="https://map.naver.com/p/directions/-/126.963938,37.609783,6-6%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="69" href="https://map.naver.com/p/directions/-/126.967312,37.605445,6-7%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="70" href="https://map.naver.com/p/directions/-/126.960992,37.615328,6-8%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="71" href="https://map.naver.com/p/directions/-/126.966194,37.609155,6-9%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="72" href="https://map.naver.com/p/directions/-/126.965694,37.604477,6-10%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="73" href="https://map.naver.com/p/directions/-/126.971197,37.610579,6-11%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="74" href="https://map.naver.com/p/directions/-/126.974717,37.616352,6-12%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="75" href="https://map.naver.com/p/directions/-/126.975335,37.614742,6-13%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="76" href="https://map.naver.com/p/directions/-/126.972813,37.607956,6-14%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="77" href="https://map.naver.com/p/directions/-/126.975412,37.608899,6-15%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="78" href="https://map.naver.com/p/directions/-/126.974884,37.610623,6-17%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="79" href="https://map.naver.com/p/directions/-/126.975894,37.611948,6-18%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="80" href="https://map.naver.com/p/directions/-/126.974341,37.610781,6-19%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="81" href="https://map.naver.com/p/directions/-/126.956828,37.606856,6-21%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="82" href="https://map.naver.com/p/directions/-/126.963204,37.609695,6-22%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="83" href="https://map.naver.com/p/directions/-/126.955802,37.614521,6-25%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="84" href="https://map.naver.com/p/directions/-/126.956838,37.612338,6-26%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="85" href="https://map.naver.com/p/directions/-/126.967638,37.610678,6-27%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="90" href="https://map.naver.com/p/directions/-/126.962057,37.575591,8-4%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="91" href="https://map.naver.com/p/directions/-/126.963389,37.575299,8-8%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="92" href="https://map.naver.com/p/directions/-/126.965086,37.571386,8-12%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="93" href="https://map.naver.com/p/directions/-/126.963534,37.573466,8-14%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="94" href="https://map.naver.com/p/directions/-/126.961969,37.578759,8-18%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="99" href="https://map.naver.com/p/directions/-/126.989305,37.580545,9-2%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="100" href="https://map.naver.com/p/directions/-/126.986221,37.583198,9-3%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="101" href="https://map.naver.com/p/directions/-/126.989462,37.582658,9-4%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="102" href="https://map.naver.com/p/directions/-/126.984707,37.578739,9-5%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="103" href="https://map.naver.com/p/directions/-/126.984669,37.584172,9-6%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="104" href="https://map.naver.com/p/directions/-/126.989161,37.583107,9-7%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="105" href="https://map.naver.com/p/directions/-/126.989257,37.583115,9-8%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="107" href="https://map.naver.com/p/directions/-/126.986798,37.578177,9-10%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="108" href="https://map.naver.com/p/directions/-/126.987964,37.573107,10-1%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="109" href="https://map.naver.com/p/directions/-/126.996848,37.573379,10-4%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="110" href="https://map.naver.com/p/directions/-/126.991336,37.574794,10-5%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="111" href="https://map.naver.com/p/directions/-/126.996454,37.574060,10-6%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="112" href="https://map.naver.com/p/directions/-/126.981283,37.569682,10-8%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="113" href="https://map.naver.com/p/directions/-/126.985754,37.571736,10-15%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="114" href="https://map.naver.com/p/directions/-/126.997255,37.573883,10-17%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="117" href="https://map.naver.com/p/directions/-/127.003068,37.575105,11-1%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="118" href="https://map.naver.com/p/directions/-/127.007107,37.575767,11-2%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="119" href="https://map.naver.com/p/directions/-/127.000327,37.574803,11-4%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="120" href="https://map.naver.com/p/directions/-/126.999053,37.573305,11-5%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="121" href="https://map.naver.com/p/directions/-/127.005545,37.572116,11-6%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="122" href="https://map.naver.com/p/directions/-/127.006449,37.572202,11-8%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="125" href="https://map.naver.com/p/directions/-/127.006860,37.576703,12-2%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" id="map-generic" href="https://map.kakao.com/" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 열기</a>
+            <a class="map-link map-link-primary" data-zroute="2" href="https://map.kakao.com/link/to/2-4%20%EA%B5%AC%EA%B0%84,37.579970,126.968715" target="_blank" rel="noopener noreferrer"><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="106" href="https://map.kakao.com/link/to/9-9%20%EA%B5%AC%EA%B0%84,37.583732,126.985155" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="0" href="https://map.kakao.com/link/to/1-4%20%EA%B5%AC%EA%B0%84,37.585782,126.971649" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="1" href="https://map.kakao.com/link/to/2-1%20%EA%B5%AC%EA%B0%84,37.582186,126.964934" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="3" href="https://map.kakao.com/link/to/2-6%20%EA%B5%AC%EA%B0%84,37.583317,126.971017" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="4" href="https://map.kakao.com/link/to/2-7%20%EA%B5%AC%EA%B0%84,37.583184,126.972442" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="5" href="https://map.kakao.com/link/to/2-8%20%EA%B5%AC%EA%B0%84,37.581034,126.972101" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="6" href="https://map.kakao.com/link/to/2-11%20%EA%B5%AC%EA%B0%84,37.579616,126.972137" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="7" href="https://map.kakao.com/link/to/2-12%20%EA%B5%AC%EA%B0%84,37.580113,126.973297" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="8" href="https://map.kakao.com/link/to/2-13%20%EA%B5%AC%EA%B0%84,37.580134,126.973086" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="9" href="https://map.kakao.com/link/to/2-14%20%EC%97%B0%EB%AC%B4%EA%B4%80%20%EB%82%A8%EC%B8%A1,37.582938,126.971703" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="18" href="https://map.kakao.com/link/to/3-1%20%EA%B5%AC%EA%B0%84,37.578111,126.968553" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="19" href="https://map.kakao.com/link/to/3-2%20%EA%B5%AC%EA%B0%84,37.577127,126.969282" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="20" href="https://map.kakao.com/link/to/3-3%20%EA%B5%AC%EA%B0%84,37.572843,126.973786" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="21" href="https://map.kakao.com/link/to/3-4%20%EA%B5%AC%EA%B0%84,37.572711,126.968326" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="22" href="https://map.kakao.com/link/to/3-6%20%EA%B5%AC%EA%B0%84,37.572877,126.965306" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="23" href="https://map.kakao.com/link/to/3-8%20%EA%B5%AC%EA%B0%84,37.575463,126.966199" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="24" href="https://map.kakao.com/link/to/3-10%20%EA%B5%AC%EA%B0%84,37.577705,126.971020" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="25" href="https://map.kakao.com/link/to/3-11%20%EA%B5%AC%EA%B0%84,37.570796,126.974873" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="26" href="https://map.kakao.com/link/to/3-12%20%EA%B5%AC%EA%B0%84,37.577461,126.968862" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="27" href="https://map.kakao.com/link/to/3-14%20%EA%B5%AC%EA%B0%84,37.572041,126.973917" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="28" href="https://map.kakao.com/link/to/3-16%20%EA%B5%AC%EA%B0%84,37.577295,126.972429" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="29" href="https://map.kakao.com/link/to/3-17%20%EA%B5%AC%EA%B0%84,37.573928,126.964446" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="34" href="https://map.kakao.com/link/to/4-2%20%EA%B5%AC%EA%B0%84,37.585608,126.983719" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="35" href="https://map.kakao.com/link/to/4-3%20%EA%B5%AC%EA%B0%84,37.577973,126.983613" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="36" href="https://map.kakao.com/link/to/4-4%20%EA%B5%AC%EA%B0%84,37.582307,126.980392" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="37" href="https://map.kakao.com/link/to/4-5%20%EA%B5%AC%EA%B0%84,37.583890,126.980647" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="38" href="https://map.kakao.com/link/to/4-7%20%EA%B5%AC%EA%B0%84,37.577397,126.984987" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="39" href="https://map.kakao.com/link/to/4-9%20%EA%B5%AC%EA%B0%84,37.586613,126.984777" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="40" href="https://map.kakao.com/link/to/4-10%20%EA%B5%AC%EA%B0%84,37.579585,126.983882" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="41" href="https://map.kakao.com/link/to/4-11%20%EA%B5%AC%EA%B0%84,37.588559,126.982123" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="42" href="https://map.kakao.com/link/to/4-14%20%EA%B5%AC%EA%B0%84,37.587265,126.983673" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="43" href="https://map.kakao.com/link/to/4-15%20%EA%B5%AC%EA%B0%84,37.585993,126.983720" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="44" href="https://map.kakao.com/link/to/4-16%20%EA%B5%AC%EA%B0%84,37.586733,126.983965" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="45" href="https://map.kakao.com/link/to/4-17%20%EA%B5%AC%EA%B0%84,37.588211,126.981556" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="51" href="https://map.kakao.com/link/to/5-1%20%EA%B5%AC%EA%B0%84,37.593632,126.964038" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="52" href="https://map.kakao.com/link/to/5-2%20%EA%B5%AC%EA%B0%84,37.593754,126.963658" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="53" href="https://map.kakao.com/link/to/5-3%20%EA%B5%AC%EA%B0%84,37.601028,126.961858" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="54" href="https://map.kakao.com/link/to/5-4%20%EA%B5%AC%EA%B0%84,37.590933,126.962932" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="55" href="https://map.kakao.com/link/to/5-5%20%EA%B5%AC%EA%B0%84,37.603629,126.957567" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="56" href="https://map.kakao.com/link/to/5-6%20%EA%B5%AC%EA%B0%84,37.593261,126.965798" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="57" href="https://map.kakao.com/link/to/5-8%20%EA%B5%AC%EA%B0%84,37.594446,126.968931" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="58" href="https://map.kakao.com/link/to/5-9%20%EA%B5%AC%EA%B0%84,37.594214,126.966364" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="66" href="https://map.kakao.com/link/to/6-2%20%EA%B5%AC%EA%B0%84,37.612533,126.958171" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="67" href="https://map.kakao.com/link/to/6-5%20%EA%B5%AC%EA%B0%84,37.606322,126.963145" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="68" href="https://map.kakao.com/link/to/6-6%20%EA%B5%AC%EA%B0%84,37.609783,126.963938" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="69" href="https://map.kakao.com/link/to/6-7%20%EA%B5%AC%EA%B0%84,37.605445,126.967312" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="70" href="https://map.kakao.com/link/to/6-8%20%EA%B5%AC%EA%B0%84,37.615328,126.960992" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="71" href="https://map.kakao.com/link/to/6-9%20%EA%B5%AC%EA%B0%84,37.609155,126.966194" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="72" href="https://map.kakao.com/link/to/6-10%20%EA%B5%AC%EA%B0%84,37.604477,126.965694" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="73" href="https://map.kakao.com/link/to/6-11%20%EA%B5%AC%EA%B0%84,37.610579,126.971197" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="74" href="https://map.kakao.com/link/to/6-12%20%EA%B5%AC%EA%B0%84,37.616352,126.974717" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="75" href="https://map.kakao.com/link/to/6-13%20%EA%B5%AC%EA%B0%84,37.614742,126.975335" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="76" href="https://map.kakao.com/link/to/6-14%20%EA%B5%AC%EA%B0%84,37.607956,126.972813" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="77" href="https://map.kakao.com/link/to/6-15%20%EA%B5%AC%EA%B0%84,37.608899,126.975412" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="78" href="https://map.kakao.com/link/to/6-17%20%EA%B5%AC%EA%B0%84,37.610623,126.974884" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="79" href="https://map.kakao.com/link/to/6-18%20%EA%B5%AC%EA%B0%84,37.611948,126.975894" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="80" href="https://map.kakao.com/link/to/6-19%20%EA%B5%AC%EA%B0%84,37.610781,126.974341" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="81" href="https://map.kakao.com/link/to/6-21%20%EA%B5%AC%EA%B0%84,37.606856,126.956828" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="82" href="https://map.kakao.com/link/to/6-22%20%EA%B5%AC%EA%B0%84,37.609695,126.963204" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="83" href="https://map.kakao.com/link/to/6-25%20%EA%B5%AC%EA%B0%84,37.614521,126.955802" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="84" href="https://map.kakao.com/link/to/6-26%20%EA%B5%AC%EA%B0%84,37.612338,126.956838" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="85" href="https://map.kakao.com/link/to/6-27%20%EA%B5%AC%EA%B0%84,37.610678,126.967638" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="90" href="https://map.kakao.com/link/to/8-4%20%EA%B5%AC%EA%B0%84,37.575591,126.962057" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="91" href="https://map.kakao.com/link/to/8-8%20%EA%B5%AC%EA%B0%84,37.575299,126.963389" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="92" href="https://map.kakao.com/link/to/8-12%20%EA%B5%AC%EA%B0%84,37.571386,126.965086" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="93" href="https://map.kakao.com/link/to/8-14%20%EA%B5%AC%EA%B0%84,37.573466,126.963534" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="94" href="https://map.kakao.com/link/to/8-18%20%EA%B5%AC%EA%B0%84,37.578759,126.961969" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="99" href="https://map.kakao.com/link/to/9-2%20%EA%B5%AC%EA%B0%84,37.580545,126.989305" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="100" href="https://map.kakao.com/link/to/9-3%20%EA%B5%AC%EA%B0%84,37.583198,126.986221" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="101" href="https://map.kakao.com/link/to/9-4%20%EA%B5%AC%EA%B0%84,37.582658,126.989462" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="102" href="https://map.kakao.com/link/to/9-5%20%EA%B5%AC%EA%B0%84,37.578739,126.984707" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="103" href="https://map.kakao.com/link/to/9-6%20%EA%B5%AC%EA%B0%84,37.584172,126.984669" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="104" href="https://map.kakao.com/link/to/9-7%20%EA%B5%AC%EA%B0%84,37.583107,126.989161" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="105" href="https://map.kakao.com/link/to/9-8%20%EA%B5%AC%EA%B0%84,37.583115,126.989257" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="107" href="https://map.kakao.com/link/to/9-10%20%EA%B5%AC%EA%B0%84,37.578177,126.986798" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="108" href="https://map.kakao.com/link/to/10-1%20%EA%B5%AC%EA%B0%84,37.573107,126.987964" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="109" href="https://map.kakao.com/link/to/10-4%20%EA%B5%AC%EA%B0%84,37.573379,126.996848" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="110" href="https://map.kakao.com/link/to/10-5%20%EA%B5%AC%EA%B0%84,37.574794,126.991336" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="111" href="https://map.kakao.com/link/to/10-6%20%EA%B5%AC%EA%B0%84,37.574060,126.996454" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="112" href="https://map.kakao.com/link/to/10-8%20%EA%B5%AC%EA%B0%84,37.569682,126.981283" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="113" href="https://map.kakao.com/link/to/10-15%20%EA%B5%AC%EA%B0%84,37.571736,126.985754" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="114" href="https://map.kakao.com/link/to/10-17%20%EA%B5%AC%EA%B0%84,37.573883,126.997255" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="117" href="https://map.kakao.com/link/to/11-1%20%EA%B5%AC%EA%B0%84,37.575105,127.003068" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="118" href="https://map.kakao.com/link/to/11-2%20%EA%B5%AC%EA%B0%84,37.575767,127.007107" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="119" href="https://map.kakao.com/link/to/11-4%20%EA%B5%AC%EA%B0%84,37.574803,127.000327" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="120" href="https://map.kakao.com/link/to/11-5%20%EA%B5%AC%EA%B0%84,37.573305,126.999053" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="121" href="https://map.kakao.com/link/to/11-6%20%EA%B5%AC%EA%B0%84,37.572116,127.005545" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="122" href="https://map.kakao.com/link/to/11-8%20%EA%B5%AC%EA%B0%84,37.572202,127.006449" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="125" href="https://map.kakao.com/link/to/12-2%20%EA%B5%AC%EA%B0%84,37.576703,127.006860" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
           </div>
         </div>
         <div class="map-sub" id="map-sub">청운효자동 · 노상 · 구획제 · 53면</div>
         <div class="map-loc" id="map-loc">필운대로</div>
       </div>
       <div class="photo-links" id="photo-links">
-        <a class="photo-link" id="photo-roadview" href="https://map.naver.com/p/entry/address/14134092.7004763,4520258.4121310,%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%A2%85%EB%A1%9C%EA%B5%AC%20%ED%95%84%EC%9A%B4%EB%8C%80%EB%A1%9C?c=19.00,0,0,0,adh" target="_blank" rel="noopener noreferrer" data-naver-street data-lat="37.579970" data-lng="126.968715" data-label="서울특별시 종로구 필운대로">📷 실제 사진(네이버 거리뷰)</a>
-        <a class="photo-link" id="photo-satellite" href="https://map.naver.com/p/entry/address/14134092.7004763,4520258.4121310,%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%A2%85%EB%A1%9C%EA%B5%AC%20%ED%95%84%EC%9A%B4%EB%8C%80%EB%A1%9C?c=19.00,0,0,2,dh" target="_blank" rel="noopener noreferrer">🛰️ 네이버 항공뷰</a>
+        <a class="photo-link" id="photo-roadview" href="https://map.kakao.com/link/roadview/37.579970,126.968715" target="_blank" rel="noopener noreferrer">📷 실제 사진(로드뷰)</a>
+        <a class="photo-link" id="photo-satellite" href="https://map.kakao.com/?urlX=493090&urlY=1133449&urlLevel=2&map_type=TYPE_SKYVIEW&map_hybrid=true&SHOWMARK=true" target="_blank" rel="noopener noreferrer">🛰️ 카카오 스카이뷰</a>
       </div>
-      <a id="map-frame" class="map-frame naver-map-panel" href="https://map.naver.com/p/entry/address/14134092.7004763,4520258.4121310,2-4%20%EA%B5%AC%EA%B0%84?c=17.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" aria-label="네이버지도에서 선택한 구간·구획 위치 크게 보기"><span class="naver-map-inner"><span class="naver-map-pin" aria-hidden="true"><span>N</span></span><span class="naver-map-title">네이버지도</span><span class="naver-map-place" id="map-frame-place">2-4 구간 · 필운대로</span><span class="naver-map-open">지도 크게 보기 ↗</span></span></a>
+      <a id="map-frame" class="map-frame kakao-map-panel" href="https://map.kakao.com/link/map/2-4%20%EA%B5%AC%EA%B0%84,37.579970,126.968715" target="_blank" rel="noopener noreferrer" aria-label="카카오맵에서 선택한 구간·구획 위치 크게 보기"><span class="kakao-map-inner"><span class="kakao-map-pin" aria-hidden="true"><span>K</span></span><span class="kakao-map-title">카카오맵</span><span class="kakao-map-place" id="map-frame-place">2-4 구간 · 필운대로</span><span class="kakao-map-open">지도 크게 보기 ↗</span></span></a>
       <div id="map-zone-layout" class="map-zone-layout" hidden></div>
     </div>
     <div class="card" id="zone-list-card">
@@ -4127,7 +4127,7 @@ button{min-height:40px}
         <h2 class="card-title">🅿️ 노상·노외주차장 검색</h2>
         <span class="zone-result-count" id="pp-count"></span>
       </div>
-      <p class="card-sub">종로구 공영주차장을 이름·동·주소로 찾고, 노상·노외로 나눠 볼 수 있습니다. 주차장을 고르면 네이버지도 연결과 길찾기로 이어집니다.</p>
+      <p class="card-sub">종로구 공영주차장을 이름·동·주소로 찾고, 노상·노외로 나눠 볼 수 있습니다. 주차장을 고르면 카카오맵 연결과 길찾기로 이어집니다.</p>
       <form class="zone-search-form" id="pp-search-form" role="search" autocomplete="off">
         <input id="pp-search" class="input" type="search" enterkeyhint="search" placeholder="예: 서인사마당, 견지동, 청계, 비봉" autocomplete="off" aria-label="노상·노외주차장 검색">
         <button type="submit" class="zone-search-btn">찾기</button>
@@ -4287,91 +4287,21 @@ button{min-height:40px}
   <span class="to-top-label" aria-hidden="true">TOP</span>
 </button>
 
-<script id="naver-map-links">
+<script id="kakao-map-links">
 (function(){
-  function mercator(lat,lng){
-    lat=Number(lat); lng=Number(lng);
-    return {
-      x:6378137*lng*Math.PI/180,
-      y:6378137*Math.log(Math.tan(Math.PI/4+(lat*Math.PI/180)/2))
-    };
-  }
-  function entry(lat,lng,label,zoom,layer,mode){
-    var p=mercator(lat,lng);
-    return 'https://map.naver.com/p/entry/address/'+p.x.toFixed(7)+','+p.y.toFixed(7)+','+encodeURIComponent(label||'선택 위치')+'?c='+Number(zoom||17).toFixed(2)+',0,0,'+(layer||0)+','+(mode||'dh');
-  }
-  function panoId(feature){
-    if(!feature) return '';
-    var p=feature.properties||{};
-    var candidates=[feature.id,p.id,p.panoid,p.panoId,p.panoramaId,p.panorama_id,p.pid];
-    for(var i=0;i<candidates.length;i++){
-      if(typeof candidates[i]==='string' && /^[A-Za-z0-9_-]{16,}$/.test(candidates[i])) return candidates[i];
-    }
-    return '';
-  }
-  function panoHeading(feature){
-    var p=(feature&&feature.properties)||{};
-    var v=Number(p.heading!=null?p.heading:(p.angle!=null?p.angle:p.yaw));
-    return isFinite(v)?v:0;
-  }
-  function openStreet(lat,lng,label,fallback){
-    var win=window.open('about:blank','_blank');
-    if(win){
-      try{
-        win.document.write('<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>네이버 거리뷰 여는 중</title></head><body style="font-family:sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;color:#0F2A5B"><p style="font-weight:800">네이버 거리뷰를 여는 중입니다…</p></body></html>');
-        win.document.close();
-      }catch(e){}
-    }
-    function go(url){
-      if(win && !win.closed) win.location.replace(url);
-      else window.location.href=url;
-    }
-    if(!window.fetch){ go(fallback); return; }
-    var controller=('AbortController' in window)?new AbortController():null;
-    var timer=controller?setTimeout(function(){controller.abort();},3500):null;
-    // One request per explicit 거리뷰 click: find the nearest Naver panorama.
-    fetch('https://map.naver.com/p/api/panorama/nearby/'+encodeURIComponent(lng)+'/'+encodeURIComponent(lat),{
-      credentials:'omit',
-      referrerPolicy:'no-referrer',
-      signal:controller?controller.signal:undefined
-    }).then(function(res){
-      if(!res.ok) throw new Error('nearby panorama unavailable');
-      return res.json();
-    }).then(function(data){
-      var features=(data&&data.features)||[];
-      var best=null,bestDist=Infinity;
-      features.forEach(function(f){
-        var id=panoId(f), c=f&&f.geometry&&f.geometry.coordinates;
-        if(!id||!c||c.length<2) return;
-        var dx=(Number(c[0])-Number(lng))*88000;
-        var dy=(Number(c[1])-Number(lat))*111000;
-        var d=dx*dx+dy*dy;
-        if(d<bestDist){bestDist=d;best=f;}
-      });
-      if(!best) throw new Error('no nearby panorama');
-      go(fallback+(fallback.indexOf('?')>=0?'&':'?')+'p='+encodeURIComponent(panoId(best))+','+panoHeading(best).toFixed(2)+',10,80,Float');
-    }).catch(function(){
-      go(fallback);
-    }).finally(function(){
-      if(timer) clearTimeout(timer);
-    });
-  }
-  window.NaverMapLinks={
-    map:function(lat,lng,label,zoom){return entry(lat,lng,label,zoom||17,0,'dh');},
-    aerial:function(lat,lng,label){return entry(lat,lng,label,19,2,'dh');},
-    streetFallback:function(lat,lng,label){return entry(lat,lng,label,19,0,'adh');},
-    route:function(lat,lng,label){
-      return 'https://map.naver.com/p/directions/-/'+Number(lng).toFixed(6)+','+Number(lat).toFixed(6)+','+encodeURIComponent(label||'목적지')+',,/-/car?c=15.00,0,0,0,dh';
-    }
+  function label(v){ return encodeURIComponent(v||'선택 위치'); }
+  window.KakaoMapLinks={
+    map:function(lat,lng,name){ return 'https://map.kakao.com/link/map/'+label(name)+','+lat+','+lng; },
+    roadview:function(lat,lng){ return 'https://map.kakao.com/link/roadview/'+lat+','+lng; },
+    skyview:function(lat,lng){
+      lat=Number(lat); lng=Number(lng);
+      // 카카오맵 urlX/urlY(WCONGNAMUL) 좌표 변환: 종로구 범위에서 카카오 변환값과 오차 1m 이내로 검증한 근사식
+      var kx=Math.round(499951+(lng-126.999779)*220833.3+(lat-37.587381)*100);
+      var ky=Math.round(1135505+(lat-37.587381)*277460-(lng-126.999779)*16.7);
+      return 'https://map.kakao.com/?urlX='+kx+'&urlY='+ky+'&urlLevel=2&map_type=TYPE_SKYVIEW&map_hybrid=true&SHOWMARK=true';
+    },
+    route:function(lat,lng,name){ return 'https://map.kakao.com/link/to/'+label(name||'목적지')+','+lat+','+lng; }
   };
-  document.addEventListener('click',function(e){
-    var a=e.target.closest?e.target.closest('a[data-naver-street]'):null;
-    if(!a) return;
-    var lat=a.dataset.lat,lng=a.dataset.lng,label=a.dataset.label||'선택 위치';
-    if(!lat||!lng) return;
-    e.preventDefault();
-    openStreet(lat,lng,label,a.href);
-  });
 })();
 </script>
 <script>
@@ -4675,16 +4605,16 @@ button{min-height:40px}
         return;
       }
       listEl.innerHTML = rows.map(p => {
-        const mapUrl = window.NaverMapLinks.map(p.lat, p.lon, p.name + ' 공영주차장');
-        const routeUrl = window.NaverMapLinks.route(p.lat, p.lon, p.name + ' 공영주차장');
+        const mapUrl = window.KakaoMapLinks.map(p.lat, p.lon, p.name + ' 공영주차장');
+        const routeUrl = window.KakaoMapLinks.route(p.lat, p.lon, p.name + ' 공영주차장');
         return '<div class="pp-item' + (p.kind === '노외' ? ' pp-off-item' : '') + '">' +
           '<div class="pp-top"><span class="pp-name">' + escapeHtml(p.name) + '</span>' +
           '<span class="pp-badge' + (p.kind === '노외' ? ' off' : '') + '">' + p.kind + '</span>' +
           '<span class="pp-op">' + escapeHtml(p.op) + '</span></div>' +
           '<div class="pp-addr">' + escapeHtml(p.dong) + ' · ' + escapeHtml(p.addr) + '</div>' +
           '<div class="pp-meta">' + p.spaces.toLocaleString() + '면 · ' + escapeHtml(p.fee) + ' · ' + escapeHtml(p.hours) + '</div>' +
-          '<div class="pp-actions"><a class="pp-map" href="' + mapUrl + '" target="_blank" rel="noopener noreferrer">🧭 네이버지도 연결</a>' +
-          '<a class="pp-route" href="' + routeUrl + '" target="_blank" rel="noopener noreferrer">🚗 네이버 길찾기</a></div></div>';
+          '<div class="pp-actions"><a class="pp-map" href="' + mapUrl + '" target="_blank" rel="noopener noreferrer">🧭 카카오맵 연결</a>' +
+          '<a class="pp-route" href="' + routeUrl + '" target="_blank" rel="noopener noreferrer">🚗 길찾기</a></div></div>';
       }).join('');
     }
     input.addEventListener('input', render);
@@ -5325,7 +5255,7 @@ button{min-height:40px}
     }
   });
 
-  // ---- 지도·길찾기 (네이버지도 패널·거리뷰·항공뷰) ----
+  // ---- 지도·길찾기 (카카오맵 패널·로드뷰·스카이뷰) ----
   const mapCardEl = document.getElementById('map-card');
   const mapNameEl = document.getElementById('map-name');
   const mapSignTxtEl = document.getElementById('map-sign-txt');
@@ -5369,20 +5299,20 @@ button{min-height:40px}
     return { lat: lat, lng: lng };
   }
 
-  function naverPanelUrl(lat, lng, label, zoom) {
-    return window.NaverMapLinks.map(lat, lng, label || '선택 위치', zoom || 17);
+  function kakaoPanelUrl(lat, lng, label) {
+    return window.KakaoMapLinks.map(lat, lng, label || '선택 위치');
   }
 
   function applyMapTarget(t, scroll) {
     if (!t || !isFinite(t.lat) || !isFinite(t.lng)) return;
     mapSel = t;
     const lat = to6(t.lat), lng = to6(t.lng);
-    mapFrameEl.href = naverPanelUrl(lat, lng, t.name || t.loc || '선택 위치', t.zoom || 17);
+    mapFrameEl.href = kakaoPanelUrl(lat, lng, t.name || t.loc || '선택 위치');
     const mapFramePlaceEl = document.getElementById('map-frame-place');
     if (mapFramePlaceEl) mapFramePlaceEl.textContent = [t.name, t.loc].filter(Boolean).join(' · ');
     const addrLabel = t.addr || (t.loc ? '서울특별시 종로구 ' + t.loc : (t.name || '선택 위치'));
-    if (photoRoadviewEl) { photoRoadviewEl.href = window.NaverMapLinks.streetFallback(lat, lng, addrLabel); photoRoadviewEl.dataset.lat = lat; photoRoadviewEl.dataset.lng = lng; photoRoadviewEl.dataset.label = addrLabel; }
-    if (photoSatelliteEl) photoSatelliteEl.href = window.NaverMapLinks.aerial(lat, lng, addrLabel);
+    if (photoRoadviewEl) photoRoadviewEl.href = window.KakaoMapLinks.roadview(lat, lng);
+    if (photoSatelliteEl) photoSatelliteEl.href = window.KakaoMapLinks.skyview(lat, lng);
     if (typeof t.zoneIdx === 'number' && mapLinksEl) {
       let matched = false;
       mapLinksEl.querySelectorAll('a[data-zroute]').forEach(a => {
@@ -5393,8 +5323,8 @@ button{min-height:40px}
       const gen = document.getElementById('map-generic');
       if (gen) {
         gen.hidden = matched;
-        gen.href = window.NaverMapLinks.route(lat, lng, t.name || t.loc || '선택 위치');
-        gen.innerHTML = '<span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기';
+        gen.href = window.KakaoMapLinks.route(lat, lng, t.name || t.loc || '선택 위치');
+        gen.innerHTML = '<span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기';
       }
       activeLinkIdx = t.zoneIdx;
     }
@@ -5528,7 +5458,7 @@ button{min-height:40px}
       return -1;
     }
     function revealLayout() {
-      // '보기' 후 지도·길찾기 카드 상단(배지·네이버지도·지도·위치 도면)이 한 화면에 보이도록 카드로 스크롤.
+      // '보기' 후 지도·길찾기 카드 상단(배지·카카오맵·지도·위치 도면)이 한 화면에 보이도록 카드로 스크롤.
       // 키보드 닫힘/지도 iframe 로딩으로 위치가 밀릴 수 있어 한 번 더 맞춘다.
       const card = document.getElementById('map-card');
       const el = document.getElementById('map-zone-layout');
@@ -7970,8 +7900,8 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
     saveDone(done); applyDone();
   });
   applyDone();
-// 거리뷰·항공뷰·지도는 모두 네이버지도로 외부에서 연다.
-  // 일치율은 네이버 앱 안에 띄울 수 없어 버튼과 상세 창에 연결 전에 표시한다.
+// 로드뷰·스카이뷰·지도는 모두 카카오맵으로 외부에서 연다.
+  // 일치율은 카카오 앱 안에 띄울 수 없어 버튼과 상세 창에 연결 전에 표시한다.
   function q(n,p,a){ return '서울특별시 종로구 '+((a&&a.indexOf('앞')<0&&a.indexOf('인근')<0&&a.indexOf('교차로')<0)?a:(p+' '+(a||''))).trim(); }
   function openBanner(n){
     var b=BANNERS[n-1]; if(!b) return; disarmUndo(); currentBanner=n; applyDone();
@@ -7980,17 +7910,17 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
     document.getElementById('banner-photo').src='banner/'+String(b[0]).padStart(2,'0')+'.svg';
     // 좌표 기반 링크: 주소 검색으로 열면 주소 중심점으로 어긋나므로, 게첩 위치 좌표로 직접 연다.
     var lat=b[3], lng=b[4];
-    document.getElementById('banner-mapframe').href=window.NaverMapLinks.map(lat,lng,b[1]+(b[2]?' '+b[2]:''),17);
+    document.getElementById('banner-mapframe').href=window.KakaoMapLinks.map(lat,lng,b[1]+(b[2]?' '+b[2]:''));
     document.getElementById('banner-map-place').textContent=b[1]+(b[2]?' · '+b[2]:'');
-    document.getElementById('banner-naver').href=window.NaverMapLinks.map(lat,lng,b[1]+(b[2]?' '+b[2]:''),17);
-    var bannerRoad=document.getElementById('banner-road'); bannerRoad.href=window.NaverMapLinks.streetFallback(lat,lng,query); bannerRoad.dataset.lat=lat; bannerRoad.dataset.lng=lng; bannerRoad.dataset.label=query;
+    document.getElementById('banner-kakao').href=window.KakaoMapLinks.map(lat,lng,b[1]);
+    document.getElementById('banner-road').href=window.KakaoMapLinks.roadview(lat,lng);
     var mp=b[5]||0;
-    document.getElementById('banner-road').innerHTML='<span class="banner-btn-ico" aria-hidden="true">📷</span>네이버 거리뷰';
-    document.getElementById('banner-sat').href=window.NaverMapLinks.aerial(lat,lng,query);
-    document.getElementById('banner-sat').innerHTML='<span class="banner-btn-ico" aria-hidden="true">🛰️</span>네이버 항공뷰 · 일치율 '+mp+'%';
+    document.getElementById('banner-road').innerHTML='<span class="banner-btn-ico" aria-hidden="true">📷</span>로드뷰';
+    document.getElementById('banner-sat').href=window.KakaoMapLinks.skyview(lat,lng);
+    document.getElementById('banner-sat').innerHTML='<span class="banner-btn-ico" aria-hidden="true">🛰️</span>카카오 스카이뷰 · 일치율 '+mp+'%';
     document.getElementById('banner-match-pct').textContent=mp+'%';
     document.getElementById('banner-match-fill').style.width=mp+'%';
-    document.getElementById('banner-match-note').textContent='네이버 앱 안에서는 일치율이 표시되지 않으니 연결 전에 여기서 확인하세요. 일치율 '+mp+'%는 기존사진이 찍힌 현수막 게첩 지점 기준, 주소 정확도와 교차 검증을 반영한 추정치입니다. 네이버 항공뷰 버튼을 누르면 좌표 중심 항공사진으로 크게 확대해 볼 수 있습니다.';
+    document.getElementById('banner-match-note').textContent='카카오 앱 안에서는 일치율이 표시되지 않으니 연결 전에 여기서 확인하세요. 일치율 '+mp+'%는 기존사진이 찍힌 현수막 게첩 지점 기준, 주소 정확도와 교차 검증을 반영한 추정치입니다. 카카오 스카이뷰 버튼을 누르면 좌표 중심 항공사진으로 크게 확대해 볼 수 있습니다.';
     modal.hidden=false; document.body.style.overflow='hidden';
     if(bannerSheet) bannerSheet.scrollTop=0;
     queueBannerScrollIndicator();
