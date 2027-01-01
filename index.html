@@ -3007,9 +3007,10 @@
     position: relative;
     width: 100%;
     height: 300px;
-    border-radius: 11px;
+    border-radius: 16px;
     overflow: hidden;
-    background: #EEF2F6;
+    background: #F7F9FC;
+    border: 1px solid #E2E8F0;
     touch-action: pan-y;
     -webkit-user-select: none;
     user-select: none;
@@ -3020,10 +3021,10 @@
   .zl-pan .zl-svg { display: block; width: auto; height: auto; max-width: none; }
   .zl-svg { font-family: inherit; }
   .zl-hint {
-    font-size: 13px;
-    font-weight: 700;
+    font-size: 11px;
+    font-weight: 600;
     line-height: 1.35;
-    color: #2563EB;
+    color: #94A3B8;
     text-align: center;
     padding: 0 1px;
     letter-spacing: -0.01em;
@@ -3075,9 +3076,9 @@
     margin-top: 6px;
     border-radius: 999px;
     overflow: hidden;
-    background: linear-gradient(180deg, #FFFFFF 0%, #EAF2FF 100%);
-    border: 1.4px solid #1D4ED8;
-    box-shadow: 0 2px 5px rgba(29, 78, 216, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    background: #FFFFFF;
+    border: 1px solid #DCE6F2;
+    box-shadow: none;
     -webkit-user-select: none;
     user-select: none;
     touch-action: manipulation;
@@ -3089,10 +3090,10 @@
     -webkit-appearance: none;
     border: 0;
     background: transparent;
-    color: #1E3A8A;
+    color: #33527A;
     font-family: inherit;
-    font-size: 17px;
-    font-weight: 900;
+    font-size: 16px;
+    font-weight: 800;
     line-height: 1;
     letter-spacing: -0.01em;
     display: inline-flex;
@@ -6407,7 +6408,7 @@ function zlBuild814(zi, z, P, selBay) {
   function chip(lat, lng, txt) {
     const p = XY(lat, lng);
     const bw = zlPoiW(txt, 5.8) + 20;
-    parts.push(`<g pointer-events="none"><rect x="${zlFmt(p.x - bw / 2)}" y="${zlFmt(p.y - 5.3)}" width="${zlFmt(bw)}" height="10.6" rx="5.3" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.8"/>`
+    parts.push(`<g pointer-events="none"><rect x="${zlFmt(p.x - bw / 2)}" y="${zlFmt(p.y - 5.3)}" width="${zlFmt(bw)}" height="10.6" rx="5.3" fill="#FFFFFF" fill-opacity="0.92" stroke="#DCE6F2" stroke-width="0.7"/>`
       + `<text x="${zlFmt(p.x)}" y="${zlFmt(p.y + 0.35)}" text-anchor="middle" dominant-baseline="central" font-size="5.8" font-weight="700" fill="#334155" style="font-family:inherit">${zlEsc(txt)}</text></g>`);
   }
   chip(37.573043, 126.963753, 'ℹ️ 권율도원수 집터');
@@ -6480,7 +6481,7 @@ function zlBuild314(zi, z, P, selBay) {
     const bw = zlPoiW(txt, 5.8) + 14;
     const px = Math.max(bw / 2 + 3, Math.min(W - bw / 2 - 3, p.x));
     const py = Math.max(12, Math.min(H - 12, p.y));
-    parts.push(`<g pointer-events="none"><title>${zlEsc(txt)}</title><rect x="${zlFmt(px - bw / 2)}" y="${zlFmt(py - 5.3)}" width="${zlFmt(bw)}" height="10.6" rx="5.3" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.8"/>`
+    parts.push(`<g pointer-events="none"><title>${zlEsc(txt)}</title><rect x="${zlFmt(px - bw / 2)}" y="${zlFmt(py - 5.3)}" width="${zlFmt(bw)}" height="10.6" rx="5.3" fill="#FFFFFF" fill-opacity="0.92" stroke="#DCE6F2" stroke-width="0.7"/>`
       + `<text x="${zlFmt(px)}" y="${zlFmt(py + 0.35)}" text-anchor="middle" dominant-baseline="central" font-size="5.8" font-weight="700" fill="#334155" style="font-family:inherit">${zlEsc(txt)}</text></g>`);
   }
   chip314(37.572464, 126.974181, '🍽️ 한이서울');
@@ -6555,7 +6556,7 @@ function zlBuild129(zi, z, P, selBay) {
   function chip(lat, lng, txt) {
     const p = XY(lat, lng);
     const bw = zlPoiW(txt, 5.8) + 20;
-    parts.push(`<g pointer-events="none"><rect x="${zlFmt(p.x - bw / 2)}" y="${zlFmt(p.y - 5.3)}" width="${zlFmt(bw)}" height="10.6" rx="5.3" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.8"/>`
+    parts.push(`<g pointer-events="none"><rect x="${zlFmt(p.x - bw / 2)}" y="${zlFmt(p.y - 5.3)}" width="${zlFmt(bw)}" height="10.6" rx="5.3" fill="#FFFFFF" fill-opacity="0.92" stroke="#DCE6F2" stroke-width="0.7"/>`
       + `<text x="${zlFmt(p.x)}" y="${zlFmt(p.y + 0.35)}" text-anchor="middle" dominant-baseline="central" font-size="5.8" font-weight="700" fill="#334155" style="font-family:inherit">${zlEsc(txt)}</text></g>`);
   }
   chip(37.583721, 127.003331, '🎭 동덕 코튼홀');
@@ -6624,7 +6625,7 @@ function zlBuildZone(zi, selBay) {
       const aw = [0,0,7,9,12,15][rd[1]] || 8;
       for (const run of rd[2]) {
         const pp = run.map(q => zlFmt(cx + q[0] * 0.85) + ',' + zlFmt(cy - q[1] * 0.85)).join(' ');
-        s += `<polyline points="${pp}" fill="none" stroke="#A9BCD2" stroke-width="${aw}" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>`;
+        s += `<polyline points="${pp}" fill="none" stroke="#B9C9DB" stroke-width="${aw}" stroke-linecap="round" stroke-linejoin="round" opacity="0.62"/>`;
         s += `<polyline points="${pp}" fill="none" stroke="#E1E8F1" stroke-width="${Math.max(2, aw - 3)}" stroke-linecap="round" stroke-linejoin="round"/>`;
       }
       const rp = rd[2][0][Math.floor(rd[2][0].length / 2)];
@@ -6658,7 +6659,7 @@ function zlBuildZone(zi, selBay) {
         if (Math.abs(px - cx) < bw / 2 + 16 && Math.abs(py - cy) < 18) py = py < cy ? Math.max(12, cy - 24) : Math.min(PH - 48, cy + 24);
         if (placed.some(r => Math.abs(r[0] - px) < (r[2] + bw) / 2 + 3 && Math.abs(r[1] - py) < bh + 3)) continue;
         placed.push([px, py, bw]); shown++;
-        s += `<g pointer-events="none"><title>${zlEsc(it[0])}</title><rect x="${zlFmt(px - bw / 2)}" y="${zlFmt(py - bh / 2)}" width="${zlFmt(bw)}" height="${bh}" rx="${bh / 2}" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.8"/><text x="${zlFmt(px)}" y="${zlFmt(py + 0.35)}" text-anchor="middle" dominant-baseline="central" font-size="5.8" font-weight="700" fill="#334155" style="font-family:inherit">${zlEsc(txt)}</text></g>`;
+        s += `<g pointer-events="none"><title>${zlEsc(it[0])}</title><rect x="${zlFmt(px - bw / 2)}" y="${zlFmt(py - bh / 2)}" width="${zlFmt(bw)}" height="${bh}" rx="${bh / 2}" fill="#FFFFFF" fill-opacity="0.92" stroke="#DCE6F2" stroke-width="0.7"/><text x="${zlFmt(px)}" y="${zlFmt(py + 0.35)}" text-anchor="middle" dominant-baseline="central" font-size="5.8" font-weight="700" fill="#334155" style="font-family:inherit">${zlEsc(txt)}</text></g>`;
       }
     })();
     s += `</g>`;
@@ -6777,7 +6778,7 @@ function zlBuildZone(zi, selBay) {
     // 한 줄에 다 못 들어가면 같은 쪽 바깥으로 2번째 줄까지 촘촘히 쌓는다(우선순위 순, 겹침 0)
     for (const key in groups) {
       const g = groups[key].sort((a, b) => a.rank - b.rank || a.x - b.x);
-      const rows = [[], []];
+      const rows = [[]]; // 심플하게: 주변 시설은 위·아래 한 줄씩만
       for (const c of g) {
         // 일방통행 배지(좌상단 HTML 오버레이)와 겹치지 않게 위쪽 칩은 왼쪽 여백을 비워 둔다
         const leftPad = 0;
@@ -6823,7 +6824,7 @@ function zlBuildZone(zi, selBay) {
   defs.push(`<pattern id="zlx-grid-${zi}" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0 H0 V18" fill="none" stroke="#E4E9F0" stroke-width="0.7"/></pattern>`);
   parts.push(`<svg class="zl-svg" viewBox="0 0 ${Wv} ${Hv}" width="${Wv}" height="${Hv}" role="img" aria-label="${zlEsc(z.n)} 위치 도면" xmlns="http://www.w3.org/2000/svg">`);
   parts.push(`<defs>${defs.join('')}</defs>`);
-  parts.push(`<rect x="0" y="0" width="${Wv}" height="${Hv}" fill="#EEF2F6"/><rect x="0" y="0" width="${Wv}" height="${Hv}" fill="url(#zlx-grid-${zi})"/>`);
+  parts.push(`<rect x="0" y="0" width="${Wv}" height="${Hv}" fill="#F7F9FC"/>`);
 
   // 인접도로: 본선 뒤에 연한 회색으로 (구간·구획 구분용, 네이버 지도·항공뷰·거리뷰 현황 참고)
   const adjLabels = [];
@@ -6844,7 +6845,7 @@ function zlBuildZone(zi, selBay) {
         return { x: sx, y: sy, d: dd };
       }
       for (const rd of adjRoads) {
-        const aw = [0,0,7,9,12,15][rd[1]] || 8;
+        const aw = ([0,0,7,9,12,15][rd[1]] || 8) * 0.72;
         let bestLbl = null;
         for (const run of rd[2]) {
           let cur = [];
@@ -6892,13 +6893,11 @@ function zlBuildZone(zi, selBay) {
     const s0 = sm[0], s1 = sm[nS - 1];
     let avgHw = 0; for (const q of sm) avgHw += q.hw; avgHw /= nS;
     // 1) 보도 밴드
-    parts.push(`<polygon points="${bandPoly(12)}" fill="${nonRoad ? '#E4EFE2' : '#E3E9F0'}"/>`);
-    parts.push(`<circle cx="${zlFmt(xo + s0.x)}" cy="${zlFmt(yo + s0.yc)}" r="${zlFmt(s0.hw + 12)}" fill="${nonRoad ? '#E4EFE2' : '#E3E9F0'}"/><circle cx="${zlFmt(xo + s1.x)}" cy="${zlFmt(yo + s1.yc)}" r="${zlFmt(s1.hw + 12)}" fill="${nonRoad ? '#E4EFE2' : '#E3E9F0'}"/>`);
-    // 2) 그림자
-    parts.push(`<g transform="translate(0 2.2)" opacity="0.15"><polygon points="${bandPoly(4.5)}" fill="#0F172A"/><circle cx="${zlFmt(xo + s0.x)}" cy="${zlFmt(yo + s0.yc)}" r="${zlFmt(s0.hw + 4.5)}" fill="#0F172A"/><circle cx="${zlFmt(xo + s1.x)}" cy="${zlFmt(yo + s1.yc)}" r="${zlFmt(s1.hw + 4.5)}" fill="#0F172A"/></g>`);
+    parts.push(`<polygon points="${bandPoly(7)}" fill="${nonRoad ? '#EAF2E8' : '#E8EEF4'}"/>`);
+    parts.push(`<circle cx="${zlFmt(xo + s0.x)}" cy="${zlFmt(yo + s0.yc)}" r="${zlFmt(s0.hw + 7)}" fill="${nonRoad ? '#EAF2E8' : '#E8EEF4'}"/><circle cx="${zlFmt(xo + s1.x)}" cy="${zlFmt(yo + s1.yc)}" r="${zlFmt(s1.hw + 7)}" fill="${nonRoad ? '#EAF2E8' : '#E8EEF4'}"/>`);
     // 3) 연석
-    parts.push(`<polygon points="${bandPoly(4.5)}" fill="#CBD5E1" stroke="#94A3B8" stroke-width="0.8" stroke-linejoin="round"/>`);
-    parts.push(`<circle cx="${zlFmt(xo + s0.x)}" cy="${zlFmt(yo + s0.yc)}" r="${zlFmt(s0.hw + 4.5)}" fill="#CBD5E1" stroke="#94A3B8" stroke-width="0.8"/><circle cx="${zlFmt(xo + s1.x)}" cy="${zlFmt(yo + s1.yc)}" r="${zlFmt(s1.hw + 4.5)}" fill="#CBD5E1" stroke="#94A3B8" stroke-width="0.8"/>`);
+    parts.push(`<polygon points="${bandPoly(2.5)}" fill="#CBD5E1" stroke="#94A3B8" stroke-width="0.8" stroke-linejoin="round"/>`);
+    parts.push(`<circle cx="${zlFmt(xo + s0.x)}" cy="${zlFmt(yo + s0.yc)}" r="${zlFmt(s0.hw + 2.5)}" fill="#CBD5E1" stroke="#94A3B8" stroke-width="0.8"/><circle cx="${zlFmt(xo + s1.x)}" cy="${zlFmt(yo + s1.yc)}" r="${zlFmt(s1.hw + 2.5)}" fill="#CBD5E1" stroke="#94A3B8" stroke-width="0.8"/>`);
     // 4) 아스팔트 노면
     parts.push(`<polygon points="${bandPoly(0)}" fill="url(#zlx-as-${zi})" stroke="${nonRoad ? '#94A3B8' : '#334155'}" stroke-width="0.6" stroke-linejoin="round"/>`);
     parts.push(`<circle cx="${zlFmt(xo + s0.x)}" cy="${zlFmt(yo + s0.yc)}" r="${zlFmt(s0.hw)}" fill="url(#zlx-as-${zi})"/><circle cx="${zlFmt(xo + s1.x)}" cy="${zlFmt(yo + s1.yc)}" r="${zlFmt(s1.hw)}" fill="url(#zlx-as-${zi})"/>`);
@@ -6989,7 +6988,7 @@ function zlBuildZone(zi, selBay) {
       const yc = yShift + sg.ycAtX(c.x - sg.xOff) + (c.side === 1 ? -1 : 1) * (sg.rowY + F * 0.45 + 1.8 + POI_CH / 2 + (c.row || 0) * POI_ROW_STEP);
       const x0 = c.x - c.w / 2;
       parts.push(`<g><title>${zlEsc(c.text)}</title>`
-        + `<rect x="${zlFmt(x0)}" y="${zlFmt(yc - POI_CH / 2)}" width="${zlFmt(c.w)}" height="${zlFmt(POI_CH)}" rx="${zlFmt(POI_CH / 2)}" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.8"/>`
+        + `<rect x="${zlFmt(x0)}" y="${zlFmt(yc - POI_CH / 2)}" width="${zlFmt(c.w)}" height="${zlFmt(POI_CH)}" rx="${zlFmt(POI_CH / 2)}" fill="#FFFFFF" fill-opacity="0.92" stroke="#DCE6F2" stroke-width="0.7"/>`
         + `<text x="${zlFmt(x0 + POI_PADX)}" y="${zlFmt(yc + 0.35)}" font-size="${zlFmt(POI_FS * 1.15)}" font-weight="700" fill="#334155" dominant-baseline="central" style="font-family:inherit">${zlEsc(c.icon)}</text>`
         + `<text x="${zlFmt(x0 + POI_PADX + POI_ICW + POI_GAP)}" y="${zlFmt(yc + 0.35)}" font-size="${zlFmt(POI_FS)}" font-weight="700" fill="#334155" dominant-baseline="central" style="font-family:inherit" letter-spacing="-0.1">${zlEsc(c.text)}</text>`
         + `</g>`);
@@ -7124,7 +7123,7 @@ function zlLayoutHtml(zi, opts) {
     + `</div>`
     + zlPanBarHtml()
     + `<div class="zl-hint">← 좌우로 밀거나 손가락으로 확대 →</div>`
-    + `<div class="zl-legend">${(() => { const nv = ZL_NAVER_STREET[zi] || []; const audit = nv.length ? ('네이버 거리뷰 ' + nv[0] + ' 촬영' + (nv[1] ? '(' + nv[1] + ')' : '') + ' 기준 검토 · ') : ''; const actual = ZL_BAY_ROAD[z.n]; const multi = ZL_BAY_ROADS_MULTI[z.n]; const roadNote = (actual ? ('구획 도로 ' + actual + ' · 주소 표기 ' + z.l + ' · ') : '') + (multi ? ('구획 도로 복수 ' + multi.join('·') + ' · ') : ''); const base = res.note ? res.note.replace('네이버 지도·항공뷰·거리뷰 기준 검토 · ', '') : (res.nonRoad ? '도로 아님 · 주차 구획 배치 도면 · ' : '실제 도로 곡선 반영 · '); return audit + roadNote + base; })() + '주변 상점·학교·건물 표시 · ' + (res.oneway ? '일방통행(좌→우 진입 방향) · ' : '') + (res.oneSide ? (z.n === '13-7 구간' ? '구획 1~12번은 북동쪽 한쪽 · ' : '구획은 동대문 방향 한쪽 · ') : '') + (res.adj ? '연한 회색=인접도로 · ' : '') + (selBay ? '빨간 깜박임=선택 구획 · 방향 표지는 추정 · 녹색 숫자=구획 뒷자리 · 가로로 밀기/확대' : '녹색 숫자=구획 뒷자리 · 작은 점=구획 위치 · 가로로 밀기/확대')} · <a href="https://park.ijongno.co.kr/" target="_blank" rel="noopener" style="color:#2563EB;font-weight:800;text-decoration:underline">공단 주차구간/지도검색</a></div>`
+    + `<div class="zl-legend">${(() => { const nv = ZL_NAVER_STREET[zi] || []; const actual = ZL_BAY_ROAD[z.n]; const multi = ZL_BAY_ROADS_MULTI[z.n]; const roadNote = actual ? ('구획 도로 ' + actual + ' · ') : (multi ? ('구획 도로 ' + multi.join('·') + ' · ') : ''); return roadNote + (nv.length ? ('거리뷰 ' + nv[0] + ' 기준 · ') : ''); })()}주변 상점·학교·건물 · 연한 회색=인접도로 · 녹색 숫자=구획${res.oneway ? ' · 일방통행' : ''}${res.oneSide ? (z.n === '13-7 구간' ? ' · 구획 1~12번 북동쪽 한쪽' : ' · 구획 동대문 방향 한쪽') : ''} · <a href="https://park.ijongno.co.kr/" target="_blank" rel="noopener" style="color:#2563EB;font-weight:800;text-decoration:underline">공단 주차구간/지도검색</a></div>`
     + `</div>`;
 }
 
