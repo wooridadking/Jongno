@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>종로구 거주자부정주차관리 — 구간·구획 조회 및 공단 안내</title>
-<meta name="description" content="종로구 거주자우선주차 전체 194개 구간·1,753개 구획 검색, 위치 지도·카카오맵 길찾기, 종로구시설관리공단 부정주차·견인·요금 안내.">
+<meta name="description" content="종로구 거주자우선주차 전체 194개 구간·1,753개 구획 검색, 위치 지도·네이버지도 길찾기, 종로구시설관리공단 부정주차·견인·요금 안내.">
 <meta name="keywords" content="종로구 거주자우선주차, 종로구 부정주차, 종로구시설관리공단, 거주자우선주차 구획 조회, 종로 주차 단속, 홍제 견인보관소">
 <meta name="robots" content="index, follow">
 <meta name="naver-site-verification" content="10671614fe211e48e14a8980be0a9df15cdf7166" />
@@ -16,7 +16,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="종로구 거주자부정주차관리">
 <meta property="og:title" content="종로구 거주자부정주차관리 — 구간·구획 조회 및 공단 안내">
-<meta property="og:description" content="종로구 거주자우선주차 전체 194개 구간·1,753개 구획 검색, 위치 지도·카카오맵 길찾기, 종로구시설관리공단 부정주차·견인·요금 안내.">
+<meta property="og:description" content="종로구 거주자우선주차 전체 194개 구간·1,753개 구획 검색, 위치 지도·네이버지도 길찾기, 종로구시설관리공단 부정주차·견인·요금 안내.">
 <meta property="og:url" content="https://wooridadking.github.io/Jongno/">
 <meta property="og:locale" content="ko_KR">
 <script type="application/ld+json">
@@ -27,7 +27,7 @@
       "@type": "WebApplication",
       "name": "종로구 거주자부정주차관리",
       "url": "https://wooridadking.github.io/Jongno/",
-      "description": "종로구 거주자우선주차 전체 194개 구간·1,753개 구획 검색, 위치 지도·카카오맵 길찾기, 종로구시설관리공단 부정주차·견인·요금 안내.",
+      "description": "종로구 거주자우선주차 전체 194개 구간·1,753개 구획 검색, 위치 지도·네이버지도 길찾기, 종로구시설관리공단 부정주차·견인·요금 안내.",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "Any (웹 브라우저)",
       "inLanguage": "ko",
@@ -168,7 +168,7 @@
   .pp-meta { margin-top: 2px; font-size: 12.5px; color: #64748B; line-height: 1.45; }
   .pp-actions { display: flex; gap: 6px; margin-top: 8px; }
   .pp-actions a { flex: 1 1 0; text-align: center; text-decoration: none; font-size: 13px; font-weight: 900; padding: 9px 4px; border-radius: 10px; }
-  .pp-map { background: #FEE500; color: #191919; }
+  .pp-map { background: linear-gradient(135deg,#03C75A,#029B47); color: #FFF; }
   .pp-route { background: linear-gradient(135deg,#2563EB,#1D4ED8); color: #FFF; }
   .pp-source { margin-top: 10px; font-size: 11.5px; line-height: 1.55; color: #64748B; }
   .pp-empty { padding: 18px 8px; text-align: center; font-size: 13.5px; font-weight: 700; color: #64748B; }
@@ -1927,7 +1927,7 @@
     line-height: 1.5;
     color: var(--faint);
   }
-  /* 지도·길찾기 — 슬림 카드 + 구간명 행 오른쪽 카카오 노란 버튼 */
+  /* 지도·길찾기 — 슬림 카드 + 구간명 행 오른쪽 네이버 초록 버튼 */
   #map-card { scroll-margin-top: 38px; padding: 12px 14px 13px; gap: 8px; }
   #map-card .map-card-title {
     display: inline-flex;
@@ -1959,7 +1959,7 @@
     gap: 8px;
     min-width: 0;
   }
-  /* 구간/구획명 → 카카오맵 버튼 동선 화살표 (───▶) */
+  /* 구간/구획명 → 네이버지도 버튼 동선 화살표 (───▶) */
   .map-arrow {
     flex: 0 0 auto;
     display: inline-flex;
@@ -2122,7 +2122,7 @@
     border: 0;
     border-radius: 12px;
     background: var(--fill);
-    pointer-events: none; /* 스크롤 중 터치로 지도가 밀려 핀이 사라지는 현상 방지 */
+    cursor: pointer; /* 네이버지도 패널을 누르면 좌표 위치를 크게 연다 */
   }
   .map-links { display: flex; align-items: center; flex: 0 0 auto; }
   .map-link {
@@ -2133,9 +2133,9 @@
     gap: 4px;
     padding: 8px 11px;
     border-radius: 10px;
-    border: 1px solid #E5CE00;
-    background: #FEE500;
-    color: #191919;
+    border: 1px solid #029B47;
+    background: linear-gradient(135deg,#03C75A,#029B47);
+    color: #FFFFFF;
     text-decoration: none;
     font-size: 12.5px;
     font-weight: 800;
@@ -2147,9 +2147,9 @@
     transition: transform 120ms ease-out, background-color 150ms ease-out;
     -webkit-tap-highlight-color: transparent;
   }
-  .map-link:active { transform: scale(0.97); background: #F4DA00; }
+  .map-link:active { transform: scale(0.97); background: #029B47; }
   .ml-ico { font-size: 12px; line-height: 1; }
-  .map-link-primary { background: #FEE500; color: #191919; border-color: #E5CE00; }
+  .map-link-primary { background: linear-gradient(135deg,#03C75A,#029B47); color: #FFFFFF; border-color: #029B47; }
   .map-link[hidden] { display: none; }
   .map-fill-btn {
     appearance: none;
@@ -3610,7 +3610,7 @@ button,a{overflow-wrap:anywhere}
 .zl-pulse{stroke:#FF0000 !important}
 </style>
 <style id="photo-view">
-  /* 실제 사진뷰 버튼 (로드뷰·위성사진) */
+  /* 실제 사진뷰 버튼 (네이버 거리뷰·항공뷰) */
   .photo-links { display:flex; gap:8px; }
   .photo-link {
     flex:1 1 0; display:inline-flex; align-items:center; justify-content:center; gap:6px;
@@ -3727,7 +3727,7 @@ button,a{overflow-wrap:anywhere}
 .banner-photo{width:100%;border-radius:17px;margin-top:12px;display:block;box-shadow:0 12px 26px -12px rgba(15,23,42,.55);border:1px solid #E2E8F0}
 .banner-mapframe{width:100%;height:260px;border:1px solid #E2E8F0;border-radius:17px;margin-top:12px;box-shadow:0 10px 22px -14px rgba(15,23,42,.5)}
 .banner-actions{display:flex;gap:9px;margin-top:12px}
-.banner-actions a{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;min-height:56px;box-sizing:border-box;text-align:center;text-decoration:none;padding:10px 6px;border-radius:17px;font-weight:900;font-size:15px;line-height:1.2;color:#191919;background:linear-gradient(145deg,#FFE95C,#FEE500 55%,#F5C400);border:1px solid #E0B400;box-shadow:0 10px 20px -8px rgba(245,196,0,.85),inset 0 1.5px 0 rgba(255,255,255,.85);transition:transform .13s,box-shadow .13s;-webkit-tap-highlight-color:transparent;word-break:keep-all}
+.banner-actions a{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;min-height:56px;box-sizing:border-box;text-align:center;text-decoration:none;padding:10px 6px;border-radius:17px;font-weight:900;font-size:15px;line-height:1.2;color:#FFFFFF;background:linear-gradient(145deg,#04D964,#03C75A 55%,#029B47);border:1px solid #027A38;box-shadow:0 10px 20px -8px rgba(3,199,90,.72),inset 0 1.5px 0 rgba(255,255,255,.45);transition:transform .13s,box-shadow .13s;-webkit-tap-highlight-color:transparent;word-break:keep-all}
 .banner-actions a.alt{background:linear-gradient(145deg,#3B82F6,#2563EB 55%,#7C3AED);color:#fff;border-color:#1D4ED8;box-shadow:0 10px 20px -8px rgba(59,90,246,.8),inset 0 1.5px 0 rgba(255,255,255,.5);text-shadow:0 1px 3px rgba(0,0,0,.3)}
 .banner-actions a:active{transform:scale(.96) translateY(1px);box-shadow:0 3px 8px -4px rgba(15,23,42,.5)}
 .banner-btn-ico{flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:16px;background:rgba(255,255,255,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 2px 5px -2px rgba(0,0,0,.35)}
@@ -3778,6 +3778,19 @@ button,a{overflow-wrap:anywhere}
 /* 전체 버튼 좀 크게 (2027-01-01): 스마트폰에서 누르기 좋게 버튼 전체를 키운다 */
 button, a[class*="btn"], [role="button"]{zoom:1.12}
 button{min-height:40px}
+</style>
+<style id="naver-map-panel">
+  .naver-map-panel{position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;text-decoration:none;color:#0F2A5B;background:linear-gradient(145deg,#EAF7EF 0%,#F8FCF9 48%,#E8F1FF 100%);border:1px solid #BFE7CF;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  .naver-map-panel::before{content:"";position:absolute;inset:-35%;background:repeating-linear-gradient(28deg,transparent 0 34px,rgba(3,199,90,.13) 34px 37px,transparent 37px 72px),repeating-linear-gradient(112deg,transparent 0 42px,rgba(37,99,235,.11) 42px 45px,transparent 45px 86px);transform:rotate(-3deg)}
+  .naver-map-panel::after{content:"";position:absolute;left:-8%;right:-8%;top:58%;height:18px;border-radius:999px;background:rgba(255,255,255,.92);box-shadow:0 0 0 1px rgba(100,116,139,.18),0 8px 18px rgba(15,42,91,.12);transform:rotate(-7deg)}
+  .naver-map-inner{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;padding:14px 18px;border-radius:18px;background:rgba(255,255,255,.88);box-shadow:0 12px 28px -16px rgba(15,42,91,.55);backdrop-filter:blur(3px)}
+  .naver-map-pin{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50% 50% 50% 8px;transform:rotate(-45deg);background:linear-gradient(145deg,#04D964,#029B47);color:#fff;font-size:21px;font-weight:900;box-shadow:0 8px 18px -7px rgba(2,155,71,.85)}
+  .naver-map-pin span{transform:rotate(45deg)}
+  .naver-map-title{font-size:16px;font-weight:900;letter-spacing:-.02em;color:#087A3B}
+  .naver-map-place{max-width:300px;font-size:13px;font-weight:800;line-height:1.35;color:#334155;word-break:keep-all}
+  .naver-map-open{margin-top:2px;padding:7px 13px;border-radius:999px;background:#03C75A;color:#fff;font-size:13px;font-weight:900;box-shadow:0 7px 16px -8px rgba(3,199,90,.95)}
+  .naver-map-panel:active .naver-map-inner{transform:scale(.985)}
+  @media(prefers-color-scheme:dark){.naver-map-panel{background:linear-gradient(145deg,#123324,#17263F);border-color:#256B43;color:#E7F6EC}.naver-map-inner{background:rgba(15,23,42,.88)}.naver-map-place{color:#E2E8F0}.naver-map-title{color:#4ADE80}}
 </style>
 </head>
 <body>
@@ -3926,9 +3939,9 @@ button{min-height:40px}
       <div class="banner-photo-wrap" id="banner-photo-wrap" role="button" tabindex="0" aria-label="현장사진 확대 보기"><img class="banner-photo" id="banner-photo" alt="현수막 현장사진"><span class="banner-photo-zoom">🔍 사진 확대</span></div>
       <button type="button" class="banner-done-btn" id="banner-done-btn"><span class="banner-btn-ico" aria-hidden="true">✅</span>게첩완료</button>
       <div class="banner-done-hint">게첩이 완료되면 버튼을 누르세요</div>
-      <iframe class="banner-mapframe" id="banner-mapframe" title="찾아가는 위치 지도" loading="lazy"></iframe>
-      <div class="banner-match"><div class="banner-match-top"><span class="banner-match-label">📷 기존사진 위치와 위성사진 일치율</span><span class="banner-match-pct" id="banner-match-pct">-</span></div><div class="banner-match-track"><div class="banner-match-fill" id="banner-match-fill" style="width:0%"></div></div><div class="banner-match-note" id="banner-match-note"></div></div>
-      <div class="banner-actions"><a class="alt" id="banner-sat" href="#" target="_blank" rel="noopener"><span class="banner-btn-ico" aria-hidden="true">🛰️</span>카카오 스카이뷰</a><a class="road" id="banner-road" href="#" target="_blank" rel="noopener"><span class="banner-btn-ico" aria-hidden="true">📷</span>로드뷰</a></div><div class="banner-actions banner-actions-sub"><a id="banner-kakao" href="#" target="_blank" rel="noopener"><span class="banner-btn-ico" aria-hidden="true">🧭</span>카카오맵 연결</a></div>
+      <a class="banner-mapframe naver-map-panel" id="banner-mapframe" href="https://map.naver.com/p" target="_blank" rel="noopener noreferrer" aria-label="네이버지도에서 현수막 위치 크게 보기"><span class="naver-map-inner"><span class="naver-map-pin" aria-hidden="true"><span>N</span></span><span class="naver-map-title">네이버지도</span><span class="naver-map-place" id="banner-map-place">현수막 게첩 위치</span><span class="naver-map-open">지도 크게 보기 ↗</span></span></a>
+      <div class="banner-match"><div class="banner-match-top"><span class="banner-match-label">📷 기존사진 위치와 네이버 항공뷰 일치율</span><span class="banner-match-pct" id="banner-match-pct">-</span></div><div class="banner-match-track"><div class="banner-match-fill" id="banner-match-fill" style="width:0%"></div></div><div class="banner-match-note" id="banner-match-note"></div></div>
+      <div class="banner-actions"><a class="alt" id="banner-sat" href="#" target="_blank" rel="noopener noreferrer"><span class="banner-btn-ico" aria-hidden="true">🛰️</span>네이버 항공뷰</a><a class="road" id="banner-road" href="#" target="_blank" rel="noopener noreferrer" data-naver-street><span class="banner-btn-ico" aria-hidden="true">📷</span>네이버 거리뷰</a></div><div class="banner-actions banner-actions-sub"><a id="banner-naver" href="#" target="_blank" rel="noopener noreferrer"><span class="banner-btn-ico" aria-hidden="true">🧭</span>네이버지도 연결</a></div>
     </div>
     <button type="button" class="banner-scroll-indicator" id="banner-scroll-indicator" aria-label="상세 창 맨 위로 올리기" title="맨 위로"><span class="banner-scroll-hint"><span class="banner-scroll-label-down">스크롤</span><span class="banner-scroll-label-up">맨위로</span><span class="banner-scroll-arrow" aria-hidden="true">↓</span></span></button>
     </div>
@@ -3979,107 +3992,107 @@ button{min-height:40px}
           <div class="map-name" id="map-name" title="2-4 구간"><span class="map-sign-p" aria-hidden="true">P</span><span class="map-sign-txt" id="map-sign-txt"><span class="mn-pre">2-</span><span class="mn-num">4</span><span class="mn-tail">구간</span></span></div>
           <span class="map-arrow" id="map-arrow" aria-hidden="true"><svg viewBox="0 0 44 17" preserveAspectRatio="none" focusable="false"><rect x="1" y="6.5" width="27" height="4" rx="2" fill="currentColor"/><path d="M27 1.2 L42.5 8.5 L27 15.8 Z" fill="currentColor"/></svg></span>
           <div class="map-links" id="map-links">
-            <a class="map-link map-link-primary" id="map-generic" href="https://map.kakao.com/" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 열기</a>
-            <a class="map-link map-link-primary" data-zroute="2" href="https://map.kakao.com/link/to/2-4%20%EA%B5%AC%EA%B0%84,37.579970,126.968715"><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="106" href="https://map.kakao.com/link/to/9-9%20%EA%B5%AC%EA%B0%84,37.583732,126.985155" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="0" href="https://map.kakao.com/link/to/1-4%20%EA%B5%AC%EA%B0%84,37.585782,126.971649" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="1" href="https://map.kakao.com/link/to/2-1%20%EA%B5%AC%EA%B0%84,37.582186,126.964934" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="3" href="https://map.kakao.com/link/to/2-6%20%EA%B5%AC%EA%B0%84,37.583317,126.971017" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="4" href="https://map.kakao.com/link/to/2-7%20%EA%B5%AC%EA%B0%84,37.583184,126.972442" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="5" href="https://map.kakao.com/link/to/2-8%20%EA%B5%AC%EA%B0%84,37.581034,126.972101" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="6" href="https://map.kakao.com/link/to/2-11%20%EA%B5%AC%EA%B0%84,37.579616,126.972137" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="7" href="https://map.kakao.com/link/to/2-12%20%EA%B5%AC%EA%B0%84,37.580113,126.973297" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="8" href="https://map.kakao.com/link/to/2-13%20%EA%B5%AC%EA%B0%84,37.580134,126.973086" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="9" href="https://map.kakao.com/link/to/2-14%20%EC%97%B0%EB%AC%B4%EA%B4%80%20%EB%82%A8%EC%B8%A1,37.582938,126.971703" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="18" href="https://map.kakao.com/link/to/3-1%20%EA%B5%AC%EA%B0%84,37.578111,126.968553" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="19" href="https://map.kakao.com/link/to/3-2%20%EA%B5%AC%EA%B0%84,37.577127,126.969282" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="20" href="https://map.kakao.com/link/to/3-3%20%EA%B5%AC%EA%B0%84,37.572843,126.973786" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="21" href="https://map.kakao.com/link/to/3-4%20%EA%B5%AC%EA%B0%84,37.572711,126.968326" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="22" href="https://map.kakao.com/link/to/3-6%20%EA%B5%AC%EA%B0%84,37.572877,126.965306" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="23" href="https://map.kakao.com/link/to/3-8%20%EA%B5%AC%EA%B0%84,37.575463,126.966199" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="24" href="https://map.kakao.com/link/to/3-10%20%EA%B5%AC%EA%B0%84,37.577705,126.971020" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="25" href="https://map.kakao.com/link/to/3-11%20%EA%B5%AC%EA%B0%84,37.570796,126.974873" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="26" href="https://map.kakao.com/link/to/3-12%20%EA%B5%AC%EA%B0%84,37.577461,126.968862" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="27" href="https://map.kakao.com/link/to/3-14%20%EA%B5%AC%EA%B0%84,37.572041,126.973917" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="28" href="https://map.kakao.com/link/to/3-16%20%EA%B5%AC%EA%B0%84,37.577295,126.972429" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="29" href="https://map.kakao.com/link/to/3-17%20%EA%B5%AC%EA%B0%84,37.573928,126.964446" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="34" href="https://map.kakao.com/link/to/4-2%20%EA%B5%AC%EA%B0%84,37.585608,126.983719" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="35" href="https://map.kakao.com/link/to/4-3%20%EA%B5%AC%EA%B0%84,37.577973,126.983613" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="36" href="https://map.kakao.com/link/to/4-4%20%EA%B5%AC%EA%B0%84,37.582307,126.980392" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="37" href="https://map.kakao.com/link/to/4-5%20%EA%B5%AC%EA%B0%84,37.583890,126.980647" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="38" href="https://map.kakao.com/link/to/4-7%20%EA%B5%AC%EA%B0%84,37.577397,126.984987" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="39" href="https://map.kakao.com/link/to/4-9%20%EA%B5%AC%EA%B0%84,37.586613,126.984777" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="40" href="https://map.kakao.com/link/to/4-10%20%EA%B5%AC%EA%B0%84,37.579585,126.983882" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="41" href="https://map.kakao.com/link/to/4-11%20%EA%B5%AC%EA%B0%84,37.588559,126.982123" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="42" href="https://map.kakao.com/link/to/4-14%20%EA%B5%AC%EA%B0%84,37.587265,126.983673" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="43" href="https://map.kakao.com/link/to/4-15%20%EA%B5%AC%EA%B0%84,37.585993,126.983720" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="44" href="https://map.kakao.com/link/to/4-16%20%EA%B5%AC%EA%B0%84,37.586733,126.983965" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="45" href="https://map.kakao.com/link/to/4-17%20%EA%B5%AC%EA%B0%84,37.588211,126.981556" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="51" href="https://map.kakao.com/link/to/5-1%20%EA%B5%AC%EA%B0%84,37.593632,126.964038" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="52" href="https://map.kakao.com/link/to/5-2%20%EA%B5%AC%EA%B0%84,37.593754,126.963658" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="53" href="https://map.kakao.com/link/to/5-3%20%EA%B5%AC%EA%B0%84,37.601028,126.961858" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="54" href="https://map.kakao.com/link/to/5-4%20%EA%B5%AC%EA%B0%84,37.590933,126.962932" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="55" href="https://map.kakao.com/link/to/5-5%20%EA%B5%AC%EA%B0%84,37.603629,126.957567" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="56" href="https://map.kakao.com/link/to/5-6%20%EA%B5%AC%EA%B0%84,37.593261,126.965798" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="57" href="https://map.kakao.com/link/to/5-8%20%EA%B5%AC%EA%B0%84,37.594446,126.968931" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="58" href="https://map.kakao.com/link/to/5-9%20%EA%B5%AC%EA%B0%84,37.594214,126.966364" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="66" href="https://map.kakao.com/link/to/6-2%20%EA%B5%AC%EA%B0%84,37.612533,126.958171" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="67" href="https://map.kakao.com/link/to/6-5%20%EA%B5%AC%EA%B0%84,37.606322,126.963145" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="68" href="https://map.kakao.com/link/to/6-6%20%EA%B5%AC%EA%B0%84,37.609783,126.963938" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="69" href="https://map.kakao.com/link/to/6-7%20%EA%B5%AC%EA%B0%84,37.605445,126.967312" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="70" href="https://map.kakao.com/link/to/6-8%20%EA%B5%AC%EA%B0%84,37.615328,126.960992" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="71" href="https://map.kakao.com/link/to/6-9%20%EA%B5%AC%EA%B0%84,37.609155,126.966194" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="72" href="https://map.kakao.com/link/to/6-10%20%EA%B5%AC%EA%B0%84,37.604477,126.965694" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="73" href="https://map.kakao.com/link/to/6-11%20%EA%B5%AC%EA%B0%84,37.610579,126.971197" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="74" href="https://map.kakao.com/link/to/6-12%20%EA%B5%AC%EA%B0%84,37.616352,126.974717" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="75" href="https://map.kakao.com/link/to/6-13%20%EA%B5%AC%EA%B0%84,37.614742,126.975335" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="76" href="https://map.kakao.com/link/to/6-14%20%EA%B5%AC%EA%B0%84,37.607956,126.972813" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="77" href="https://map.kakao.com/link/to/6-15%20%EA%B5%AC%EA%B0%84,37.608899,126.975412" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="78" href="https://map.kakao.com/link/to/6-17%20%EA%B5%AC%EA%B0%84,37.610623,126.974884" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="79" href="https://map.kakao.com/link/to/6-18%20%EA%B5%AC%EA%B0%84,37.611948,126.975894" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="80" href="https://map.kakao.com/link/to/6-19%20%EA%B5%AC%EA%B0%84,37.610781,126.974341" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="81" href="https://map.kakao.com/link/to/6-21%20%EA%B5%AC%EA%B0%84,37.606856,126.956828" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="82" href="https://map.kakao.com/link/to/6-22%20%EA%B5%AC%EA%B0%84,37.609695,126.963204" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="83" href="https://map.kakao.com/link/to/6-25%20%EA%B5%AC%EA%B0%84,37.614521,126.955802" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="84" href="https://map.kakao.com/link/to/6-26%20%EA%B5%AC%EA%B0%84,37.612338,126.956838" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="85" href="https://map.kakao.com/link/to/6-27%20%EA%B5%AC%EA%B0%84,37.610678,126.967638" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="90" href="https://map.kakao.com/link/to/8-4%20%EA%B5%AC%EA%B0%84,37.575591,126.962057" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="91" href="https://map.kakao.com/link/to/8-8%20%EA%B5%AC%EA%B0%84,37.575299,126.963389" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="92" href="https://map.kakao.com/link/to/8-12%20%EA%B5%AC%EA%B0%84,37.571386,126.965086" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="93" href="https://map.kakao.com/link/to/8-14%20%EA%B5%AC%EA%B0%84,37.573466,126.963534" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="94" href="https://map.kakao.com/link/to/8-18%20%EA%B5%AC%EA%B0%84,37.578759,126.961969" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="99" href="https://map.kakao.com/link/to/9-2%20%EA%B5%AC%EA%B0%84,37.580545,126.989305" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="100" href="https://map.kakao.com/link/to/9-3%20%EA%B5%AC%EA%B0%84,37.583198,126.986221" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="101" href="https://map.kakao.com/link/to/9-4%20%EA%B5%AC%EA%B0%84,37.582658,126.989462" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="102" href="https://map.kakao.com/link/to/9-5%20%EA%B5%AC%EA%B0%84,37.578739,126.984707" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="103" href="https://map.kakao.com/link/to/9-6%20%EA%B5%AC%EA%B0%84,37.584172,126.984669" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="104" href="https://map.kakao.com/link/to/9-7%20%EA%B5%AC%EA%B0%84,37.583107,126.989161" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="105" href="https://map.kakao.com/link/to/9-8%20%EA%B5%AC%EA%B0%84,37.583115,126.989257" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="107" href="https://map.kakao.com/link/to/9-10%20%EA%B5%AC%EA%B0%84,37.578177,126.986798" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="108" href="https://map.kakao.com/link/to/10-1%20%EA%B5%AC%EA%B0%84,37.573107,126.987964" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="109" href="https://map.kakao.com/link/to/10-4%20%EA%B5%AC%EA%B0%84,37.573379,126.996848" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="110" href="https://map.kakao.com/link/to/10-5%20%EA%B5%AC%EA%B0%84,37.574794,126.991336" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="111" href="https://map.kakao.com/link/to/10-6%20%EA%B5%AC%EA%B0%84,37.574060,126.996454" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="112" href="https://map.kakao.com/link/to/10-8%20%EA%B5%AC%EA%B0%84,37.569682,126.981283" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="113" href="https://map.kakao.com/link/to/10-15%20%EA%B5%AC%EA%B0%84,37.571736,126.985754" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="114" href="https://map.kakao.com/link/to/10-17%20%EA%B5%AC%EA%B0%84,37.573883,126.997255" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="117" href="https://map.kakao.com/link/to/11-1%20%EA%B5%AC%EA%B0%84,37.575105,127.003068" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="118" href="https://map.kakao.com/link/to/11-2%20%EA%B5%AC%EA%B0%84,37.575767,127.007107" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="119" href="https://map.kakao.com/link/to/11-4%20%EA%B5%AC%EA%B0%84,37.574803,127.000327" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="120" href="https://map.kakao.com/link/to/11-5%20%EA%B5%AC%EA%B0%84,37.573305,126.999053" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="121" href="https://map.kakao.com/link/to/11-6%20%EA%B5%AC%EA%B0%84,37.572116,127.005545" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="122" href="https://map.kakao.com/link/to/11-8%20%EA%B5%AC%EA%B0%84,37.572202,127.006449" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
-            <a class="map-link map-link-primary" data-zroute="125" href="https://map.kakao.com/link/to/12-2%20%EA%B5%AC%EA%B0%84,37.576703,127.006860" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
+            <a class="map-link map-link-primary" id="map-generic" href="https://map.naver.com/p" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버지도 열기</a>
+            <a class="map-link map-link-primary" data-zroute="2" href="https://map.naver.com/p/directions/-/126.968715,37.579970,2-4%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer"><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="106" href="https://map.naver.com/p/directions/-/126.985155,37.583732,9-9%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="0" href="https://map.naver.com/p/directions/-/126.971649,37.585782,1-4%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="1" href="https://map.naver.com/p/directions/-/126.964934,37.582186,2-1%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="3" href="https://map.naver.com/p/directions/-/126.971017,37.583317,2-6%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="4" href="https://map.naver.com/p/directions/-/126.972442,37.583184,2-7%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="5" href="https://map.naver.com/p/directions/-/126.972101,37.581034,2-8%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="6" href="https://map.naver.com/p/directions/-/126.972137,37.579616,2-11%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="7" href="https://map.naver.com/p/directions/-/126.973297,37.580113,2-12%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="8" href="https://map.naver.com/p/directions/-/126.973086,37.580134,2-13%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="9" href="https://map.naver.com/p/directions/-/126.971703,37.582938,2-14%20%EC%97%B0%EB%AC%B4%EA%B4%80%20%EB%82%A8%EC%B8%A1,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="18" href="https://map.naver.com/p/directions/-/126.968553,37.578111,3-1%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="19" href="https://map.naver.com/p/directions/-/126.969282,37.577127,3-2%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="20" href="https://map.naver.com/p/directions/-/126.973786,37.572843,3-3%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="21" href="https://map.naver.com/p/directions/-/126.968326,37.572711,3-4%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="22" href="https://map.naver.com/p/directions/-/126.965306,37.572877,3-6%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="23" href="https://map.naver.com/p/directions/-/126.966199,37.575463,3-8%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="24" href="https://map.naver.com/p/directions/-/126.971020,37.577705,3-10%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="25" href="https://map.naver.com/p/directions/-/126.974873,37.570796,3-11%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="26" href="https://map.naver.com/p/directions/-/126.968862,37.577461,3-12%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="27" href="https://map.naver.com/p/directions/-/126.973917,37.572041,3-14%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="28" href="https://map.naver.com/p/directions/-/126.972429,37.577295,3-16%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="29" href="https://map.naver.com/p/directions/-/126.964446,37.573928,3-17%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="34" href="https://map.naver.com/p/directions/-/126.983719,37.585608,4-2%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="35" href="https://map.naver.com/p/directions/-/126.983613,37.577973,4-3%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="36" href="https://map.naver.com/p/directions/-/126.980392,37.582307,4-4%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="37" href="https://map.naver.com/p/directions/-/126.980647,37.583890,4-5%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="38" href="https://map.naver.com/p/directions/-/126.984987,37.577397,4-7%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="39" href="https://map.naver.com/p/directions/-/126.984777,37.586613,4-9%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="40" href="https://map.naver.com/p/directions/-/126.983882,37.579585,4-10%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="41" href="https://map.naver.com/p/directions/-/126.982123,37.588559,4-11%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="42" href="https://map.naver.com/p/directions/-/126.983673,37.587265,4-14%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="43" href="https://map.naver.com/p/directions/-/126.983720,37.585993,4-15%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="44" href="https://map.naver.com/p/directions/-/126.983965,37.586733,4-16%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="45" href="https://map.naver.com/p/directions/-/126.981556,37.588211,4-17%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="51" href="https://map.naver.com/p/directions/-/126.964038,37.593632,5-1%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="52" href="https://map.naver.com/p/directions/-/126.963658,37.593754,5-2%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="53" href="https://map.naver.com/p/directions/-/126.961858,37.601028,5-3%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="54" href="https://map.naver.com/p/directions/-/126.962932,37.590933,5-4%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="55" href="https://map.naver.com/p/directions/-/126.957567,37.603629,5-5%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="56" href="https://map.naver.com/p/directions/-/126.965798,37.593261,5-6%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="57" href="https://map.naver.com/p/directions/-/126.968931,37.594446,5-8%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="58" href="https://map.naver.com/p/directions/-/126.966364,37.594214,5-9%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="66" href="https://map.naver.com/p/directions/-/126.958171,37.612533,6-2%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="67" href="https://map.naver.com/p/directions/-/126.963145,37.606322,6-5%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="68" href="https://map.naver.com/p/directions/-/126.963938,37.609783,6-6%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="69" href="https://map.naver.com/p/directions/-/126.967312,37.605445,6-7%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="70" href="https://map.naver.com/p/directions/-/126.960992,37.615328,6-8%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="71" href="https://map.naver.com/p/directions/-/126.966194,37.609155,6-9%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="72" href="https://map.naver.com/p/directions/-/126.965694,37.604477,6-10%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="73" href="https://map.naver.com/p/directions/-/126.971197,37.610579,6-11%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="74" href="https://map.naver.com/p/directions/-/126.974717,37.616352,6-12%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="75" href="https://map.naver.com/p/directions/-/126.975335,37.614742,6-13%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="76" href="https://map.naver.com/p/directions/-/126.972813,37.607956,6-14%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="77" href="https://map.naver.com/p/directions/-/126.975412,37.608899,6-15%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="78" href="https://map.naver.com/p/directions/-/126.974884,37.610623,6-17%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="79" href="https://map.naver.com/p/directions/-/126.975894,37.611948,6-18%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="80" href="https://map.naver.com/p/directions/-/126.974341,37.610781,6-19%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="81" href="https://map.naver.com/p/directions/-/126.956828,37.606856,6-21%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="82" href="https://map.naver.com/p/directions/-/126.963204,37.609695,6-22%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="83" href="https://map.naver.com/p/directions/-/126.955802,37.614521,6-25%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="84" href="https://map.naver.com/p/directions/-/126.956838,37.612338,6-26%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="85" href="https://map.naver.com/p/directions/-/126.967638,37.610678,6-27%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="90" href="https://map.naver.com/p/directions/-/126.962057,37.575591,8-4%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="91" href="https://map.naver.com/p/directions/-/126.963389,37.575299,8-8%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="92" href="https://map.naver.com/p/directions/-/126.965086,37.571386,8-12%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="93" href="https://map.naver.com/p/directions/-/126.963534,37.573466,8-14%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="94" href="https://map.naver.com/p/directions/-/126.961969,37.578759,8-18%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="99" href="https://map.naver.com/p/directions/-/126.989305,37.580545,9-2%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="100" href="https://map.naver.com/p/directions/-/126.986221,37.583198,9-3%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="101" href="https://map.naver.com/p/directions/-/126.989462,37.582658,9-4%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="102" href="https://map.naver.com/p/directions/-/126.984707,37.578739,9-5%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="103" href="https://map.naver.com/p/directions/-/126.984669,37.584172,9-6%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="104" href="https://map.naver.com/p/directions/-/126.989161,37.583107,9-7%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="105" href="https://map.naver.com/p/directions/-/126.989257,37.583115,9-8%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="107" href="https://map.naver.com/p/directions/-/126.986798,37.578177,9-10%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="108" href="https://map.naver.com/p/directions/-/126.987964,37.573107,10-1%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="109" href="https://map.naver.com/p/directions/-/126.996848,37.573379,10-4%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="110" href="https://map.naver.com/p/directions/-/126.991336,37.574794,10-5%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="111" href="https://map.naver.com/p/directions/-/126.996454,37.574060,10-6%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="112" href="https://map.naver.com/p/directions/-/126.981283,37.569682,10-8%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="113" href="https://map.naver.com/p/directions/-/126.985754,37.571736,10-15%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="114" href="https://map.naver.com/p/directions/-/126.997255,37.573883,10-17%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="117" href="https://map.naver.com/p/directions/-/127.003068,37.575105,11-1%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="118" href="https://map.naver.com/p/directions/-/127.007107,37.575767,11-2%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="119" href="https://map.naver.com/p/directions/-/127.000327,37.574803,11-4%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="120" href="https://map.naver.com/p/directions/-/126.999053,37.573305,11-5%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="121" href="https://map.naver.com/p/directions/-/127.005545,37.572116,11-6%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="122" href="https://map.naver.com/p/directions/-/127.006449,37.572202,11-8%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
+            <a class="map-link map-link-primary" data-zroute="125" href="https://map.naver.com/p/directions/-/127.006860,37.576703,12-2%20%EA%B5%AC%EA%B0%84,,/-/car?c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기</a>
           </div>
         </div>
         <div class="map-sub" id="map-sub">청운효자동 · 노상 · 구획제 · 53면</div>
         <div class="map-loc" id="map-loc">필운대로</div>
       </div>
       <div class="photo-links" id="photo-links">
-        <a class="photo-link" id="photo-roadview" href="https://map.kakao.com/link/roadview/37.579970,126.968715" target="_blank" rel="noopener noreferrer">📷 실제 사진(로드뷰)</a>
-        <a class="photo-link" id="photo-satellite" href="https://www.google.com/maps/@?api=1&amp;map_action=map&amp;center=37.579970,126.968715&amp;zoom=19&amp;basemap=satellite" target="_blank" rel="noopener noreferrer">🛰️ 위성사진</a>
+        <a class="photo-link" id="photo-roadview" href="https://map.naver.com/p/entry/address/14134092.7004763,4520258.4121310,2-4%20%EA%B5%AC%EA%B0%84?c=19.00,0,0,0,adh" target="_blank" rel="noopener noreferrer" data-naver-street data-lat="37.579970" data-lng="126.968715" data-label="2-4 구간">📷 실제 사진(네이버 거리뷰)</a>
+        <a class="photo-link" id="photo-satellite" href="https://map.naver.com/p/entry/address/14134092.7004763,4520258.4121310,2-4%20%EA%B5%AC%EA%B0%84?c=19.00,0,0,2,dh" target="_blank" rel="noopener noreferrer">🛰️ 네이버 항공뷰</a>
       </div>
-      <iframe id="map-frame" class="map-frame" src="https://www.openstreetmap.org/export/embed.html?bbox=126.964424%2C37.576568%2C126.973007%2C37.583372&amp;layer=mapnik&amp;marker=37.579970%2C126.968715" title="선택한 구간·구획 위치 지도"></iframe>
+      <a id="map-frame" class="map-frame naver-map-panel" href="https://map.naver.com/p/entry/address/14134092.7004763,4520258.4121310,2-4%20%EA%B5%AC%EA%B0%84?c=17.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" aria-label="네이버지도에서 선택한 구간·구획 위치 크게 보기"><span class="naver-map-inner"><span class="naver-map-pin" aria-hidden="true"><span>N</span></span><span class="naver-map-title">네이버지도</span><span class="naver-map-place" id="map-frame-place">2-4 구간 · 필운대로</span><span class="naver-map-open">지도 크게 보기 ↗</span></span></a>
       <div id="map-zone-layout" class="map-zone-layout" hidden></div>
     </div>
     <div class="card" id="zone-list-card">
@@ -4112,7 +4125,7 @@ button{min-height:40px}
         <h2 class="card-title">🅿️ 노상·노외주차장 검색</h2>
         <span class="zone-result-count" id="pp-count"></span>
       </div>
-      <p class="card-sub">종로구 공영주차장을 이름·동·주소로 찾고, 노상·노외로 나눠 볼 수 있습니다. 주차장을 고르면 카카오맵 연결과 길찾기로 이어집니다.</p>
+      <p class="card-sub">종로구 공영주차장을 이름·동·주소로 찾고, 노상·노외로 나눠 볼 수 있습니다. 주차장을 고르면 네이버지도 연결과 길찾기로 이어집니다.</p>
       <form class="zone-search-form" id="pp-search-form" role="search" autocomplete="off">
         <input id="pp-search" class="input" type="search" enterkeyhint="search" placeholder="예: 서인사마당, 견지동, 청계, 비봉" autocomplete="off" aria-label="노상·노외주차장 검색">
         <button type="submit" class="zone-search-btn">찾기</button>
@@ -4272,6 +4285,93 @@ button{min-height:40px}
   <span class="to-top-label" aria-hidden="true">TOP</span>
 </button>
 
+<script id="naver-map-links">
+(function(){
+  function mercator(lat,lng){
+    lat=Number(lat); lng=Number(lng);
+    return {
+      x:6378137*lng*Math.PI/180,
+      y:6378137*Math.log(Math.tan(Math.PI/4+(lat*Math.PI/180)/2))
+    };
+  }
+  function entry(lat,lng,label,zoom,layer,mode){
+    var p=mercator(lat,lng);
+    return 'https://map.naver.com/p/entry/address/'+p.x.toFixed(7)+','+p.y.toFixed(7)+','+encodeURIComponent(label||'선택 위치')+'?c='+Number(zoom||17).toFixed(2)+',0,0,'+(layer||0)+','+(mode||'dh');
+  }
+  function panoId(feature){
+    if(!feature) return '';
+    var p=feature.properties||{};
+    var candidates=[feature.id,p.id,p.panoid,p.panoId,p.panoramaId,p.panorama_id,p.pid];
+    for(var i=0;i<candidates.length;i++){
+      if(typeof candidates[i]==='string' && /^[A-Za-z0-9_-]{16,}$/.test(candidates[i])) return candidates[i];
+    }
+    return '';
+  }
+  function panoHeading(feature){
+    var p=(feature&&feature.properties)||{};
+    var v=Number(p.heading!=null?p.heading:(p.angle!=null?p.angle:p.yaw));
+    return isFinite(v)?v:0;
+  }
+  function openStreet(lat,lng,label,fallback){
+    var win=window.open('about:blank','_blank');
+    if(win){
+      try{
+        win.document.write('<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>네이버 거리뷰 여는 중</title></head><body style="font-family:sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;color:#0F2A5B"><p style="font-weight:800">네이버 거리뷰를 여는 중입니다…</p></body></html>');
+        win.document.close();
+      }catch(e){}
+    }
+    function go(url){
+      if(win && !win.closed) win.location.replace(url);
+      else window.location.href=url;
+    }
+    if(!window.fetch){ go(fallback); return; }
+    var controller=('AbortController' in window)?new AbortController():null;
+    var timer=controller?setTimeout(function(){controller.abort();},3500):null;
+    // One request per explicit 거리뷰 click: find the nearest Naver panorama.
+    fetch('https://map.naver.com/p/api/panorama/nearby/'+encodeURIComponent(lng)+'/'+encodeURIComponent(lat),{
+      credentials:'omit',
+      referrerPolicy:'no-referrer',
+      signal:controller?controller.signal:undefined
+    }).then(function(res){
+      if(!res.ok) throw new Error('nearby panorama unavailable');
+      return res.json();
+    }).then(function(data){
+      var features=(data&&data.features)||[];
+      var best=null,bestDist=Infinity;
+      features.forEach(function(f){
+        var id=panoId(f), c=f&&f.geometry&&f.geometry.coordinates;
+        if(!id||!c||c.length<2) return;
+        var dx=(Number(c[0])-Number(lng))*88000;
+        var dy=(Number(c[1])-Number(lat))*111000;
+        var d=dx*dx+dy*dy;
+        if(d<bestDist){bestDist=d;best=f;}
+      });
+      if(!best) throw new Error('no nearby panorama');
+      go('https://map.naver.com/p?c=18.00,0,0,0,adh&p='+encodeURIComponent(panoId(best))+','+panoHeading(best).toFixed(2)+',10,80,Float');
+    }).catch(function(){
+      go(fallback);
+    }).finally(function(){
+      if(timer) clearTimeout(timer);
+    });
+  }
+  window.NaverMapLinks={
+    map:function(lat,lng,label,zoom){return entry(lat,lng,label,zoom||17,0,'dh');},
+    aerial:function(lat,lng,label){return entry(lat,lng,label,19,2,'dh');},
+    streetFallback:function(lat,lng,label){return entry(lat,lng,label,19,0,'adh');},
+    route:function(lat,lng,label){
+      return 'https://map.naver.com/p/directions/-/'+Number(lng).toFixed(6)+','+Number(lat).toFixed(6)+','+encodeURIComponent(label||'목적지')+',,/-/car?c=15.00,0,0,0,dh';
+    }
+  };
+  document.addEventListener('click',function(e){
+    var a=e.target.closest?e.target.closest('a[data-naver-street]'):null;
+    if(!a) return;
+    var lat=a.dataset.lat,lng=a.dataset.lng,label=a.dataset.label||'선택 위치';
+    if(!lat||!lng) return;
+    e.preventDefault();
+    openStreet(lat,lng,label,a.href);
+  });
+})();
+</script>
 <script>
   // ▼▼ 날짜별 관리A조 근무자·순찰구역 (2026년 12월 · 2027년 1월 확정 근무표) ▼▼
   const DUTY_INFO = {
@@ -4573,17 +4673,16 @@ button{min-height:40px}
         return;
       }
       listEl.innerHTML = rows.map(p => {
-        const label = encodeURIComponent(p.name + ' 공영주차장');
-        const mapUrl = 'https://map.kakao.com/link/map/' + label + ',' + p.lat + ',' + p.lon;
-        const routeUrl = 'https://map.kakao.com/link/to/' + label + ',' + p.lat + ',' + p.lon;
+        const mapUrl = window.NaverMapLinks.map(p.lat, p.lon, p.name + ' 공영주차장');
+        const routeUrl = window.NaverMapLinks.route(p.lat, p.lon, p.name + ' 공영주차장');
         return '<div class="pp-item' + (p.kind === '노외' ? ' pp-off-item' : '') + '">' +
           '<div class="pp-top"><span class="pp-name">' + escapeHtml(p.name) + '</span>' +
           '<span class="pp-badge' + (p.kind === '노외' ? ' off' : '') + '">' + p.kind + '</span>' +
           '<span class="pp-op">' + escapeHtml(p.op) + '</span></div>' +
           '<div class="pp-addr">' + escapeHtml(p.dong) + ' · ' + escapeHtml(p.addr) + '</div>' +
           '<div class="pp-meta">' + p.spaces.toLocaleString() + '면 · ' + escapeHtml(p.fee) + ' · ' + escapeHtml(p.hours) + '</div>' +
-          '<div class="pp-actions"><a class="pp-map" href="' + mapUrl + '" target="_blank" rel="noopener noreferrer">🧭 카카오맵 연결</a>' +
-          '<a class="pp-route" href="' + routeUrl + '" target="_blank" rel="noopener noreferrer">🚗 길찾기</a></div></div>';
+          '<div class="pp-actions"><a class="pp-map" href="' + mapUrl + '" target="_blank" rel="noopener noreferrer">🧭 네이버지도 연결</a>' +
+          '<a class="pp-route" href="' + routeUrl + '" target="_blank" rel="noopener noreferrer">🚗 네이버 길찾기</a></div></div>';
       }).join('');
     }
     input.addEventListener('input', render);
@@ -5224,7 +5323,7 @@ button{min-height:40px}
     }
   });
 
-  // ---- 지도·길찾기 (앱 내 지도 핀 + 카카오맵) ----
+  // ---- 지도·길찾기 (네이버지도 패널·거리뷰·항공뷰) ----
   const mapCardEl = document.getElementById('map-card');
   const mapNameEl = document.getElementById('map-name');
   const mapSignTxtEl = document.getElementById('map-sign-txt');
@@ -5268,23 +5367,19 @@ button{min-height:40px}
     return { lat: lat, lng: lng };
   }
 
-  function mapEmbedUrl(lat, lng, zoom) {
-    lat = Number(lat); lng = Number(lng); zoom = Number(zoom) || 16;
-    const z = Math.max(12, Math.min(19, zoom));
-    const spanLng = 400 * 360 / (256 * Math.pow(2, z));
-    const spanLat = spanLng * Math.cos(lat * Math.PI / 180);
-    const w = (lng - spanLng / 2).toFixed(6), e = (lng + spanLng / 2).toFixed(6);
-    const s = (lat - spanLat / 2).toFixed(6), n = (lat + spanLat / 2).toFixed(6);
-    return `https://www.openstreetmap.org/export/embed.html?bbox=${w}%2C${s}%2C${e}%2C${n}&layer=mapnik&marker=${lat}%2C${lng}`;
+  function naverPanelUrl(lat, lng, label, zoom) {
+    return window.NaverMapLinks.map(lat, lng, label || '선택 위치', zoom || 17);
   }
 
   function applyMapTarget(t, scroll) {
     if (!t || !isFinite(t.lat) || !isFinite(t.lng)) return;
     mapSel = t;
     const lat = to6(t.lat), lng = to6(t.lng);
-    mapFrameEl.setAttribute('src', mapEmbedUrl(lat, lng, t.zoom));
-    if (photoRoadviewEl) photoRoadviewEl.href = 'https://map.kakao.com/link/roadview/' + lat + ',' + lng;
-    if (photoSatelliteEl) photoSatelliteEl.href = 'https://www.google.com/maps/@?api=1&map_action=map&center=' + lat + ',' + lng + '&zoom=19&basemap=satellite';
+    mapFrameEl.href = naverPanelUrl(lat, lng, t.name || t.loc || '선택 위치', t.zoom || 17);
+    const mapFramePlaceEl = document.getElementById('map-frame-place');
+    if (mapFramePlaceEl) mapFramePlaceEl.textContent = [t.name, t.loc].filter(Boolean).join(' · ');
+    if (photoRoadviewEl) { photoRoadviewEl.href = window.NaverMapLinks.streetFallback(lat, lng, t.name || t.loc || '선택 위치'); photoRoadviewEl.dataset.lat = lat; photoRoadviewEl.dataset.lng = lng; photoRoadviewEl.dataset.label = t.name || t.loc || '선택 위치'; }
+    if (photoSatelliteEl) photoSatelliteEl.href = window.NaverMapLinks.aerial(lat, lng, t.name || t.loc || '선택 위치');
     if (typeof t.zoneIdx === 'number' && mapLinksEl) {
       let matched = false;
       mapLinksEl.querySelectorAll('a[data-zroute]').forEach(a => {
@@ -5293,7 +5388,11 @@ button{min-height:40px}
         if (hit) matched = true;
       });
       const gen = document.getElementById('map-generic');
-      if (gen) gen.hidden = matched;
+      if (gen) {
+        gen.hidden = matched;
+        gen.href = window.NaverMapLinks.route(lat, lng, t.name || t.loc || '선택 위치');
+        gen.innerHTML = '<span class="ml-ico" aria-hidden="true">🧭</span>네이버 길찾기';
+      }
       activeLinkIdx = t.zoneIdx;
     }
     setMapName(t.name);
@@ -5424,7 +5523,7 @@ button{min-height:40px}
       return -1;
     }
     function revealLayout() {
-      // '보기' 후 지도·길찾기 카드 상단(배지·카카오맵·지도·위치 도면)이 한 화면에 보이도록 카드로 스크롤.
+      // '보기' 후 지도·길찾기 카드 상단(배지·네이버지도·지도·위치 도면)이 한 화면에 보이도록 카드로 스크롤.
       // 키보드 닫힘/지도 iframe 로딩으로 위치가 밀릴 수 있어 한 번 더 맞춘다.
       const card = document.getElementById('map-card');
       const el = document.getElementById('map-zone-layout');
@@ -5713,7 +5812,7 @@ const ZL_POI = {
   "19-10 구간": [["네일리본","🛍️",37.574968,127.02124,3],["서울숭신초등학교병…","🏫",37.575471,127.020255,2],["들림교회","⛪",37.576132,127.021659,2],["대박마트","🛍️",37.576296,127.021982,2],["현대부동산","🏢",37.576357,127.021985,3],["CU","🏪",37.576663,127.021436,2],["포도나무베이커리","🥐",37.576514,127.022034,3],["피자마루","🍽️",37.576586,127.02194,3],["삼우축산마트","🛍️",37.57663,127.021972,2]],
   "숭인도담공영주차장(지상)": [["숭인에스하임","🏢",37.57866,127.02123,4],["동숭떡방앗간","🛍️",37.578079,127.021805,3],["GS25","🏪",37.57838,127.021845,2],["삼일 공인중개사","🏢",37.578745,127.021639,3]]
 };
-/* ── 인접도로 (2027-01-01 OSM 도로 현황 + 카카오맵 로드뷰 참고) ──
+/* ── 인접도로 (2027-01-01 네이버 지도·항공뷰·거리뷰 기준으로 재검토) ──
    구간·구획을 구분할 수 있게 주변 이름 있는 도로를 연한 회색으로 함께 그린다.
    [도로명, 등급(2~5), [[구획 중심 기준 동/북 m 좌표...]...]] · 본선 도로는 노외·비도로만 포함 */
 const ZL_ADJ = {"1-4 구간":[["자하문로28길",2,[[[39,-11],[0,10]]]],["자하문로30길",2,[[[-42,-78],[-63,-41],[-85,-32]]]],["자하문로26길",2,[[[2,-85],[-2,-75]]]]],"2-1 구간":[["옥인5길",2,[[[-18,-29],[-3,1],[-10,28],[48,40],[9,74],[0,97],[5,108],[2,134],[12,144],[-2,188],[1,194],[45,201],[61,186],[110,183]],[[-10,28],[-30,82],[-38,84],[-63,48],[-86,41]]]],["옥인길",2,[[[191,-136],[143,-125],[-21,-27],[-89,-10]],[[-3,-41],[17,-19]]]],["옥인6길",2,[[[-67,-17],[-28,-84],[-24,-140]]]],["옥인4길",2,[[[95,-96],[104,-80],[62,-56],[67,-45],[32,-32],[17,-19],[32,1],[50,-10]]]]],"2-4 구간":[["필운대로9길",2,[[[-73,246],[-131,250],[-161,191]]]],["필운대로7길",2,[[[-63,229],[-57,187],[-61,163]],[[-114,193],[-119,174],[-97,149]]]],["필운대로6길",2,[[[-20,137],[15,140]],[[41,46],[76,43]]]],["필운대로2길",3,[[[62,-210],[85,-162]]]]],"2-6 구간":[["자하문로",5,[[[-36,-85],[-55,-18],[-56,58]]]],["효자로",4,[[[54,56],[-56,58]]]],["효자로13길",2,[[[54,56],[53,-36]]]],["자하문로23길",2,[[[-77,-2],[-66,-3]]]]],"2-7 구간":[["효자로13길",2,[[[-72,70],[-72,-21],[6,-6],[5,-44],[14,-64]]]],["자하문로24길",2,[[[-46,-95],[14,-64]]]],["창의문로",4,[[[23,63],[23,79]]]]],"2-8 구간":[["자하문로16길",3,[[[-109,47],[90,80]],[[-69,53],[-67,32]]]],["자하문로14길",2,[[[-25,10],[-26,-17]],[[-16,-33],[-20,-17],[-26,-17]]]],["자하문로24길",2,[[[-32,59],[-32,88],[-22,127]]]],["자하문로12길",2,[[[-5,-138],[9,-96],[7,-26]],[[-31,-109],[-14,-108],[-5,-138],[21,-126]]]]],"2-11 구간":[["자하문로10길",2,[[[-9,8],[-11,-21]],[[-8,-35],[-19,-37],[-20,-33]]]],["자하문로",5,[[[-68,-17],[-79,50]],[[-57,-71],[-68,-17]]]],["자하문로9길",3,[[[-80,-17],[-68,-17]]]],["자하문로11길",2,[[[-71,-2],[-92,-3]]]]],"2-12 구간":[["효자로",4,[[[42,-39],[36,51]]]],["자하문로12길",2,[[[-64,-54],[-47,-58]]]]],"2-13 구간":[["효자로",4,[[[61,-41],[55,49]]]],["자하문로12길",2,[[[-81,-35],[-78,-41],[-42,-47],[-46,-56]],[[-78,4],[-66,-26]]]],["자하문로10길",3,[[[-45,-81],[2,-86]]]]],"2-14 연무관 남측":[["자하문로24길",2,[[[-7,6],[-4,-16],[-16,-27]],[[19,-68],[79,-37]]]],["효자로13길",2,[[[-8,85],[-7,6],[71,21],[70,-17],[79,-37]]]],["자하문로",3,[[[-16,-93],[-12,-81]]]]],"누상공영주차장":[["옥인6길",2,[[[-24,8],[21,13]],[[-56,-67],[-5,-84],[26,-58]]]],["옥인6가길",2,[[[70,19],[21,13]],[[79,-46],[78,5],[61,18]]]],["옥인3길",2,[[[78,5],[83,1]]]]],"서울맹학교 (야간)":[["필운대로13길",2,[[[68,-47],[4,-32],[-22,-17],[-29,1],[-21,17],[-22,28],[-51,40],[-62,59]]]],["필운대로",4,[[[76,-47],[45,-53],[34,-59],[7,-94]]]],["필운대로11길",2,[[[-82,-15],[-63,-64]]]],["필운대로10길",2,[[[76,-50],[76,-47]]]]],"세종마을신교공영주차장":[["자하문로",5,[[[-18,-20],[-7,18],[0,25],[9,67]],[[63,-27],[51,69]]]],["필운대로",4,[[[63,-27],[7,-25],[-68,-10]]]],["자하문로26길",3,[[[56,21],[84,29]]]],["자하문로23길",2,[[[-44,-81],[-36,-71],[24,-87]]]]],"옥인제1공영주차장":[["필운대로9가길",2,[[[-17,-28],[-41,22],[-91,27]]]],["필운대로",4,[[[21,72],[36,16],[53,-20],[75,-51]],[[21,87],[21,72]]]],["필운대로9길",2,[[[75,-51],[17,-47]]]],["필운대로7길",2,[[[32,-45],[27,-82]]]]],"옥인제2공영주차장(경차4구획)":[["필운대로9길",2,[[[30,-2],[-24,19],[-61,11]]]],["옥인4길",2,[[[30,-78],[9,-67],[14,-56],[-22,-42],[-36,-30],[-21,-10],[-3,-21]]]],["옥인5길",2,[[[-71,-40],[-56,-10],[-63,17],[-5,29],[-44,63]],[[-63,17],[-67,26]]]],["옥인길",2,[[[-56,-52],[-36,-30]]]]],"유휴지 옥인1":[["필운대로9가길",2,[[[-4,-7],[-28,42],[-78,48]]]],["필운대로9길",2,[[[88,-30],[30,-26],[0,-85],[-90,-22]]]],["필운대로7길",2,[[[45,-25],[41,-77]]]],["필운대로",4,[[[40,67],[66,0],[88,-30]]]]],"유휴지 옥인2":[["필운대로7길",2,[[[-18,54],[-22,2],[16,-27],[75,-43]],[[35,32],[41,-9],[37,-34]]]],["필운대로",4,[[[3,79],[25,49],[75,-43]]]],["옥인1길",2,[[[1,-48],[-9,-61]]]],["필운대로9길",2,[[[25,49],[-33,53],[-63,-6]]]]],"효자공영주차장(구간)":[["자하문로",5,[[[3,-71],[-22,15],[-23,92]]]],["자하문로21길",2,[[[-34,15],[-88,15]],[[-88,15],[-87,-5],[-93,-15]]]],["자하문로23길",2,[[[-84,41],[-61,32],[-32,30]]]],["자하문로24길",2,[[[79,-36],[53,0],[35,58],[-22,46]],[[87,-2],[90,-24],[79,-36]]]]],"3-1 구간":[["필운대로1길",3,[[[-83,-33],[-7,-43],[35,-78]]]],["필운대로",4,[[[34,34],[36,39],[50,38]],[[70,51],[73,50]]]],["필운대로2길",3,[[[76,-5],[89,25]]]],["자하문로5길",2,[[[82,-40],[76,-39]]]]],"3-2 구간":[["필운대로",4,[[[-1,-4],[-14,-95]],[[12,104],[11,69],[-1,-4]]]],["자하문로5길",2,[[[176,58],[11,69]],[[97,84],[127,85],[128,73],[140,68],[141,60]]]],["필운대로2길",3,[[[12,104],[35,152]]]],["사직로9가길",2,[[[-41,-25],[-45,-37],[-23,-47],[-32,-71],[-14,-95]]]]],"3-3 구간":[["새문안로5길",3,[[[69,15],[86,-94]]]],["새문안로3길",3,[[[-101,-17],[-100,28]]]]],"3-4 구간":[["경희궁길",3,[[[320,-279],[318,-228],[324,-178],[319,-166],[24,84]],[[24,84],[-53,142],[-83,175]]]],["경희궁3가길",3,[[[-82,74],[-126,15],[-135,-16],[-150,-43],[-162,-55],[-182,-54],[-196,-33]]]],["경희궁3길",3,[[[24,84],[-30,45],[-55,39],[-65,42],[-103,117],[-61,149]]]],["경희궁1가길",2,[[[124,-67],[94,-56],[60,-53],[36,-43],[17,-28],[4,-2]]]]],"3-6 구간":[["사직로6길",3,[[[37,-80],[15,-9],[5,-2]]]],["사직로",5,[[[-85,-38],[3,67]],[[3,67],[21,90]]]],["경희궁3나길",3,[[[33,-61],[78,-46],[90,9]]]]],"3-8 구간":[["사직로7길",2,[[[-61,-44],[-89,-25]],[[-84,-5],[-40,14]]]],["사직로9길",3,[[[0,86],[21,76]]]]],"3-10 구간":[["자하문로1나길",2,[[[23,-6],[44,-55],[46,-75]]]],["자하문로5가길",2,[[[2,49],[-2,39]]]],["자하문로7길",2,[[[40,52],[28,35]]]],["자하문로1가길",2,[[[74,-36],[68,-9],[53,11]]]]],"3-11 구간":[["새문안로",5,[[[64,-58],[-14,-66]],[[-37,-80],[56,-76]]]],["새문안로9길",3,[[[93,2],[55,68]]]],["세종대로23길",3,[[[-29,90],[-2,90]]]]],"3-12 구간":[["필운대로1길",2,[[[-66,32],[-35,29],[8,-6],[36,-41]],[[8,-6],[-26,-53]]]],["필운대로",4,[[[49,67],[48,32],[36,-41]]]],["자하문로1길",2,[[[36,-41],[69,-65]],[[76,-13],[76,-30]]]],["사직로9가길",2,[[[-84,-34],[-36,-43],[-26,-53],[-4,-62]],[[-30,-49],[-40,-67]]]]],"3-14 구간":[["세종대로23길",3,[[[-59,-48],[82,-47]]]],["새문안로5가길",2,[[[71,11],[31,63]]]],["새문안로5길",3,[[[71,11],[82,-47]]]]],"3-16 구간":[["자하문로",2,[[[5,-79],[-42,71]],[[-52,21],[-26,28]]]],["자하문로6길",2,[[[32,-1],[26,90]],[[27,68],[14,67],[15,54],[28,55]]]],["자하문로1가길",2,[[[-26,-83],[-57,36],[-72,56]]]],["자하문로1길",3,[[[-26,-83],[5,-79]]]]],"3-17 구간":[["인왕산로1길",3,[[[6,95],[-26,-16],[-40,-37],[-46,-40],[-67,-16],[-89,25]]]],["사직로",5,[[[94,2],[49,-40]],[[62,-49],[96,-14]]]],["송월1길",2,[[[-38,-34],[-10,-86],[12,-98]]]],["사직로1가길",3,[[[-64,-57],[-46,-40]]]]],"사직공영주차장":[["사직로7길",2,[[[-66,51],[-33,45],[-14,12],[5,-40]],[[-73,-32],[-39,-31],[-7,-12]]]],["사직로",5,[[[80,-7],[56,-21],[-36,-55]],[[-26,-63],[48,-37],[94,-8]]]],["경희궁길",3,[[[48,-37],[81,-38]]]],["인왕산로",4,[[[87,31],[-17,85]]]]],"수도교회 부설주차장":[["사직로7길",2,[[[15,5],[37,-3],[57,13],[90,17]],[[57,13],[15,38],[16,46],[59,64]]]],["인왕산로1길",3,[[[10,63],[-2,47],[-10,19],[-31,-17]],[[-31,-17],[-37,-35]]]],["사직로5길",2,[[[28,-60],[22,-52],[22,-28],[30,-26],[67,-55]]]]],"스페이스본상가 협력주차장":[["경희궁4길",3,[[[48,33],[0,-41],[-59,-62]],[[0,-41],[11,-57]]]],["사직로8길",4,[[[29,46],[87,11]]]]],"인왕산길주차장":[["사직로9길",3,[[[-40,43],[-4,9],[19,-5]],[[19,-5],[66,-47]]]],["인왕산로",4,[[[33,-77],[0,-28],[-68,19]]]]],"4-2 구간":[["북촌로5나길",2,[[[-61,-65],[-61,-31],[-27,-20],[-14,-22]]]]],"4-3 구간":[["윤보선길",3,[[[-7,24],[29,-92]],[[17,-52],[-16,-61]]]],["북촌로1길",2,[[[26,-84],[75,-73]]]]],"4-4 구간":[["청와대로",4,[[[-11,-42],[-15,28],[-34,71]],[[-59,90],[-40,64],[-25,29],[-18,-5],[-20,-49]]]],["삼청로",4,[[[-5,-36],[45,-83]],[[40,-77],[23,-91]]]],["팔판길",2,[[[50,35],[20,-14],[-5,-36],[-19,-36]]]]],"4-5 구간":[["삼청로7가길",2,[[[14,-3],[5,24],[-7,120],[-16,136],[-25,138],[-35,130],[-24,68],[-25,0]],[[-24,68],[-107,65]]]],["삼청로7나길",2,[[[-25,0],[-26,-57],[-68,-56],[-69,-20],[-46,-20],[-45,-56]]]],["팔판길",2,[[[73,-4],[58,-39],[44,-110],[27,-140]]]],["삼청로",4,[[[104,-106],[111,-8],[131,73]]]]],"4-7 구간":[["북촌로",4,[[[75,13],[46,91]]]],["북촌로2길",2,[[[60,54],[72,53]]]],["윤보선길",2,[[[-95,-21],[-80,-60]]]]],"4-9 구간":[["와룡공원길",4,[[[46,-22],[79,33]]]],["북촌로15길",2,[[[-100,22],[-102,-37]],[[-49,-78],[-44,-92]]]]],"4-10 구간":[["북촌로5길",3,[[[83,-32],[-16,-18]],[[-16,-18],[-53,-13]]]],["북촌로7길",2,[[[43,78],[16,92]]]]],"4-11 구간":[["삼청로",4,[[[-39,-51],[-25,-25],[35,37],[44,72]]]],["삼청로11길",2,[[[-25,-25],[-45,-18],[-80,-27],[-85,11]],[[-80,-27],[-87,-28]]]],["삼청로10길",2,[[[-3,-45],[-39,-51]]]]],"4-14 구간":[["북촌로15길",2,[[[-3,-50],[-7,-86]]]]],"4-15 구간":[["북촌로5나길",2,[[[-27,-62],[-14,-65]]]],["북촌로",4,[[[5,82],[-7,91]]]]],"4-16 구간":[["북촌로15길",2,[[[-29,9],[-30,-50]]]]],"4-17 구간":[["삼청로10길",2,[[[47,-7],[11,-12]]]],["삼청로11길",2,[[[25,14],[5,20],[-30,12],[-35,50]],[[-30,12],[-52,-1]]]],["삼청로9길",2,[[[-26,-69],[-32,-25],[-58,9]]]]],"삼청동주민센터공영":[["삼청로",4,[[[18,-65],[24,-44],[24,-12],[14,13],[10,62],[-4,91]]]]],"삼청제1공영주차장":[["삼청로10길",2,[[[1,-55],[-4,-50],[-22,51],[-59,46]]]],["북촌로",4,[[[78,-22],[1,-55]]]],["삼청로",4,[[[-55,-41],[-59,49],[-45,72]]]]],"삼청제1공영주차장(야간전용)":[["북촌로",4,[[[69,1],[-30,-43]],[[84,-40],[81,-21],[69,1]]]],["삼청로10길",2,[[[-30,-43],[-36,-39],[-54,63]]]],["삼청로",4,[[[-86,-29],[-90,15]]]]],"삼청제2공영주차장":[["삼청로11길",2,[[[48,12],[29,18],[-6,10],[-12,48]],[[-6,10],[-28,-3]]]],["삼청로9길",2,[[[2,-95],[-8,-27],[-34,7]]]],["삼청로",4,[[[36,-71],[35,-11],[48,12]]]],["삼청로10길",2,[[[71,-9],[34,-14]]]]],"삼청제3공영주차장":[["삼청로7가길",2,[[[24,-74],[15,-46],[3,50],[-6,66],[-15,68],[-25,59],[-14,-3],[-15,-71]],[[-14,-3],[-73,-5]]]],["삼청로7길",4,[[[32,-74],[-15,-71]]]],["삼청로7나길",2,[[[-15,-71],[-16,-80]]]]],"5-1 구간":[["창의문로10길",3,[[[76,-66],[20,-45],[7,-33],[-22,96]]]],["백석동길",3,[[[49,11],[100,-20]]]],["창의문로",4,[[[50,-93],[17,-89],[-3,-96]]]],["창의문로12길",3,[[[114,29],[101,34],[83,56],[47,54],[41,71],[24,87],[12,87],[-23,104]]]]],"5-2 구간":[["자하문로",5,[[[-3,86],[23,-78]],[[23,-78],[29,-98]]]],["창의문로10길",3,[[[54,-59],[37,-40],[11,82]]]],["창의문로11길",3,[[[-11,74],[-45,56],[-46,46],[-72,34],[-80,15],[-94,14]]]],["창의문로12길",3,[[[81,41],[75,58],[58,74],[45,73],[10,90]]]]],"5-3 구간":[["세검정로6길",3,[[[-246,-25],[-195,-35],[-151,-31],[-26,-82],[13,-104],[41,-106],[63,-99],[76,-80],[81,-64],[73,-43],[48,-13],[-10,39],[-25,70]],[[-25,70],[-45,72]]]],["자하문로42길",3,[[[81,-64],[90,-73],[111,-140],[110,-172]],[[113,-147],[78,-145],[77,-162]]]],["세검정로6라길",3,[[[-25,70],[-28,108],[-24,145],[8,237]]]],["자하문로",3,[[[-102,-148],[-150,-106],[-226,-57]],[[-187,-113],[-212,-170]]]]],"5-4 구간":[["창의문로7길",3,[[[35,52],[17,89],[25,110]]]],["창의문로5길",3,[[[70,89],[61,69],[65,56],[99,-7],[95,-60],[87,-84]]]],["창의문로5나길",3,[[[97,4],[95,22],[105,61]],[[131,-6],[100,-32]]]]],"5-5 구간":[["홍지문4길",3,[[[16,-70],[-16,-67]]]]],"5-6 구간":[["창의문로10길",3,[[[-12,-14],[-37,-29],[-79,-25]]]],["자하문로40길",3,[[[10,14],[7,46],[13,72],[7,85]],[[7,85],[-2,96]]]],["백석동1가길",3,[[[8,58],[35,60],[47,81]]]],["인왕산로",4,[[[39,-83],[67,-17]]]]],"5-8 구간":[["백석동길",3,[[[-142,-57],[-79,-46],[-25,-28],[46,16],[63,35],[79,71],[63,139],[49,147],[15,149],[-15,165]],[[-78,145],[-90,124],[-103,127]]]],["북악산로",4,[[[-127,-102],[-87,-63],[-32,-46],[38,-2],[71,28],[89,60],[70,143]]]],["백석동1길",3,[[[-92,-48],[-26,9],[-14,10],[21,37]],[[-10,80],[-11,52],[-26,9]]]],["백석동1가길",3,[[[-63,-24],[-68,-4],[-86,14],[-67,26],[-74,44]],[[-162,-26],[-146,-31],[-112,-18],[-80,-11],[-65,-13]]]]],"5-9 구간":[["자하문로40길",3,[[[-42,-20],[-52,-10],[-42,6],[-74,60]]]],["백석동길",3,[[[2,-66],[40,-29],[85,-31]]]],["자하문로38길",3,[[[-51,-12],[-82,-34]]]],["자하문로40가길",3,[[[-66,-23],[-90,13]]]]],"무계원공영":[["창의문로7길",3,[[[-1,-26],[-18,11],[2,52],[14,54],[29,87]]]],["창의문로5가길",3,[[[35,11],[20,1],[-38,-68]]]],["창의문로5길",3,[[[35,11],[26,-9],[47,-58]]]],["창의문로5나길",3,[[[60,-56],[69,-17],[82,-9]]]]],"부암동공영(경차전용)":[["창의문로9가길",3,[[[-14,66],[-14,9],[-2,-8]]]],["창의문로11길",3,[[[47,54],[20,32],[-14,24]]]],["창의문로9길",3,[[[43,-82],[57,-66]]]]],"부암동공영(일반)":[["창의문로9가길",3,[[[-9,56],[-9,-1],[3,-19]]]],["창의문로11길",3,[[[52,44],[25,21],[-9,14]]]]],"신영동공영(경차2)":[["세검정로7길",3,[[[-4,81],[-2,48],[14,6],[13,-42],[22,-48],[25,-86]]]],["세검정로7나길",3,[[[11,-29],[-2,-28],[-28,-17],[-51,53]]]],["세검정로",5,[[[75,-23],[90,26]]]]],"신영동공영(일반8)":[["세검정로7길",3,[[[-4,81],[-2,48],[14,6],[13,-42],[22,-48],[25,-86]]]],["세검정로7나길",3,[[[11,-29],[-2,-28],[-28,-17],[-51,53]]]],["세검정로",5,[[[75,-23],[90,26]]]]],"홍지공영(경차1)":[["자하문로41길",3,[[[37,10],[13,11],[14,33]]]],["자하문로43길",2,[[[17,54],[-12,44],[-20,32]],[[65,63],[51,70],[45,62],[36,65]]]]],"홍지공영(일반12)":[["자하문로41길",3,[[[37,1],[12,1],[13,24]]]],["자하문로43길",2,[[[16,45],[-13,34],[-20,23]],[[65,53],[50,61],[44,53],[35,55]]]]],"6-2 구간":[["비봉2길",3,[[[-32,-88],[0,-50],[26,-45],[60,-7]]]]],"6-5 구간":[["평창1길",3,[[[158,38],[120,-41],[99,-55],[85,-114],[62,-125],[49,-99],[-41,-133],[-65,-77],[-65,-71],[-48,-57],[-52,-34],[-94,50],[-79,76]],[[32,-106],[19,-73],[24,-43]]]],["평창3길",3,[[[-79,76],[92,82],[95,8],[50,4],[24,9]],[[7,39],[93,44]]]],["평창2길",3,[[[-9,14],[-20,-31],[98,-64]]]]],"6-6 구간":[["평창13길",3,[[[-58,-136],[-33,-161],[-23,-159],[19,-113],[45,-123],[55,-159],[41,-175],[19,-177],[10,-191],[10,-198],[33,-215]],[[76,-205],[77,-187],[95,-177]]]],["평창15길",3,[[[48,123],[50,105],[107,56],[136,52],[148,42],[167,42]],[[56,174],[68,166],[85,178]]]],["평창5길",3,[[[-26,178],[-12,190],[43,215]]]],["평창11길",3,[[[80,-32],[96,-43],[122,-46],[138,-73],[165,-71]]]]],"6-7 구간":[["평창11길",3,[[[-19,25],[-51,80]],[[-89,20],[-37,56]]]],["평창문화로",3,[[[-87,-15],[8,41],[57,63]],[[-89,20],[-78,-8]]]],["평창12길",3,[[[-35,52],[13,73],[9,85]]]]],"6-9 구간":[["평창13길",3,[[[-257,-67],[-232,-91],[-222,-89],[-180,-44],[-154,-53],[-144,-90],[-158,-106],[-185,-112],[-189,-129],[-166,-145],[-128,-143],[-123,-136],[-122,-118],[-104,-107],[-81,-136],[-50,-151]]]],["평창1길",3,[[[-28,-214],[-36,-203],[-57,-197],[-69,-195],[-79,-204],[-149,-354],[-170,-368],[-184,-428],[-207,-439],[-220,-412],[-310,-446],[-334,-391],[-334,-384],[-317,-370],[-321,-347],[-363,-263],[-348,-237]]]],["평창길",3,[[[119,573],[145,578],[165,549],[170,531],[171,442],[181,426],[213,426],[222,419],[238,292],[259,272],[305,284],[327,304],[323,405],[388,435],[377,471]]]],["평창5길",3,[[[-86,526],[-39,537],[-31,590],[-18,599],[5,599],[31,573],[119,573]]]]],"6-10 구간":[["평창문화로",5,[[[-44,38],[-28,46]]]],["평창길",3,[[[-44,38],[-64,68]]]]],"6-11 구간":[["평창30길",3,[[[329,30],[323,61],[329,170]],[[252,274],[234,287],[216,291],[196,278],[177,256],[161,250],[144,253],[118,271],[101,272],[88,254],[83,194],[65,174],[-4,137],[-13,115],[-12,80],[-23,67],[-100,65]]]],["평창23길",3,[[[-187,117],[-182,72],[-192,55],[-213,37],[-216,22],[-213,-5],[-203,-15],[-196,-18],[-169,-13],[-151,-4],[-155,45],[-149,73],[-136,86]],[[-151,-4],[-140,-9],[-133,-21],[-144,-42],[-135,-57],[-81,-80],[-74,-139]]]],["평창22길",3,[[[104,272],[83,319]],[[-100,65],[-70,114],[-63,157],[9,218],[22,237],[16,271],[60,276],[83,319]]]],["평창21길",3,[[[-257,219],[-275,218],[-292,193],[-289,114],[-269,74],[-295,30],[-300,-16],[-269,-80],[-228,-118],[-171,-104],[-108,-202],[-62,-209],[-37,-181],[-16,-107],[-24,-23]],[[-22,-131],[-2,-182],[-15,-239],[6,-306],[-32,-324],[-39,-321],[-46,-302]]]]],"6-12 구간":[["평창7길",3,[[[-14,-78],[1,-67],[54,-60],[68,-52],[77,-39],[91,19]]]],["평창길",3,[[[-66,-44],[-14,-78]]]]],"6-13 구간":[["평창길",3,[[[-88,-9],[-48,20],[-33,54],[-16,53],[5,27],[57,3],[78,5],[95,18],[106,44]]]],["평창7길",3,[[[-102,33],[-85,54],[-69,64],[-69,100],[-54,111],[-1,117],[14,126]],[[-88,-9],[-102,33]]]],["평창33길",3,[[[-6,-122],[-34,-112]]]],["평창35길",3,[[[-113,-55],[-95,-51],[-88,-40],[-88,-9]]]]],"6-14 구간":[["평창문화로",5,[[[-65,-54],[27,89]]]],["평창20길",3,[[[-67,38],[-62,63]]]]],"6-15 구간":[["평창문화로",5,[[[108,147],[89,84],[90,58],[107,15]],[[-183,3],[-136,34],[35,126]]]],["평창24길",2,[[[-136,34],[-71,-14],[-29,-28],[-6,-26],[95,14],[129,11],[161,55]],[[134,-127],[107,-72]]]],["평창25길",3,[[[-98,159],[-49,81]]]]],"6-17 구간":[["평창30길",3,[[[77,-52],[4,25],[-2,56]]]],["평창25길",3,[[[-34,-1],[-51,-32]],[[-87,-18],[-51,-32]]]],["평창26길",3,[[[-50,61],[-42,36],[-59,-26]]]],["평창31길",3,[[[48,52],[87,15]]]]],"6-18 구간":[["평창32길",3,[[[198,165],[157,155],[131,133],[104,136],[87,123],[74,88],[21,34],[-3,31],[-78,68]],[[50,173],[61,149],[89,125]]]],["평창36길",3,[[[166,134],[178,111],[166,71],[164,-20],[139,-72],[143,-109],[151,-128]],[[167,75],[124,92]]]],["평창34길",3,[[[74,88],[-3,199],[-49,227],[-60,248],[-61,270]],[[28,160],[97,199]]]],["평창31길",3,[[[95,-20],[38,47]],[[21,34],[15,-46],[42,-73]]]]],"6-19 구간":[["평창25길",3,[[[-119,7],[-97,11],[-69,-43],[-39,-35],[-6,-45],[45,-127]]]],["평창30길",3,[[[51,7],[46,39]]]],["평창31길",3,[[[96,34],[135,-3]]]]],"6-21 구간":[["진흥로",3,[[[-7,101],[15,74],[33,90],[44,76]]]]],"6-22 구간":[["평창길",3,[[[7,-127],[82,-22],[91,12],[92,74]]]]],"6-25 구간":[["비봉길",3,[[[-40,46],[-46,-5],[-43,-27]]]]],"6-26 구간":[["비봉2길",3,[[[-30,-165],[-11,-140],[7,-127],[58,-110],[82,-76]],[[34,-173],[43,-165]]]],["비봉길",3,[[[-31,-178],[-46,-26],[-83,102],[-116,176]]]],["비봉5길",3,[[[-83,102],[-99,92],[-140,136]]]],["비봉4길",3,[[[-38,-79],[-22,-65],[7,-24],[79,-6],[114,23],[156,38],[164,55],[153,78],[115,62],[78,32],[61,35],[60,53],[70,96],[103,125]]]]],"6-27 구간":[["평창21길",3,[[[42,75],[45,63],[40,47],[18,19],[20,-16],[14,-27],[27,-54]]]],["평창11길",3,[[[-35,-63],[-20,-57]]]]],"럭키평창빌라주차장":[["평창11길",3,[[[11,0],[-2,-5],[-31,68]],[[0,-11],[13,-40],[-13,-53],[-9,-91]]]],["평창12길",3,[[[89,-27],[70,21],[55,33],[9,46],[-2,57],[-31,68]],[[59,34],[59,30]]]]],"평창 해누리주차장":[["평창30길",3,[[[10,-67],[18,-2],[35,67],[20,78],[-2,80],[-67,53]]]],["평창32길",3,[[[76,-30],[18,-2]]]],["평창26길",3,[[[6,29],[-42,-9],[-35,-53]]]],["평창31길",3,[[[10,-67],[60,-70]]]]],"평창 해누리주차장(전용)":[["평창30길",3,[[[3,-63],[11,2],[28,70],[13,81],[-9,83],[-74,57]]]],["평창32길",3,[[[86,-36],[11,2]]]],["평창26길",3,[[[-1,32],[-49,-6],[-42,-49]]]],["평창31길",3,[[[3,-63],[53,-66]]]]],"평창빛들주차장":[["평창8길",3,[[[14,7],[-29,-41]]]]],"8-4 구간":[["사직로1길",3,[[[54,-239],[54,-210],[43,-198],[15,-194],[-15,-159],[-2,-122],[-20,-87]],[[-10,-102],[36,-89]]]],["통일로12길",2,[[[-115,-179],[-50,-130],[-19,-95],[-26,-55],[-16,-18],[-19,27],[-10,99]],[[-38,-116],[-19,-135],[-86,-191]]]],["사직로1나길",2,[[[111,-245],[88,-176],[57,-147],[83,-49]],[[54,-210],[104,-224]]]],["인왕산로1길",3,[[[216,-88],[188,-187]],[[157,-215],[124,-169],[120,-47],[108,-31],[83,-49]]]]],"8-8 구간":[["인왕산로1길",3,[[[6,-94],[3,-14],[-10,1],[-35,-17]],[[-35,-17],[-41,16],[-68,59]]]],["사직로1나길",2,[[[-47,-64],[-35,-17]],[[-57,-15],[-35,-17]]]],["사직로1마길",2,[[[-57,-15],[-56,1],[-65,1],[-76,46],[-64,53]]]],["사직로1라길",2,[[[-84,-14],[-57,-15]],[[-65,1],[-85,3]]]]],"8-12 구간":[["송월길",3,[[[32,-102],[-41,-5],[-72,21],[-92,29]]]],["사직로6길",3,[[[57,84],[52,104]]]]],"8-14 구간":[["인왕산로1길",3,[[[64,80],[54,35],[35,11],[-6,66],[-7,118]]]],["사직로1길",3,[[[-76,-4],[-48,-6],[-19,-27]]]],["인왕산로1가길",2,[[[-25,7],[2,13],[35,11]],[[-13,116],[-14,72],[2,13]]]],["송월1길",2,[[[42,17],[71,-35],[115,-58]]]]],"8-18 구간":[["통일로18길",3,[[[-1,-156],[-68,-213]],[[35,-184],[10,-155],[-1,-156]]]],["인왕산로",4,[[[175,-160],[157,-131],[140,-47],[126,-18],[106,4],[42,48],[27,76],[24,93],[33,148],[31,157],[15,172],[13,183],[25,250]]]],["통일로12길",2,[[[-3,-251],[35,-184]],[[35,-184],[46,-166],[52,-166],[55,-185],[67,-191]]]],["인왕산로1길",3,[[[4,-253],[-3,-251]]]]],"교남공영주차장":[["사직로2길",3,[[[8,12],[52,-35]],[[-10,-49],[4,-55],[17,-54],[52,-35]]]],["사직로",5,[[[4,-21],[-22,-30],[-63,-31]]]],["송월1길",2,[[[12,93],[40,41],[84,18]]]],["사직로1가길",3,[[[-83,11],[-39,61],[-15,70],[4,87]]]]],"서울영천교회":[["통일로12길",2,[[[-23,14],[44,-70]],[[-8,35],[64,-43],[27,-51]]]],["통일로",5,[[[-18,-88],[-69,-24]]]],["현저고가도로",5,[[[38,-86],[22,-92]]]]],"평동교회 부설주차장":[["송월길",3,[[[80,-13],[-1,-21],[-27,-13],[-59,14]]]]],"행촌공영주차장":[["인왕산로1길",3,[[[-7,-19],[-13,14],[-40,58]]]],["사직로1나길",2,[[[-19,-66],[-7,-19]],[[-30,-17],[-7,-19]]]],["사직로1마길",2,[[[-30,-17],[-28,-1],[-37,0],[-48,44],[-36,51]]]],["사직로1라길",2,[[[-57,-15],[-30,-17]],[[-54,-58],[-37,-63]]]]],"9-2 구간":[["창덕궁길",3,[[[-6,-289],[-9,-241],[-1,-132],[-3,5],[5,115],[16,188],[12,213],[-6,263],[-54,266],[-102,280],[-137,281]],[[-92,-200],[-7,-198]]]],["창덕궁1길",4,[[[-70,-132],[-1,-144]],[[-228,-133],[-70,-132]]]],["창덕궁3길",2,[[[-60,267],[-63,241],[-49,237],[-50,228],[-67,210],[-77,209],[-48,98],[-34,86],[3,80]]]],["창덕궁5길",2,[[[-15,264],[-18,307]],[[-6,307],[-2,288],[-6,263]]]]],"9-3 구간":[["창덕궁길",4,[[[218,-28],[170,-13],[56,-13],[-65,14],[-95,16]]]],["북촌로12길",2,[[[23,-8],[-3,-43],[-43,-58],[-42,-143],[-72,-155],[-100,-155]]]],["북촌로",4,[[[-101,-192],[-95,16]]]],["계동4길",2,[[[55,-105],[100,-104],[119,-95],[124,-89],[121,-65]]]]],"9-4 구간":[["창덕궁5길",2,[[[-29,30],[-32,73]],[[-19,74],[-16,54],[-20,29]]]],["창덕궁3길",2,[[[-73,34],[-77,8],[-63,4],[-63,-6],[-80,-23],[-91,-25]]]],["창덕궁4길",2,[[[-71,-53],[-51,-55]]]]],"9-5 구간":[["북촌로4길",4,[[[59,43],[41,36]]]],["북촌로5길",3,[[[26,58],[-60,73]]]]],"9-6 구간":[["북촌로",4,[[[42,-92],[46,94]]]]],"9-7 구간":[["창덕궁길",4,[[[25,-71],[6,-20],[-42,-18],[-89,-3]]]],["창덕궁3길",2,[[[-47,-16],[-50,-42],[-36,-46],[-37,-56],[-54,-73]]]],["창덕궁4길",2,[[[-89,-3],[-90,-29]]]]],"9-8 구간":[["창덕궁길",4,[[[16,-71],[-2,-21],[-50,-18],[-83,-8]]]],["창덕궁3길",2,[[[-55,-17],[-59,-43],[-45,-47],[-54,-67]]]]],"9-9 구간":[["북촌로",4,[[[-1,-44],[3,142],[34,234],[34,264],[13,296],[-46,330],[-77,343],[-121,332],[-134,340]],[[-9,-345],[-1,-44]]]],["북촌로11길",2,[[[-7,-251],[-42,-249],[-63,-212],[-120,-188],[-135,-168],[-141,-155],[-126,-142],[-158,-39]],[[-93,35],[-86,21],[-89,-6],[-76,-28]]]],["북촌로12길",2,[[[117,-67],[91,-102],[51,-117],[52,-202],[23,-214],[-6,-214]],[[52,-202],[75,-200]]]],["창덕궁길",4,[[[360,-90],[312,-87],[264,-72],[150,-72],[29,-45],[-1,-44]]]]],"9-10 구간":[["북촌로2길",2,[[[-100,-32],[-3,-29]],[[-68,4],[-68,-33]]]],["율곡로",5,[[[-39,-140],[51,-96],[120,-90]],[[-53,-148],[-39,-140]]]],["창덕궁1길",4,[[[-7,129],[92,129]]]],["북촌로4길",4,[[[-7,129],[-31,129],[-126,105]]]]],"10-1 구간":[["삼일대로30길",3,[[[-21,51],[-30,45]]]],["삼일대로28길",3,[[[2,33],[108,65]]]],["돈화문로11길",4,[[[49,-62],[-14,-58]]]],["인사동5길",3,[[[-30,45],[-128,-3]]]]],"10-4 구간":[["동순라길",3,[[[-11,-81],[-8,-51],[-21,-2]],[[-21,-2],[-42,78]]]],["창경궁로",5,[[[64,15],[65,-2]],[[61,62],[64,15]]]]],"10-5 구간":[["율곡로10길",3,[[[-25,88],[-2,46],[25,-91]]]],["돈화문로",3,[[[-55,63],[-24,-70]],[[-24,-70],[20,-64]]]],["서순라길",3,[[[77,-56],[55,-23],[21,51]],[[20,-64],[77,-56]]]],["삼일대로30길",3,[[[-32,-38],[-56,-45]]]]],"10-6 구간":[["창경궁로21길",3,[[[-20,67],[33,80]]]],["김상옥로",4,[[[13,-77],[16,-77]]]]],"10-8 구간":[["청계천로",4,[[[54,-61],[-52,-53]]]],["종로5길",3,[[[-25,69],[-25,79]]]]],"10-15 구간":[["종로11길",2,[[[-7,-66],[-13,-18],[-22,-2]]]],["인사동5길",2,[[[-20,68],[29,88]]]]],"10-17 구간":[["창경궁로",5,[[[25,7],[28,-41]],[[21,47],[25,7]]]],["창경궁로16길",3,[[[25,7],[71,19]],[[65,18],[79,-24]]]],["동순라길",3,[[[-77,22],[21,47]]]],["창경궁로18길",3,[[[18,85],[32,86]]]]],"운현신화타워기계식":[["돈화문로11나길",3,[[[15,30],[18,16],[30,4],[46,-10],[58,-12]]]],["삼일대로32길",3,[[[-50,15],[21,31],[81,36]],[[-36,87],[-40,17]]]],["율곡로6길",3,[[[15,30],[17,65]],[[-36,79],[-16,80],[-16,93]]]],["삼일대로32가길",3,[[[-50,15],[-41,-41],[-10,-37],[-7,-64],[-11,-70],[3,-73],[26,-68],[28,-80]],[[55,-44],[33,-47],[27,-53],[26,-68]]]]],"원남교회 부설주차장":[["율곡로13가길",2,[[[-35,87],[-5,38],[39,2],[52,-5],[81,1]],[[-63,42],[-18,55]]]],["율곡로",5,[[[-78,-45],[44,-33]]]],["창경궁로20길",3,[[[-45,-81],[-37,-77],[-32,-41]]]],["율곡로13길",2,[[[-10,93],[40,69],[72,61]]]]],"11-1 구간":[["율곡로14길",3,[[[-27,114],[-28,101],[14,-52],[33,-91],[61,-120]],[[6,-24],[50,-22],[55,-27]]]],["율곡로",5,[[[-76,119],[70,106],[123,88],[169,56]],[[41,55],[125,86]]]],["종로35길",3,[[[57,-155],[39,-114],[43,-105]]]],["율곡로16길",3,[[[60,-100],[55,-27],[33,110]],[[60,-100],[48,-107]]]]],"11-2 구간":[["율곡로23가길",2,[[[-43,-14],[5,-9]]]],["율곡로23길",2,[[[-8,-50],[13,-45]],[[-85,58],[-67,61],[-34,80]]]],["율곡로25길",2,[[[-8,-50],[-2,-90]]]],["율곡로19가길",2,[[[-78,-50],[-57,-39]]]]],"11-4 구간":[["대학로3길",3,[[[34,5],[50,-42],[93,-78]]]],["율곡로",3,[[[89,18],[74,123]]]],["대학로",3,[[[75,-29],[117,-55],[130,-53]]]],["창경궁로16가길",3,[[[-77,-29],[-73,-50],[-91,-59],[-85,-79],[-96,-84]]]]],"11-5 구간":[["창경궁로16가길",3,[[[21,107],[27,87],[16,82],[36,37],[-24,17],[-33,6]]]],["종로31길",2,[[[17,-97],[-56,7]],[[-8,-60],[70,-22],[74,-6]]]],["창경궁로16길",3,[[[-87,52],[-56,7]]]],["창경궁로",3,[[[-42,-61],[-17,-47]]]]],"11-6 구간":[["종로41가길",3,[[[-4,9],[72,81]]]],["종로35가길",3,[[[-66,-23],[-67,49]],[[-119,61],[-100,19],[-106,17]]]],["종로41나길",3,[[[12,101],[-54,70],[-67,61],[-67,49]],[[-30,100],[-24,88]]]],["종로",5,[[[89,-103],[14,-105]],[[14,-105],[-143,-111]]]]],"11-8 구간":[["종로41길",3,[[[26,-95],[19,-2],[-35,134]],[[21,-12],[44,-16]]]],["율곡로14길",3,[[[-284,269],[-265,230],[-238,200],[-198,143]],[[-248,299],[-244,294]]]],["종로41가길",3,[[[-83,-1],[-8,72]]]],["종로35길",3,[[[-236,141],[-259,207],[-255,216]]]]],"이화공영주차장(5~6가동)":[["율곡로19길",3,[[[31,89],[33,-19]]]],["율곡로19가길",2,[[[5,-38],[18,-77]]]],["율곡로17길",2,[[[-59,55],[-44,33],[-40,9],[-47,-55],[-57,-69]],[[-79,-16],[-42,-16]]]],["율곡로23길",2,[[[62,1],[59,-13],[68,-47]],[[60,-5],[88,4]]]]],"중앙성결교회 부설주차장(야간/구간)":[["충신길",2,[[[-71,-63],[-54,-54],[-11,-51],[-25,47],[-36,76]],[[34,-51],[-11,-51]]]],["낙산성곽서길",2,[[[-32,-88],[19,-89],[38,-42],[35,9],[26,35],[35,72]],[[2,-50],[2,-89]]]],["율곡로29길",2,[[[-83,15],[-25,33]]]],["낙산성곽동길",3,[[[87,4],[84,-44]]]]],"12-2 구간":[["충신길",2,[[[19,-67],[-19,-11]]]],["율곡로23길",2,[[[-63,-45],[-45,-43],[-12,-24]]]],["율곡로23가길",2,[[[-29,-69],[-34,-37]],[[-2,-66],[-2,-92]]]],["충신4나길",2,[[[58,68],[83,26],[86,-4],[76,-26],[79,-39]]]]],"12-3 구간":[["율곡로13가길",2,[[[-51,5],[-22,-45],[22,-81],[35,-88],[65,-82],[83,-84]],[[-79,-41],[-34,-27]]]],["율곡로",5,[[[18,-117],[20,-102],[35,-88]],[[-6,-120],[28,-116]]]]],"12-4 구간":[["대학로8가길",2,[[[5,52],[3,-46]]]],["대학로8길",2,[[[3,-39],[-91,-37]]]],["대학로12길",2,[[[42,-46],[43,51]]]],["동숭길",2,[[[84,-60],[67,60]]]]],"12-8 구간":[["낙산4길",3,[[[-14,-3],[-1,61],[3,149]]]],["충신4나길",2,[[[30,-32],[55,-73],[58,-104],[48,-125],[51,-138]]]],["낙산성곽서길",2,[[[53,-65],[83,-51],[113,-57],[118,-66]]]],["낙산길",2,[[[-30,154],[-14,137],[3,133]]]]],"12-9 구간":[["동숭길",2,[[[-36,-9],[14,20]],[[14,-177],[23,-85],[0,-80],[-38,-7],[-69,9],[-120,17],[-158,-16]]]],["동숭4길",2,[[[118,138],[133,116],[131,104],[97,46],[59,7],[-18,-42]],[[101,54],[77,80]]]],["동숭4가길",2,[[[29,-11],[14,20],[118,121],[111,128],[118,138]]]],["동숭4라길",2,[[[105,63],[164,71],[160,39],[164,23],[176,8]]]]],"12-12 구간":[["이화장2길",2,[[[-1,122],[42,123],[42,96],[-7,54],[-21,26],[-39,25],[-63,15],[-122,20]]]],["율곡로19길",3,[[[40,-30],[42,-102],[60,-101]],[[-8,-78],[-8,-113]]]],["이화장길",2,[[[-124,59],[-88,59],[-31,83]]]],["이화장1가길",2,[[[-93,-70],[-84,-76],[-8,-78]]]]],"12-14 구간":[["대학로7길",2,[[[15,24],[92,-13]],[[20,-11],[35,12]]]],["대학로5가길",2,[[[-1,7],[31,-16],[70,-31],[88,-32]],[[88,-32],[89,-81]]]]],"12-18 구간":[["낙산길",3,[[[27,89],[58,79]]]],["낙산성곽길",2,[[[58,79],[48,19],[-2,-53],[-8,-70],[-14,-134],[5,-166]]]],["낙산4길",3,[[[-94,-106],[-93,-89]]]],["낙산성곽동길",3,[[[38,-110],[95,-84]],[[45,-163],[38,-110]]]]],"동숭공영주차장":[["동숭1길",2,[[[-56,-7],[46,-8],[57,-23],[58,-74]]]],["이화장길",2,[[[-55,-36],[57,-41]],[[-56,-7],[-55,-36]]]],["낙산길",2,[[[-58,51],[59,51],[69,57]]]],["낙산1길",2,[[[23,91],[4,62],[-12,51]]]]],"백동공영주차장":[["동숭4가길",2,[[[-34,-21],[7,20],[0,27],[6,37]]]],["동숭4길",2,[[[23,67],[-7,52],[17,27],[20,3],[-32,-78]],[[-10,-47],[-34,-21]]]],["동숭4라길",2,[[[-6,-38],[53,-30],[48,-61],[53,-78]]]]],"이화공영주차장(이화동)":[["율곡로19길",3,[[[32,86],[33,-22]]]],["율곡로17길",2,[[[-59,52],[-43,30],[-40,6],[-47,-58],[-57,-72]],[[-78,-19],[-42,-19]]]],["율곡로19가길",2,[[[5,-41],[18,-80]]]],["율곡로23길",2,[[[62,-2],[59,-16],[68,-50]],[[60,-8],[89,1]]]]],"한국패션실용전문학교(야간)":[["이화장길",2,[[[-49,20],[-13,19],[45,44]],[[-50,69],[-47,-19]]]],["이화장2길",2,[[[87,26],[68,15],[55,-13],[36,-14],[12,-24],[-47,-19]]]],["이화장1길",2,[[[25,-19],[41,-85]]]]],"한국패션실용전문학교(주간)":[["이화장길",2,[[[-49,15],[-13,15],[45,39]],[[-51,64],[-47,-24]]]],["이화장2길",2,[[[87,22],[68,10],[54,-17],[36,-19],[12,-29],[-47,-24]]]],["이화장1길",2,[[[24,-23],[35,-59]]]]],"13-1 구간":[["성균관로6길",2,[[[-12,28],[-41,12],[-89,-27],[-88,-38]],[[-88,-38],[-79,-40],[-67,-68]]]],["혜화로3길",3,[[[-13,56],[50,56],[97,38],[119,36]],[[84,81],[78,46]]]],["성균관로14길",3,[[[-35,61],[-61,97],[-59,101]]]],["혜화로3가길",3,[[[43,57],[21,86],[-10,112]]]]],"13-2 구간":[["혜화로12길",3,[[[0,-64],[24,-61],[20,1],[-89,-15]],[[31,21],[27,72]]]],["혜화로6가길",3,[[[29,50],[60,53]]]],["혜화로14길",3,[[[-19,67],[27,72]],[[27,72],[22,89]]]]],"13-3 구간":[["혜화로",4,[[[47,67],[78,83],[80,100]],[[103,139],[80,100]]]],["성균관로16길",3,[[[5,96],[47,67],[93,-119]],[[15,-97],[84,-83]]]],["혜화로9길",3,[[[-2,21],[19,-136]]]],["성균관로14길",3,[[[-55,-164],[-50,62]]]]],"13-6 구간":[["창경궁로35길",3,[[[-120,-175],[-34,-33],[-19,45],[2,58],[26,63],[57,54]],[[162,23],[127,10],[57,54]]]],["창경궁로35다길",2,[[[57,54],[55,88],[-9,117],[-36,148],[-57,207]]]],["창경궁로35가길",3,[[[-83,-115],[-129,-78],[-181,-48]]]],["혜화로2길",3,[[[-174,-143],[-135,-152],[-99,-140]],[[-174,-143],[-171,-174]]]]],"13-7 구간":[["창경궁로26길",2,[[[64,-34],[63,-46],[18,-72],[-67,-76],[-138,-62]]]],["창경궁로",5,[[[-39,40],[-27,18],[-29,10],[-103,-45],[-111,-45],[-127,-31]],[[-77,39],[-91,52]]]],["대명길",3,[[[-27,42],[162,134]],[[40,-4],[8,56]]]],["대명1길",2,[[[123,49],[66,52],[24,29]]]]],"14-1 구간":[["창경궁로27길",2,[[[75,-191],[120,-153]],[[94,-172],[113,-205]]]]],"14-2 구간":[["명륜7길",3,[[[-11,4],[-28,-17],[-38,-17],[-44,-44],[-39,-61]],[[-70,-70],[-1,-53],[16,-37],[26,-11]]]],["명륜2길",3,[[[13,-41],[13,-89]]]],["명륜4길",3,[[[-26,-97],[-20,-56]],[[-26,-97],[13,-85]]]]],"14-5 구간":[["성균관로5가길",2,[[[44,61],[16,37],[-11,25]]]],["성균관로3길",3,[[[70,-26],[38,8]]]],["성균관로1길",3,[[[88,-33],[80,-18]]]]],"14-6 구간":[["성균관로4길",3,[[[-44,-6],[63,43],[69,41]]]],["창경궁로31길",3,[[[20,23],[48,-29]]]],["성균관로",3,[[[39,-17],[-7,-58]]]],["성균관로6길",2,[[[-21,86],[-23,33],[-54,21]]]]],"명광교회 부설주차장":[["성균관로7길",3,[[[30,-27],[17,-28],[-8,-2],[-24,23],[-43,76]]]],["성균관로",3,[[[33,-46],[18,42],[25,69]],[[23,59],[66,53]]]],["혜화로9길",3,[[[33,-46],[86,-33]]]]],"명륜1가공영주차장":[["성균관로15길",3,[[[-46,-41],[18,0],[25,1],[50,-19]]]],["성균관로15가길",3,[[[-67,-11],[-41,27],[-23,18],[-5,-13]]]],["성균관로",4,[[[-40,-83],[-20,-61],[36,-34],[73,10],[88,1]]]],["성균관로17길",3,[[[36,72],[43,31],[73,10]],[[-52,72],[-47,67],[-4,62],[36,72]]]]],"명륜국제공영주차장":[["성균관로13길",3,[[[-3,-44],[0,-9],[-76,53]]]],["성균관로17길",3,[[[39,25],[45,20],[88,14]]]],["성균관로15가길",3,[[[25,-59],[46,-21],[72,-33]]]],["명륜2길",3,[[[-89,23],[-86,-39],[-74,-60],[-56,-71]]]]],"명륜동3가공영주차장":[["명륜3길",2,[[[-58,50],[-1,-3],[56,-4],[65,7]],[[-36,-8],[-18,15]]]],["명륜길",3,[[[-46,61],[8,26],[55,5],[65,7]],[[87,-16],[47,27],[-2,55],[-30,87]]]],["명륜4길",3,[[[53,20],[75,50]]]],["명륜4가길",3,[[[63,34],[23,61],[14,71],[17,79],[8,92]],[[20,89],[13,85]]]]],"명륜와룡공영(야간)":[["명륜길",3,[[[38,-50],[-7,-17],[-30,17],[-65,52]]]],["명륜1길",3,[[[-64,-34],[-14,-6]]]],["성균관로9길",3,[[[-22,80],[-11,63],[6,53],[22,21],[18,10],[55,-17]]]],["성균관로7길",3,[[[-23,-12],[11,-44]],[[14,-69],[11,-44],[18,-35]]]]],"명륜와룡공영주차장":[["성균관로9길",3,[[[-28,87],[-12,53],[6,44],[22,12],[18,0],[54,-27]]]],["명륜길",3,[[[38,-59],[-7,-27],[-30,7],[-73,52]]]],["명륜1길",3,[[[-64,-44],[-15,-16]]]],["명륜2길",3,[[[-35,12],[18,43],[30,61],[29,68]],[[64,59],[65,57]]]]],"선비재공영주차장":[["성균관로15길",3,[[[-40,18],[-14,-9],[52,68]]]],["성균관로15가길",3,[[[-25,36],[0,64]]]],["성균관로",4,[[[27,39],[57,14]],[[29,-82],[49,-10],[71,42]]]],["명륜2길",3,[[[-33,87],[-18,43]],[[-43,83],[-33,87]]]]],"성균관대학교 상단 부설주차장":[["명륜10길",3,[[[-15,3],[19,-29],[67,4]],[[16,4],[52,-4]]]],["명륜3길",3,[[[73,-58],[59,-58],[34,-44],[23,-29]]]],["명륜8길",3,[[[84,23],[54,11],[67,4]]]],["명륜6길",3,[[[67,4],[86,-11]]]]],"성균관대학교 하단 부설주차장":[["명륜3길",3,[[[-2,14],[79,-52]],[[-10,-32],[5,-26],[8,-10],[20,-3]]]],["명륜6길",3,[[[-45,78],[-14,59],[-11,41],[4,34]]]],["명륜길",3,[[[41,-20],[67,20]],[[70,14],[30,84]]]],["명륜5길",3,[[[66,65],[73,36],[67,20]]]]],"성균관대학교 하단 부설주차장(경차전용)":[["명륜3길",3,[[[-11,-28],[4,-21],[7,-6],[19,2]],[[60,-71],[78,-47]]]],["명륜6길",3,[[[-46,82],[-15,63],[-12,46],[3,38]]]],["명륜길",3,[[[40,-15],[66,25]],[[94,-8],[69,18],[29,89]]]],["명륜5길",3,[[[64,70],[72,40],[66,25]]]]],"15-4 구간":[["종로46길",3,[[[1,35],[7,14],[5,-4],[-20,-51]]]],["종로48길",3,[[[72,33],[25,20],[1,35]],[[72,33],[67,52]]]],["종로46가길",3,[[[-20,-51],[19,-37],[63,-37],[91,-25]],[[63,-37],[69,-55]]]],["종로44길",3,[[[-47,-32],[6,-67],[55,-72]]]]],"15-5 구간":[["종로44길",3,[[[-81,-21],[1,-19]],[[-63,-21],[-40,-36],[1,-42]]]],["종로54길",3,[[[1,25],[89,21]]]],["종로48길",3,[[[-61,37],[-40,43],[-33,22]],[[-63,57],[-59,30]]]],["종로50나길",3,[[[1,-42],[15,-46]]]]],"창일공영주차장":[["지봉로5길",3,[[[68,-62],[53,-69],[31,-56],[-17,13]],[[19,28],[-17,13]]]],["창신5길",3,[[[-17,13],[-91,-20]]]],["지봉로7길",3,[[[68,-62],[19,28]],[[31,8],[55,12],[54,57]]]],["창신5마길",3,[[[-52,23],[-37,1]],[[-79,28],[-69,12]]]]],"16-1 구간":[["창신8길",2,[[[8,-15],[7,-23],[29,-70],[26,-76]],[[26,-76],[8,-71],[-2,-74]]]],["낙산5길",3,[[[159,-137],[137,-130],[123,-116],[107,-46],[95,-30]],[[95,-30],[84,-13],[27,33],[19,79]]]],["창신길",3,[[[-113,80],[-93,156]]]],["낙산성곽동길",3,[[[-169,54],[-113,80]],[[-148,-33],[-162,1],[-169,54]]]]],"16-2 구간":[["창신7가길",2,[[[2,-161],[3,-187]]]],["창신길",3,[[[5,88],[11,155],[22,186]],[[99,-173],[102,-198],[135,-204]]]],["창신7길",2,[[[-5,-163],[53,-158],[99,-173],[123,-168]],[[27,-80],[40,-121],[36,-158]]]],["낙산성곽길",2,[[[-37,271],[-81,200],[-87,135],[-54,77],[-60,31],[-54,17],[-35,-4],[-29,-36]]]]],"16-3 구간":[["낙산5길",3,[[[13,-96],[14,-38],[-17,51]],[[14,-109],[13,-96]]]],["낙산길",3,[[[-100,48],[-69,41],[-31,42],[-17,51],[15,109]]]],["삼선교로4길",2,[[[-7,115],[-39,95],[-74,96]]]],["창신11길",2,[[[-70,-92],[-107,-48]]]]],"16-4 구간":[["창신11길",2,[[[37,-86],[-11,-67],[-46,-26]]]],["창신8길",2,[[[-93,21],[-71,-26],[-74,-32]],[[-74,-32],[-79,-32]]]]],"16-5 구간":[["창신4길",3,[[[126,-24],[79,-25],[-2,-41]]]],["창신7가길",2,[[[-5,141],[45,160]],[[0,185],[8,187],[7,220]]]],["창신2길",2,[[[-2,-108],[81,-128],[137,-152]]]],["창신4가길",2,[[[6,96],[58,114],[92,107]],[[7,145],[18,115],[42,126],[32,154]]]]],"16-6 구간":[["낙산길",3,[[[-78,74],[8,47],[46,47],[67,68]]]],["낙산5길",3,[[[88,-73],[91,-33],[59,57]]]],["창신11길",2,[[[27,-115],[-31,-43]]]],["낙산성곽길",2,[[[-78,74],[-89,14],[-115,-25]]]]],"16-7 구간":[["낙산성곽길",2,[[[-32,87],[-13,65],[-7,34]]]],["낙산성곽서길",2,[[[-46,-74],[-46,-45],[-29,35]],[[-78,44],[-64,50],[-34,44],[-29,35]]]],["창신길",2,[[[38,-14],[58,0],[67,39]]]],["낙산성곽서1길",2,[[[-49,73],[-32,55],[-30,41]]]]],"16-8 구간":[["낙산성곽동길",3,[[[12,-71],[9,-43],[30,-24],[37,-11],[34,8]]]],["창신길",2,[[[34,8],[53,21],[62,61]]]],["낙산성곽서길",2,[[[-51,-76],[-51,-23],[-34,57]],[[-42,67],[-34,57]]]],["창신7길",2,[[[44,12],[57,-29],[53,-66]]]]],"16-9 구간":[["낙산길",3,[[[7,57],[77,33],[120,29]],[[-25,67],[7,57]]]],["낙산성곽서길",2,[[[-34,28],[-49,-21],[-76,-76]],[[-25,67],[-34,28]]]],["창신길",3,[[[62,-30],[101,-28],[113,3]],[[43,-106],[62,-30]]]],["창신11길",2,[[[64,-70],[55,-60]]]]],"창신2공영주차장":[["창신8길",2,[[[24,-1],[11,14]],[[34,58],[33,50],[55,3],[52,-3]]]],["창신길",3,[[[-74,-21],[-57,-13],[-24,-14]],[[-92,22],[-87,-5],[-74,-21]]]],["창신11길",2,[[[80,3],[10,92]],[[89,-8],[80,3]]]]],"창신소담공영":[["창신길",3,[[[-31,26],[-28,1],[6,-5]],[[6,-5],[58,-58]]]],["창신7길",2,[[[-81,41],[-31,26],[-7,31]]]],["창신6다길",2,[[[68,-57],[55,-27],[34,55],[56,61]]]],["창신9길",2,[[[-47,32],[-48,74]]]]],"17-1 구간":[["창신6가길",2,[[[14,-14],[29,-42],[37,-91],[39,-164],[32,-195]],[[13,-65],[33,-63]]]],["지봉로13길",3,[[[127,131],[53,131],[70,111],[80,83],[63,47],[14,-14]],[[184,68],[183,54],[170,42],[151,33],[89,26],[74,16],[61,-11],[67,-28],[62,-113],[39,-150]]]],["창신11길",2,[[[-8,-7],[-57,12],[-92,53]]]],["창신6나길",2,[[[-14,-109],[-7,-79]],[[-10,-173],[4,-196]]]]],"17-2 구간":[["삼선교로4길",2,[[[44,51],[24,52],[12,44],[-52,-31],[-84,-42],[-113,-33],[-159,56]]]],["낙산5길",3,[[[-18,-173],[-49,-83]]]],["삼선교로16가길",3,[[[105,55],[108,119]]]],["창신길",3,[[[-86,-141],[-80,-120],[-63,-92]]]]],"낙산공영주차장":[["낙산5길",3,[[[35,-47],[12,-40],[-1,-26],[-18,44],[-29,60]],[[-29,60],[-43,79]]]],["창신11길",2,[[[12,-40],[-36,-21],[-71,20]]]],["지봉로13길",3,[[[83,14],[35,-47]]]],["창신6가길",3,[[[35,-47],[50,-75]]]]],"창삼공영":[["창신6가길",2,[[[20,91],[24,-34],[2,-59]],[[-1,89],[20,91]]]],["창신6나길",2,[[[-31,39],[-23,-19]],[[-27,45],[-20,74]]]],["지봉로13길",3,[[[50,93],[49,41],[26,3]]]],["창신6길",2,[[[-74,-76],[-75,-45],[-107,33],[-72,83],[-63,86],[-42,80]],[[-107,33],[-82,44],[-65,70],[-45,80]]]]],"창삼공영 상단(1~22)구간제":[["창신6가길",2,[[[2,92],[10,76],[17,28],[19,-45],[17,-69],[-4,-94]],[[-7,54],[13,56]]]],["지봉로13길",3,[[[47,75],[42,5],[19,-32]]]],["창신6나길",2,[[[-34,10],[-27,39]],[[-29,-54],[-4,-94]]]],["창신6길",2,[[[-87,33],[-82,44],[-70,51],[-49,45]],[[-89,9],[-71,35],[-52,45]]]]],"창신고개공영주차장":[["지봉로13길",3,[[[35,71],[-39,71],[-22,51],[-12,23],[-29,-13],[-58,-50]],[[92,8],[90,-6],[78,-18],[59,-27],[-11,-36],[-31,-71],[-25,-88]]]],["지봉로13가길",3,[[[27,15],[58,6],[92,8]]]]],"18-1 구간":[["보문사길",4,[[[35,-94],[101,6],[89,78]]]],["동망산길",3,[[[-124,-56],[-115,-61],[-109,-95]],[[15,-147],[22,-109],[35,-94]]]],["동망봉터널",4,[[[-133,2],[-122,53]]]]],"18-2 구간":[["종로65가길",3,[[[29,-8],[82,-9]]]],["종로63길",3,[[[-29,-37],[-42,-8],[-47,23]]]],["종로63라길",3,[[[-42,-8],[-66,-13],[-77,-30]]]],["종로63다길",3,[[[-66,-65],[-51,-42],[-29,-37]]]]],"18-3 구간":[["지봉로12가길",3,[[[7,1],[31,2]],[[54,-58],[60,-56],[63,-68]]]],["종로63길",3,[[[64,-41],[59,-25],[45,-29]]]],["종로57길",3,[[[-31,-85],[-52,-34]],[[-53,-70],[-61,-67]]]],["지봉로",4,[[[-90,-16],[-78,-16]],[[-77,-36],[-78,-16]]]]],"18-4 구간":[["지봉로",4,[[[-1,-12],[19,-4],[21,22],[30,30],[39,57]],[[-9,-93],[-18,44]]]],["지봉로16길",3,[[[-4,-29],[50,-9],[99,39]]]],["동망산길",4,[[[-18,44],[-8,61],[-9,97]],[[23,70],[28,61],[80,46]]]],["지봉로14길",3,[[[107,13],[104,3],[88,-1],[35,-44],[30,-98]]]]],"숭인공영":[["지봉로12길",3,[[[-29,3],[-13,-27]]]],["지봉로12나길",3,[[[-30,28],[10,24],[-4,92]],[[4,50],[27,52],[29,21]]]],["지봉로14길",3,[[[-56,35],[-29,3]]]],["지봉로12가길",3,[[[-2,-91],[-13,-27]]]]],"19-3 구간":[["숭인동1나길",3,[[[44,-48],[10,-23]]]],["보문로9길",3,[[[-73,21],[28,69]]]],["숭인동1다길",3,[[[-18,-93],[12,-79]]]],["숭인동1가길",3,[[[62,-60],[70,-58]]]]],"19-9 구간":[["청계천로",4,[[[68,-43],[-6,-27],[-51,-24]],[[-55,-74],[37,-87]]]],["종로66길",3,[[[-51,-24],[-50,78]]]],["난계로",4,[[[66,53],[67,-5]],[[73,-7],[71,54]]]],["난계로27길",3,[[[60,71],[-50,78]]]]],"19-10 구간":[["종로65길",3,[[[4,-54],[-97,-114],[-108,-114],[-112,-110],[-111,-34]]]],["숭인동1길",3,[[[96,59],[28,78],[-86,81],[-124,56],[-134,41],[-173,9]],[[59,70],[75,134]]]],["숭인동1가길",3,[[[37,162],[29,116],[28,78]],[[3,156],[37,158]]]],["숭인동길",4,[[[57,-89],[36,-92],[27,-84],[13,-84]],[[63,-109],[57,-89]]]]],"19-12 구간":[["숭인동1다길",3,[[[5,17],[31,6],[72,-3]]]],["숭인동2길",3,[[[48,55],[60,22],[88,21]]]],["종로63나길",3,[[[63,-1],[53,-68]]]],["동망산길",3,[[[15,66],[2,74],[-39,79]]]]],"동묘공영주차장":[["종로62길",3,[[[21,-6],[-9,59]]]],["난계로29길",3,[[[16,6],[66,27]],[[66,27],[85,-20]]]],["종로60길",3,[[[-59,38],[-2,-87]]]],["종로",5,[[[-59,38],[30,76]],[[-12,76],[-21,68]]]]],"숭인도담공영주차장(지상)":[["숭인동2길",3,[[[-84,-19],[-13,-14],[15,-25],[27,-23]]]],["숭인동길",3,[[[27,-23],[23,5],[-8,56]],[[18,13],[30,12],[68,-8],[74,-1],[94,-16]]]],["숭인동1가길",3,[[[3,-19],[-24,-101]]]],["숭인동1나길",3,[[[-56,40],[-42,8],[-41,-36],[-52,-60]]]]],"지하 숭인도담공영주차장":[["숭인동길",3,[[[27,-39],[23,-10],[-9,40]],[[18,-3],[30,-4],[68,-24],[74,-16]]]],["숭인동2길",3,[[[-84,-35],[-13,-29],[15,-40],[27,-39]]]],["숭인동1가길",3,[[[2,-35],[-4,-64]]]],["보문로9길",3,[[[-93,6],[-9,40],[29,41],[46,27],[71,19]]]]],"방송대공영(지상)":[["이화장길",2,[[[44,76],[47,-68]]]]],"방송대공영(지하)":[["동숭길",2,[[[-66,-5],[65,19]]]],["대학로8가길",2,[[[24,53],[23,10]]]],["대학로12길",2,[[[65,19],[65,57]]]],["대학로",5,[[[-85,-6],[-85,8]]]]],"방송대야간전용":[["동숭길",2,[[[-67,2],[65,26]]]],["대학로8가길",2,[[[23,60],[23,17]]]],["대학로12길",2,[[[65,26],[64,64]]]],["대학로",5,[[[-85,2],[-86,16]]]]],"서울디자인센터(야간)":[["낙산성곽서길",2,[[[-88,23],[-84,27],[-10,25],[8,73]],[[-28,64],[-28,25]]]],["낙산성곽동길",2,[[[54,70],[53,-14],[64,-32]],[[57,19],[69,16]]]],["창신2길",2,[[[54,3],[78,-3]]]],["율곡로",5,[[[-24,-86],[-53,-47]]]]],"홍익대(할인불가)":[["율곡로13길",2,[[[-68,39],[-14,25],[-7,-54]]]],["율곡로13가길",2,[[[-85,-16],[-57,-35],[-27,-29],[-10,-31]]]],["율곡로",5,[[[-64,-63],[55,-45]]]]]};
@@ -6005,7 +6104,7 @@ function zlSegRaw(idxs, P, flip) {
     model.rot = Math.atan2(g.uy, g.ux) * 180 / Math.PI;
     model.axis = { cx: g.cx, cy: g.cy, ux: g.ux, uy: g.uy, vx: g.vx, vy: g.vy, tg: g.tg, midg: g.midg };
     // 실제 도로 모양: 구획 좌표로 추정한 도로 중심선(midg)의 굽은 정도를 그대로 살린다.
-    // (위성사진·OSM 도로 중심선과 같은 곡선. 12-8 율곡로19길 등에서 대조 확인)
+    // (네이버 항공뷰·거리뷰에서 확인하는 도로 곡선과 같은 방향. 12-8 율곡로19길 등에서 대조 확인)
     const midVals = [];
     for (let k = 0; k < g.ng; k++) if (g.tg[k] >= g.tmin - 0.01 && g.tg[k] <= g.tmax + 0.01) midVals.push(g.midg[k]);
     midVals.sort((a, b) => a - b);
@@ -6230,7 +6329,7 @@ function zlBuild814(zi, z, P, selBay) {
   // 사직근린공원 쪽 녹지 (북동쪽)
   parts.push(`<path d="M175 28 L270 28 L270 82 L228 66 L200 50 Z" fill="#DCEBDC"/>`);
   parts.push(`<text x="238" y="48" text-anchor="middle" font-size="8.5" font-weight="800" fill="#2F6B3A" style="font-family:inherit">🌳 사직근린공원</text>`);
-  // 6·7번: 도로 위가 아니라 길 북서쪽 보도블록 포장 구획 (로드뷰 사진 2026.07 확인)
+  // 6·7번: 도로 위가 아니라 길 북서쪽 보도블록 포장 구획 (거리뷰 사진 2026.07 확인)
   parts.push(`<polygon points="${pts([[37.573705,126.963715],[37.573735,126.963905],[37.573605,126.963965],[37.573535,126.963780]])}" fill="url(#zlx-cobble-${zi})" stroke="#A89878" stroke-width="1.2" stroke-linejoin="round"/>`);
   const cob = XY(37.573690, 126.963695);
   parts.push(`<text x="${zlFmt(cob.x)}" y="${zlFmt(cob.y)}" text-anchor="middle" font-size="7.5" font-weight="800" fill="#6B5D43" stroke="#FFFFFF" stroke-width="1.6" paint-order="stroke" style="font-family:inherit">보도블록</text>`);
@@ -6298,7 +6397,7 @@ function zlBuild814(zi, z, P, selBay) {
   }
   parts.push(`<rect x="0.6" y="0.6" width="${W - 1.2}" height="${H - 1.2}" rx="12" fill="none" stroke="#D5DEE9" stroke-width="1.2"/>`);
   parts.push(`</svg>`);
-  return { W: W, H: H, svg: parts.join(''), rot: 0, segs: 1, corridor: true, focus: null, oneway: false, owFlip: false, nonRoad: false, oneSide: 0, note: '사직로1길·사직로1가길 갈림길 실제 모양(북쪽 위) · 양방향 · 6·7 보도블록 구획 · ' };
+  return { W: W, H: H, svg: parts.join(''), rot: 0, segs: 1, corridor: true, focus: null, oneway: false, owFlip: false, nonRoad: false, oneSide: 0, note: '네이버 지도·항공뷰·거리뷰 기준 검토 · 사직로1길·사직로1가길 갈림길 실제 모양(북쪽 위) · 양방향 · 6·7 보도블록 구획 · ' };
 }
 
 /* ---- 3-14 구간 전용 도면 (2027-01-01 실제 현황 검토) ----
@@ -6375,7 +6474,7 @@ function zlBuild314(zi, z, P, selBay) {
   }
   parts.push(`<rect x="0.6" y="0.6" width="${W - 1.2}" height="${H - 1.2}" rx="12" fill="none" stroke="#D5DEE9" stroke-width="1.2"/>`);
   parts.push(`</svg>`);
-  return { W: W, H: H, svg: parts.join(''), rot: 0, segs: 1, corridor: true, focus: null, oneway: false, owFlip: false, nonRoad: false, oneSide: 0, note: '건물 사이 남북 이면 길 실제 모양(북쪽 위) · 양방향 · 인접도로 세종대로23길 · ' };
+  return { W: W, H: H, svg: parts.join(''), rot: 0, segs: 1, corridor: true, focus: null, oneway: false, owFlip: false, nonRoad: false, oneSide: 0, note: '네이버 지도·항공뷰·거리뷰 기준 검토 · 건물 사이 남북 이면 길 실제 모양(북쪽 위) · 양방향 · 인접도로 세종대로23길 · ' };
 }
 
 
@@ -6383,7 +6482,7 @@ function zlBuild314(zi, z, P, selBay) {
    구획이 한 도로의 V자 곡선이 아니다: 10~13번은 서쪽 동숭길 쪽, 3번은 동서 방향
    동숭4나길 남쪽, 7번은 북동쪽 동숭4길 쪽에 떨어져 있다. 동숭4나길은 동숭4가길에서
    동쪽으로 이어져 동숭4길·동숭3길·동숭4라길을 교차하는 동서 서비스 도로이며
-   일방통행이 아니다(도로 현황 자료). 카카오맵 로드뷰·지도 형상 참고, 북쪽 위로 그린다. */
+   일방통행이 아니다(도로 현황 자료). 네이버 거리뷰·지도 형상 참고, 북쪽 위로 그린다. */
 function zlBuild129(zi, z, P, selBay) {
   const W = 300, H = 224;
   const la0 = 37.583430, lo0 = 127.004250;
@@ -6465,7 +6564,7 @@ function zlBuild129(zi, z, P, selBay) {
   }
   parts.push(`<rect x="0.6" y="0.6" width="${W - 1.2}" height="${H - 1.2}" rx="12" fill="none" stroke="#D5DEE9" stroke-width="1.2"/>`);
   parts.push(`</svg>`);
-  return { W: W, H: H, svg: parts.join(''), rot: 0, segs: 1, corridor: true, focus: null, oneway: false, owFlip: false, nonRoad: false, oneSide: 0, adj: true, note: '동숭길·동숭4나길·동숭4길 실제 모양(북쪽 위) · 양방향 · ' };
+  return { W: W, H: H, svg: parts.join(''), rot: 0, segs: 1, corridor: true, focus: null, oneway: false, owFlip: false, nonRoad: false, oneSide: 0, adj: true, note: '네이버 지도·항공뷰·거리뷰 기준 검토 · 동숭길·동숭4나길·동숭4길 실제 모양(북쪽 위) · 양방향 · ' };
 }
 
 /* ---- 메인: 구간 하나의 SVG 생성 ---- */
@@ -6684,7 +6783,7 @@ function zlBuildZone(zi, selBay) {
   parts.push(`<defs>${defs.join('')}</defs>`);
   parts.push(`<rect x="0" y="0" width="${Wv}" height="${Hv}" fill="#EEF2F6"/><rect x="0" y="0" width="${Wv}" height="${Hv}" fill="url(#zlx-grid-${zi})"/>`);
 
-  // 인접도로: 본선 뒤에 연한 회색으로 (구간·구획 구분용, 카카오맵 로드뷰·OSM 현황 참고)
+  // 인접도로: 본선 뒤에 연한 회색으로 (구간·구획 구분용, 네이버 지도·항공뷰·거리뷰 현황 참고)
   const adjLabels = [];
   if (adjRoads.length) {
     let mainSg = segs[0];
@@ -6964,7 +7063,7 @@ function zlLayoutHtml(zi, opts) {
     + `</div>`
     + zlPanBarHtml()
     + `<div class="zl-hint">← 좌우로 밀거나 손가락으로 확대 →</div>`
-    + `<div class="zl-legend">${(res.note ? res.note : (res.nonRoad ? '도로 아님 · 주차 구획 배치 도면 · ' : '도로 모양은 실제 도로 곡선 반영(공단 주차구간/지도검색·위성 참고) · ')) + (res.oneway ? '일방통행(좌→우 진입 방향) · ' : '') + (res.oneSide ? '구획은 동대문 방향 한쪽 · ' : '') + (res.adj ? '연한 회색=인접도로 · ' : '') + (selBay ? '빨간 깜박임=선택 구획 · 위 방향 표지는 추정 · 녹색 숫자=구획 뒷자리 · 가로로 밀기/확대' : '녹색 숫자=구획 뒷자리 · 작은 점=구획 위치 · 가로로 밀기/확대')} · <a href="https://park.ijongno.co.kr/" target="_blank" rel="noopener" style="color:#2563EB;font-weight:800;text-decoration:underline">공단 주차사업 홈피</a></div>`
+    + `<div class="zl-legend">${(res.note ? res.note : (res.nonRoad ? '네이버 지도·항공뷰·거리뷰 기준 검토 · 도로 아님 · 주차 구획 배치 도면 · ' : '도로 모양은 네이버 지도·항공뷰·거리뷰 기준 검토 · 실제 도로 곡선 반영 · ')) + (res.oneway ? '일방통행(좌→우 진입 방향) · ' : '') + (res.oneSide ? '구획은 동대문 방향 한쪽 · ' : '') + (res.adj ? '연한 회색=인접도로 · ' : '') + (selBay ? '빨간 깜박임=선택 구획 · 위 방향 표지는 추정 · 녹색 숫자=구획 뒷자리 · 가로로 밀기/확대' : '녹색 숫자=구획 뒷자리 · 작은 점=구획 위치 · 가로로 밀기/확대')} · <a href="https://park.ijongno.co.kr/" target="_blank" rel="noopener" style="color:#2563EB;font-weight:800;text-decoration:underline">공단 주차사업 홈피</a></div>`
     + `</div>`;
 }
 
@@ -7876,8 +7975,8 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
     saveDone(done); applyDone();
   });
   applyDone();
-// 로드뷰는 카카오 로드뷰 좌표 링크로, 위성사진은 카카오맵 스카이뷰 보기로 외부에서 연다.
-  // 일치율은 카카오 앱 안에 띄울 수 없어 버튼과 상세 창에 연결 전에 표시한다.
+// 거리뷰·항공뷰·지도는 모두 네이버지도로 외부에서 연다.
+  // 일치율은 네이버 앱 안에 띄울 수 없어 버튼과 상세 창에 연결 전에 표시한다.
   function q(n,p,a){ return '서울특별시 종로구 '+((a&&a.indexOf('앞')<0&&a.indexOf('인근')<0&&a.indexOf('교차로')<0)?a:(p+' '+(a||''))).trim(); }
   function openBanner(n){
     var b=BANNERS[n-1]; if(!b) return; disarmUndo(); currentBanner=n; applyDone();
@@ -7886,26 +7985,24 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
     document.getElementById('banner-photo').src='banner/'+String(b[0]).padStart(2,'0')+'.svg';
     // 좌표 기반 링크: 주소 검색으로 열면 주소 중심점으로 어긋나므로, 게첩 위치 좌표로 직접 연다.
     var lat=b[3], lng=b[4];
-    document.getElementById('banner-mapframe').src='https://maps.google.com/maps?q='+lat+','+lng+'&z=17&output=embed';
-    document.getElementById('banner-kakao').href='https://map.kakao.com/link/map/'+encodeURIComponent(b[1])+','+lat+','+lng;
-    document.getElementById('banner-road').href='https://map.kakao.com/link/roadview/'+lat+','+lng;
+    document.getElementById('banner-mapframe').href=window.NaverMapLinks.map(lat,lng,b[1]+(b[2]?' '+b[2]:''),17);
+    document.getElementById('banner-map-place').textContent=b[1]+(b[2]?' · '+b[2]:'');
+    document.getElementById('banner-naver').href=window.NaverMapLinks.map(lat,lng,b[1]+(b[2]?' '+b[2]:''),17);
+    var bannerRoad=document.getElementById('banner-road'); bannerRoad.href=window.NaverMapLinks.streetFallback(lat,lng,b[1]+(b[2]?' '+b[2]:'')); bannerRoad.dataset.lat=lat; bannerRoad.dataset.lng=lng; bannerRoad.dataset.label=b[1]+(b[2]?' '+b[2]:'');
     var mp=b[5]||0;
-    document.getElementById('banner-road').innerHTML='<span class="banner-btn-ico" aria-hidden="true">📷</span>로드뷰';
-    // 카카오맵 urlX/urlY(WCONGNAMUL) 좌표로 변환: 종로구 범위에서 카카오 변환값과 오차 1m 이내로 검증한 근사식
-    var kx=Math.round(499951+(lng-126.999779)*220833.3+(lat-37.587381)*100);
-    var ky=Math.round(1135505+(lat-37.587381)*277460-(lng-126.999779)*16.7);
-    document.getElementById('banner-sat').href='https://map.kakao.com/?urlX='+kx+'&urlY='+ky+'&urlLevel=2&map_type=TYPE_SKYVIEW&map_hybrid=true&SHOWMARK=true';
-    document.getElementById('banner-sat').innerHTML='<span class="banner-btn-ico" aria-hidden="true">🛰️</span>카카오 스카이뷰 · 일치율 '+mp+'%';
+    document.getElementById('banner-road').innerHTML='<span class="banner-btn-ico" aria-hidden="true">📷</span>네이버 거리뷰';
+    document.getElementById('banner-sat').href=window.NaverMapLinks.aerial(lat,lng,b[1]+(b[2]?' '+b[2]:''));
+    document.getElementById('banner-sat').innerHTML='<span class="banner-btn-ico" aria-hidden="true">🛰️</span>네이버 항공뷰 · 일치율 '+mp+'%';
     document.getElementById('banner-match-pct').textContent=mp+'%';
     document.getElementById('banner-match-fill').style.width=mp+'%';
-    document.getElementById('banner-match-note').textContent='카카오 앱 안에서는 일치율이 표시되지 않으니 연결 전에 여기서 확인하세요. 일치율 '+mp+'%는 기존사진이 찍힌 현수막 게첩 지점 기준, 주소 정확도와 교차 검증을 반영한 추정치입니다. 카카오 스카이뷰 버튼을 누르면 좌표 중심 항공사진으로 크게 확대해 볼 수 있습니다.';
+    document.getElementById('banner-match-note').textContent='네이버 앱 안에서는 일치율이 표시되지 않으니 연결 전에 여기서 확인하세요. 일치율 '+mp+'%는 기존사진이 찍힌 현수막 게첩 지점 기준, 주소 정확도와 교차 검증을 반영한 추정치입니다. 네이버 항공뷰 버튼을 누르면 좌표 중심 항공사진으로 크게 확대해 볼 수 있습니다.';
     modal.hidden=false; document.body.style.overflow='hidden';
     if(bannerSheet) bannerSheet.scrollTop=0;
     queueBannerScrollIndicator();
     setTimeout(queueBannerScrollIndicator,80);
     setTimeout(queueBannerScrollIndicator,360);
   }
-  function closeBanner(){ disarmUndo(); modal.hidden=true; document.body.style.overflow=''; document.getElementById('banner-mapframe').src='about:blank'; document.body.style.overflow=''; }
+  function closeBanner(){ disarmUndo(); modal.hidden=true; document.body.style.overflow=''; }
   document.querySelectorAll('[data-banner]').forEach(function(el){ el.addEventListener('click',function(){ openBanner(Number(el.getAttribute('data-banner'))); }); });
   document.getElementById('banner-close').addEventListener('click',closeBanner);
   document.getElementById('banner-home').addEventListener('click',function(){ closeBanner(); var card=document.getElementById('banner-card'); if(card){ var y=card.getBoundingClientRect().top+window.scrollY-10; window.scrollTo({top:Math.max(0,y),behavior:'smooth'}); } else { window.scrollTo({top:0,behavior:'smooth'}); } });
