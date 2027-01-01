@@ -5449,6 +5449,13 @@
 /* ── 일방통행 확인 구간 (2026-12-31 OpenStreetMap Overpass API 조회) ──
    구획 좌표에 가장 가까운 도로(way)에 oneway=yes/-1 태그가 실제로 확인된 구간만 담았다.
    b = 차량 진행 방위각(°, 북=0 시계방향), r = 매칭된 OSM 도로명(없으면 도로명 미표기 도로). */
+/* ── 도로가 아닌 구간 (도면을 주차 구획 배치 형태로 표시) ──
+   판정 기준: ① 구간 구분이 '노외'인 구간(68개)은 도로 띠·중앙선 없이 주차장 바닥+구획 칸으로 그린다.
+   ② 노상으로 분류됐지만 현장에서 도로가 아님이 확인된 구간은 아래에 개별 등록한다.
+   전 구간 현장 일괄 판정은 어려워, 확인되는 대로 이 목록에 추가해 업데이트한다. */
+const ZL_NONROAD = new Set([
+  "3-1 구간" // 사직동 필운대로1길 — 현장 확인 2027-01-01: 도로가 아닌 곳
+]);
 const ZL_ONEWAY = {
   "3-12 구간": { b: 132.2, r: "필운대로1길" },
   "4-3 구간": { b: 163.0, r: "윤보선길" },
@@ -6056,6 +6063,7 @@ function zlBuildZone(zi, selBay) {
 
   // 일방통행 확인 구간: PCA 가로축이 차량 진행 방향과 반대면 180° 뒤집어 '진입(왼쪽) → 진출(오른쪽)'으로 맞춘다
   const owInfo = ZL_ONEWAY[z.n] || null;
+  const nonRoad = z.k === '노외' || ZL_NONROAD.has(z.n);
   function zlOwNeedFlip(rotDeg) {
     if (!owInfo) return false;
     const br = owInfo.b * Math.PI / 180;
@@ -6179,7 +6187,9 @@ function zlBuildZone(zi, selBay) {
 
   // 3) 그리기
   const defs = [], parts = [];
-  defs.push(`<linearGradient id="zlx-as-${zi}" x1="0" y1="0" x2="0" y2="${Hv}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#526072"/><stop offset="1" stop-color="#475569"/></linearGradient>`);
+  defs.push(nonRoad
+    ? `<linearGradient id="zlx-as-${zi}" x1="0" y1="0" x2="0" y2="${Hv}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#E9EEF3"/><stop offset="1" stop-color="#DCE4EC"/></linearGradient>`
+    : `<linearGradient id="zlx-as-${zi}" x1="0" y1="0" x2="0" y2="${Hv}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#526072"/><stop offset="1" stop-color="#475569"/></linearGradient>`);
   defs.push(`<pattern id="zlx-grid-${zi}" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0 H0 V18" fill="none" stroke="#E4E9F0" stroke-width="0.7"/></pattern>`);
   parts.push(`<svg class="zl-svg" viewBox="0 0 ${Wv} ${Hv}" width="${Wv}" height="${Hv}" role="img" aria-label="${zlEsc(z.n)} 위치 도면" xmlns="http://www.w3.org/2000/svg">`);
   parts.push(`<defs>${defs.join('')}</defs>`);
@@ -6208,18 +6218,18 @@ function zlBuildZone(zi, selBay) {
     const s0 = sm[0], s1 = sm[nS - 1];
     let avgHw = 0; for (const q of sm) avgHw += q.hw; avgHw /= nS;
     // 1) 보도 밴드
-    parts.push(`<polygon points="${bandPoly(12)}" fill="#E3E9F0"/>`);
-    parts.push(`<circle cx="${zlFmt(xo + s0.x)}" cy="${zlFmt(yo + s0.yc)}" r="${zlFmt(s0.hw + 12)}" fill="#E3E9F0"/><circle cx="${zlFmt(xo + s1.x)}" cy="${zlFmt(yo + s1.yc)}" r="${zlFmt(s1.hw + 12)}" fill="#E3E9F0"/>`);
+    parts.push(`<polygon points="${bandPoly(12)}" fill="${nonRoad ? '#E4EFE2' : '#E3E9F0'}"/>`);
+    parts.push(`<circle cx="${zlFmt(xo + s0.x)}" cy="${zlFmt(yo + s0.yc)}" r="${zlFmt(s0.hw + 12)}" fill="${nonRoad ? '#E4EFE2' : '#E3E9F0'}"/><circle cx="${zlFmt(xo + s1.x)}" cy="${zlFmt(yo + s1.yc)}" r="${zlFmt(s1.hw + 12)}" fill="${nonRoad ? '#E4EFE2' : '#E3E9F0'}"/>`);
     // 2) 그림자
     parts.push(`<g transform="translate(0 2.2)" opacity="0.15"><polygon points="${bandPoly(4.5)}" fill="#0F172A"/><circle cx="${zlFmt(xo + s0.x)}" cy="${zlFmt(yo + s0.yc)}" r="${zlFmt(s0.hw + 4.5)}" fill="#0F172A"/><circle cx="${zlFmt(xo + s1.x)}" cy="${zlFmt(yo + s1.yc)}" r="${zlFmt(s1.hw + 4.5)}" fill="#0F172A"/></g>`);
     // 3) 연석
     parts.push(`<polygon points="${bandPoly(4.5)}" fill="#CBD5E1" stroke="#94A3B8" stroke-width="0.8" stroke-linejoin="round"/>`);
     parts.push(`<circle cx="${zlFmt(xo + s0.x)}" cy="${zlFmt(yo + s0.yc)}" r="${zlFmt(s0.hw + 4.5)}" fill="#CBD5E1" stroke="#94A3B8" stroke-width="0.8"/><circle cx="${zlFmt(xo + s1.x)}" cy="${zlFmt(yo + s1.yc)}" r="${zlFmt(s1.hw + 4.5)}" fill="#CBD5E1" stroke="#94A3B8" stroke-width="0.8"/>`);
     // 4) 아스팔트 노면
-    parts.push(`<polygon points="${bandPoly(0)}" fill="url(#zlx-as-${zi})" stroke="#334155" stroke-width="0.6" stroke-linejoin="round"/>`);
+    parts.push(`<polygon points="${bandPoly(0)}" fill="url(#zlx-as-${zi})" stroke="${nonRoad ? '#94A3B8' : '#334155'}" stroke-width="0.6" stroke-linejoin="round"/>`);
     parts.push(`<circle cx="${zlFmt(xo + s0.x)}" cy="${zlFmt(yo + s0.yc)}" r="${zlFmt(s0.hw)}" fill="url(#zlx-as-${zi})"/><circle cx="${zlFmt(xo + s1.x)}" cy="${zlFmt(yo + s1.yc)}" r="${zlFmt(s1.hw)}" fill="url(#zlx-as-${zi})"/>`);
     // 5) 흰색 가장자리 실선
-    if (avgHw >= 8) {
+    if (!nonRoad && avgHw >= 8) {
       const inset = Math.max(2.0, Math.min(4.6, avgHw * 0.16));
       const ew = Math.max(0.9, Math.min(1.7, avgHw * 0.05));
       parts.push(`<polyline points="${edgePts(-1, inset)}" fill="none" stroke="#F8FAFC" stroke-width="${zlFmt(ew)}" stroke-linejoin="round" opacity="0.95"/>`);
@@ -6239,7 +6249,7 @@ function zlBuildZone(zi, selBay) {
       badge = { FR: FR, txt: txt, bw: bw, bh: bh, bxs: bxs };
     }
     // 6) 중앙선: 일방통행 구간은 흰색 진행 화살표(→, 좌→우 차량 진입 방향), 그 외에는 노란 점선
-    if (owInfo) {
+    if (owInfo && !nonRoad) {
       const al = Math.max(13, Math.min(24, avgHw * 1.15));
       const hl = al * 0.44;
       const ah = Math.max(3.6, Math.min(9.0, avgHw * 0.30));
@@ -6264,7 +6274,7 @@ function zlBuildZone(zi, selBay) {
           + ' M' + zlFmt(xt) + ' ' + zlFmt(yc - ah) + ' L' + zlFmt(x2) + ' ' + zlFmt(yc) + ' L' + zlFmt(xt) + ' ' + zlFmt(yc + ah);
         parts.push(`<g pointer-events="none"><path d="${dstr}" fill="none" stroke="#0F172A" stroke-opacity="0.32" stroke-width="${zlFmt(sw + 1.4)}" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 0.9)"/><path d="${dstr}" fill="none" stroke="#FFFFFF" stroke-opacity="0.96" stroke-width="${zlFmt(sw)}" stroke-linecap="round" stroke-linejoin="round"/></g>`);
       }
-    } else if (avgHw >= 7) {
+    } else if (!nonRoad && avgHw >= 7) {
       const cw = Math.max(1.1, Math.min(2.6, avgHw * 0.10));
       const da = Math.max(5, Math.min(13, avgHw * 0.55)), db = Math.max(4, Math.min(10, avgHw * 0.42));
       parts.push(`<polyline points="${centerPts()}" fill="none" stroke="#FACC15" stroke-width="${zlFmt(cw)}" stroke-dasharray="${zlFmt(da)} ${zlFmt(db)}" stroke-linejoin="round"/>`);
@@ -6315,7 +6325,8 @@ function zlBuildZone(zi, selBay) {
       const isSel = !!selBay && b.b === selBay;
       if (isSel) focus = { x: fx, y: fy };
       const rr = 2.3;
-      parts.push(`<g class="zl-bay${isSel ? ' zl-bay-sel' : ''}" data-zl-bay="${zlEsc(b.b)}" data-zl-zi="${zi}">`
+      if (nonRoad) parts.push(`<rect x="${zlFmt(fx - 8)}" y="${zlFmt(fy - 10)}" width="16" height="20" rx="2" fill="#FFFFFF" fill-opacity="0.45" stroke="#94A3B8" stroke-width="1" pointer-events="none"/>`);
+      parts.push(`<g class="zl-bay${isSel ? ' zl-bay-sel' : ''} data-zl-bay="${zlEsc(b.b)}" data-zl-zi="${zi}">`
         + (isSel ? `<circle class="zl-pulse" cx="${zlFmt(fx)}" cy="${zlFmt(fy)}" r="5.5" fill="none" stroke="#DC2626" stroke-width="2.2"/><circle class="zl-pulse zl-pulse2" cx="${zlFmt(fx)}" cy="${zlFmt(fy)}" r="5.5" fill="none" stroke="#DC2626" stroke-width="2.2"/>` : '')
         + `<circle cx="${zlFmt(fx)}" cy="${zlFmt(fy)}" r="${zlFmt(Math.max(9, F * 0.9))}" fill="transparent"/>`
         + `<circle class="${isSel ? 'zl-dot zl-dot-sel' : 'zl-dot'}" cx="${zlFmt(fx)}" cy="${zlFmt(fy)}" r="${isSel ? '2.8' : zlFmt(rr)}" fill="${isSel ? '#EF4444' : '#DC2626'}" stroke="#FFFFFF" stroke-width="0.9"/>`
@@ -6342,7 +6353,7 @@ function zlBuildZone(zi, selBay) {
       const badgeW = z.l ? Wv * Math.min(0.55, (zlPoiW(z.l, 13) + 44) / 340) + 4 : 4;
       const dcx = Math.max(badgeW + dw / 2, Math.min(Wv - dw / 2 - 30, focus.x));
       const dcy = dh / 2 + 4;
-      parts.push(`<g pointer-events="none"><title>방향 표지는 직선 방향 기준 추정입니다</title>`
+      parts.push(`<g pointer-events="none"><title>${nonRoad ? '도로가 아닌 곳이라 방향 표지는 방위 기준 추정입니다' : '방향 표지는 직선 방향 기준 추정입니다'}</title>`
         + `<line x1="${zlFmt(focus.x)}" y1="${zlFmt(dcy + dh / 2)}" x2="${zlFmt(focus.x)}" y2="${zlFmt(Math.max(dcy + dh / 2 + 2, focus.y - 8))}" stroke="#DC2626" stroke-width="1.1" stroke-dasharray="2.5 2.5" opacity="0.55"/>`
         + `<rect x="${zlFmt(dcx - dw / 2)}" y="${zlFmt(dcy - dh / 2)}" width="${zlFmt(dw)}" height="${dh}" rx="${dh / 2}" fill="#0F2A5B" fill-opacity="0.92" stroke="#FFFFFF" stroke-width="1"/>`
         + `<text x="${zlFmt(dcx)}" y="${zlFmt(dcy - 6)}" text-anchor="middle" dominant-baseline="central" font-size="${DFS}" font-weight="900" fill="#FFFFFF" letter-spacing="-0.2" style="font-family:inherit">${zlEsc(dline1)}</text>`
@@ -6352,7 +6363,7 @@ function zlBuildZone(zi, selBay) {
 
   parts.push(`<rect x="0.6" y="0.6" width="${Wv - 1.2}" height="${Hv - 1.2}" rx="12" fill="none" stroke="#D5DEE9" stroke-width="1.2"/>`);
   parts.push(`</svg>`);
-  return { W: Wv, H: Hv, svg: parts.join(''), rot: rot, segs: segs.length, corridor: corridor, focus: focus, oneway: !!owInfo, owFlip: owFlip };
+  return { W: Wv, H: Hv, svg: parts.join(''), rot: rot, segs: segs.length, corridor: corridor, focus: focus, oneway: !!owInfo && !nonRoad, owFlip: owFlip, nonRoad: nonRoad };
 }
 
 /* ---- 도면 좌우 이동 바 (◀ 왼쪽 | 오른쪽 ▶) ---- */
@@ -6385,11 +6396,11 @@ function zlLayoutHtml(zi, opts) {
     + `<div class="zl-stage" data-zi="${zi}" data-w="${res.W}" data-h="${res.H}"${focusAttr}><div class="zl-pan">${res.svg}</div>`
     + (res.oneway ? `<div class="zl-oneway-badge" title="차량 진입(왼쪽) → 진출(오른쪽)">일방통행 →</div>` : '')
     + `<div class="zl-north" aria-hidden="true"><svg viewBox="0 0 30 30" width="26" height="26"><circle cx="15" cy="15" r="14" fill="#0F2A5B" stroke="#FFFFFF" stroke-width="1.5"/><g transform="rotate(${rot} 15 15)"><path d="M15 5.5 L19.5 16 L15 13.6 L10.5 16 Z" fill="#FFFFFF"/></g><text x="15" y="24.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="#FFFFFF" style="font-family:inherit">N</text></svg></div>`
-    + (z.l ? `<div class="zl-road-badge">🛣️ ${zlEsc(z.l)}</div>` : '')
+    +(z.l ? `<div class="zl-road-badge">${res.nonRoad ? '🅿️' : '🛣️'} ${zlEsc(z.l)}</div>` : '')
     + `</div>`
     + zlPanBarHtml()
     + `<div class="zl-hint">← 좌우로 밀거나 손가락으로 확대 →</div>`
-    + `<div class="zl-legend">${(res.oneway ? '일방통행(좌→우 진입 방향) · ' : '') + (selBay ? '빨간 깜박임=선택 구획 · 위 방향 표지는 추정 · 녹색 숫자=구획 뒷자리 · 가로로 밀기/확대' : '녹색 숫자=구획 뒷자리 · 작은 점=구획 위치 · 가로로 밀기/확대')}</div>`
+    + `<div class="zl-legend">${(res.nonRoad ? '도로 아님 · 주차 구획 배치 도면 · ' : '') + (res.oneway ? '일방통행(좌→우 진입 방향) · ' : '') + (selBay ? '빨간 깜박임=선택 구획 · 위 방향 표지는 추정 · 녹색 숫자=구획 뒷자리 · 가로로 밀기/확대' : '녹색 숫자=구획 뒷자리 · 작은 점=구획 위치 · 가로로 밀기/확대')}</div>`
     + `</div>`;
 }
 
