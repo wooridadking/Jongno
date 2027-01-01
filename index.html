@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@900&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="종로구 거주자부정주차관리">
 <meta property="og:title" content="종로구 거주자부정주차관리 — 구간·구획 조회 및 공단 안내">
@@ -511,90 +512,124 @@
   @media (prefers-color-scheme: dark) {
     .tabs-divider { background: rgba(148, 163, 184, 0.28); }
   }
-  /* 모던 세그먼트 탭 바 — 상단 네이비 배너와 일체감 */
+  /* 탭 바 — 추천 글자체 Pretendard, 최고의 디자인 (2027-01-01) */
   .tabs {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 4px;
+    gap: 5px;
     padding: 6px;
-    border-radius: 18px;
-    background: #F8FAFC;
-    border: 1px solid #E2E8F0;
-    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    border-radius: 22px;
+    background: linear-gradient(180deg, #FFFFFF, #EEF3FA);
+    border: 1px solid #DCE6F2;
+    box-shadow: 0 10px 24px -12px rgba(15, 42, 91, 0.35), inset 0 1px 0 #FFFFFF;
   }
   @media (prefers-color-scheme: dark) {
     .tabs {
-      background: #1E293B;
-      border-color: rgba(148, 163, 184, 0.25);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+      background: linear-gradient(180deg, #232A36, #161C26);
+      border-color: rgba(148, 163, 184, 0.28);
+      box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255,255,255,0.08);
     }
   }
   .tab-btn {
     appearance: none;
     border: none;
     background: transparent;
-    color: #475569;
-    font-family: inherit;
+    color: #3D4A5E;
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 3px;
+    gap: 5px;
     text-align: center;
-    font-size: 11.5px;
+    font-size: 12.5px;
     font-weight: 800;
-    line-height: 1.22;
-    letter-spacing: -0.03em;
-    min-height: 64px;
-    padding: 7px 2px 8px;
+    line-height: 1.28;
+    letter-spacing: -0.045em;
+    min-height: 72px;
+    padding: 8px 2px 9px;
     white-space: normal;
     word-break: keep-all;
     overflow-wrap: normal;
-    border-radius: 13px;
+    border-radius: 16px;
     cursor: pointer;
-    transition: transform 120ms ease-out, background-color 180ms ease-out, color 180ms ease-out, box-shadow 180ms ease-out;
+    position: relative;
+    transition: transform 140ms ease-out, background 200ms ease-out, color 200ms ease-out, box-shadow 200ms ease-out;
     -webkit-tap-highlight-color: transparent;
   }
   .tab-btn .tab-ico {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #FFFFFF, #E7EEF8);
+    border: 1px solid #D8E3F0;
+    box-shadow: 0 3px 8px -3px rgba(15, 42, 91, 0.35), inset 0 1px 0 #FFFFFF;
     font-size: 16px;
     line-height: 1;
     flex: 0 0 auto;
+    transition: transform 180ms ease-out, background 200ms ease-out, border-color 200ms ease-out;
   }
   .tab-btn .tab-lbl {
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 28px;
+    min-height: 32px;
     width: 100%;
   }
-  .tab-btn:hover { background: rgba(148, 163, 184, 0.14); color: #1E293B; }
-  .tab-btn:active { transform: scale(0.97); }
+  .tab-btn:hover { background: rgba(37, 99, 235, 0.08); color: #0F2A5B; }
+  .tab-btn:hover .tab-ico { transform: translateY(-1px); }
+  .tab-btn:active { transform: scale(0.965); }
   .tab-btn.active {
-    background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%);
+    background: linear-gradient(150deg, #0B2350 0%, #173A7D 55%, #1D4ED8 100%);
     color: #FFFFFF;
-    box-shadow: 0 3px 10px rgba(30, 58, 138, 0.28);
+    font-weight: 900;
+    box-shadow: 0 10px 20px -8px rgba(29, 78, 216, 0.75), inset 0 1.5px 0 rgba(255,255,255,0.35), inset 0 -1px 0 rgba(0,0,0,0.25);
+    transform: translateY(-1px);
+  }
+  .tab-btn.active .tab-ico {
+    background: rgba(255,255,255,0.16);
+    border-color: rgba(255,255,255,0.35);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), 0 4px 10px -4px rgba(0,0,0,0.5);
+    transform: scale(1.06);
+  }
+  .tab-btn.active::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 4px;
+    width: 22px;
+    height: 3px;
+    border-radius: 999px;
+    transform: translateX(-50%);
+    background: linear-gradient(90deg, #FBBF24, #F59E0B);
+    box-shadow: 0 0 8px rgba(245, 158, 11, 0.8);
   }
   @media (prefers-color-scheme: dark) {
-    .tab-btn { color: #CBD5E1; }
-    .tab-btn:hover { background: rgba(148, 163, 184, 0.16); color: #F8FAFC; }
+    .tab-btn { color: #C7D2E0; }
+    .tab-btn .tab-ico { background: linear-gradient(180deg, #2C3646, #1E2735); border-color: rgba(148,163,184,0.35); box-shadow: inset 0 1px 0 rgba(255,255,255,0.1); }
+    .tab-btn:hover { background: rgba(96, 165, 250, 0.14); color: #F8FAFC; }
     .tab-btn.active {
-      background: linear-gradient(135deg, #1E3A8A 0%, #3B82F6 100%);
+      background: linear-gradient(150deg, #1E3A8A 0%, #2563EB 60%, #3B82F6 100%);
       color: #FFFFFF;
-      box-shadow: 0 3px 10px rgba(2, 6, 23, 0.5);
+      box-shadow: 0 10px 20px -8px rgba(37, 99, 235, 0.8), inset 0 1.5px 0 rgba(255,255,255,0.35);
     }
   }
   @media (max-width: 380px) {
-    .tabs { gap: 3px; padding: 5px; }
-    .tab-btn { font-size: 11px; min-height: 62px; padding: 6px 1px 7px; letter-spacing: -0.04em; }
-    .tab-btn .tab-ico { font-size: 15px; }
-    .tab-btn .tab-lbl { min-height: 27px; }
+    .tabs { gap: 3px; padding: 5px; border-radius: 20px; }
+    .tab-btn { font-size: 11.5px; min-height: 68px; padding: 7px 1px 8px; letter-spacing: -0.05em; border-radius: 15px; }
+    .tab-btn .tab-ico { width: 29px; height: 29px; font-size: 15px; }
+    .tab-btn .tab-lbl { min-height: 30px; }
   }
   @media (max-width: 340px) {
     .tabs { gap: 2px; padding: 4px; }
-    .tab-btn { font-size: 10.5px; min-height: 60px; }
+    .tab-btn { font-size: 11px; min-height: 64px; }
+    .tab-btn .tab-ico { width: 27px; height: 27px; font-size: 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tab-btn, .tab-btn .tab-ico { transition: none; }
   }
 
   .panel { display: none; flex-direction: column; gap: 14px; }
@@ -807,7 +842,7 @@
     font-weight: 900;
     animation: tab-red-blink 1.2s ease-in-out infinite;
   }
-  .tab-btn.active .tab-red { color: #FF6B6B; }
+  .tab-btn.active .tab-red { color: #FF8F8F; text-shadow: 0 1px 3px rgba(0,0,0,0.45); }
   /* 2번 탭 주차장 동파방지체크: 녹색 고정 (깜박임 없음) */
   .tab-green { color: #15803D; font-weight: 800; }
   .tab-btn.active .tab-green { color: #86EFAC; }
