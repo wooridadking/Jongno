@@ -5141,10 +5141,8 @@ button{min-height:40px}
           return `<div class="bay-cell"><button type="button" class="${cls}" data-bay="${escapeHtml(b)}" data-zi="${i}" aria-label="${escapeHtml(b)} 검색">${escapeHtml(b)}</button></div>`;
         }).join('')}</div>
         <p class="zd-hint">구획번호를 누르면 해당 구획 위치가 지도에 표시됩니다.</p>`;
-      html += zlLayoutHtml(i);
     } else {
       html += `<p class="zd-hint">개별 구획번호 목록은 제공되지 않습니다. 위치·면수는 구간 단위 기준입니다.</p>`;
-      html += zlLayoutHtml(i);
     }
     return html + '</div>';
   }
