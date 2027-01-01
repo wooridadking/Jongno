@@ -3805,6 +3805,58 @@ button{min-height:40px}
   .kakao-map-panel:active .kakao-map-inner{transform:scale(.985)}
   @media(prefers-color-scheme:dark){.kakao-map-panel{background:linear-gradient(145deg,#3A3205,#17263F);border-color:#8A7300;color:#FFF7CC}.kakao-map-inner{background:rgba(15,23,42,.88)}.kakao-map-place{color:#E2E8F0}.kakao-map-title{color:#FEE500}}
 </style>
+<style id="zl-design-v100">
+/* 도표 디자인 업데이트 (2027-01-01): 심플·여백·부드러운 그림자, 데이터·기능 유지 */
+.zd-layout{gap:8px}
+.zl-head{align-items:flex-end;margin-bottom:1px}
+.zl-ctrls{gap:2px;padding:3px;border-radius:999px;background:#EEF2F7;border:1px solid #E2E8F0}
+.zl-btn{min-width:34px;height:34px;padding:0 8px;border-radius:999px;border-color:transparent;background:transparent;color:#334155;box-shadow:none;transition:background .15s,color .15s,transform .12s}
+.zl-btn:hover{background:#FFFFFF}
+.zl-btn:active{transform:scale(.95);background:#FFFFFF}
+.zl-btn.zl-wide{font-size:11.5px;padding:0 10px}
+.zl-ctrls .zl-btn:last-child{background:#0F2A5B;color:#FFFFFF;box-shadow:0 4px 10px -4px rgba(15,42,91,.55)}
+.zl-ctrls .zl-btn:last-child:active{background:#163A77}
+.zl-stage{height:312px;border-radius:20px;border-color:#E6EDF5;background:linear-gradient(180deg,#FBFCFE 0%,#F3F7FB 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 10px 24px -18px rgba(15,42,91,.35)}
+#map-zone-layout .zl-stage{height:224px}
+.zl-svg rect[fill="#F7F9FC"],.zl-svg rect[fill="#EEF2F6"]{fill:#F8FAFC}
+.zl-svg rect[stroke="#D5DEE9"]{stroke:transparent}
+.zl-svg polyline[stroke="#A9BCD2"]{stroke:#C7D5E6;opacity:.72}
+.zl-svg polyline[stroke="#E1E8F1"]{stroke:#EEF3F8}
+.zl-svg polygon[fill="#E8EEF4"]{fill:#EAF0E9}
+.zl-svg polygon[fill="#CBD5E1"],.zl-svg circle[fill="#CBD5E1"]{fill:#D8E0EA;stroke:#B9C6D6}
+.zl-svg polyline[stroke="#FACC15"]{stroke:#F5C542;opacity:.92}
+.zl-pois rect{stroke:#E3EAF2;fill-opacity:.96}
+.zl-pois text{font-weight:700 !important;fill:#475569}
+.zl-num{font-weight:800 !important}
+.zl-num-sel{font-weight:900 !important}
+.zl-north{top:8px;right:8px;opacity:.96;filter:drop-shadow(0 3px 6px rgba(15,42,91,.22))}
+.zl-north circle{fill:#16325F}
+.zl-road-badge{left:10px;bottom:10px;background:rgba(15,42,91,.92);border-color:rgba(255,255,255,.65);padding:5px 11px;box-shadow:0 6px 14px -8px rgba(15,42,91,.65);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.zl-dir-badge{bottom:10px;background:rgba(15,42,91,.94);border-color:rgba(255,255,255,.7);padding:5px 12px;box-shadow:0 8px 18px -10px rgba(15,42,91,.7);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.zl-oneway-badge{bottom:10px;right:10px;padding:6px 14px;border-color:rgba(255,255,255,.9);box-shadow:0 8px 18px -10px rgba(29,78,216,.75)}
+.zl-stage.has-dir .zl-oneway-badge{bottom:50px}
+.zl-pan-bar{height:46px;margin-top:0;border-radius:16px;background:#F8FAFC;border-color:#E2E8F0}
+.zl-pan-bar .zl-pb-btn{font-size:15px;color:#33527A;transition:background .15s}
+.zl-pan-bar .zl-pb-btn:active:not(:disabled){background:#EAF1FB}
+.zl-pan-bar .zl-pb-divider{background:#E2E8F0;margin:9px 0}
+.zl-hint{font-size:11.5px;color:#8A99AD;margin-top:-2px}
+.zl-legend{font-size:11px;line-height:1.55;color:#64748B;background:#F8FAFC;border:1px solid #EDF2F7;border-radius:12px;padding:8px 10px}
+.zl-modal{background:#F3F6FA;gap:8px}
+.zl-modal-stage{border-radius:20px}
+.zl-modal .zl-legend{background:#FFFFFF}
+@media (prefers-color-scheme:dark){
+.zl-ctrls{background:#16233A;border-color:#334155}
+.zl-btn{color:#DBEAFE}
+.zl-btn:hover,.zl-btn:active{background:#24365A}
+.zl-stage{border-color:#334155;background:linear-gradient(180deg,#16233A,#111C2E);box-shadow:none}
+.zl-pan-bar{background:#16233A;border-color:#334155}
+.zl-pan-bar .zl-pb-btn{color:#BFDBFE}
+.zl-pan-bar .zl-pb-divider{background:#334155}
+.zl-legend{background:#16233A;border-color:#24365A;color:#A9BCD2}
+.zl-modal{background:#0B1220}
+.zl-modal .zl-legend{background:#16233A}
+}
+</style>
 </head>
 <body>
 <div class="wrap">
