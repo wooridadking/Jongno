@@ -5855,6 +5855,44 @@ function zlSegPx(model, PXM, F) {
 }
 
 
+
+/* ---- 선택 구획 위 방향 표지: 도면 좌·우가 실제 어느 방향인지 추정 표시 ----
+   도면 가로축(rot)의 오른쪽 방위각을 구하고, 그 방향과 가장 잘 맞는 종로 대표
+   지명(광화문·신교사거리 등)을 골라 방향 문구와 ← → 기호를 함께 표시한다.
+   맞는 지명이 없으면 방위(북동쪽 등)로 표시한다. 직선 방향 기준 추정치다. */
+const ZL_LANDMARKS = [
+  // [이름, 위도, 경도, 대표 지명 가중치(클수록 우선)]
+  ["광화문", 37.5760, 126.9769, 25], ["신교사거리", 37.5838, 126.9698, 25],
+  ["혜화역·대학로", 37.5822, 127.0019, 22], ["동대문역", 37.5714, 127.0096, 22],
+  ["안국역", 37.5765, 126.9854, 20], ["종로3가역", 37.5716, 126.9918, 20],
+  ["독립문역", 37.5747, 126.9577, 20], ["경복궁", 37.5796, 126.9770, 15],
+  ["창덕궁", 37.5794, 126.9910, 15], ["청와대", 37.5866, 126.9747, 12],
+  ["삼청동", 37.5849, 126.9818, 12], ["인사동", 37.5740, 126.9850, 12],
+  ["평창동", 37.6110, 126.9750, 12], ["창신동", 37.5750, 127.0120, 12],
+  ["숭인동", 37.5755, 127.0190, 12], ["성균관대", 37.5872, 126.9935, 12],
+  ["부암동", 37.5935, 126.9668, 6], ["인왕산", 37.5848, 126.9578, 6]
+];
+function zlDirLabels(lat, lng, rotDeg) {
+  const rightB = ((90 - (rotDeg || 0)) % 360 + 360) % 360; // 화면 오른쪽 방위각(북=0)
+  const kx = 111320 * Math.cos(lat * Math.PI / 180), ky = 110540;
+  const card = ["북쪽", "북동쪽", "동쪽", "남동쪽", "남쪽", "남서쪽", "서쪽", "북서쪽"];
+  function pick(bearing) {
+    let best = null;
+    for (const lm of ZL_LANDMARKS) {
+      const dx = (lm[2] - lng) * kx, dy = (lm[1] - lat) * ky;
+      const dist = Math.hypot(dx, dy);
+      if (dist < 150) continue;
+      const b = (Math.atan2(dx, dy) * 180 / Math.PI + 360) % 360;
+      let diff = Math.abs(b - bearing); if (diff > 180) diff = 360 - diff;
+      if (diff > 65) continue;
+      const score = diff + Math.min(dist, 3000) / 3000 * 15 - (lm[3] || 0);
+      if (!best || score < best.score) best = { name: lm[0], score: score };
+    }
+    return best ? best.name + " 방향" : card[Math.round(bearing / 45) % 8];
+  }
+  return { left: pick((rightB + 180) % 360), right: pick(rightB) };
+}
+
 /* ---- 메인: 구간 하나의 SVG 생성 ---- */
 function zlBuildZone(zi, selBay) {
   const z = ZONES[zi];
@@ -6182,17 +6220,23 @@ function zlBuildZone(zi, selBay) {
     }
   }
 
-  // 6) 선택 구획 위 방향 기호 (← → 화살표만 표시)
+  // 6) 선택 구획 위 방향 표지 (방향 문구 + ← → 기호, 직선 방향 기준 추정)
   if (selBay && focus) {
-    const dw = 74, dh = 22;
-    const dcx = Math.max(dw / 2 + 4, Math.min(Wv - dw / 2 - 4, focus.x));
-    const dcy = dh / 2 + 4;
-    parts.push(`<g pointer-events="none" aria-hidden="true">`
-      + `<line x1="${zlFmt(focus.x)}" y1="${zlFmt(dcy + dh / 2)}" x2="${zlFmt(focus.x)}" y2="${zlFmt(Math.max(dcy + dh / 2 + 2, focus.y - 8))}" stroke="#DC2626" stroke-width="1.1" stroke-dasharray="2.5 2.5" opacity="0.55"/>`
-      + `<rect x="${zlFmt(dcx - dw / 2)}" y="${zlFmt(dcy - dh / 2)}" width="${dw}" height="${dh}" rx="${dh / 2}" fill="#0F2A5B" fill-opacity="0.92" stroke="#FFFFFF" stroke-width="1"/>`
-      + `<text x="${zlFmt(dcx - 18)}" y="${zlFmt(dcy + 0.5)}" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="900" fill="#FFFFFF" style="font-family:inherit">←</text>`
-      + `<circle cx="${zlFmt(dcx)}" cy="${zlFmt(dcy)}" r="2.4" fill="#EF4444" stroke="#FFFFFF" stroke-width="0.8"/>`
-      + `<text x="${zlFmt(dcx + 18)}" y="${zlFmt(dcy + 0.5)}" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="900" fill="#FFFFFF" style="font-family:inherit">→</text></g>`);
+    const sp = P.find(q => q.b === selBay);
+    if (sp) {
+      const dl = zlDirLabels(sp.lat, sp.lng, rot);
+      const dline1 = '← ' + dl.left;
+      const dline2 = dl.right + ' →';
+      const DFS = 9.5;
+      const dw = Math.min(Wv - 8, Math.max(zlPoiW(dline1, DFS), zlPoiW(dline2, DFS)) + 18), dh = 31;
+      const dcx = Math.max(dw / 2 + 4, Math.min(Wv - dw / 2 - 4, focus.x));
+      const dcy = dh / 2 + 4;
+      parts.push(`<g pointer-events="none"><title>방향 표지는 직선 방향 기준 추정입니다</title>`
+        + `<line x1="${zlFmt(focus.x)}" y1="${zlFmt(dcy + dh / 2)}" x2="${zlFmt(focus.x)}" y2="${zlFmt(Math.max(dcy + dh / 2 + 2, focus.y - 8))}" stroke="#DC2626" stroke-width="1.1" stroke-dasharray="2.5 2.5" opacity="0.55"/>`
+        + `<rect x="${zlFmt(dcx - dw / 2)}" y="${zlFmt(dcy - dh / 2)}" width="${zlFmt(dw)}" height="${dh}" rx="${dh / 2}" fill="#0F2A5B" fill-opacity="0.92" stroke="#FFFFFF" stroke-width="1"/>`
+        + `<text x="${zlFmt(dcx)}" y="${zlFmt(dcy - 7.5)}" text-anchor="middle" dominant-baseline="central" font-size="${DFS}" font-weight="900" fill="#FFFFFF" letter-spacing="-0.2" style="font-family:inherit">${zlEsc(dline1)}</text>`
+        + `<text x="${zlFmt(dcx)}" y="${zlFmt(dcy + 7.5)}" text-anchor="middle" dominant-baseline="central" font-size="${DFS}" font-weight="900" fill="#FFFFFF" letter-spacing="-0.2" style="font-family:inherit">${zlEsc(dline2)}</text></g>`);
+    }
   }
 
   parts.push(`<rect x="0.6" y="0.6" width="${Wv - 1.2}" height="${Hv - 1.2}" rx="12" fill="none" stroke="#D5DEE9" stroke-width="1.2"/>`);
@@ -6234,7 +6278,7 @@ function zlLayoutHtml(zi, opts) {
     + `</div>`
     + zlPanBarHtml()
     + `<div class="zl-hint">← 좌우로 밀거나 손가락으로 확대 →</div>`
-    + `<div class="zl-legend">${(res.oneway ? '일방통행(좌→우 진입 방향) · ' : '') + (selBay ? '빨간 깜박임=선택 구획 · 녹색 숫자=구획 뒷자리 · 가로로 밀기/확대' : '녹색 숫자=구획 뒷자리 · 작은 점=구획 위치 · 가로로 밀기/확대')}</div>`
+    + `<div class="zl-legend">${(res.oneway ? '일방통행(좌→우 진입 방향) · ' : '') + (selBay ? '빨간 깜박임=선택 구획 · 위 방향 표지는 추정 · 녹색 숫자=구획 뒷자리 · 가로로 밀기/확대' : '녹색 숫자=구획 뒷자리 · 작은 점=구획 위치 · 가로로 밀기/확대')}</div>`
     + `</div>`;
 }
 
