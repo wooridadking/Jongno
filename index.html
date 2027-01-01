@@ -3659,18 +3659,18 @@ button,a{overflow-wrap:anywhere}
 .banner-sheet-wrap{position:relative;width:100%;max-width:560px;max-height:93vh;display:flex}
 .banner-sheet-wrap .banner-sheet{flex:1 1 auto;min-width:0;max-width:none;max-height:93vh;scrollbar-width:none}
 .banner-sheet-wrap .banner-sheet::-webkit-scrollbar{width:0;height:0;display:none}
-.banner-scroll-indicator{position:absolute;top:12px;right:14px;bottom:58px;width:30px;z-index:5;padding:0;border:0;background:transparent;font-family:inherit;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s ease;-webkit-tap-highlight-color:transparent}
+.banner-scroll-indicator{position:absolute;top:12px;right:12px;bottom:58px;width:46px;z-index:5;padding:0;border:0;background:transparent;font-family:inherit;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s ease;-webkit-tap-highlight-color:transparent}
 .banner-scroll-indicator.is-visible{opacity:1;pointer-events:auto}
 .banner-scroll-indicator:focus-visible{outline:3px solid rgba(29,95,209,.55);outline-offset:2px;border-radius:999px}
 .banner-scroll-indicator:active .banner-scroll-hint{transform:scale(.92)}
-.banner-scroll-hint{position:absolute;bottom:0;right:0;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 0 5px;width:30px;border-radius:999px;background:linear-gradient(160deg,#2563EB,#0B2350);color:#fff;font-size:9px;font-weight:900;line-height:1.15;letter-spacing:-.3px;box-shadow:0 6px 14px -5px rgba(11,35,80,.75),inset 0 1px 0 rgba(255,255,255,.45);transition:transform .15s ease}
-.banner-scroll-hint .banner-scroll-arrow{font-size:13px;line-height:1;animation:banner-scroll-bounce 1.4s ease-in-out infinite;transition:transform .25s ease}
+.banner-scroll-hint{position:absolute;bottom:0;right:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 0 8px;width:46px;border-radius:999px;background:linear-gradient(160deg,#2563EB,#0B2350);color:#fff;font-size:12px;font-weight:900;line-height:1.15;letter-spacing:-.3px;box-shadow:0 6px 14px -5px rgba(11,35,80,.75),inset 0 1px 0 rgba(255,255,255,.45);transition:transform .15s ease}
+.banner-scroll-hint .banner-scroll-arrow{font-size:18px;line-height:1;animation:banner-scroll-bounce 1.4s ease-in-out infinite;transition:transform .25s ease}
 .banner-scroll-label-up{display:none}
 .banner-scroll-indicator.is-scrolled .banner-scroll-label-down{display:none}
 .banner-scroll-indicator.is-scrolled .banner-scroll-label-up{display:block}
 .banner-scroll-indicator.is-scrolled .banner-scroll-arrow{transform:rotate(180deg);animation:none}
 @keyframes banner-scroll-bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
-.banner-scroll-track{position:absolute;top:2px;right:12px;bottom:56px;width:6px;border-radius:999px;background:rgba(100,116,139,.28);box-shadow:inset 0 1px 3px rgba(15,23,42,.28),inset 0 0 0 1px rgba(255,255,255,.55);overflow:hidden}
+.banner-scroll-track{position:absolute;top:2px;right:19px;bottom:70px;width:8px;border-radius:999px;background:rgba(100,116,139,.28);box-shadow:inset 0 1px 3px rgba(15,23,42,.28),inset 0 0 0 1px rgba(255,255,255,.55);overflow:hidden}
 .banner-scroll-thumb{display:block;position:absolute;top:0;left:0;width:100%;min-height:38px;border-radius:999px;background:linear-gradient(180deg,#38BDF8,#2563EB 55%,#0B2350);box-shadow:0 3px 8px -2px rgba(37,99,235,.8),inset 0 1px 0 rgba(255,255,255,.65);will-change:transform}
 @media(prefers-reduced-motion:reduce){.banner-scroll-hint .banner-scroll-arrow{animation:none}.banner-scroll-indicator,.banner-scroll-hint{transition:none}}
 @media(prefers-color-scheme:dark){.banner-scroll-track{background:rgba(148,163,184,.3)}}
@@ -5895,6 +5895,8 @@ function zlFlipModel(m) {
   m.tmin = -t1; m.tmax = -t0;
   const hwAtOld = m.hwAt;
   m.hwAt = function (t) { return hwAtOld(-t); };
+  const midAtOld = m.midAt;
+  if (midAtOld) m.midAt = function (t) { return -midAtOld(-t); };
   if (isFinite(m.R0) && isFinite(m.R1)) {
     const r0 = m.R0, r1 = m.R1;
     m.R0 = -r1; m.R1 = -r0; m.lenM = m.R1 - m.R0;
@@ -5915,11 +5917,17 @@ function zlSegRaw(idxs, P, flip) {
     model.hwMed = hwArr[Math.floor(hwArr.length / 2)] || 4;
     model.rot = Math.atan2(g.uy, g.ux) * 180 / Math.PI;
     model.axis = { cx: g.cx, cy: g.cy, ux: g.ux, uy: g.uy, vx: g.vx, vy: g.vy, tg: g.tg, midg: g.midg };
+    // 실제 도로 모양: 구획 좌표로 추정한 도로 중심선(midg)의 굽은 정도를 그대로 살린다.
+    // (위성사진·OSM 도로 중심선과 같은 곡선. 12-8 율곡로19길 등에서 대조 확인)
+    const midVals = [];
+    for (let k = 0; k < g.ng; k++) if (g.tg[k] >= g.tmin - 0.01 && g.tg[k] <= g.tmax + 0.01) midVals.push(g.midg[k]);
+    midVals.sort((a, b) => a - b);
+    const midMed = midVals.length ? midVals[Math.floor(midVals.length / 2)] : 0;
+    model.midAt = function (t) { return -(zlInterp(t, g.tg, g.midg) - midMed); };
     for (let q = 0; q < n; q++) {
-      model.bays.push({ gi: idxs[q], b: pts[q].b, t: g.t[q], y: -g.d[q], d: g.d[q] });
+      model.bays.push({ gi: idxs[q], b: pts[q].b, t: g.t[q], y: model.midAt(g.t[q]) - g.d[q], d: g.d[q] });
     }
     model.tmin = g.tmin; model.tmax = g.tmax;
-    model.midAt = function () { return 0; };
     model.hwAt = function (t) { return Math.max(1.9, Math.min(4.4, zlInterp(t, g.tg, g.hw))); };
   } else {
     // 1면이거나 방향을 알 수 없을 때: 짧은 직선 골목
@@ -5947,17 +5955,61 @@ function zlSegRaw(idxs, P, flip) {
 }
 
 /* ---- 모델 → px 좌표·라벨 배치·바운딩 ---- */
-function zlSegPx(model, PXM, F) {
+function zlSegPx(model, PXM, F, curve) {
   const W = model.lenM * PXM;
   const stepM = model.lenM > 220 ? 2.0 : (model.lenM > 70 ? 1.2 : 0.5);
   const N = Math.max(2, Math.ceil(model.lenM / stepM) + 1);
   const samples = [];
+  // 실제 도로 곡선: 편차가 큰 L·U자 구간도 도면이 무너지지 않게 완만한 상한(tanh)으로
+  // 눌러 담고, 기울기를 제한해 도로 띠가 접히거나 글자와 겹치지 않게 한다.
+  const CURVE_CAP_PX = 46;
   for (let k = 0; k < N; k++) {
     const t = model.R0 + model.lenM * k / (N - 1);
-    samples.push({ x: (t - model.R0) * PXM, yc: model.midAt(t) * PXM, hw: model.hwAt(t) * PXM });
+    let yc = 0;
+    if (curve) {
+      // 굽은 정도를 1.7배로 키워 작은 골목 곡선도 눈에 보이게 한다
+      const raw = model.midAt(t) * PXM * 1.7;
+      yc = CURVE_CAP_PX * Math.tanh(raw / CURVE_CAP_PX);
+    }
+    samples.push({ x: (t - model.R0) * PXM, yc: yc, hw: model.hwAt(t) * PXM });
+  }
+  if (curve && N > 2) {
+    for (let it = 0; it < 3; it++) {
+      for (let k = 1; k < N; k++) {
+        const lim = 0.6 * Math.max(1, samples[k].x - samples[k - 1].x);
+        if (samples[k].yc > samples[k - 1].yc + lim) samples[k].yc = samples[k - 1].yc + lim;
+        else if (samples[k].yc < samples[k - 1].yc - lim) samples[k].yc = samples[k - 1].yc - lim;
+      }
+      for (let k = N - 2; k >= 0; k--) {
+        const lim = 0.6 * Math.max(1, samples[k + 1].x - samples[k].x);
+        if (samples[k].yc > samples[k + 1].yc + lim) samples[k].yc = samples[k + 1].yc + lim;
+        else if (samples[k].yc < samples[k + 1].yc - lim) samples[k].yc = samples[k + 1].yc - lim;
+      }
+    }
+    const ycs = samples.map(q => q.yc).sort((a, b) => a - b);
+    const yMed = ycs[Math.floor(ycs.length / 2)] || 0;
+    for (const q of samples) q.yc -= yMed;
+  }
+  function ycAtX(x) {
+    if (x <= samples[0].x) return samples[0].yc;
+    if (x >= samples[N - 1].x) return samples[N - 1].yc;
+    let lo = 0, hi = N - 1;
+    while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (samples[mid].x <= x) lo = mid; else hi = mid; }
+    const f = (x - samples[lo].x) / Math.max(0.001, samples[hi].x - samples[lo].x);
+    return samples[lo].yc + (samples[hi].yc - samples[lo].yc) * f;
+  }
+  function hwAtX(x) {
+    if (x <= samples[0].x) return samples[0].hw;
+    if (x >= samples[N - 1].x) return samples[N - 1].hw;
+    let lo = 0, hi = N - 1;
+    while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (samples[mid].x <= x) lo = mid; else hi = mid; }
+    const f = (x - samples[lo].x) / Math.max(0.001, samples[hi].x - samples[lo].x);
+    return samples[lo].hw + (samples[hi].hw - samples[lo].hw) * f;
   }
   const bays = model.bays.map(b => ({
-    gi: b.gi, b: b.b, x: (b.t - model.R0) * PXM, y: b.y * PXM,
+    gi: b.gi, b: b.b, x: (b.t - model.R0) * PXM,
+    // 화면 y는 곡선 상한이 적용된 중심선 기준 (원시 편차를 쓰면 L자 구간 높이가 폭증)
+    y: ycAtX((b.t - model.R0) * PXM) - (b.d > 0 ? 1 : -1) * hwAtX((b.t - model.R0) * PXM),
     side: b.d > 0 ? 1 : -1, num: zlBayNum(b.b), lx: 0, ly: 0, dy: 0, fs: F
   }));
   // 라벨 정렬: 위쪽 구획은 도로 위 한 줄, 아래쪽 구획은 도로 아래 한 줄(1줄 일렬).
@@ -6004,7 +6056,9 @@ function zlSegPx(model, PXM, F) {
     for (let k = 0; k < nL; k++) {
       const b = list[k];
       b.lx = px[k];
-      b.ly = sd === 1 ? -rowY : rowY;
+      // 구획번호도 도로 곡선을 따라 배치해 굽은 곳에서 도로·글자가 겹치지 않게 한다
+      const lOff = hwAtX(px[k]) + 4.5 + 2.4 + F * 0.55;
+      b.ly = ycAtX(px[k]) + (sd === 1 ? -lOff : lOff);
       // 빨간 점: 숫자 바로 안쪽(연석 쪽) 같은 x 열에 일렬로
       const g = Math.max(0, Math.min(W, px[k])) / Math.max(1, W) * (nS - 1);
       const i0 = Math.min(nS - 2, Math.floor(g));
@@ -6020,7 +6074,9 @@ function zlSegPx(model, PXM, F) {
     minY = Math.min(minY, b.y - 4, b.dy - 3, b.ly - F * 0.75);
     maxY = Math.max(maxY, b.y + 4, b.dy + 3, b.ly + F * 0.75);
   }
-  return { model: model, W: W, samples: samples, bays: bays, minY: minY, maxY: maxY, rowY: rowY };
+  let maxDevPx = 0;
+  for (const q of samples) maxDevPx = Math.max(maxDevPx, Math.abs(q.yc));
+  return { model: model, W: W, samples: samples, bays: bays, minY: minY, maxY: maxY, rowY: rowY, maxDevPx: maxDevPx, ycAtX: ycAtX };
 }
 
 
@@ -6161,7 +6217,7 @@ function zlBuildZone(zi, selBay) {
   const oneSide = ZL_ONESIDE[z.n] || 0;
   if (oneSide) for (const m of models) for (const b of m.bays) {
     b.d = oneSide * Math.max(2.5, Math.abs(b.d) || 0);
-    b.y = -b.d;
+    b.y = m.midAt(b.t) - b.d;
   }
 
   // 2) 전체 길이 → PXM 선택 (짧은 구간은 카드 폭에 차게, 긴 구간은 가로 스크롤)
@@ -6171,7 +6227,7 @@ function zlBuildZone(zi, selBay) {
   const PXM = Math.max(ZL_PXM_LONG, Math.min(ZL_PXM_MAX, (ZL_TARGET_W - 2 * ZL_PADX) / Math.max(1, totalLen)));
   const F = Math.max(6.5, Math.min(7.5, PXM * 0.95));
 
-  const segs = models.map(m => zlSegPx(m, PXM, F));
+  const segs = models.map(m => zlSegPx(m, PXM, F, !nonRoad));
   let gMinY = 1e9, gMaxY = -1e9, sumW = 0;
   for (const sg of segs) { gMinY = Math.min(gMinY, sg.minY); gMaxY = Math.max(gMaxY, sg.maxY); sumW += sg.W; }
   sumW += ZL_SEG_GAP * (segs.length - 1);
@@ -6236,7 +6292,7 @@ function zlBuildZone(zi, selBay) {
   if (poiChips.length) {
     let pMinY = 1e9, pMaxY = -1e9;
     for (const c of poiChips) {
-      const out = segs[c.mi].rowY + F * 0.45 + 1.8 + POI_CH + (c.row || 0) * POI_ROW_STEP;
+      const out = segs[c.mi].rowY + F * 0.45 + 1.8 + POI_CH + (c.row || 0) * POI_ROW_STEP + (segs[c.mi].maxDevPx || 0);
       if (c.side === 1) pMinY = Math.min(pMinY, -out); else pMaxY = Math.max(pMaxY, out);
     }
     if (pMinY < 1e8) gMinY = Math.min(gMinY, pMinY - 1.5);
@@ -6310,6 +6366,18 @@ function zlBuildZone(zi, selBay) {
       const bxs = [];
       if (sg.W < 170) bxs.push(sg.W / 2);
       else for (let bx = Math.min(68, sg.W / 2); bx <= sg.W - 46; bx += 360) bxs.push(bx);
+      // 실제 도로 곡선 반영 후: 배지는 근처에서 가장 평탄하고 넓은 자리에 둔다
+      for (let bi2 = 0; bi2 < bxs.length; bi2++) {
+        let bestX = bxs[bi2], bestScore = -1e9;
+        for (let k = 1; k + 1 < nS; k++) {
+          const q = sm[k];
+          if (Math.abs(q.x - bxs[bi2]) > 80) continue;
+          const slope = Math.abs(sm[k + 1].yc - sm[k - 1].yc) / Math.max(1, sm[k + 1].x - sm[k - 1].x);
+          const score = q.hw - slope * 46 - Math.abs(q.x - bxs[bi2]) * 0.02;
+          if (score > bestScore) { bestScore = score; bestX = q.x; }
+        }
+        bxs[bi2] = Math.max(bw / 2 + 2, Math.min(sg.W - bw / 2 - 2, bestX));
+      }
       badge = { FR: FR, txt: txt, bw: bw, bh: bh, bxs: bxs };
     }
     // 6) 중앙선: 일방통행 구간은 흰색 진행 화살표(→, 좌→우 차량 진입 방향), 그 외에는 노란 점선
@@ -6336,7 +6404,11 @@ function zlBuildZone(zi, selBay) {
         const x1 = xo + axp - al / 2, x2 = xo + axp + al / 2, xt = x2 - hl;
         const dstr = 'M' + zlFmt(x1) + ' ' + zlFmt(yc) + ' H' + zlFmt(x2 - hl * 0.6)
           + ' M' + zlFmt(xt) + ' ' + zlFmt(yc - ah) + ' L' + zlFmt(x2) + ' ' + zlFmt(yc) + ' L' + zlFmt(xt) + ' ' + zlFmt(yc + ah);
-        parts.push(`<g pointer-events="none"><path d="${dstr}" fill="none" stroke="#0F172A" stroke-opacity="0.32" stroke-width="${zlFmt(sw + 1.4)}" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 0.9)"/><path d="${dstr}" fill="none" stroke="#FFFFFF" stroke-opacity="0.96" stroke-width="${zlFmt(sw)}" stroke-linecap="round" stroke-linejoin="round"/></g>`);
+        // 화살표도 실제 도로 곡선 방향으로 기울인다
+        const b0 = Math.max(0, bi - 2), b1 = Math.min(nS - 1, bi + 2);
+        let ang = Math.atan2(sm[b1].yc - sm[b0].yc, Math.max(1, sm[b1].x - sm[b0].x)) * 180 / Math.PI;
+        ang = Math.max(-35, Math.min(35, ang));
+        parts.push(`<g pointer-events="none" transform="rotate(${zlFmt(ang)} ${zlFmt(xo + axp)} ${zlFmt(yc)})"><path d="${dstr}" fill="none" stroke="#0F172A" stroke-opacity="0.32" stroke-width="${zlFmt(sw + 1.4)}" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 0.9)"/><path d="${dstr}" fill="none" stroke="#FFFFFF" stroke-opacity="0.96" stroke-width="${zlFmt(sw)}" stroke-linecap="round" stroke-linejoin="round"/></g>`);
       }
     } else if (!nonRoad && avgHw >= 7) {
       const cw = Math.max(1.1, Math.min(2.6, avgHw * 0.10));
@@ -6360,7 +6432,7 @@ function zlBuildZone(zi, selBay) {
     parts.push('<g class="zl-pois" pointer-events="none" style="font-family:inherit">');
     for (const c of poiChips) {
       const sg = segs[c.mi];
-      const yc = yShift + (c.side === 1 ? -1 : 1) * (sg.rowY + F * 0.45 + 1.8 + POI_CH / 2 + (c.row || 0) * POI_ROW_STEP);
+      const yc = yShift + sg.ycAtX(c.x - sg.xOff) + (c.side === 1 ? -1 : 1) * (sg.rowY + F * 0.45 + 1.8 + POI_CH / 2 + (c.row || 0) * POI_ROW_STEP);
       const x0 = c.x - c.w / 2;
       parts.push(`<g><title>${zlEsc(c.text)}</title>`
         + `<rect x="${zlFmt(x0)}" y="${zlFmt(yc - POI_CH / 2)}" width="${zlFmt(c.w)}" height="${zlFmt(POI_CH)}" rx="${zlFmt(POI_CH / 2)}" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.8"/>`
@@ -6463,7 +6535,7 @@ function zlLayoutHtml(zi, opts) {
     + `</div>`
     + zlPanBarHtml()
     + `<div class="zl-hint">← 좌우로 밀거나 손가락으로 확대 →</div>`
-    + `<div class="zl-legend">${(res.nonRoad ? '도로 아님 · 주차 구획 배치 도면 · ' : '') + (res.oneway ? '일방통행(좌→우 진입 방향) · ' : '') + (res.oneSide ? '구획은 동대문 방향 한쪽 · ' : '') + (selBay ? '빨간 깜박임=선택 구획 · 위 방향 표지는 추정 · 녹색 숫자=구획 뒷자리 · 가로로 밀기/확대' : '녹색 숫자=구획 뒷자리 · 작은 점=구획 위치 · 가로로 밀기/확대')}</div>`
+    + `<div class="zl-legend">${(res.nonRoad ? '도로 아님 · 주차 구획 배치 도면 · ' : '도로 모양은 실제 도로 곡선 반영(공단 주차구간/지도검색·위성 참고) · ') + (res.oneway ? '일방통행(좌→우 진입 방향) · ' : '') + (res.oneSide ? '구획은 동대문 방향 한쪽 · ' : '') + (selBay ? '빨간 깜박임=선택 구획 · 위 방향 표지는 추정 · 녹색 숫자=구획 뒷자리 · 가로로 밀기/확대' : '녹색 숫자=구획 뒷자리 · 작은 점=구획 위치 · 가로로 밀기/확대')} · <a href="https://park.ijongno.co.kr/" target="_blank" rel="noopener" style="color:#2563EB;font-weight:800;text-decoration:underline">공단 주차사업 홈피</a></div>`
     + `</div>`;
 }
 
