@@ -8480,6 +8480,13 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
     modal.classList.add('open');
     document.body.classList.add('search-sheet-open');
     body.scrollTop=0;
+    // 도면은 숨은 보관함에서 먼저 그려져 배율이 최소값으로 잡힐 수 있으므로,
+    // 별도 창이 실제로 열린 뒤 현재 화면 크기로 다시 배치한다.
+    var relayout=function(){
+      if(modal.classList.contains('open')) window.dispatchEvent(new Event('resize'));
+    };
+    if(window.requestAnimationFrame) window.requestAnimationFrame(relayout);
+    else relayout();
   }
   function closeSheet(){
     modal.classList.remove('open');
