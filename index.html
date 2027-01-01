@@ -157,7 +157,7 @@
   .pp-chip.pp-on.selected { background: #2563EB; border-color: #2563EB; }
   .pp-chip.pp-off.selected { background: #D97706; border-color: #D97706; }
   .pp-list { display: flex; flex-direction: column; gap: 8px; }
-  .pp-item { border: 1.5px solid #E2E8F0; border-left: 5px solid #2563EB; border-radius: 12px; padding: 10px 12px; background: #FFF; }
+  .pp-item { position: relative; border: 1.5px solid #E2E8F0; border-left: 5px solid #2563EB; border-radius: 12px; padding: 10px 112px 10px 12px; background: #FFF; }
   .pp-item.pp-off-item { border-left-color: #D97706; }
   .pp-top { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
   .pp-name { font-size: 15.5px; font-weight: 900; color: #0F172A; }
@@ -166,10 +166,7 @@
   .pp-op { font-size: 11px; font-weight: 800; color: #64748B; }
   .pp-addr { margin-top: 3px; font-size: 13px; font-weight: 700; color: #334155; }
   .pp-meta { margin-top: 2px; font-size: 12.5px; color: #64748B; line-height: 1.45; }
-  .pp-actions { display: flex; gap: 6px; margin-top: 8px; }
-  .pp-actions a { flex: 1 1 0; text-align: center; text-decoration: none; font-size: 13px; font-weight: 900; padding: 9px 4px; border-radius: 10px; }
-  .pp-map { background: #FEE500; color: #191919; }
-  .pp-route { background: linear-gradient(135deg,#2563EB,#1D4ED8); color: #FFF; }
+  .pp-map { position: absolute; top: 10px; right: 10px; background: #FEE500; color: #191919; text-decoration: none; font-size: 12.5px; font-weight: 900; padding: 8px 11px; border-radius: 999px; white-space: nowrap; box-shadow: 0 2px 6px rgba(25,25,25,.14); }
   .pp-source { margin-top: 10px; font-size: 11.5px; line-height: 1.55; color: #64748B; }
   .pp-empty { padding: 18px 8px; text-align: center; font-size: 13.5px; font-weight: 700; color: #64748B; }
   @media (prefers-color-scheme: dark) {
@@ -4207,7 +4204,7 @@ button{min-height:40px}
         <h2 class="card-title">🅿️ 노상·노외주차장 검색</h2>
         <span class="zone-result-count" id="pp-count"></span>
       </div>
-      <p class="card-sub">종로구 공영주차장을 이름·동·주소로 찾고, 노상·노외로 나눠 볼 수 있습니다. 주차장을 고르면 카카오맵 연결과 길찾기로 이어집니다.</p>
+      <p class="card-sub">종로구 공영주차장을 이름·동·주소로 찾고, 노상·노외로 나눠 볼 수 있습니다. 주차장 오른쪽 위 카카오맵 버튼을 누르면 지도로 이어집니다.</p>
       <form class="zone-search-form" id="pp-search-form" role="search" autocomplete="off">
         <input id="pp-search" class="input" type="search" enterkeyhint="search" placeholder="예: 서인사마당, 견지동, 청계, 비봉" autocomplete="off" aria-label="노상·노외주차장 검색">
         <button type="submit" class="zone-search-btn">찾기</button>
@@ -4679,15 +4676,13 @@ button{min-height:40px}
       }
       listEl.innerHTML = rows.map(p => {
         const mapUrl = window.KakaoMapLinks.map(p.lat, p.lon, p.name + ' 공영주차장');
-        const routeUrl = window.KakaoMapLinks.route(p.lat, p.lon, p.name + ' 공영주차장');
         return '<div class="pp-item' + (p.kind === '노외' ? ' pp-off-item' : '') + '">' +
+          '<a class="pp-map" href="' + mapUrl + '" target="_blank" rel="noopener noreferrer" aria-label="' + escapeHtml(p.name) + ' 카카오맵 연결">🧭 카카오맵</a>' +
           '<div class="pp-top"><span class="pp-name">' + escapeHtml(p.name) + '</span>' +
           '<span class="pp-badge' + (p.kind === '노외' ? ' off' : '') + '">' + p.kind + '</span>' +
           '<span class="pp-op">' + escapeHtml(p.op) + '</span></div>' +
           '<div class="pp-addr">' + escapeHtml(p.dong) + ' · ' + escapeHtml(p.addr) + '</div>' +
-          '<div class="pp-meta">' + p.spaces.toLocaleString() + '면 · ' + escapeHtml(p.fee) + ' · ' + escapeHtml(p.hours) + '</div>' +
-          '<div class="pp-actions"><a class="pp-map" href="' + mapUrl + '" target="_blank" rel="noopener noreferrer">🧭 카카오맵 연결</a>' +
-          '<a class="pp-route" href="' + routeUrl + '" target="_blank" rel="noopener noreferrer">🚗 길찾기</a></div></div>';
+          '<div class="pp-meta">' + p.spaces.toLocaleString() + '면 · ' + escapeHtml(p.fee) + ' · ' + escapeHtml(p.hours) + '</div></div>';
       }).join('');
     }
     input.addEventListener('input', render);
