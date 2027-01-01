@@ -3826,7 +3826,7 @@ button{min-height:40px}
 .zl-btn:hover{background:#FFFFFF}
 .zl-btn:active{transform:scale(.95);background:#FFFFFF}
 .zl-btn.zl-wide{font-size:11.5px;padding:0 10px}
-.zl-btn.zl-zoom{min-width:64px;height:56px;padding:0;font-size:40px;font-weight:900;line-height:1;color:#0B1220;background:#FFFFFF;border:3px solid #64748B;border-radius:16px;box-shadow:0 3px 8px -2px rgba(15,23,42,.4)}
+.zl-btn.zl-zoom{min-width:48px;height:44px;padding:0;font-size:28px;font-weight:900;line-height:1;color:#0B1220;background:#FFFFFF;border:3px solid #64748B;border-radius:16px;box-shadow:0 3px 8px -2px rgba(15,23,42,.4)}
 .zl-ctrls .zl-btn:last-child{background:#0F2A5B;color:#FFFFFF;box-shadow:0 4px 10px -4px rgba(15,42,91,.55)}
 .zl-ctrls .zl-btn:last-child:active{background:#163A77}
 .zl-stage{height:312px;border-radius:20px;border-color:#E6EDF5;background:linear-gradient(180deg,#FBFCFE 0%,#F3F7FB 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 10px 24px -18px rgba(15,42,91,.35)}
@@ -4028,11 +4028,11 @@ button{min-height:40px}
   <div class="banner-zoom" id="banner-zoom" hidden role="dialog" aria-modal="true" aria-label="현장사진 확대 보기"><img id="banner-zoom-img" alt="현수막 현장사진 확대"><button type="button" class="banner-zoom-close" id="banner-zoom-close" aria-label="확대 닫기">✕</button><div class="banner-zoom-hint">두 손가락으로 확대 · 끌어서 이동 · 두 번 눌러 확대/축소</div></div>
   <div class="tabs-divider" aria-hidden="true"></div>
   <nav class="tabs" role="tablist" aria-label="메뉴">
-    <button class="tab-btn active" data-tab="zones" type="button" role="tab" aria-selected="true">
+    <button class="tab-btn" data-tab="zones" type="button" role="tab" aria-selected="false">
       <span class="tab-ico" aria-hidden="true">📍</span>
       <span class="tab-lbl"><span class="tab-red">구간·구획<br>찾기</span></span>
     </button>
-    <button class="tab-btn" data-tab="freeze" type="button" role="tab" aria-selected="false">
+    <button class="tab-btn active" data-tab="freeze" type="button" role="tab" aria-selected="true">
       <span class="tab-ico" aria-hidden="true">❄️</span>
       <span class="tab-lbl"><span class="tab-green">주차장<br>동파방지체크</span></span>
     </button>
@@ -4046,8 +4046,8 @@ button{min-height:40px}
     </button>
   </nav>
 
-  <!-- 1. 구간·구획 -->
-  <section id="panel-zones" class="panel active">
+  <!-- 구간·구획/주차장 검색은 별도 창 전용: 본문 페이지 삭제, 카드 보관함(화면 표시 없음) -->
+  <div id="search-sheet-storage" hidden>
     <div class="card dongmap-card" id="dongmap-card">
       <div class="filter-row">
         <h2 class="card-title dongmap-title">🗺️ 동별 시작번호 지도</h2>
@@ -4223,8 +4223,7 @@ button{min-height:40px}
         <img src="diagram.png" alt="종로구 거주자우선주차장 2-4·9-9 구간표" loading="lazy">
       </div>
     </div>
-
-  </section>
+  </div>
 
   <!-- 3. 공단 안내 -->
   <section id="panel-guide" class="panel">
@@ -4321,7 +4320,7 @@ button{min-height:40px}
   </section>
 
   <!-- 4. 동파방지 -->
-  <section id="panel-freeze" class="panel">
+  <section id="panel-freeze" class="panel active">
     <div class="card">
       <h2 class="card-title card-title-freeze"><span class="freeze-green">❄️ 주차장동파방지체크</span></h2>
       <p class="card-sub">종로구시설관리공단 공영주차장 13곳의 겨울철 동파방지 방법·조치방법·위치·점검사항·복구 기준입니다.</p>
@@ -4635,6 +4634,10 @@ button{min-height:40px}
   // Tabs
   document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.addEventListener('click', () => {
+      if (btn.dataset.tab === 'zones') {
+        if (window.__openSearchSheet) window.__openSearchSheet(['dongmap-card','zone-list-card','diagram-card'], '📍 구간·구획 검색');
+        return;
+      }
       document.querySelectorAll('.tab-btn').forEach(b => {
         b.classList.remove('active');
         b.setAttribute('aria-selected', 'false');
@@ -4647,17 +4650,7 @@ button{min-height:40px}
   });
 
   // 📍 상단 바로가기 알약 버튼: 다른 탭이면 구간·구획 찾기 탭으로 전환 후 동별찾기로 부드럽게 스크롤
-  const jumpZonesBtn = document.getElementById('jump-zones-btn');
-  if (jumpZonesBtn) {
-    jumpZonesBtn.addEventListener('click', () => {
-      const zonesTab = document.querySelector('.tab-btn[data-tab="zones"]');
-      if (zonesTab && !zonesTab.classList.contains('active')) zonesTab.click();
-      setTimeout(() => {
-        const target = document.getElementById('dong-finder');
-        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 80);
-    });
-  }
+  // 상단 바로가기는 별도 창(search-sheet)이 연다. 본문 구간 페이지는 삭제됨.
 
 
   // 🅿️ 노상·노외주차장 검색
@@ -4704,15 +4697,7 @@ button{min-height:40px}
         render();
       });
     });
-    const jumpBtn = document.getElementById('jump-parking-btn');
-    if (jumpBtn) jumpBtn.addEventListener('click', () => {
-      const zonesTab = document.querySelector('.tab-btn[data-tab="zones"]');
-      if (zonesTab && !zonesTab.classList.contains('active')) zonesTab.click();
-      setTimeout(() => {
-        const target = document.getElementById('public-parking-card');
-        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 80);
-    });
+    // 주차장 검색 바로가기는 별도 창(search-sheet)이 연다.
     render();
   })();
 
@@ -5554,16 +5539,14 @@ button{min-height:40px}
       const card = document.getElementById('map-card');
       const el = document.getElementById('map-zone-layout');
       if (!card || !el || el.hidden) return;
+      if (card.closest('#search-sheet-storage')) return; // 별도 창이 열리며 표시됨
       const go = () => { try { card.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { card.scrollIntoView(); } };
       requestAnimationFrame(go);
       setTimeout(go, 380);
     }
     function goToMap(fn) {
-      const zonesTab = document.querySelector('.tab-btn[data-tab="zones"]');
-      const needTab = zonesTab && !zonesTab.classList.contains('active');
-      if (needTab) zonesTab.click();
       try { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); } catch (e) {}
-      if (needTab) setTimeout(fn, 90); else fn();
+      fn();
     }
     function runQuickBay() {
       const a = normDigits(inputs[0].value), b = normDigits(inputs[1].value), c = normDigits(inputs[2].value);
@@ -8431,7 +8414,9 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
   .search-sheet-head{flex:0 0 auto;padding:10px 14px 11px;border-bottom:2px solid rgba(37,99,235,.45);background:linear-gradient(135deg,#DBEAFE,#EFF6FF)}
   .search-sheet-title{font-size:19px;font-weight:900;color:#1E3A8A;letter-spacing:-.02em}
   .search-sheet-body{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:10px;background:#EFF6FF}
-  .search-sheet-body>.card{margin:0}
+  .search-sheet-body>.card{margin:0 0 10px}
+  .search-sheet-body>.card:last-child{margin-bottom:0}
+  #search-sheet-storage{display:none!important}
   .search-sheet-foot{flex:0 0 auto;padding:8px 12px 12px;background:#EFF6FF;border-top:1px solid rgba(37,99,235,.35)}
   .search-sheet-close{width:100%;height:54px;border:0;border-radius:13px;background:linear-gradient(135deg,#EF4444,#B91C1C);color:#fff;font-size:18px;font-weight:900;letter-spacing:-.02em;cursor:pointer;box-shadow:0 8px 20px rgba(220,38,38,.35)}
   .search-sheet-close:active{transform:scale(.98)}
@@ -8458,23 +8443,34 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
   var title=document.getElementById('search-sheet-title');
   var closeBtn=document.getElementById('search-sheet-close');
   if(!modal||!body||!closeBtn) return;
-  var current=null, placeholder=null;
+  var current=[], placeholders=[];
   function restore(){
-    if(current&&placeholder&&placeholder.parentNode){
-      placeholder.parentNode.insertBefore(current,placeholder);
-      placeholder.remove();
+    for(var i=current.length-1;i>=0;i--){
+      var card=current[i], ph=placeholders[i];
+      if(card&&ph&&ph.parentNode){
+        ph.parentNode.insertBefore(card,ph);
+        ph.remove();
+      }
     }
-    current=null; placeholder=null;
+    // 구획도 카드가 창 안에 남아 있으면 보관함으로 되돌림
+    var storage=document.getElementById('search-sheet-storage');
+    var diagram=document.getElementById('diagram-card');
+    if(storage&&diagram&&body.contains(diagram)) storage.appendChild(diagram);
+    current=[]; placeholders=[];
   }
-  function openSheet(cardId,heading){
-    var card=document.getElementById(cardId);
-    if(!card) return;
-    if(current===card&&modal.classList.contains('open')){ body.scrollTop=0; return; }
+  function openSheet(cardIds,heading){
+    var ids=Array.isArray(cardIds)?cardIds:[cardIds];
+    var cards=ids.map(function(id){return document.getElementById(id);}).filter(Boolean);
+    if(!cards.length) return;
+    if(modal.classList.contains('open')&&current.length===cards.length&&current.every(function(c,i){return c===cards[i];})){ body.scrollTop=0; return; }
     restore();
-    placeholder=document.createComment('search-sheet:'+cardId);
-    card.parentNode.insertBefore(placeholder,card);
-    body.appendChild(card);
-    current=card;
+    cards.forEach(function(card){
+      var ph=document.createComment('search-sheet:'+card.id);
+      if(card.parentNode) card.parentNode.insertBefore(ph,card);
+      placeholders.push(ph);
+      body.appendChild(card);
+    });
+    current=cards;
     if(title) title.textContent=heading||'검색 결과';
     modal.hidden=false;
     modal.classList.add('open');
@@ -8496,9 +8492,9 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
   // 상단 바로가기: 구간·구획 / 주차장 검색을 별도 창으로
   document.addEventListener('click',function(e){
     var t=e.target;
-    if(t.closest&&t.closest('#jump-zones-btn')) later(function(){ openSheet('zone-list-card','📍 구간·구획 검색'); },200);
+    if(t.closest&&t.closest('#jump-zones-btn')) later(function(){ openSheet(['dongmap-card','zone-list-card','diagram-card'],'📍 구간·구획 검색'); },200);
     else if(t.closest&&t.closest('#jump-parking-btn')) later(function(){ openSheet('public-parking-card','🅿️ 노상·노외주차장 검색'); },200);
-    else if(t.closest&&t.closest('[data-map-bay],[data-map-zone]')) later(function(){ openSheet('map-card','🗺️ 지도·길찾기'); },220);
+    else if(t.closest&&t.closest('[data-map-bay],[data-map-zone]')) later(function(){ openSheet(['map-card','diagram-card'],'🗺️ 지도·길찾기'); },220);
   },true);
   // 검색 실행(찾아가기/찾기) 결과를 별도 창으로
   document.addEventListener('submit',function(e){
@@ -8507,13 +8503,13 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
       later(function(){
         var err=document.getElementById('quick-bay-err');
         if(err&&!err.hidden) return; // 오류면 창 열지 않음
-        openSheet('map-card','🗺️ 구간·구획 찾아가기');
+        openSheet(['map-card','diagram-card'],'🗺️ 구간·구획 찾아가기');
       },260);
     }else if(id==='zone-search-form'){
       later(function(){
         var q=(document.getElementById('zone-search')||{}).value||'';
-        if(/^\s*\d+\s*-\s*\d+\s*-\s*\d+\s*$/.test(q)) openSheet('map-card','🗺️ 구간·구획 검색 결과');
-        else openSheet('zone-list-card','📍 구간·구획 검색 결과');
+        if(/^\s*\d+\s*-\s*\d+\s*-\s*\d+\s*$/.test(q)) openSheet(['map-card','diagram-card'],'🗺️ 구간·구획 검색 결과');
+        else openSheet(['dongmap-card','zone-list-card','diagram-card'],'📍 구간·구획 검색 결과');
       },240);
     }else if(id==='pp-search-form'){
       later(function(){ openSheet('public-parking-card','🅿️ 노상·노외주차장 검색 결과'); },160);
