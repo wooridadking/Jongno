@@ -6249,7 +6249,12 @@ function zlLayoutHtml(zi, opts) {
         </div>
       </section>`);
 
-    Object.keys(DUTY_CALENDAR).sort().forEach(iso => {
+    // 일자별 근무표: 2027년 1월 근무를 먼저 보여주고, 2026년 12월은 그 아래에 둔다.
+    Object.keys(DUTY_CALENDAR).sort((a, b) => {
+      const pa = a.indexOf('2027-01') === 0 ? 0 : 1;
+      const pb = b.indexOf('2027-01') === 0 ? 0 : 1;
+      return pa - pb || (a < b ? -1 : a > b ? 1 : 0);
+    }).forEach(iso => {
       const rec = DUTY_CALENDAR[iso];
       const pi = dutyPatrolFor(iso);
       const patrolDay = pi.note ? `<div class="dd-note">${escapeHtml(pi.note)}</div>` : patrolBlock({ must: pi.dayMust, extra: rec.dayExtra || '없음' }, iso, 'day');
