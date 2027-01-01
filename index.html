@@ -3727,6 +3727,11 @@ button,a{overflow-wrap:anywhere}
 @media(prefers-reduced-motion:reduce){.banner-sheet,.banner-done-btn::after{animation:none}.banner-item,.banner-actions a,.banner-done-btn{transition:none}}
 @media(prefers-color-scheme:dark){.banner-card{background:linear-gradient(180deg,#16233A,#101A2C);border-color:#2B3D5C}.banner-search{background-color:#1E293B;color:#F8FAFC;border-color:#3B4F6E}.banner-item{background:linear-gradient(180deg,#22314C,#1B2942);border-color:#33465F}.banner-place{color:#F8FAFC}.banner-addr{color:#9FB2CB}.banner-sheet{background:linear-gradient(180deg,#18263F,#111C2E)}.banner-sheet-title{color:#DCE9FD}}
 </style>
+<style id="bigger-buttons">
+/* 전체 버튼 좀 크게 (2027-01-01): 스마트폰에서 누르기 좋게 버튼 전체를 키운다 */
+button, a[class*="btn"], [role="button"]{zoom:1.12}
+button{min-height:40px}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -5515,6 +5520,7 @@ const ZL_ONEWAY = {
   "10-1 구간": { b: 351.3, r: "삼일대로" },
   "12-4 구간": { b: 180.7, r: "대학로8가길" },
   "12-18 구간": { b: 196.7, r: "낙산성곽서길" }, // 12-18: 철호님 현장 확인 (2026-12-31)
+  "13-7 구간": { b: 132.7, r: "대학로11길" }, // 13-7: 대학로11길(소나무길) 전 구간 일방통행 확인 (2027-01-01, 도로 현황 자료·소나무길 보행환경 개선 자료; OSM 태그 누락)
   "15-4 구간": { b: 195.9, r: "종로46길" },
   "16-7 구간": { b: 1.0, r: "" },
   "16-8 구간": { b: 340.1, r: "" }
