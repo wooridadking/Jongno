@@ -3583,18 +3583,18 @@
 .banner-sheet-wrap{position:relative;width:100%;max-width:560px;max-height:93vh;display:flex}
 .banner-sheet-wrap .banner-sheet{flex:1 1 auto;min-width:0;max-width:none;max-height:93vh;scrollbar-width:none}
 .banner-sheet-wrap .banner-sheet::-webkit-scrollbar{width:0;height:0;display:none}
-.banner-scroll-indicator{position:absolute;top:12px;right:14px;bottom:14px;width:30px;z-index:5;padding:0;border:0;background:transparent;font-family:inherit;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s ease;-webkit-tap-highlight-color:transparent}
+.banner-scroll-indicator{position:absolute;top:12px;right:14px;bottom:58px;width:30px;z-index:5;padding:0;border:0;background:transparent;font-family:inherit;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s ease;-webkit-tap-highlight-color:transparent}
 .banner-scroll-indicator.is-visible{opacity:1;pointer-events:auto}
 .banner-scroll-indicator:focus-visible{outline:3px solid rgba(29,95,209,.55);outline-offset:2px;border-radius:999px}
 .banner-scroll-indicator:active .banner-scroll-hint{transform:scale(.92)}
-.banner-scroll-hint{position:absolute;top:0;right:0;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 0 5px;width:30px;border-radius:999px;background:linear-gradient(160deg,#2563EB,#0B2350);color:#fff;font-size:9px;font-weight:900;line-height:1.15;letter-spacing:-.3px;box-shadow:0 6px 14px -5px rgba(11,35,80,.75),inset 0 1px 0 rgba(255,255,255,.45);transition:transform .15s ease}
+.banner-scroll-hint{position:absolute;bottom:0;right:0;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 0 5px;width:30px;border-radius:999px;background:linear-gradient(160deg,#2563EB,#0B2350);color:#fff;font-size:9px;font-weight:900;line-height:1.15;letter-spacing:-.3px;box-shadow:0 6px 14px -5px rgba(11,35,80,.75),inset 0 1px 0 rgba(255,255,255,.45);transition:transform .15s ease}
 .banner-scroll-hint .banner-scroll-arrow{font-size:13px;line-height:1;animation:banner-scroll-bounce 1.4s ease-in-out infinite;transition:transform .25s ease}
 .banner-scroll-label-up{display:none}
 .banner-scroll-indicator.is-scrolled .banner-scroll-label-down{display:none}
 .banner-scroll-indicator.is-scrolled .banner-scroll-label-up{display:block}
 .banner-scroll-indicator.is-scrolled .banner-scroll-arrow{transform:rotate(180deg);animation:none}
 @keyframes banner-scroll-bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
-.banner-scroll-track{position:absolute;top:56px;right:12px;bottom:2px;width:6px;border-radius:999px;background:rgba(100,116,139,.28);box-shadow:inset 0 1px 3px rgba(15,23,42,.28),inset 0 0 0 1px rgba(255,255,255,.55);overflow:hidden}
+.banner-scroll-track{position:absolute;top:2px;right:12px;bottom:56px;width:6px;border-radius:999px;background:rgba(100,116,139,.28);box-shadow:inset 0 1px 3px rgba(15,23,42,.28),inset 0 0 0 1px rgba(255,255,255,.55);overflow:hidden}
 .banner-scroll-thumb{display:block;position:absolute;top:0;left:0;width:100%;min-height:38px;border-radius:999px;background:linear-gradient(180deg,#38BDF8,#2563EB 55%,#0B2350);box-shadow:0 3px 8px -2px rgba(37,99,235,.8),inset 0 1px 0 rgba(255,255,255,.65);will-change:transform}
 @media(prefers-reduced-motion:reduce){.banner-scroll-hint .banner-scroll-arrow{animation:none}.banner-scroll-indicator,.banner-scroll-hint{transition:none}}
 @media(prefers-color-scheme:dark){.banner-scroll-track{background:rgba(148,163,184,.3)}}
