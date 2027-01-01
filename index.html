@@ -3834,10 +3834,10 @@ button{min-height:40px}
       <div class="worker-search" id="worker-search">
         <div class="worker-search-label" id="worker-search-label">[근무자 찾기]</div>
         <form class="worker-search-row" id="worker-search-form" role="search" autocomplete="off" aria-labelledby="worker-search-label">
-          <input class="worker-search-input" id="worker-search-input" type="search" placeholder="근무자명 입력 (예: 홍길동, 김)" aria-label="근무자명 입력" enterkeyhint="search">
+          <input class="worker-search-input" id="worker-search-input" type="search" placeholder="근무자명 입력 (예: 홍길동)" aria-label="근무자명 입력" enterkeyhint="search">
           <button type="submit" class="worker-search-btn">찾기</button>
         </form>
-        <div class="worker-search-hint">성+이름을 입력하면 검색됩니다. 표시는 성○○으로 나오고, 근무지 · 근무시간 · 휴일이 표시됩니다. (2027년 1월 근무명령 기준)</div>
+        <div class="worker-search-hint">성, 이름을 정확히 입력해야만 검색됩니다. 표시는 성○○으로 나오고, 근무지 · 근무시간 · 휴일이 표시됩니다. (2027년 1월 근무명령 기준)</div>
       </div>
       <div class="duty-search">
         <div class="duty-search-label" id="duty-search-label">[관리조 근무일자 검색]</div>
@@ -7719,18 +7719,13 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
   }
   function render(){
     var q=input.value.trim().replace(/[\s○]/g,'');
-    if(!q){results.innerHTML='<div class="worker-empty">근무자명을 입력해 주세요. 성+이름 또는 성만 입력해도 됩니다. (예: 홍길동, 김)</div>';if(sheetSub)sheetSub.textContent='근무자명을 입력해 주세요';openSheet();return;}
+    if(!q){results.innerHTML='<div class="worker-empty">성, 이름을 정확히 입력해야만 검색됩니다. (예: 홍길동)</div>';if(sheetSub)sheetSub.textContent='근무자명을 입력해 주세요';openSheet();return;}
     var shownName=q.length>1?q.charAt(0)+'○○':q;
     if(sheetSub)sheetSub.textContent='“'+shownName+'” 검색 결과 · '+fmtDate(currentIso())+' 기준';
-    var matched;
-    if(q.length>1){
-      var dir=WORKER_DIR[nameHash(q)];
-      matched=dir?[buildIndividual(dir,shownName)]:[];
-    }else{
-      matched=GROUPS.filter(function(g){return g.name.replace(/[\s○]/g,'').indexOf(q)>=0;});
-    }
+    var dir=q.length>1?WORKER_DIR[nameHash(q)]:null;
+    var matched=dir?[buildIndividual(dir,shownName)]:[];
     if(!matched.length){
-      results.innerHTML='<div class="worker-empty">찾는 근무자가 없습니다. 성+이름을 정확히 입력하거나 성만 입력해 보세요. (예: 김, 이, 노, 강, 곽, 라, 정, 임, 조)</div>';
+      results.innerHTML='<div class="worker-empty">찾는 근무자가 없습니다. 성, 이름을 정확히 입력해야만 검색됩니다.</div>';
       openSheet(); return;
     }
     var iso=currentIso();
