@@ -3250,17 +3250,23 @@
   }
   #dd-search::placeholder { color: #7C8DA8; font-weight: 600; }
   #dd-search:focus { box-shadow: 0 8px 20px rgba(15,23,42,.32), 0 0 0 3px rgba(251,191,36,.8); }
-  .dd-chips { gap: 8px; }
+  .dd-chips { gap: 6px; flex-wrap: nowrap; }
   .dd-chips .chip {
-    display: inline-flex; align-items: center; gap: 7px;
-    min-height: 46px; padding: 0 17px; border-radius: 999px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    flex: 0 1 auto; min-width: 0; white-space: nowrap;
+    min-height: 44px; padding: 0 11px; border-radius: 999px;
     border: 1.5px solid rgba(191,219,254,.75);
     background: linear-gradient(145deg,rgba(255,255,255,.96),#DBEAFE);
-    color: #1E3A8A; font-size: 14.5px; font-weight: 900; letter-spacing: -.02em;
+    color: #1E3A8A; font-size: 13.5px; font-weight: 900; letter-spacing: -.03em;
     box-shadow: 0 5px 14px rgba(15,23,42,.25), inset 0 1px 0 #FFFFFF;
     transition: transform 140ms ease-out, box-shadow 180ms ease-out, background 180ms ease-out, color 180ms ease-out;
   }
-  .dd-chips .chip::before { font-size: 15px; line-height: 1; }
+  .dd-chips .chip::before { font-size: 14px; line-height: 1; }
+  @media (max-width: 380px) {
+    .dd-chips { gap: 5px; }
+    .dd-chips .chip { padding: 0 8px; font-size: 12.5px; gap: 4px; }
+    .dd-chips .chip::before { font-size: 13px; }
+  }
   .dd-chips .chip[data-cat="ALL"]::before { content: "🗂️"; }
   .dd-chips .chip[data-cat="info"]::before { content: "🚗"; }
   .dd-chips .chip[data-cat="day"]::before { content: "📅"; }
