@@ -3706,6 +3706,8 @@ button,a{overflow-wrap:anywhere}
 .banner-done-btn .banner-btn-ico{width:32px;height:32px;font-size:17px;background:rgba(255,255,255,.26);color:#fff}
 .banner-done-btn.is-done{background:linear-gradient(145deg,#E7ECF2,#CBD5E1);border-color:#A8B7C9;color:#64748B;box-shadow:0 8px 16px -9px rgba(100,116,139,.7),inset 0 1.5px 0 #fff;text-shadow:none}
 .banner-done-btn.is-done::after{display:none}
+.banner-done-hint{margin-top:7px;text-align:center;font-size:11.5px;font-weight:700;color:#15803D;line-height:1.4;letter-spacing:-.2px}
+@media(prefers-color-scheme:dark){.banner-done-hint{color:#86EFAC}}
 .banner-done-btn.is-confirm{background:linear-gradient(145deg,#FCA5A5,#DC2626 58%,#B91C1C);border-color:#991B1B;color:#fff;font-size:15.5px;box-shadow:0 13px 24px -9px rgba(220,38,38,.85),inset 0 1.5px 0 rgba(255,255,255,.55);text-shadow:0 1.5px 3px rgba(0,0,0,.3)}
 
 .banner-photo-wrap{position:relative;margin-top:12px;cursor:zoom-in;-webkit-tap-highlight-color:transparent}
@@ -3851,6 +3853,7 @@ button,a{overflow-wrap:anywhere}
       <div class="banner-sheet-head"><div class="banner-sheet-title" id="banner-sheet-title"></div><button type="button" class="banner-home" id="banner-home" aria-label="홈으로 돌아가기">🏠 홈으로</button><button type="button" class="banner-close" id="banner-close" aria-label="닫기">✕</button></div>
       <div class="banner-photo-wrap" id="banner-photo-wrap" role="button" tabindex="0" aria-label="현장사진 확대 보기"><img class="banner-photo" id="banner-photo" alt="현수막 현장사진"><span class="banner-photo-zoom">🔍 사진 확대</span></div>
       <button type="button" class="banner-done-btn" id="banner-done-btn"><span class="banner-btn-ico" aria-hidden="true">✅</span>게첩완료</button>
+      <div class="banner-done-hint">게첩이 완료되면 버튼을 누르세요</div>
       <iframe class="banner-mapframe" id="banner-mapframe" title="찾아가는 위치 지도" loading="lazy"></iframe>
       <div class="banner-match"><div class="banner-match-top"><span class="banner-match-label">📷 기존사진 위치와 위성사진 일치율</span><span class="banner-match-pct" id="banner-match-pct">-</span></div><div class="banner-match-track"><div class="banner-match-fill" id="banner-match-fill" style="width:0%"></div></div><div class="banner-match-note" id="banner-match-note"></div></div>
       <div class="banner-actions"><a class="alt" id="banner-sat" href="#" target="_blank" rel="noopener"><span class="banner-btn-ico" aria-hidden="true">🛰️</span>카카오 스카이뷰</a><a class="road" id="banner-road" href="#" target="_blank" rel="noopener"><span class="banner-btn-ico" aria-hidden="true">📷</span>로드뷰</a></div><div class="banner-actions banner-actions-sub"><a id="banner-kakao" href="#" target="_blank" rel="noopener"><span class="banner-btn-ico" aria-hidden="true">🧭</span>카카오맵 연결</a></div>
