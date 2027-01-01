@@ -3803,6 +3803,18 @@ button{min-height:40px}
   .kakao-map-place{max-width:300px;font-size:13px;font-weight:800;line-height:1.35;color:#334155;word-break:keep-all}
   .kakao-map-open{margin-top:2px;padding:7px 13px;border-radius:999px;background:#FEE500;color:#191919;font-size:13px;font-weight:900;box-shadow:0 7px 16px -8px rgba(245,196,0,.95)}
   .kakao-map-panel:active .kakao-map-inner{transform:scale(.985)}
+
+  /* 박스 안에 실제 지도 표시 (2027-01-01) */
+  #map-frame{height:238px;border-radius:16px;border:1px solid #CBD5E1;background:#E8EEF3}
+  #map-frame::before,#map-frame::after{display:none}
+  .map-preview{position:absolute;inset:0;display:block;overflow:hidden}
+  .map-preview-frame{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
+  .map-preview-pin{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-38px 0 0 -17px;border-radius:50% 50% 50% 6px;transform:rotate(-45deg);background:#DC2626;border:3px solid #FFFFFF;box-shadow:0 6px 14px -4px rgba(220,38,38,.75);z-index:2}
+  .map-preview-pin::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:#FFFFFF}
+  .map-preview-bar{position:absolute;left:8px;right:8px;bottom:8px;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .map-preview-place{max-width:58%;padding:7px 11px;border-radius:999px;background:rgba(255,255,255,.94);color:#0F172A;font-size:13px;font-weight:900;line-height:1.25;box-shadow:0 4px 12px -6px rgba(15,23,42,.55);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .map-preview-open{flex:0 0 auto;padding:8px 13px;border-radius:999px;background:#FEE500;color:#191919;font-size:13px;font-weight:900;box-shadow:0 4px 12px -6px rgba(15,23,42,.55);white-space:nowrap}
+  .map-preview-attr{position:absolute;top:6px;left:8px;z-index:3;padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.82);color:#475569;font-size:9.5px;font-weight:700}
   @media(prefers-color-scheme:dark){.kakao-map-panel{background:linear-gradient(145deg,#3A3205,#17263F);border-color:#8A7300;color:#FFF7CC}.kakao-map-inner{background:rgba(15,23,42,.88)}.kakao-map-place{color:#E2E8F0}.kakao-map-title{color:#FEE500}}
 </style>
 <style id="zl-design-v100">
@@ -3814,7 +3826,7 @@ button{min-height:40px}
 .zl-btn:hover{background:#FFFFFF}
 .zl-btn:active{transform:scale(.95);background:#FFFFFF}
 .zl-btn.zl-wide{font-size:11.5px;padding:0 10px}
-.zl-btn.zl-zoom{min-width:46px;height:42px;padding:0;font-size:28px;font-weight:900;line-height:1;color:#0B1220;background:#FFFFFF;border:2px solid #94A3B8;box-shadow:0 2px 6px -2px rgba(15,23,42,.35)}
+.zl-btn.zl-zoom{min-width:64px;height:56px;padding:0;font-size:40px;font-weight:900;line-height:1;color:#0B1220;background:#FFFFFF;border:3px solid #64748B;border-radius:16px;box-shadow:0 3px 8px -2px rgba(15,23,42,.4)}
 .zl-ctrls .zl-btn:last-child{background:#0F2A5B;color:#FFFFFF;box-shadow:0 4px 10px -4px rgba(15,42,91,.55)}
 .zl-ctrls .zl-btn:last-child:active{background:#163A77}
 .zl-stage{height:312px;border-radius:20px;border-color:#E6EDF5;background:linear-gradient(180deg,#FBFCFE 0%,#F3F7FB 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 10px 24px -18px rgba(15,42,91,.35)}
@@ -4159,7 +4171,7 @@ button{min-height:40px}
         <a class="photo-link" id="photo-roadview" href="https://map.kakao.com/link/roadview/37.579970,126.968715" target="_blank" rel="noopener noreferrer">📷 실제 사진(로드뷰)</a>
         <a class="photo-link" id="photo-satellite" href="https://map.kakao.com/?urlX=493090&urlY=1133449&urlLevel=2&map_type=TYPE_SKYVIEW&map_hybrid=true&SHOWMARK=true" target="_blank" rel="noopener noreferrer">🛰️ 카카오 스카이뷰</a>
       </div>
-      <a id="map-frame" class="map-frame kakao-map-panel" href="https://map.kakao.com/link/map/2-4%20%EA%B5%AC%EA%B0%84,37.579970,126.968715" target="_blank" rel="noopener noreferrer" aria-label="카카오맵에서 선택한 구간·구획 위치 크게 보기"><span class="kakao-map-inner"><span class="kakao-map-pin" aria-hidden="true"><span>K</span></span><span class="kakao-map-title">카카오맵</span><span class="kakao-map-place" id="map-frame-place">2-4 구간 · 필운대로</span><span class="kakao-map-open">지도 크게 보기 ↗</span></span></a>
+      <a id="map-frame" class="map-frame kakao-map-panel" href="https://map.kakao.com/link/map/2-4%20%EA%B5%AC%EA%B0%84,37.579970,126.968715" target="_blank" rel="noopener noreferrer" aria-label="카카오맵에서 선택한 구간·구획 위치 크게 보기"><span class="map-preview" aria-hidden="true"><iframe class="map-preview-frame" id="map-preview-frame" title="선택 위치 지도" loading="lazy" tabindex="-1" src="https://www.openstreetmap.org/export/embed.html?bbox=126.966515%2C37.578570%2C126.970915%2C37.581370&amp;layer=mapnik&amp;marker=37.579970%2C126.968715"></iframe><span class="map-preview-pin"></span><span class="map-preview-attr">© OpenStreetMap</span><span class="map-preview-bar"><span class="map-preview-place" id="map-frame-place">2-4 구간 · 필운대로</span><span class="map-preview-open">카카오맵 크게 보기 ↗</span></span></span></a>
       <div id="map-zone-layout" class="map-zone-layout" hidden></div>
     </div>
     <div class="card" id="zone-list-card">
@@ -5364,6 +5376,19 @@ button{min-height:40px}
     return { lat: lat, lng: lng };
   }
 
+
+  // 박스 안에 실제 지도를 깔아 선택 위치를 바로 보여준다 (누르면 카카오맵 크게 열림)
+  function renderMapPreview(lat, lng) {
+    const frame = document.getElementById('map-preview-frame');
+    if (!frame || !isFinite(lat) || !isFinite(lng)) return;
+    const dLng = 0.0022, dLat = 0.0014;
+    const src = 'https://www.openstreetmap.org/export/embed.html?bbox=' +
+      (lng - dLng).toFixed(6) + '%2C' + (lat - dLat).toFixed(6) + '%2C' +
+      (lng + dLng).toFixed(6) + '%2C' + (lat + dLat).toFixed(6) +
+      '&layer=mapnik&marker=' + lat.toFixed(6) + '%2C' + lng.toFixed(6);
+    if (frame.getAttribute('src') !== src) frame.setAttribute('src', src);
+  }
+
   function kakaoPanelUrl(lat, lng, label) {
     return window.KakaoMapLinks.map(lat, lng, label || '선택 위치');
   }
@@ -5375,6 +5400,7 @@ button{min-height:40px}
     mapFrameEl.href = kakaoPanelUrl(lat, lng, t.name || t.loc || '선택 위치');
     const mapFramePlaceEl = document.getElementById('map-frame-place');
     if (mapFramePlaceEl) mapFramePlaceEl.textContent = [t.name, t.loc].filter(Boolean).join(' · ');
+    renderMapPreview(t.lat, t.lng);
     const addrLabel = t.addr || (t.loc ? '서울특별시 종로구 ' + t.loc : (t.name || '선택 위치'));
     if (photoRoadviewEl) photoRoadviewEl.href = window.KakaoMapLinks.roadview(lat, lng);
     if (photoSatelliteEl) photoSatelliteEl.href = window.KakaoMapLinks.skyview(lat, lng);
