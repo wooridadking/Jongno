@@ -3764,6 +3764,8 @@ button,a{overflow-wrap:anywhere}
 /* 1번 단속: 서서히(14.4초) 랜덤 위치까지 → 5초 정지(단속중) → 빠르게(2.7초) 나감 → 잠시 쉼 (24초 주기) */
 @keyframes rdl-car-drive{
 0%{left:-46px;animation-timing-function:cubic-bezier(.35,.05,.3,1)}
+/* 단속요청이 뜨는 순간(45.42%)에는 정지 위치보다 확실히 뒤에 있어, 이후 3.5초 동안 앞으로 이동한 뒤 멈춘다 */
+45.42%{left:calc(var(--rdl-stop1) - min(110px,calc(var(--rdl-stop1) - 2px)));animation-timing-function:cubic-bezier(.3,.1,.25,1)}
 60%{left:var(--rdl-stop1);animation-timing-function:linear}
 80.83%{left:var(--rdl-stop1);animation-timing-function:cubic-bezier(.55,0,.85,.4)}
 92%{left:100%;animation-timing-function:linear}
@@ -3815,8 +3817,11 @@ button,a{overflow-wrap:anywhere}
 .red-design-line.rdl-two .rdl-brake{animation-name:rdl-brake-glow-2}
 @keyframes rdl-car-drive-2{
 0%{left:-46px;animation-timing-function:cubic-bezier(.35,.05,.3,1)}
+/* 단속요청이 뜨는 순간(26.56%·54.69%)에는 정지 위치보다 확실히 뒤에 있어, 이후 3.5초 동안 앞으로 이동한 뒤 멈춘다 */
+26.56%{left:calc(var(--rdl-stop1) - min(100px,calc(var(--rdl-stop1) - 2px)));animation-timing-function:cubic-bezier(.3,.1,.25,1)}
 37.5%{left:var(--rdl-stop1);animation-timing-function:linear}
-53.125%{left:var(--rdl-stop1);animation-timing-function:cubic-bezier(.4,.05,.35,1)}
+53.125%{left:var(--rdl-stop1);animation-timing-function:linear}
+54.69%{left:calc(var(--rdl-stop1) + 8px);animation-timing-function:cubic-bezier(.3,.1,.25,1)}
 65.625%{left:var(--rdl-stop2);animation-timing-function:linear}
 81.25%{left:var(--rdl-stop2);animation-timing-function:cubic-bezier(.55,0,.85,.4)}
 90.625%{left:100%;animation-timing-function:linear}
