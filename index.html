@@ -3529,12 +3529,12 @@
 .quick-bay-tray{background:#0F172A;border-color:#334155}
 .quick-bay-in{background:#1E293B;border-color:#475569;color:#F8FAFC}
 }
-/* 구획도면 카드 아래 적색 디자인 구분선 */
-.red-design-line{position:relative;height:22px;margin:2px 6px 0;display:flex;align-items:center;justify-content:center}
-.red-design-line::before{content:"";position:absolute;left:0;right:0;top:50%;height:3.5px;transform:translateY(-50%);border-radius:999px;background:linear-gradient(90deg,rgba(220,38,38,0) 0%,#F87171 7%,#DC2626 30%,#991B1B 50%,#DC2626 70%,#F87171 93%,rgba(220,38,38,0) 100%);box-shadow:0 2px 8px rgba(220,38,38,.45),0 0 14px rgba(220,38,38,.28)}
-.red-design-line::after{content:"";position:absolute;left:2%;right:2%;top:calc(50% + 4.5px);height:1.5px;border-radius:999px;background:linear-gradient(90deg,rgba(220,38,38,0),rgba(248,113,113,.55) 25%,rgba(185,28,28,.65) 50%,rgba(248,113,113,.55) 75%,rgba(220,38,38,0))}
-.red-design-line .rdl-diamond{position:relative;z-index:1;width:11px;height:11px;transform:rotate(45deg);border-radius:2.5px;background:linear-gradient(145deg,#FCA5A5,#DC2626 55%,#991B1B);border:1.5px solid #FFF1F2;box-shadow:0 2px 8px rgba(185,28,28,.65),0 0 12px rgba(220,38,38,.5),inset 0 1px 0 rgba(255,255,255,.7)}
-.red-design-line .rdl-dot{position:relative;z-index:1;width:5px;height:5px;margin:0 9px;border-radius:50%;background:#DC2626;box-shadow:0 0 7px rgba(220,38,38,.8)}
+/* 구획도면 카드 아래 적색 디자인 구분선 — 도로 차선 리본, 카드에 붙여 배치 */
+.red-design-line{position:relative;height:16px;margin:-7px 10px -2px;display:flex;align-items:center;justify-content:center;z-index:2}
+.red-design-line::before{content:"";position:absolute;left:0;right:0;top:50%;height:9px;transform:translateY(-50%);border-radius:999px;background:linear-gradient(180deg,#EF4444 0%,#DC2626 45%,#991B1B 100%);box-shadow:0 3px 9px -2px rgba(185,28,28,.55),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(69,10,10,.45);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 4%,#000 96%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 4%,#000 96%,transparent 100%)}
+.red-design-line::after{content:"";position:absolute;left:1.5%;right:1.5%;top:50%;height:2.5px;transform:translateY(-50%);border-radius:999px;background:repeating-linear-gradient(90deg,#FFF7ED 0 14px,transparent 14px 24px);opacity:.95}
+.red-design-line .rdl-pin{position:relative;z-index:1;width:17px;height:17px;border-radius:50% 50% 50% 3px;transform:rotate(-45deg);background:linear-gradient(145deg,#FCA5A5,#DC2626 55%,#7F1D1D);border:2px solid #FFF1F2;box-shadow:0 3px 9px rgba(185,28,28,.6),inset 0 1px 0 rgba(255,255,255,.7)}
+.red-design-line .rdl-pin::after{content:"";position:absolute;left:50%;top:50%;width:5px;height:5px;transform:translate(-50%,-50%);border-radius:50%;background:#FFF7ED;box-shadow:inset 0 1px 2px rgba(127,29,29,.5)}
 </style>
 <style id="banner-map">
 .banner-card{position:relative;margin:12px 0;padding:0 14px 14px;border-radius:22px;background:linear-gradient(180deg,#FFFFFF,#F3F7FD);border:1px solid #D8E4F3;box-shadow:0 14px 32px -14px rgba(15,42,91,.35),inset 0 1px 0 #fff;overflow:hidden}
@@ -3655,7 +3655,7 @@
       </form>
       <div class="quick-bay-err" id="quick-bay-err" role="alert" hidden></div>
     </div>
-    <div class="red-design-line" aria-hidden="true"><span class="rdl-dot"></span><span class="rdl-diamond"></span><span class="rdl-dot"></span></div>
+    <div class="red-design-line" aria-hidden="true"><span class="rdl-pin"></span></div>
     <div class="duty-banner" id="duty-banner" aria-label="날짜별 관리A조 근무자·순찰구역">
       <div class="duty-head">
         <div class="duty-date" id="duty-date">🐴 2026년 12월 31일 (목)</div>
