@@ -7438,6 +7438,21 @@ function zlLayoutHtml(zi, opts) {
     };
     stage.__zl = st;
     zlRelayoutStage(stage, true);
+    // 별도 창(숨은 보관함)에서 먼저 그려진 도면은 크기가 0이라 배율이 최소값으로
+    // 잡힌다. 창이 열려 실제 크기가 생기는 순간 다시 배치해 도면이 보이게 한다.
+    if (window.ResizeObserver) {
+      if (stage.__zlRO) stage.__zlRO.disconnect();
+      let lastW = stage.clientWidth, lastH = stage.clientHeight;
+      const ro = new ResizeObserver(function () {
+        const w = stage.clientWidth, h = stage.clientHeight;
+        if (!w || !h) { lastW = w; lastH = h; return; }
+        if (lastW === 0 || lastH === 0) zlRelayoutStage(stage, true);
+        else if (w !== lastW || h !== lastH) zlRelayoutStage(stage, false);
+        lastW = w; lastH = h;
+      });
+      ro.observe(stage);
+      stage.__zlRO = ro;
+    }
     zlBindPanBar(stage);
     let ts = null;
     function ov() { return { x: st.W * st.s > stage.clientWidth + 0.5, y: st.H * st.s > stage.clientHeight + 0.5 }; }
@@ -8485,8 +8500,10 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
     var relayout=function(){
       if(modal.classList.contains('open')) window.dispatchEvent(new Event('resize'));
     };
-    if(window.requestAnimationFrame) window.requestAnimationFrame(relayout);
+    if(window.requestAnimationFrame) window.requestAnimationFrame(function(){ window.requestAnimationFrame(relayout); });
     else relayout();
+    setTimeout(relayout,80);
+    setTimeout(relayout,400);
   }
   function closeSheet(){
     modal.classList.remove('open');
