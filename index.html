@@ -3659,7 +3659,7 @@ button,a{overflow-wrap:anywhere}
 .banner-sheet-wrap{position:relative;width:100%;max-width:560px;max-height:93vh;display:flex}
 .banner-sheet-wrap .banner-sheet{flex:1 1 auto;min-width:0;max-width:none;max-height:93vh;scrollbar-width:none}
 .banner-sheet-wrap .banner-sheet::-webkit-scrollbar{width:0;height:0;display:none}
-.banner-scroll-indicator{position:absolute;top:12px;right:12px;bottom:58px;width:46px;z-index:5;padding:0;border:0;background:transparent;font-family:inherit;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s ease;-webkit-tap-highlight-color:transparent}
+.banner-scroll-indicator{position:absolute;right:12px;bottom:58px;width:46px;height:64px;z-index:5;padding:0;border:0;background:transparent;font-family:inherit;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s ease;-webkit-tap-highlight-color:transparent}
 .banner-scroll-indicator.is-visible{opacity:1;pointer-events:auto}
 .banner-scroll-indicator:focus-visible{outline:3px solid rgba(29,95,209,.55);outline-offset:2px;border-radius:999px}
 .banner-scroll-indicator:active .banner-scroll-hint{transform:scale(.92)}
@@ -3670,10 +3670,7 @@ button,a{overflow-wrap:anywhere}
 .banner-scroll-indicator.is-scrolled .banner-scroll-label-up{display:block}
 .banner-scroll-indicator.is-scrolled .banner-scroll-arrow{transform:rotate(180deg);animation:none}
 @keyframes banner-scroll-bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
-.banner-scroll-track{position:absolute;top:2px;right:19px;bottom:70px;width:8px;border-radius:999px;background:rgba(100,116,139,.28);box-shadow:inset 0 1px 3px rgba(15,23,42,.28),inset 0 0 0 1px rgba(255,255,255,.55);overflow:hidden}
-.banner-scroll-thumb{display:block;position:absolute;top:0;left:0;width:100%;min-height:38px;border-radius:999px;background:linear-gradient(180deg,#38BDF8,#2563EB 55%,#0B2350);box-shadow:0 3px 8px -2px rgba(37,99,235,.8),inset 0 1px 0 rgba(255,255,255,.65);will-change:transform}
 @media(prefers-reduced-motion:reduce){.banner-scroll-hint .banner-scroll-arrow{animation:none}.banner-scroll-indicator,.banner-scroll-hint{transition:none}}
-@media(prefers-color-scheme:dark){.banner-scroll-track{background:rgba(148,163,184,.3)}}
 .banner-sheet-head{display:flex;align-items:flex-start;gap:10px}
 .banner-sheet-title{font-size:18px;font-weight:900;color:#0F2A5B;flex:1;line-height:1.32;word-break:keep-all}
 .banner-close{flex:0 0 auto;border:1px solid #E2E8F0;background:linear-gradient(180deg,#fff,#EDF2F8);border-radius:50%;width:38px;height:38px;font-size:16px;font-weight:900;color:#334155;cursor:pointer;box-shadow:0 5px 12px -5px rgba(15,42,91,.45);transition:transform .15s}
@@ -3858,7 +3855,7 @@ button,a{overflow-wrap:anywhere}
       <div class="banner-match"><div class="banner-match-top"><span class="banner-match-label">📷 기존사진 위치와 위성사진 일치율</span><span class="banner-match-pct" id="banner-match-pct">-</span></div><div class="banner-match-track"><div class="banner-match-fill" id="banner-match-fill" style="width:0%"></div></div><div class="banner-match-note" id="banner-match-note"></div></div>
       <div class="banner-actions"><a class="alt" id="banner-sat" href="#" target="_blank" rel="noopener"><span class="banner-btn-ico" aria-hidden="true">🛰️</span>카카오 스카이뷰</a><a class="road" id="banner-road" href="#" target="_blank" rel="noopener"><span class="banner-btn-ico" aria-hidden="true">📷</span>로드뷰</a></div><div class="banner-actions banner-actions-sub"><a id="banner-kakao" href="#" target="_blank" rel="noopener"><span class="banner-btn-ico" aria-hidden="true">🧭</span>카카오맵 연결</a></div>
     </div>
-    <button type="button" class="banner-scroll-indicator" id="banner-scroll-indicator" aria-label="상세 창 맨 위로 올리기" title="맨 위로"><span class="banner-scroll-hint"><span class="banner-scroll-label-down">스크롤</span><span class="banner-scroll-label-up">맨위로</span><span class="banner-scroll-arrow" aria-hidden="true">↓</span></span><span class="banner-scroll-track" id="banner-scroll-track" aria-hidden="true"><span class="banner-scroll-thumb" id="banner-scroll-thumb"></span></span></button>
+    <button type="button" class="banner-scroll-indicator" id="banner-scroll-indicator" aria-label="상세 창 맨 위로 올리기" title="맨 위로"><span class="banner-scroll-hint"><span class="banner-scroll-label-down">스크롤</span><span class="banner-scroll-label-up">맨위로</span><span class="banner-scroll-arrow" aria-hidden="true">↓</span></span></button>
     </div>
   </div>
   <div class="banner-zoom" id="banner-zoom" hidden role="dialog" aria-modal="true" aria-label="현장사진 확대 보기"><img id="banner-zoom-img" alt="현수막 현장사진 확대"><button type="button" class="banner-zoom-close" id="banner-zoom-close" aria-label="확대 닫기">✕</button><div class="banner-zoom-hint">두 손가락으로 확대 · 끌어서 이동 · 두 번 눌러 확대/축소</div></div>
@@ -7376,20 +7373,12 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
   var modal=document.getElementById('banner-modal');
   var bannerSheet=document.getElementById('banner-sheet');
   var bannerScrollIndicator=document.getElementById('banner-scroll-indicator');
-  var bannerScrollTrack=document.getElementById('banner-scroll-track');
-  var bannerScrollThumb=document.getElementById('banner-scroll-thumb');
   var bannerScrollRaf=0;
   function updateBannerScrollIndicator(){
     bannerScrollRaf=0;
     if(!bannerSheet||!bannerScrollIndicator||modal.hidden) return;
     var maxScroll=bannerSheet.scrollHeight-bannerSheet.clientHeight;
     if(maxScroll<=4){ bannerScrollIndicator.classList.remove('is-visible'); return; }
-    var trackHeight=bannerScrollTrack.clientHeight;
-    var thumbHeight=Math.max(38,Math.round(trackHeight*bannerSheet.clientHeight/bannerSheet.scrollHeight));
-    thumbHeight=Math.min(trackHeight,150,thumbHeight);
-    var ratio=Math.min(1,Math.max(0,bannerSheet.scrollTop/maxScroll));
-    bannerScrollThumb.style.height=thumbHeight+'px';
-    bannerScrollThumb.style.transform='translateY('+Math.round((trackHeight-thumbHeight)*ratio)+'px)';
     bannerScrollIndicator.classList.add('is-visible');
     bannerScrollIndicator.classList.toggle('is-scrolled',bannerSheet.scrollTop>10);
   }
