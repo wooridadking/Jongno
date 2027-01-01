@@ -3845,10 +3845,10 @@ button{min-height:40px}
       <div class="worker-search" id="worker-search">
         <div class="worker-search-label" id="worker-search-label">[근무자 찾기]</div>
         <form class="worker-search-row" id="worker-search-form" role="search" autocomplete="off" aria-labelledby="worker-search-label">
-          <input class="worker-search-input" id="worker-search-input" type="search" placeholder="근무자명 입력 (예: 김, 이○○)" aria-label="근무자명 입력" enterkeyhint="search">
+          <input class="worker-search-input" id="worker-search-input" type="search" placeholder="근무자명 입력 (예: 홍길동, 김)" aria-label="근무자명 입력" enterkeyhint="search">
           <button type="submit" class="worker-search-btn">찾기</button>
         </form>
-        <div class="worker-search-hint">이름을 입력하면 근무지 · 근무시간 · 휴일이 나옵니다. 공개 페이지라 성만 표시(○○)됩니다.</div>
+        <div class="worker-search-hint">성+이름을 입력하면 검색됩니다. 표시는 성○○으로 나오고, 근무지 · 근무시간 · 휴일이 표시됩니다.</div>
       </div>
       <div class="worker-modal" id="worker-modal" role="dialog" aria-modal="true" aria-labelledby="worker-sheet-title" hidden>
         <div class="worker-sheet">
@@ -7676,17 +7676,65 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
     return Object.keys(groups).map(function(k){return groups[k];});
   }
   var GROUPS=buildGroups();
+  // 2027년 1월 근무명령 명단: 실제 이름은 해시로만 보관(공개 페이지 소스에 이름이 남지 않음), 표시는 성○○
+  var WORKER_DIR={"ef525331":["관리A조 순찰","주간 08:00~20:00 · 야간 20:00~08:00","주야비휴","A1"],"fb8b7a66":["관리A조 순찰","주간 08:00~20:00 · 야간 20:00~08:00","주야비휴","A1"],"868744cf":["관리A조 순찰","주간 08:00~20:00 · 야간 20:00~08:00","주야비휴","A2"],"aaf9a8b3":["관리A조 순찰","주간 08:00~20:00 · 야간 20:00~08:00","주야비휴","A2"],"c5c6385c":["관리A조 순찰","주간 08:00~20:00 · 야간 20:00~08:00","주야비휴","A3"],"ac56a2c6":["관리A조 순찰","주간 08:00~20:00 · 야간 20:00~08:00","주야비휴","A3"],"d02f4ce5":["관리A조 순찰","주간 08:00~20:00 · 야간 20:00~08:00","주야비휴","A4a"],"9b4f1919":["관리A조 순찰","주간 08:00~20:00 · 야간 20:00~08:00","주야비휴","A4b"],"381fe08a":["통합상황실","주간 08:00~20:00 · 야간 20:00~08:00","주야비휴","S0"],"7ccb9ca3":["통합상황실","주간 08:00~20:00 · 야간 20:00~08:00","주야비휴","S1"],"c08beb20":["통합상황실","주간 08:00~20:00 · 야간 20:00~08:00","주야비휴","S2"],"0ec8f083":["통합상황실","주간 08:00~20:00 · 야간 20:00~08:00","주야비휴","S3"],"b611f606":["방송대 주차장","주간 08:00~20:00 · 야간 20:00~08:00","주야비휴","B0"],"bb75a488":["방송대 주차장","주간 08:00~20:00 · 야간 20:00~08:00","주야비휴","B1"],"5908a082":["방송대 주차장","주간 08:00~20:00 · 야간 20:00~08:00","주야비휴","B2"],"f8f45b53":["방송대 주차장","주간 08:00~20:00 · 야간 20:00~08:00","주야비휴","B3"],"21d2bcb9":["시설관리조","09:00~18:00","토·일 휴무","F12345"],"fc706f02":["시설관리조","09:00~18:00","토·일 휴무","F12345"],"ad56a459":["통합상황실(주간)","08:00~17:00","월·화 휴무","C김08~17"],"17aef98e":["통합상황실(주간)","10:00~19:00","목·금 휴무","C이10~19"],"d3136b6d":["통합상황실(주간)","12:00~21:00","화·수 휴무","C조12~21"],"99c2cf97":["방송대(외곽)","11:00~20:00","월·화 휴무","F34560"],"b243b0b8":["환경관리 와룡","09:00~18:00","토·일 휴무","F12345"],"d1bcdbbf":["환경관리 와룡","09:00~18:00","토·일 휴무","F12345"],"ee5cfb81":["환경관리 와룡","09:00~18:00","토·일 휴무","F12345"],"a65099d4":["환경관리 와룡","09:00~18:00","토·일 휴무","F12345"],"7f3ea157":["환경관리 숭인도담","09:00~18:00","토·일 휴무","F12345"],"5f39ff62":["환경관리 숭인도담","09:00~18:00","토·일 휴무","F12345"],"967e61af":["환경관리 숭인도담","09:00~18:00","토·일 휴무","F12345"],"82bf4687":["신교 외곽(시급제)","10:30~18:00","토·일 근무","F60"],"175db2d7":["세운상가 1구역(AB)","09:00~18:00 / 10:00~19:00 격주 · 토 08:30~15:00","일요일 휴무",""],"f0e73e08":["세운상가 1구역(AB)","09:00~18:00 / 10:00~19:00 격주 · 토 08:30~15:00","일요일 휴무",""],"bdcb6193":["세운상가 2구역(CD)","09:00~18:00 / 10:00~19:00 격주 · 토 08:30~15:00","일요일 휴무",""],"05adb7d0":["세운상가 2구역(CD)","09:00~18:00 / 10:00~19:00 격주 · 토 08:30~15:00","일요일 휴무",""],"992deafe":["낙원상가 앞","09:00~15:30 / 14:30~21:00 등 1인 순환","근무표 참조",""],"8bccf6be":["낙원상가 앞","09:00~15:30 / 14:30~21:00 등 1인 순환","근무표 참조 · 1/31까지 근무",""],"875cd027":["대학로8가길","10:00~21:00 1인 순환 등","근무표 참조",""],"afacd24b":["대학로8가길","10:00~21:00 1인 순환 등","근무표 참조",""],"231012c2":["원서공원 앞","09:00~15:30 / 12:30~19:00 등 1인 순환","근무표 참조 · 1/31까지 근무",""],"a99c514a":["원서공원 앞","09:00~15:30 / 12:30~19:00 등 1인 순환","근무표 참조",""],"c948dc7a":["서인사마당","09:00~21:00 1인 순환","1/3까지 근무 · 이후 공석",""]};
+  function nameHash(v){var h=0x811c9dc5;for(var i=0;i<v.length;i++){h^=v.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0;}return ('0000000'+h.toString(16)).slice(-8);}
+  function janIso(d){return '2027-01-'+(d<10?'0':'')+d;}
+  function buildIndividual(dir,masked){
+    var g={name:masked,place:dir[0],entries:{},times:{},offPattern:dir[2],timeText:dir[1]};
+    function add(iso,shift,time,detail){
+      if(!g.entries[iso])g.entries[iso]=[];
+      g.entries[iso].push({shift:shift,time:time,detail:detail||''});
+    }
+    var key=dir[3]||'';
+    if(key.charAt(0)==='A'){
+      var sig={'A1':'곽○○ · 김○○','A2':'이○○ · 김○○','A3':'노○○ · 김○○','A4a':'강○○ · 라○○','A4b':'강○○ · 라○○'}[key];
+      Object.keys(DUTY_CALENDAR).forEach(function(iso){
+        if(iso<'2027-01-01')return;
+        var rec=DUTY_CALENDAR[iso];
+        if(rec.day===sig||(key==='A4a'&&rec.day==='강○○'))add(iso,'주간','08:00~20:00',patrolText(rec,'주간'));
+        if(rec.night===sig)add(iso,'야간','20:00~08:00',patrolText(rec,'야간'));
+      });
+    }else if(key.charAt(0)==='S'||key.charAt(0)==='B'){
+      var idx=+key.charAt(1);
+      for(var d=1;d<=31;d++){
+        if((d-1)%4===idx)add(janIso(d),'주간','08:00~20:00','');
+        if(((d-2)%4+4)%4===idx)add(janIso(d),'야간','20:00~08:00','');
+      }
+    }else if(key.charAt(0)==='C'){
+      var token=key.charAt(1)+'○○('+key.slice(2)+')';
+      Object.keys(DUTY_SITUATION).forEach(function(iso){
+        if(iso<'2027-01-01')return;
+        if((DUTY_SITUATION[iso].sc||[]).indexOf(token)>=0)add(iso,'주간',key.slice(2).replace('~','~'),'');
+      });
+    }else if(key.charAt(0)==='F'){
+      var days=key.slice(1);
+      for(var d2=1;d2<=31;d2++){
+        var wd=new Date(Date.UTC(2027,0,d2)).getUTCDay();
+        if(days.indexOf(String(wd))>=0)add(janIso(d2),'주간',dir[1],'');
+      }
+    }
+    return g;
+  }
+
   function fmtDate(iso){
     var p=iso.split('-'); var wd=['일','월','화','수','목','금','토'][new Date(Date.UTC(+p[0],+p[1]-1,+p[2])).getUTCDay()];
     return (+p[1])+'/'+(+p[2])+'('+wd+')';
   }
   function render(){
     var q=input.value.trim().replace(/[\s○]/g,'');
-    if(!q){results.innerHTML='<div class="worker-empty">근무자명을 입력해 주세요. 성만 입력해도 됩니다. (예: 김, 이, 노)</div>';if(sheetSub)sheetSub.textContent='근무자명을 입력해 주세요';openSheet();return;}
-    if(sheetSub)sheetSub.textContent='“'+input.value.trim()+'” 검색 결과 · '+fmtDate(currentIso())+' 기준';
-    var matched=GROUPS.filter(function(g){return g.name.replace(/[\s○]/g,'').indexOf(q)>=0;});
+    if(!q){results.innerHTML='<div class="worker-empty">근무자명을 입력해 주세요. 성+이름 또는 성만 입력해도 됩니다. (예: 홍길동, 김)</div>';if(sheetSub)sheetSub.textContent='근무자명을 입력해 주세요';openSheet();return;}
+    var shownName=q.length>1?q.charAt(0)+'○○':q;
+    if(sheetSub)sheetSub.textContent='“'+shownName+'” 검색 결과 · '+fmtDate(currentIso())+' 기준';
+    var matched;
+    if(q.length>1){
+      var dir=WORKER_DIR[nameHash(q)];
+      matched=dir?[buildIndividual(dir,shownName)]:[];
+    }else{
+      matched=GROUPS.filter(function(g){return g.name.replace(/[\s○]/g,'').indexOf(q)>=0;});
+    }
     if(!matched.length){
-      results.innerHTML='<div class="worker-empty">찾는 근무자가 없습니다. 성만 입력해 보세요. (예: 김, 이, 노, 강, 곽, 라, 정, 임, 조)</div>';
+      results.innerHTML='<div class="worker-empty">찾는 근무자가 없습니다. 성+이름을 정확히 입력하거나 성만 입력해 보세요. (예: 김, 이, 노, 강, 곽, 라, 정, 임, 조)</div>';
       openSheet(); return;
     }
     var iso=currentIso();
@@ -7700,10 +7748,12 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
       Object.keys(DUTY_CALENDAR).filter(function(d){return d.slice(0,7)===month;}).sort().forEach(function(d){
         if(!g.entries[d]) off.push(d);
       });
-      var offHtml=off.length?off.map(function(d){return '<span class="worker-off-day">'+fmtDate(d)+'</span>';}).join(''):'<span>해당 월 휴일 없음 (동성 근무자 합산일 수 있음)</span>';
+      var hasEntries=Object.keys(g.entries).length>0;
+      if(g.offPattern&&(!hasEntries||month!=='2027-01')){status=hasEntries?'1월 근무명령 기준 (날짜를 1월로 선택해 보세요)':'근무표 참조';nextText=hasEntries?nextText:'—';}
+      var offHtml=(g.offPattern&&(!hasEntries||month!=='2027-01'))?esc(g.offPattern):(off.length?off.map(function(d){return '<span class="worker-off-day">'+fmtDate(d)+'</span>';}).join(''):'<span>해당 월 휴일 없음 (동성 근무자 합산일 수 있음)</span>');
       return '<div class="worker-card"><div class="worker-card-head"><span class="worker-name">'+esc(g.name)+'</span><span class="worker-place-badge">'+esc(g.place)+'</span></div>'+
         '<div class="worker-line"><span class="worker-k">근무지</span><span class="worker-v">'+esc(g.place)+'</span></div>'+
-        '<div class="worker-line"><span class="worker-k">근무시간</span><span class="worker-v">'+esc(Object.keys(g.times).join(' · '))+'</span></div>'+
+        '<div class="worker-line"><span class="worker-k">근무시간</span><span class="worker-v">'+esc(g.timeText||Object.keys(g.times).join(' · '))+'</span></div>'+
         '<div class="worker-line"><span class="worker-k">'+esc(fmtDate(iso))+'</span><span class="worker-v">'+esc(status)+'</span></div>'+
         '<div class="worker-line"><span class="worker-k">다음근무</span><span class="worker-v">'+esc(nextText)+'</span></div>'+
         '<div class="worker-line"><span class="worker-k">휴일</span><span class="worker-v"><span class="worker-off-days">'+offHtml+'</span></span></div></div>';
