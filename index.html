@@ -146,6 +146,37 @@
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
     }
   }
+
+  /* 🅿️ 노상·노외주차장 검색 */
+  .jump-parking-btn { background: linear-gradient(135deg, #059669, #047857); box-shadow: 0 4px 12px rgba(5,150,105,.26); margin-top: -2px; }
+  @media (prefers-color-scheme: dark) { .jump-parking-btn { background: linear-gradient(135deg, #059669, #065F46); } }
+  #public-parking-card { scroll-margin-top: 10px; }
+  .pp-filters { display: flex; gap: 6px; margin: 10px 0; }
+  .pp-chip { flex: 1 1 0; min-height: 38px; border-radius: 10px; border: 1.5px solid #CBD5E1; background: #F8FAFC; color: #334155; font-family: inherit; font-size: 13.5px; font-weight: 900; cursor: pointer; }
+  .pp-chip.selected { background: #0F2A5B; border-color: #0F2A5B; color: #FFF; }
+  .pp-chip.pp-on.selected { background: #2563EB; border-color: #2563EB; }
+  .pp-chip.pp-off.selected { background: #D97706; border-color: #D97706; }
+  .pp-list { display: flex; flex-direction: column; gap: 8px; }
+  .pp-item { border: 1.5px solid #E2E8F0; border-left: 5px solid #2563EB; border-radius: 12px; padding: 10px 12px; background: #FFF; }
+  .pp-item.pp-off-item { border-left-color: #D97706; }
+  .pp-top { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .pp-name { font-size: 15.5px; font-weight: 900; color: #0F172A; }
+  .pp-badge { font-size: 11px; font-weight: 900; color: #FFF; background: #2563EB; border-radius: 999px; padding: 2px 8px; }
+  .pp-badge.off { background: #D97706; }
+  .pp-op { font-size: 11px; font-weight: 800; color: #64748B; }
+  .pp-addr { margin-top: 3px; font-size: 13px; font-weight: 700; color: #334155; }
+  .pp-meta { margin-top: 2px; font-size: 12.5px; color: #64748B; line-height: 1.45; }
+  .pp-actions { display: flex; gap: 6px; margin-top: 8px; }
+  .pp-actions a { flex: 1 1 0; text-align: center; text-decoration: none; font-size: 13px; font-weight: 900; padding: 9px 4px; border-radius: 10px; }
+  .pp-map { background: #FEE500; color: #191919; }
+  .pp-route { background: linear-gradient(135deg,#2563EB,#1D4ED8); color: #FFF; }
+  .pp-source { margin-top: 10px; font-size: 11.5px; line-height: 1.55; color: #64748B; }
+  .pp-empty { padding: 18px 8px; text-align: center; font-size: 13.5px; font-weight: 700; color: #64748B; }
+  @media (prefers-color-scheme: dark) {
+    .pp-item { background: #1E293B; border-color: rgba(148,163,184,.35); }
+    .pp-name { color: #F8FAFC; } .pp-addr { color: #E2E8F0; } .pp-meta,.pp-source,.pp-empty { color: #CBD5E1; }
+    .pp-chip { background: rgba(255,255,255,.06); color: #E2E8F0; border-color: rgba(148,163,184,.4); }
+  }
   /* 🔍 구획위치도면 검색 — 바로가기 버튼 바로 아래, 날짜/근무자 카드 위 (슬림 프리미엄) */
   .quick-bay-card {
     position: relative;
@@ -3680,6 +3711,7 @@
       </div>
     </div>
     <button type="button" class="jump-zones-btn" id="jump-zones-btn">📍 구간·구획, 동별찾기 바로가기&nbsp; ↓</button>
+    <button type="button" class="jump-zones-btn jump-parking-btn" id="jump-parking-btn">🅿️ 노상·노외주차장 검색 바로가기&nbsp; ↓</button>
     <div class="quick-bay-card" id="quick-bay-card">
       <div class="quick-bay-head">
         <span class="quick-bay-title"><span aria-hidden="true">🗺️</span> 구간·구획 입력하여 찾아가기</span>
@@ -3953,6 +3985,25 @@
       </div>
       <div class="kind-hint" id="kind-hint" role="note">※ 구간을 누르면 구획이 펼쳐집니다.</div>
       <div class="zone-list" id="zone-list"></div>
+    </div>
+
+    <div class="card" id="public-parking-card">
+      <div class="filter-row">
+        <h2 class="card-title">🅿️ 노상·노외주차장 검색</h2>
+        <span class="zone-result-count" id="pp-count"></span>
+      </div>
+      <p class="card-sub">종로구 공영주차장을 이름·동·주소로 찾고, 노상·노외로 나눠 볼 수 있습니다. 주차장을 고르면 카카오맵 연결과 길찾기로 이어집니다.</p>
+      <form class="zone-search-form" id="pp-search-form" role="search" autocomplete="off">
+        <input id="pp-search" class="input" type="search" enterkeyhint="search" placeholder="예: 서인사마당, 견지동, 청계, 비봉" autocomplete="off" aria-label="노상·노외주차장 검색">
+        <button type="submit" class="zone-search-btn">찾기</button>
+      </form>
+      <div class="pp-filters" role="group" aria-label="노상·노외 구분">
+        <button type="button" class="pp-chip selected" data-pp-kind="전체">전체 30곳</button>
+        <button type="button" class="pp-chip pp-on" data-pp-kind="노상">노상 22곳</button>
+        <button type="button" class="pp-chip pp-off" data-pp-kind="노외">노외 8곳</button>
+      </div>
+      <div class="pp-list" id="pp-list"></div>
+      <p class="pp-source">자료: 종로구시설관리공단 시간제 주차장 현황(직영 8곳·위탁 4곳, 2027-01-01 확인) 및 공공데이터포털 전국주차장정보표준데이터 등록 공영주차장(2026-12-27 기준 자료 확인). 노상·노외 구분은 공공데이터 등록 유형 기준입니다. 요금·운영시간은 현장 안내와 다를 수 있으니 방문 전 확인하세요.</p>
     </div>
     <div class="card" id="diagram-card" hidden>
       <h2 class="card-title" id="diagram-title">2-4 · 9-9 구간 구획도</h2>
@@ -4378,6 +4429,64 @@
       }, 80);
     });
   }
+
+
+  // 🅿️ 노상·노외주차장 검색
+  const PUBLIC_PARKING = [{"name": "서인사마당", "kind": "노외", "dong": "견지동", "addr": "견지동 85-18", "spaces": 40, "fee": "5분당 500원", "hours": "24시간 연중무휴", "op": "직영", "lat": 37.573578, "lon": 126.983787}, {"name": "낙원상가 밑", "kind": "노상", "dong": "낙원동", "addr": "삼일대로 418-3", "spaces": 10, "fee": "5분당 600원", "hours": "09~21시 연중무휴", "op": "직영", "lat": 37.572045, "lon": 126.987977}, {"name": "대학로8가길", "kind": "노상", "dong": "동숭동", "addr": "대학로8가길 119", "spaces": 11, "fee": "5분당 600원", "hours": "10~21시 연중무휴", "op": "직영", "lat": 37.58072, "lon": 127.003511}, {"name": "세운상가 밑", "kind": "노상", "dong": "장사동", "addr": "장사동 116-3", "spaces": 29, "fee": "5분당 600원", "hours": "평일 09~19시 · 토 09~15시", "op": "직영", "lat": 37.569238, "lon": 126.994044}, {"name": "원서공원앞", "kind": "노상", "dong": "원서동", "addr": "원서동 181 (창덕궁길)", "spaces": 17, "fee": "5분당 600원", "hours": "09~19시 연중무휴", "op": "직영", "lat": 37.578392, "lon": 126.988618}, {"name": "신문로(상단)", "kind": "노외", "dong": "신문로1가", "addr": "신문로1가 58-51", "spaces": 12, "fee": "5분당 500원", "hours": "24시간 연중무휴", "op": "직영", "lat": 37.571026, "lon": 126.972851}, {"name": "신문로(하단)", "kind": "노외", "dong": "신문로1가", "addr": "신문로1가 58-36", "spaces": 16, "fee": "5분당 500원", "hours": "24시간 연중무휴", "op": "직영", "lat": 37.571071, "lon": 126.97312}, {"name": "비봉", "kind": "노외", "dong": "구기동", "addr": "구기동 139-9", "spaces": 40, "fee": "5분당 200원", "hours": "24시간 연중무휴", "op": "직영", "lat": 37.61229, "lon": 126.956526}, {"name": "광화문빌딩 앞", "kind": "노상", "dong": "당주동", "addr": "당주동 145", "spaces": 16, "fee": "5분당 500원", "hours": "평일 10~22시 · 토·일·공휴일 10~18시", "op": "위탁", "lat": 37.571366, "lon": 126.973704}, {"name": "종각 뒤", "kind": "노상", "dong": "관철동", "addr": "관철동 13-22", "spaces": 13, "fee": "5분당 500원", "hours": "평일 10~22시 · 토·일·공휴일 10~18시", "op": "위탁", "lat": 37.569187, "lon": 126.985282}, {"name": "하나로 빌딩 옆", "kind": "노외", "dong": "인사동", "addr": "인사동 227 일대", "spaces": 11, "fee": "5분당 500원", "hours": "평일·공휴일 10~21시 · 토·일 미운영", "op": "위탁", "lat": 37.571716, "lon": 126.986074}, {"name": "명광교회 옆", "kind": "노외", "dong": "명륜3가", "addr": "명륜3가 12", "spaces": 8, "fee": "5분당 250원", "hours": "24시간 연중무휴", "op": "위탁", "lat": 37.586747, "lon": 126.996476}, {"name": "관철동", "kind": "노상", "dong": "관철동", "addr": "관철동 11-4", "spaces": 7, "fee": "5분당 430원", "hours": "평일 09~22시 · 토·공휴일 09~14시", "op": "공공데이터 등록", "lat": 37.568482, "lon": 126.986736}, {"name": "동순라길(종묘)", "kind": "노상", "dong": "인의동", "addr": "인의동 112-10 일대", "spaces": 5, "fee": "무료", "hours": "24시간", "op": "공공데이터 등록", "lat": 37.572407, "lon": 126.996584}, {"name": "서울글로벌센터", "kind": "노외", "dong": "서린동", "addr": "서린동 63", "spaces": 44, "fee": "5분당 700원", "hours": "평일 09~18시 · 토·공휴일 휴무", "op": "공공데이터 등록", "lat": 37.569834, "lon": 126.981483}, {"name": "세종로", "kind": "노외", "dong": "세종로", "addr": "세종로 80-1 (지하)", "spaces": 1260, "fee": "5분당 430원", "hours": "24시간", "op": "공공데이터 등록", "lat": 37.573373, "lon": 126.975915}, {"name": "청계1(북)", "kind": "노상", "dong": "관철동", "addr": "관철동 13-14", "spaces": 12, "fee": "5분당 750원", "hours": "평일 09~19시 · 토·공휴일 09~15시", "op": "공공데이터 등록", "lat": 37.569125, "lon": 126.986004}, {"name": "청계2(돈화문로)", "kind": "노상", "dong": "관수동", "addr": "관수동 91-4", "spaces": 10, "fee": "5분당 750원", "hours": "평일 09~19시 · 토·공휴일 09~15시", "op": "공공데이터 등록", "lat": 37.568383, "lon": 126.990552}, {"name": "청계2(북1)", "kind": "노상", "dong": "관수동", "addr": "관수동 91-4", "spaces": 12, "fee": "5분당 750원", "hours": "평일 09~19시 · 토·공휴일 09~15시", "op": "공공데이터 등록", "lat": 37.568383, "lon": 126.990552}, {"name": "청계3(남)", "kind": "노상", "dong": "예지동", "addr": "예지동 140-1", "spaces": 20, "fee": "5분당 750원", "hours": "평일 09~19시 · 토·공휴일 09~15시", "op": "공공데이터 등록", "lat": 37.568816, "lon": 126.99717}, {"name": "청계3(동호로)", "kind": "노상", "dong": "예지동", "addr": "예지동 140-1", "spaces": 12, "fee": "5분당 750원", "hours": "평일 09~19시 · 토·공휴일 09~15시", "op": "공공데이터 등록", "lat": 37.568816, "lon": 126.99717}, {"name": "청계3(북)", "kind": "노상", "dong": "예지동", "addr": "예지동 140-1", "spaces": 19, "fee": "5분당 750원", "hours": "평일 09~19시 · 토·공휴일 09~15시", "op": "공공데이터 등록", "lat": 37.568816, "lon": 126.99717}, {"name": "청계3(창경궁로 남)", "kind": "노상", "dong": "예지동", "addr": "예지동 140-1", "spaces": 12, "fee": "5분당 750원", "hours": "평일 09~19시 · 토·공휴일 09~15시", "op": "공공데이터 등록", "lat": 37.568816, "lon": 126.99717}, {"name": "청계3(창경궁로 북)", "kind": "노상", "dong": "예지동", "addr": "예지동 140-1", "spaces": 11, "fee": "5분당 750원", "hours": "평일 09~19시 · 토·공휴일 09~15시", "op": "공공데이터 등록", "lat": 37.568816, "lon": 126.99717}, {"name": "청계5(남)", "kind": "노상", "dong": "종로5가", "addr": "종로5가 458-2", "spaces": 5, "fee": "5분당 750원", "hours": "평일 09~19시 · 토 09~15시 · 공휴일 09~19시", "op": "공공데이터 등록", "lat": 37.56968, "lon": 127.002559}, {"name": "청계5(동호로 남)", "kind": "노상", "dong": "종로5가", "addr": "종로5가 458-2", "spaces": 11, "fee": "5분당 750원", "hours": "평일 09~19시 · 토·공휴일 09~15시", "op": "공공데이터 등록", "lat": 37.56968, "lon": 127.002559}, {"name": "청계5(동호로 북)", "kind": "노상", "dong": "종로5가", "addr": "종로5가 458-2", "spaces": 6, "fee": "5분당 750원", "hours": "평일 09~19시 · 토·공휴일 09~15시", "op": "공공데이터 등록", "lat": 37.56968, "lon": 127.002559}, {"name": "청계5(방산동)", "kind": "노상", "dong": "종로5가", "addr": "종로5가 458-2", "spaces": 37, "fee": "5분당 750원", "hours": "평일 09~19시 · 토·공휴일 09~15시", "op": "공공데이터 등록", "lat": 37.56968, "lon": 127.002559}, {"name": "청계7", "kind": "노상", "dong": "창신동", "addr": "창신동 436-87", "spaces": 39, "fee": "5분당 450원", "hours": "평일 09~19시 · 토·공휴일 09~15시", "op": "공공데이터 등록", "lat": 37.569987, "lon": 127.016284}, {"name": "탑골공원", "kind": "노상", "dong": "종로2가", "addr": "종로2가 38-4", "spaces": 2, "fee": "무료", "hours": "24시간", "op": "공공데이터 등록", "lat": 37.571327, "lon": 126.987842}];
+  (function initPublicParking() {
+    const listEl = document.getElementById('pp-list');
+    const countEl = document.getElementById('pp-count');
+    const input = document.getElementById('pp-search');
+    const form = document.getElementById('pp-search-form');
+    if (!listEl || !input) return;
+    let kind = '전체';
+    function render() {
+      const q = input.value.trim().replace(/\s+/g, '');
+      const rows = PUBLIC_PARKING.filter(p => {
+        if (kind !== '전체' && p.kind !== kind) return false;
+        if (!q) return true;
+        return (p.name + p.dong + p.addr + p.kind).replace(/\s+/g, '').includes(q);
+      });
+      countEl.textContent = rows.length + '곳';
+      if (!rows.length) {
+        listEl.innerHTML = '<div class="pp-empty">찾는 주차장이 없습니다. 이름·동·주소를 바꿔 보세요.</div>';
+        return;
+      }
+      listEl.innerHTML = rows.map(p => {
+        const label = encodeURIComponent(p.name + ' 공영주차장');
+        const mapUrl = 'https://map.kakao.com/link/map/' + label + ',' + p.lat + ',' + p.lon;
+        const routeUrl = 'https://map.kakao.com/link/to/' + label + ',' + p.lat + ',' + p.lon;
+        return '<div class="pp-item' + (p.kind === '노외' ? ' pp-off-item' : '') + '">' +
+          '<div class="pp-top"><span class="pp-name">' + escapeHtml(p.name) + '</span>' +
+          '<span class="pp-badge' + (p.kind === '노외' ? ' off' : '') + '">' + p.kind + '</span>' +
+          '<span class="pp-op">' + escapeHtml(p.op) + '</span></div>' +
+          '<div class="pp-addr">' + escapeHtml(p.dong) + ' · ' + escapeHtml(p.addr) + '</div>' +
+          '<div class="pp-meta">' + p.spaces.toLocaleString() + '면 · ' + escapeHtml(p.fee) + ' · ' + escapeHtml(p.hours) + '</div>' +
+          '<div class="pp-actions"><a class="pp-map" href="' + mapUrl + '" target="_blank" rel="noopener noreferrer">🧭 카카오맵 연결</a>' +
+          '<a class="pp-route" href="' + routeUrl + '" target="_blank" rel="noopener noreferrer">🚗 길찾기</a></div></div>';
+      }).join('');
+    }
+    input.addEventListener('input', render);
+    if (form) form.addEventListener('submit', e => { e.preventDefault(); render(); input.blur(); });
+    document.querySelectorAll('.pp-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('.pp-chip').forEach(c => c.classList.remove('selected'));
+        chip.classList.add('selected');
+        kind = chip.dataset.ppKind;
+        render();
+      });
+    });
+    const jumpBtn = document.getElementById('jump-parking-btn');
+    if (jumpBtn) jumpBtn.addEventListener('click', () => {
+      const zonesTab = document.querySelector('.tab-btn[data-tab="zones"]');
+      if (zonesTab && !zonesTab.classList.contains('active')) zonesTab.click();
+      setTimeout(() => {
+        const target = document.getElementById('public-parking-card');
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 80);
+    });
+    render();
+  })();
 
   function escapeHtml(s) {
     return String(s || '').replace(/[&<>"']/g, m => ({
