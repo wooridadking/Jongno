@@ -3574,9 +3574,9 @@ button,a{overflow-wrap:anywhere}
 .zd-btn-key{background:linear-gradient(135deg,#0F2A5B,#1D4ED8);color:#fff;border-radius:14px;min-height:48px;font-size:15px;font-weight:900;letter-spacing:-.02em;box-shadow:0 8px 18px -8px rgba(29,78,216,.7),inset 0 1px 0 rgba(255,255,255,.35)}
 .zd-bays-head{font-size:13.5px;font-weight:900;color:#334155}
 .zd-bays-head b{background:#0F2A5B;color:#fff;border-radius:999px;padding:1px 8px;font-size:12px}
-.zone-detail .zone-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.bay-cell{gap:0;border:1px solid #BFDBFE;border-radius:13px;overflow:hidden;background:#fff;box-shadow:0 1px 2px rgba(15,42,91,.05),0 6px 14px -12px rgba(37,99,235,.55)}
-.zone-detail .bay-btn{border:none;border-radius:0;background:linear-gradient(180deg,#FFFFFF,#EFF6FF);color:#1E3A8A;font-size:14.5px;font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums;min-height:47px;box-shadow:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zone-detail .zone-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.bay-cell{gap:0;border:1px solid #BFDBFE;border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 1px 2px rgba(15,42,91,.05),0 6px 14px -12px rgba(37,99,235,.55)}
+.zone-detail .bay-btn{border:none;border-radius:0;background:linear-gradient(180deg,#FFFFFF,#EFF6FF);color:#1E3A8A;font-size:14.5px;font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums;min-height:36px;padding:4px 6px;box-shadow:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .zone-detail.is-off .bay-btn{background:linear-gradient(180deg,#FFFFFF,#FFFBEB);color:#92400E}
 .zone-detail .bay-cell:has(.bay-hit){border-color:#DC2626;box-shadow:0 0 0 2px rgba(220,38,38,.25),0 8px 16px -10px rgba(220,38,38,.6)}
 .zone-detail .bay-btn.bay-hit{background:linear-gradient(135deg,#EF4444,#B91C1C);color:#fff}
@@ -5132,15 +5132,13 @@ button{min-height:40px}
           <div class="zd-line"><span class="zd-k">구분</span><span class="zd-v"><span class="${kindCls}">${escapeHtml(z.k)}</span> · ${escapeHtml(z.a)} · ${z.b}면</span></div>
           ${z.x ? `<div class="zd-line"><span class="zd-k">비고</span><span class="zd-v">${escapeHtml(z.x)}</span></div>` : ''}
         </div>
-        <div class="zd-actions">
-          <button type="button" class="zd-btn zd-btn-key" data-map-zone="${i}">🗺️ 지도·길찾기</button>
-        </div>`;
+`;
     if (bays.length) {
       html += `<div class="zd-bays-head">개별 구획번호 <b>${bays.length}개</b></div>
         <div class="zone-grid">${bays.map(b => {
           let cls = 'bay-btn';
           if (bayTok && b.indexOf(bayTok) === 0) cls += b === bayTok ? ' bay-hit bay-exact' : ' bay-hit';
-          return `<div class="bay-cell"><button type="button" class="${cls}" data-bay="${escapeHtml(b)}" data-zi="${i}">${escapeHtml(b)}</button><button type="button" class="bay-map-btn" data-map-bay="${escapeHtml(b)}" data-zi="${i}" aria-label="${escapeHtml(b)} 지도·길찾기">지도</button></div>`;
+          return `<div class="bay-cell"><button type="button" class="${cls}" data-bay="${escapeHtml(b)}" data-zi="${i}" aria-label="${escapeHtml(b)} 검색">${escapeHtml(b)}</button></div>`;
         }).join('')}</div>
         <p class="zd-hint">구획번호를 누르면 해당 구획 위치가 지도에 표시됩니다.</p>`;
       html += zlLayoutHtml(i);
@@ -8522,7 +8520,7 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
     var t=e.target;
     if(t.closest&&t.closest('#jump-zones-btn')) later(function(){ openSheet(['dongmap-card','zone-list-card','diagram-card'],'📍 구간·구획 검색'); },200);
     else if(t.closest&&t.closest('#jump-parking-btn')) later(function(){ openSheet('public-parking-card','🅿️ 노상·노외주차장 검색'); },200);
-    else if(t.closest&&t.closest('[data-map-bay],[data-map-zone]')) later(function(){ openSheet(['map-card','diagram-card'],'🗺️ 지도·길찾기'); },220);
+    else if(t.closest&&t.closest('[data-map-bay],[data-map-zone],[data-bay]')) later(function(){ openSheet(['map-card','diagram-card'],'🗺️ 지도·길찾기'); },220);
   },true);
   // 검색 실행(찾아가기/찾기) 결과를 별도 창으로
   document.addEventListener('submit',function(e){
