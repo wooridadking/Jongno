@@ -2497,8 +2497,6 @@
   .worker-sheet-head { display:flex; align-items:center; gap:8px; padding:8px 12px 10px; border-bottom:1px solid rgba(125,211,252,.55); background:linear-gradient(135deg,#E0F2FE,#EFF6FF); }
   .worker-sheet-title { flex:1 1 auto; min-width:0; font-size:16px; font-weight:900; color:#075985; letter-spacing:-.02em; }
   .worker-sheet-sub { font-size:11.5px; font-weight:700; color:#0369A1; margin-top:2px; }
-  .worker-sheet-close { flex:0 0 auto; min-width:78px; height:40px; padding:0 14px; border:0; border-radius:999px; background:linear-gradient(135deg,#EF4444,#DC2626); color:#fff; font-size:14.5px; font-weight:900; letter-spacing:-.02em; cursor:pointer; box-shadow:0 4px 12px rgba(220,38,38,.35); }
-  .worker-sheet-close:active { transform:scale(.96); }
   .worker-sheet-foot { flex:0 0 auto; padding:8px 12px 12px; background:#EFF6FF; border-top:1px solid rgba(125,211,252,.55); }
   .worker-sheet-close-bottom { width:100%; height:44px; border:0; border-radius:12px; background:linear-gradient(135deg,#EF4444,#B91C1C); color:#fff; font-size:15px; font-weight:900; letter-spacing:-.02em; cursor:pointer; box-shadow:0 8px 20px rgba(220,38,38,.35); }
   .worker-sheet-close-bottom:active { transform:scale(.98); }
@@ -3858,7 +3856,6 @@ button{min-height:40px}
               <div class="worker-sheet-title" id="worker-sheet-title">근무자 찾기 결과</div>
               <div class="worker-sheet-sub" id="worker-sheet-sub">근무지 · 근무시간 · 휴일</div>
             </div>
-            <button type="button" class="worker-sheet-close" id="worker-sheet-close" aria-label="닫기">✕ 닫기</button>
           </div>
           <div class="worker-sheet-body" id="worker-sheet-body">
             <div class="worker-results" id="worker-results" aria-live="polite"></div>
@@ -7630,7 +7627,6 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
   if(!input||!results||!modal) return;
   function openSheet(){modal.hidden=false;modal.classList.add('open');document.body.classList.add('worker-modal-open');if(sheetBody)sheetBody.scrollTop=0;}
   function closeSheet(){modal.classList.remove('open');modal.hidden=true;document.body.classList.remove('worker-modal-open');}
-  document.getElementById('worker-sheet-close').addEventListener('click',closeSheet);
   var closeBottom=document.getElementById('worker-sheet-close-bottom'); if(closeBottom) closeBottom.addEventListener('click',closeSheet);
   modal.addEventListener('click',function(e){if(e.target===modal)closeSheet();});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.classList.contains('open'))closeSheet();});
