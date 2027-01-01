@@ -6201,6 +6201,175 @@ function zlDirLabels(lat, lng, rotDeg) {
   return { left: pick((rightB + 180) % 360), right: pick(rightB) };
 }
 
+/* ---- 8-14 구간 전용 도면 (2027-01-01 실제 도로 현황 확인) ----
+   구획이 한 도로가 아니라 갈림길에 걸쳐 있다: 9·10번은 사직로1길 동서 가지 남쪽,
+   5·4·1번은 사직로1가길 북동 구간 남동쪽, 6·7번은 그 동쪽 끝 북서쪽(사직근린공원 쪽).
+   사직로1가길·사직로1길 모두 OSM oneway 태그 없음(양방향), 좁은 골목이라 중앙선 없음.
+   PCA 띠로 펴면 갈림길이 사라져, 북쪽 위 실제 좌표 그대로 그린다. */
+function zlBuild814(zi, z, P, selBay) {
+  const W = 270, H = 212;
+  const la0 = 37.573466, lo0 = 126.963534;
+  const kx = 111320 * Math.cos(la0 * Math.PI / 180), ky = 110540;
+  const SC = 1.95; // px/m
+  function XY(lat, lng) {
+    return { x: W / 2 + (lng - lo0) * kx * SC, y: H / 2 - 8 - (lat - la0) * ky * SC };
+  }
+  function pts(arr) { return arr.map(q => { const p = XY(q[0], q[1]); return zlFmt(p.x) + ',' + zlFmt(p.y); }).join(' '); }
+  // OSM 도로 중심선 (2027-01-01 Overpass 조회)
+  const road1gil = [[37.5734308,126.9626745],[37.5734118,126.9629953],[37.573331,126.9631535],[37.5732229,126.9633167]];
+  const road1gagil = [[37.5732229,126.9633167],[37.5732848,126.9633866],[37.5733339,126.9634413],[37.5734133,126.9637156],[37.5735686,126.9639275]];
+  const roadSouth = [[37.5732229,126.9633167],[37.5728815,126.9629372],[37.5728668,126.9627593]];
+  const parts = [];
+  parts.push(`<svg class="zl-svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${zlEsc(z.n)} 위치 도면" xmlns="http://www.w3.org/2000/svg">`);
+  parts.push(`<defs><pattern id="zlx-grid-${zi}" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0 H0 V18" fill="none" stroke="#E4E9F0" stroke-width="0.7"/></pattern></defs>`);
+  parts.push(`<rect x="0" y="0" width="${W}" height="${H}" fill="#EEF2F6"/><rect x="0" y="0" width="${W}" height="${H}" fill="url(#zlx-grid-${zi})"/>`);
+  // 사직근린공원 쪽 녹지 (북동쪽)
+  parts.push(`<path d="M175 28 L270 28 L270 82 L228 66 L200 50 Z" fill="#DCEBDC"/>`);
+  parts.push(`<text x="238" y="48" text-anchor="middle" font-size="8.5" font-weight="800" fill="#2F6B3A" style="font-family:inherit">🌳 사직근린공원</text>`);
+  // 도로: 보도→연석→아스팔트 (좁은 골목, 중앙선 없음)
+  const roads = [roadSouth, road1gil, road1gagil];
+  for (const [wd, col] of [[21, '#E3E9F0'], [16.5, '#CBD5E1'], [13, '#4B5A6E']]) {
+    for (const r of roads) {
+      parts.push(`<polyline points="${pts(r)}" fill="none" stroke="${col}" stroke-width="${wd}" stroke-linecap="round" stroke-linejoin="round"/>`);
+    }
+  }
+  // 갈림길 표시
+  const jn = XY(37.5732229, 126.9633167);
+  parts.push(`<circle cx="${zlFmt(jn.x)}" cy="${zlFmt(jn.y)}" r="3" fill="#F8FAFC" stroke="#64748B" stroke-width="1"/>`);
+  // 도로명 배지
+  function roadBadge(lat, lng, txt, ang) {
+    const p = XY(lat, lng);
+    const bw = txt.length * 10.5 + 12, bh = 16;
+    parts.push(`<g pointer-events="none" transform="rotate(${ang} ${zlFmt(p.x)} ${zlFmt(p.y)})"><rect x="${zlFmt(p.x - bw / 2)}" y="${zlFmt(p.y - bh / 2)}" width="${zlFmt(bw)}" height="${bh}" rx="${bh / 2}" fill="#0F172A" fill-opacity="0.78" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="0.7"/>`
+      + `<text x="${zlFmt(p.x)}" y="${zlFmt(p.y + 0.5)}" text-anchor="middle" dominant-baseline="central" font-size="10" font-weight="800" fill="#F8FAFC" style="font-family:inherit">${zlEsc(txt)}</text></g>`);
+  }
+  roadBadge(37.573320, 126.962950, '사직로1길', -4);
+  roadBadge(37.573220, 126.963550, '사직로1가길', -38);
+  // 주변 칩
+  function chip(lat, lng, txt) {
+    const p = XY(lat, lng);
+    const bw = zlPoiW(txt, 5.8) + 20;
+    parts.push(`<g pointer-events="none"><rect x="${zlFmt(p.x - bw / 2)}" y="${zlFmt(p.y - 5.3)}" width="${zlFmt(bw)}" height="10.6" rx="5.3" fill="#FFFFFF" fill-opacity="0.96" stroke="#CBD5E1" stroke-width="0.8"/>`
+      + `<text x="${zlFmt(p.x)}" y="${zlFmt(p.y + 0.35)}" text-anchor="middle" dominant-baseline="central" font-size="5.8" font-weight="700" fill="#334155" style="font-family:inherit">${zlEsc(txt)}</text></g>`);
+  }
+  chip(37.573043, 126.963753, 'ℹ️ 권율도원수 집터');
+  chip(37.573051, 126.963300, '🏢 딜쿠샤');
+  // 구획 점 + 번호 (번호는 도로 반대쪽 바깥에)
+  const labelOff = { '1': [10, 9], '4': [2, 13], '5': [-4, 13], '6': [-13, 2], '7': [2, -13], '9': [8, 10], '10': [-9, -8] };
+  let focus = null;
+  for (const p of P) {
+    const q = XY(p.lat, p.lng);
+    const num = zlBayNum(p.b);
+    const isSel = !!selBay && p.b === selBay;
+    if (isSel) focus = { x: q.x, y: q.y };
+    parts.push(`<g class="zl-bay${isSel ? ' zl-bay-sel' : ''}" data-zl-bay="${zlEsc(p.b)}" data-zl-zi="${zi}">`
+      + (isSel ? `<circle class="zl-pulse" cx="${zlFmt(q.x)}" cy="${zlFmt(q.y)}" r="5.5" fill="none" stroke="#DC2626" stroke-width="2.2"/><circle class="zl-pulse zl-pulse2" cx="${zlFmt(q.x)}" cy="${zlFmt(q.y)}" r="5.5" fill="none" stroke="#DC2626" stroke-width="2.2"/>` : '')
+      + `<circle cx="${zlFmt(q.x)}" cy="${zlFmt(q.y)}" r="9" fill="transparent"/>`
+      + `<circle class="${isSel ? 'zl-dot zl-dot-sel' : 'zl-dot'}" cx="${zlFmt(q.x)}" cy="${zlFmt(q.y)}" r="${isSel ? '2.8' : '2.3'}" fill="${isSel ? '#EF4444' : '#DC2626'}" stroke="#FFFFFF" stroke-width="0.9"/>`
+      + `</g>`);
+    const off = labelOff[num] || [0, 12];
+    parts.push(`<g class="zl-bay zl-num-hit${isSel ? ' zl-bay-sel' : ''}" data-zl-bay="${zlEsc(p.b)}" data-zl-zi="${zi}">`
+      + `<text class="zl-num${isSel ? ' zl-num-sel' : ''}" x="${zlFmt(q.x + off[0])}" y="${zlFmt(q.y + off[1])}" text-anchor="middle" font-size="9" font-weight="${isSel ? '900' : '700'}" fill="${isSel ? '#DC2626' : '#15803D'}" stroke="#FFFFFF" stroke-width="${isSel ? '2.4' : '1.8'}" paint-order="stroke" stroke-linejoin="round" style="font-family:inherit;cursor:pointer">${zlEsc(num)}</text></g>`);
+  }
+  // 선택 구획 방향 표지 (북쪽 위 도면이라 왼쪽=서쪽, 오른쪽=동쪽)
+  if (selBay && focus) {
+    const sp = P.find(q => q.b === selBay);
+    if (sp) {
+      const dl = zlDirLabels(sp.lat, sp.lng, 0);
+      const dline1 = '← ' + dl.left, dline2 = dl.right + ' →';
+      const DFS = 8.2;
+      const dw = Math.min(W - 8, Math.max(zlPoiW(dline1, DFS), zlPoiW(dline2, DFS)) + 12), dh = 26;
+      const dcx = Math.max(dw / 2 + 4, Math.min(W - dw / 2 - 34, focus.x));
+      const dcy = dh / 2 + 4;
+      parts.push(`<g pointer-events="none"><title>방향 표지는 직선 방향 기준 추정입니다</title>`
+        + `<line x1="${zlFmt(focus.x)}" y1="${zlFmt(dcy + dh / 2)}" x2="${zlFmt(focus.x)}" y2="${zlFmt(Math.max(dcy + dh / 2 + 2, focus.y - 8))}" stroke="#DC2626" stroke-width="1.1" stroke-dasharray="2.5 2.5" opacity="0.55"/>`
+        + `<rect x="${zlFmt(dcx - dw / 2)}" y="${zlFmt(dcy - dh / 2)}" width="${zlFmt(dw)}" height="${dh}" rx="${dh / 2}" fill="#0F2A5B" fill-opacity="0.92" stroke="#FFFFFF" stroke-width="1"/>`
+        + `<text x="${zlFmt(dcx)}" y="${zlFmt(dcy - 6)}" text-anchor="middle" dominant-baseline="central" font-size="${DFS}" font-weight="900" fill="#FFFFFF" letter-spacing="-0.2" style="font-family:inherit">${zlEsc(dline1)}</text>`
+        + `<text x="${zlFmt(dcx)}" y="${zlFmt(dcy + 6)}" text-anchor="middle" dominant-baseline="central" font-size="${DFS}" font-weight="900" fill="#FFFFFF" letter-spacing="-0.2" style="font-family:inherit">${zlEsc(dline2)}</text></g>`);
+    }
+  }
+  parts.push(`<rect x="0.6" y="0.6" width="${W - 1.2}" height="${H - 1.2}" rx="12" fill="none" stroke="#D5DEE9" stroke-width="1.2"/>`);
+  parts.push(`</svg>`);
+  return { W: W, H: H, svg: parts.join(''), rot: 0, segs: 1, corridor: true, focus: null, oneway: false, owFlip: false, nonRoad: false, oneSide: 0, note: '사직로1길·사직로1가길 갈림길 실제 모양(북쪽 위) · 양방향 · ' };
+}
+
+/* ---- 3-14 구간 전용 도면 (2027-01-01 실제 현황 검토) ----
+   새문안로5길 본선이 아니라 건물 사이 남북 이면 길(service, 일방 태그 없음·양방향)이다.
+   8·16~24번은 길 동쪽 한 줄, 14·15번은 북쪽 끝 서쪽. 남쪽은 세종대로23길과 만난다.
+   기존 비도로 가로 배치 도면은 방향·배치가 달라, 북쪽 위 실제 좌표 그대로 그린다. */
+function zlBuild314(zi, z, P, selBay) {
+  const W = 240, H = 212;
+  const la0 = 37.572050, lo0 = 126.973870;
+  const kx = 111320 * Math.cos(la0 * Math.PI / 180), ky = 110540;
+  const SC = 1.82;
+  function XY(lat, lng) {
+    return { x: W / 2 - 10 + (lng - lo0) * kx * SC, y: H / 2 - (lat - la0) * ky * SC };
+  }
+  function pts(arr) { return arr.map(q => { const p = XY(q[0], q[1]); return zlFmt(p.x) + ',' + zlFmt(p.y); }).join(' '); }
+  const alley = [[37.572487,126.973886],[37.572348,126.973777],[37.572251,126.973737],[37.572048,126.973762],[37.571611,126.973805]];
+  const northWest = [[37.572048,126.973762],[37.572043,126.973450]];
+  const northEast = [[37.572487,126.973886],[37.572760,126.973680]];
+  const southRoad = [[37.571611,126.973450],[37.571612,126.974250]];
+  const parts = [];
+  parts.push(`<svg class="zl-svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${zlEsc(z.n)} 위치 도면" xmlns="http://www.w3.org/2000/svg">`);
+  parts.push(`<defs><pattern id="zlx-grid-${zi}" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0 H0 V18" fill="none" stroke="#E4E9F0" stroke-width="0.7"/></pattern></defs>`);
+  parts.push(`<rect x="0" y="0" width="${W}" height="${H}" fill="#EEF2F6"/><rect x="0" y="0" width="${W}" height="${H}" fill="url(#zlx-grid-${zi})"/>`);
+  // 건물 블록 (동쪽·서쪽)
+  parts.push(`<rect x="138" y="42" width="92" height="108" rx="6" fill="#D8DEE8" stroke="#B6C2D4"/>`);
+  parts.push(`<rect x="8" y="22" width="68" height="60" rx="6" fill="#D8DEE8" stroke="#B6C2D4"/>`);
+  parts.push(`<rect x="8" y="122" width="68" height="50" rx="6" fill="#D8DEE8" stroke="#B6C2D4"/>`);
+  parts.push(`<text x="184" y="98" text-anchor="middle" font-size="9" font-weight="800" fill="#64748B" style="font-family:inherit">건물</text>`);
+  const roads = [northWest, northEast, southRoad, alley];
+  for (const [wd, col] of [[20, '#E3E9F0'], [15.5, '#CBD5E1'], [12, '#4B5A6E']]) {
+    for (const r of roads) {
+      parts.push(`<polyline points="${pts(r)}" fill="none" stroke="${col}" stroke-width="${wd}" stroke-linecap="round" stroke-linejoin="round"/>`);
+    }
+  }
+  function roadBadge(lat, lng, txt, ang) {
+    const p = XY(lat, lng);
+    const bw = txt.length * 10.5 + 12, bh = 16;
+    parts.push(`<g pointer-events="none" transform="rotate(${ang} ${zlFmt(p.x)} ${zlFmt(p.y)})"><rect x="${zlFmt(p.x - bw / 2)}" y="${zlFmt(p.y - bh / 2)}" width="${zlFmt(bw)}" height="${bh}" rx="${bh / 2}" fill="#0F172A" fill-opacity="0.78" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="0.7"/>`
+      + `<text x="${zlFmt(p.x)}" y="${zlFmt(p.y + 0.5)}" text-anchor="middle" dominant-baseline="central" font-size="10" font-weight="800" fill="#F8FAFC" style="font-family:inherit">${zlEsc(txt)}</text></g>`);
+  }
+  roadBadge(37.571900, 126.973690, '이면 길', 90);
+  roadBadge(37.571611, 126.974050, '세종대로23길', 0);
+  let focus = null;
+  for (const p of P) {
+    const q = XY(p.lat, p.lng);
+    const num = zlBayNum(p.b);
+    const isSel = !!selBay && p.b === selBay;
+    if (isSel) focus = { x: q.x, y: q.y };
+    parts.push(`<g class="zl-bay${isSel ? ' zl-bay-sel' : ''}" data-zl-bay="${zlEsc(p.b)}" data-zl-zi="${zi}">`
+      + (isSel ? `<circle class="zl-pulse" cx="${zlFmt(q.x)}" cy="${zlFmt(q.y)}" r="5.5" fill="none" stroke="#DC2626" stroke-width="2.2"/><circle class="zl-pulse zl-pulse2" cx="${zlFmt(q.x)}" cy="${zlFmt(q.y)}" r="5.5" fill="none" stroke="#DC2626" stroke-width="2.2"/>` : '')
+      + `<circle cx="${zlFmt(q.x)}" cy="${zlFmt(q.y)}" r="9" fill="transparent"/>`
+      + `<circle class="${isSel ? 'zl-dot zl-dot-sel' : 'zl-dot'}" cx="${zlFmt(q.x)}" cy="${zlFmt(q.y)}" r="${isSel ? '2.8' : '2.3'}" fill="${isSel ? '#EF4444' : '#DC2626'}" stroke="#FFFFFF" stroke-width="0.9"/>`
+      + `</g>`);
+    const west = (num === '14' || num === '15');
+    const loff = num === '14' ? [-12, -6] : num === '15' ? [-12, 9] : [12, 3];
+    parts.push(`<g class="zl-bay zl-num-hit${isSel ? ' zl-bay-sel' : ''}" data-zl-bay="${zlEsc(p.b)}" data-zl-zi="${zi}">`
+      + `<text class="zl-num${isSel ? ' zl-num-sel' : ''}" x="${zlFmt(q.x + loff[0])}" y="${zlFmt(q.y + loff[1])}" text-anchor="middle" font-size="9" font-weight="${isSel ? '900' : '700'}" fill="${isSel ? '#DC2626' : '#15803D'}" stroke="#FFFFFF" stroke-width="${isSel ? '2.4' : '1.8'}" paint-order="stroke" stroke-linejoin="round" style="font-family:inherit;cursor:pointer">${zlEsc(num)}</text></g>`);
+  }
+  if (selBay && focus) {
+    const sp = P.find(q => q.b === selBay);
+    if (sp) {
+      const dl = zlDirLabels(sp.lat, sp.lng, 0);
+      const dline1 = '← ' + dl.left, dline2 = dl.right + ' →';
+      const DFS = 8.2;
+      const dw = Math.min(W - 8, Math.max(zlPoiW(dline1, DFS), zlPoiW(dline2, DFS)) + 12), dh = 26;
+      const dcx = Math.max(dw / 2 + 4, Math.min(W - dw / 2 - 34, focus.x));
+      const dcy = dh / 2 + 4;
+      parts.push(`<g pointer-events="none"><title>방향 표지는 직선 방향 기준 추정입니다</title>`
+        + `<line x1="${zlFmt(focus.x)}" y1="${zlFmt(dcy + dh / 2)}" x2="${zlFmt(focus.x)}" y2="${zlFmt(Math.max(dcy + dh / 2 + 2, focus.y - 8))}" stroke="#DC2626" stroke-width="1.1" stroke-dasharray="2.5 2.5" opacity="0.55"/>`
+        + `<rect x="${zlFmt(dcx - dw / 2)}" y="${zlFmt(dcy - dh / 2)}" width="${zlFmt(dw)}" height="${dh}" rx="${dh / 2}" fill="#0F2A5B" fill-opacity="0.92" stroke="#FFFFFF" stroke-width="1"/>`
+        + `<text x="${zlFmt(dcx)}" y="${zlFmt(dcy - 6)}" text-anchor="middle" dominant-baseline="central" font-size="${DFS}" font-weight="900" fill="#FFFFFF" letter-spacing="-0.2" style="font-family:inherit">${zlEsc(dline1)}</text>`
+        + `<text x="${zlFmt(dcx)}" y="${zlFmt(dcy + 6)}" text-anchor="middle" dominant-baseline="central" font-size="${DFS}" font-weight="900" fill="#FFFFFF" letter-spacing="-0.2" style="font-family:inherit">${zlEsc(dline2)}</text></g>`);
+    }
+  }
+  parts.push(`<rect x="0.6" y="0.6" width="${W - 1.2}" height="${H - 1.2}" rx="12" fill="none" stroke="#D5DEE9" stroke-width="1.2"/>`);
+  parts.push(`</svg>`);
+  return { W: W, H: H, svg: parts.join(''), rot: 0, segs: 1, corridor: true, focus: null, oneway: false, owFlip: false, nonRoad: false, oneSide: 0, note: '건물 사이 남북 이면 길 실제 모양(북쪽 위) · 양방향 · ' };
+}
+
 /* ---- 메인: 구간 하나의 SVG 생성 ---- */
 function zlBuildZone(zi, selBay) {
   const z = ZONES[zi];
@@ -6214,6 +6383,8 @@ function zlBuildZone(zi, selBay) {
     if (!isFinite(lat) || !isFinite(lng)) continue;
     P.push({ b: b, lat: lat, lng: lng, x: 0, y: 0 });
   }
+  if (z.n === '8-14 구간' && P.length > 1) return zlBuild814(zi, z, P, selBay);
+  if (z.n === '3-14 구간' && P.length > 1) return zlBuild314(zi, z, P, selBay);
   const W = 300;
   // 좌표 없음(구간 단위) 또는 1면뿐
   if (!P.length || P.length === 1) {
@@ -6618,7 +6789,7 @@ function zlLayoutHtml(zi, opts) {
     + `</div>`
     + zlPanBarHtml()
     + `<div class="zl-hint">← 좌우로 밀거나 손가락으로 확대 →</div>`
-    + `<div class="zl-legend">${(res.nonRoad ? '도로 아님 · 주차 구획 배치 도면 · ' : '도로 모양은 실제 도로 곡선 반영(공단 주차구간/지도검색·위성 참고) · ') + (res.oneway ? '일방통행(좌→우 진입 방향) · ' : '') + (res.oneSide ? '구획은 동대문 방향 한쪽 · ' : '') + (selBay ? '빨간 깜박임=선택 구획 · 위 방향 표지는 추정 · 녹색 숫자=구획 뒷자리 · 가로로 밀기/확대' : '녹색 숫자=구획 뒷자리 · 작은 점=구획 위치 · 가로로 밀기/확대')} · <a href="https://park.ijongno.co.kr/" target="_blank" rel="noopener" style="color:#2563EB;font-weight:800;text-decoration:underline">공단 주차사업 홈피</a></div>`
+    + `<div class="zl-legend">${(res.note ? res.note : (res.nonRoad ? '도로 아님 · 주차 구획 배치 도면 · ' : '도로 모양은 실제 도로 곡선 반영(공단 주차구간/지도검색·위성 참고) · ')) + (res.oneway ? '일방통행(좌→우 진입 방향) · ' : '') + (res.oneSide ? '구획은 동대문 방향 한쪽 · ' : '') + (selBay ? '빨간 깜박임=선택 구획 · 위 방향 표지는 추정 · 녹색 숫자=구획 뒷자리 · 가로로 밀기/확대' : '녹색 숫자=구획 뒷자리 · 작은 점=구획 위치 · 가로로 밀기/확대')} · <a href="https://park.ijongno.co.kr/" target="_blank" rel="noopener" style="color:#2563EB;font-weight:800;text-decoration:underline">공단 주차사업 홈피</a></div>`
     + `</div>`;
 }
 
