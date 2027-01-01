@@ -3830,6 +3830,14 @@ button{min-height:40px}
         <div class="duty-date" id="duty-date">🐴 2026년 12월 31일 (목)</div>
         <span class="duty-clock" id="duty-clock" role="timer" aria-label="현재 시간 (한국)"><span class="duty-clock-ico" aria-hidden="true">🕒</span><span class="duty-clock-time" id="duty-clock-time">--:--:--</span></span>
       </div>
+      <div class="worker-search" id="worker-search">
+        <div class="worker-search-label" id="worker-search-label">[근무자 찾기]</div>
+        <form class="worker-search-row" id="worker-search-form" role="search" autocomplete="off" aria-labelledby="worker-search-label">
+          <input class="worker-search-input" id="worker-search-input" type="search" placeholder="근무자명 입력 (예: 홍길동, 김)" aria-label="근무자명 입력" enterkeyhint="search">
+          <button type="submit" class="worker-search-btn">찾기</button>
+        </form>
+        <div class="worker-search-hint">성+이름을 입력하면 검색됩니다. 표시는 성○○으로 나오고, 근무지 · 근무시간 · 휴일이 표시됩니다. (2027년 1월 근무명령 기준)</div>
+      </div>
       <div class="duty-search">
         <div class="duty-search-label" id="duty-search-label">[관리조 근무일자 검색]</div>
         <div class="duty-nav" role="group" aria-labelledby="duty-search-label">
@@ -3838,15 +3846,6 @@ button{min-height:40px}
           <button type="button" class="duty-nav-btn" id="duty-next" aria-label="다음날">▶</button>
           <button type="button" class="duty-nav-btn duty-nav-today" id="duty-today">오늘</button>
         </div>
-      </div>
-
-      <div class="worker-search" id="worker-search">
-        <div class="worker-search-label" id="worker-search-label">[근무자 찾기]</div>
-        <form class="worker-search-row" id="worker-search-form" role="search" autocomplete="off" aria-labelledby="worker-search-label">
-          <input class="worker-search-input" id="worker-search-input" type="search" placeholder="근무자명 입력 (예: 홍길동, 김)" aria-label="근무자명 입력" enterkeyhint="search">
-          <button type="submit" class="worker-search-btn">찾기</button>
-        </form>
-        <div class="worker-search-hint">성+이름을 입력하면 검색됩니다. 표시는 성○○으로 나오고, 근무지 · 근무시간 · 휴일이 표시됩니다. (2027년 1월 근무명령 기준)</div>
       </div>
       <div class="worker-modal" id="worker-modal" role="dialog" aria-modal="true" aria-labelledby="worker-sheet-title" hidden>
         <div class="worker-sheet">
