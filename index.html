@@ -2995,17 +2995,17 @@
   }
   .zl-oneway-badge {
     position: absolute;
-    top: 6px;
-    left: 6px;
-    z-index: 2;
+    bottom: 8px;
+    right: 8px;
+    z-index: 3;
     display: inline-flex;
     align-items: center;
-    padding: 2px 8px;
+    padding: 5px 13px;
     border-radius: 999px;
     background: linear-gradient(180deg, #2563EB 0%, #1D4ED8 100%);
-    border: 1px solid rgba(255, 255, 255, 0.92);
+    border: 1.5px solid rgba(255, 255, 255, 0.95);
     color: #FFFFFF;
-    font-size: 10px;
+    font-size: 14px;
     font-weight: 800;
     line-height: 1.35;
     letter-spacing: -0.01em;
@@ -6301,10 +6301,10 @@ function zlBuildZone(zi, selBay) {
     if (pMinY < 1e8) gMinY = Math.min(gMinY, pMinY - 1.5);
     if (pMaxY > -1e8) gMaxY = Math.max(gMaxY, pMaxY + 1.5);
   }
-  // 상단 여백: 방향 표지·일방통행 배지 전용 띠 / 하단 여백: 도로명 배지 전용 띠
+  // 상단 여백: 방향 표지 전용 띠 / 하단 여백: 도로명·일방통행 배지 전용 띠
   // (배지·표지가 POI 칩·구획번호 글자 위에 겹치지 않게 도면 안에 자리를 확보)
   const topExtra = selBay ? 30 : 16;
-  const botExtra = z.l ? 16 : 0;
+  const botExtra = (owInfo && !nonRoad) ? 46 : (z.l ? 16 : 0);
   const Hv = Math.ceil(gMaxY - gMinY + 2 * ZL_PADY + topExtra + botExtra);
   const yShift = ZL_PADY - gMinY + topExtra;
 
