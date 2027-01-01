@@ -4089,8 +4089,8 @@ button{min-height:40px}
         <div class="map-loc" id="map-loc">필운대로</div>
       </div>
       <div class="photo-links" id="photo-links">
-        <a class="photo-link" id="photo-roadview" href="https://map.naver.com/p/entry/address/14134092.7004763,4520258.4121310,2-4%20%EA%B5%AC%EA%B0%84?c=19.00,0,0,0,adh" target="_blank" rel="noopener noreferrer" data-naver-street data-lat="37.579970" data-lng="126.968715" data-label="2-4 구간">📷 실제 사진(네이버 거리뷰)</a>
-        <a class="photo-link" id="photo-satellite" href="https://map.naver.com/p/entry/address/14134092.7004763,4520258.4121310,2-4%20%EA%B5%AC%EA%B0%84?c=19.00,0,0,2,dh" target="_blank" rel="noopener noreferrer">🛰️ 네이버 항공뷰</a>
+        <a class="photo-link" id="photo-roadview" href="https://map.naver.com/p/entry/address/14134092.7004763,4520258.4121310,%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%A2%85%EB%A1%9C%EA%B5%AC%20%ED%95%84%EC%9A%B4%EB%8C%80%EB%A1%9C?c=19.00,0,0,0,adh" target="_blank" rel="noopener noreferrer" data-naver-street data-lat="37.579970" data-lng="126.968715" data-label="서울특별시 종로구 필운대로">📷 실제 사진(네이버 거리뷰)</a>
+        <a class="photo-link" id="photo-satellite" href="https://map.naver.com/p/entry/address/14134092.7004763,4520258.4121310,%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C%20%EC%A2%85%EB%A1%9C%EA%B5%AC%20%ED%95%84%EC%9A%B4%EB%8C%80%EB%A1%9C?c=19.00,0,0,2,dh" target="_blank" rel="noopener noreferrer">🛰️ 네이버 항공뷰</a>
       </div>
       <a id="map-frame" class="map-frame naver-map-panel" href="https://map.naver.com/p/entry/address/14134092.7004763,4520258.4121310,2-4%20%EA%B5%AC%EA%B0%84?c=17.00,0,0,0,dh" target="_blank" rel="noopener noreferrer" aria-label="네이버지도에서 선택한 구간·구획 위치 크게 보기"><span class="naver-map-inner"><span class="naver-map-pin" aria-hidden="true"><span>N</span></span><span class="naver-map-title">네이버지도</span><span class="naver-map-place" id="map-frame-place">2-4 구간 · 필운대로</span><span class="naver-map-open">지도 크게 보기 ↗</span></span></a>
       <div id="map-zone-layout" class="map-zone-layout" hidden></div>
@@ -4347,7 +4347,7 @@ button{min-height:40px}
         if(d<bestDist){bestDist=d;best=f;}
       });
       if(!best) throw new Error('no nearby panorama');
-      go('https://map.naver.com/p?c=18.00,0,0,0,adh&p='+encodeURIComponent(panoId(best))+','+panoHeading(best).toFixed(2)+',10,80,Float');
+      go(fallback+(fallback.indexOf('?')>=0?'&':'?')+'p='+encodeURIComponent(panoId(best))+','+panoHeading(best).toFixed(2)+',10,80,Float');
     }).catch(function(){
       go(fallback);
     }).finally(function(){
@@ -5378,8 +5378,9 @@ button{min-height:40px}
     mapFrameEl.href = naverPanelUrl(lat, lng, t.name || t.loc || '선택 위치', t.zoom || 17);
     const mapFramePlaceEl = document.getElementById('map-frame-place');
     if (mapFramePlaceEl) mapFramePlaceEl.textContent = [t.name, t.loc].filter(Boolean).join(' · ');
-    if (photoRoadviewEl) { photoRoadviewEl.href = window.NaverMapLinks.streetFallback(lat, lng, t.name || t.loc || '선택 위치'); photoRoadviewEl.dataset.lat = lat; photoRoadviewEl.dataset.lng = lng; photoRoadviewEl.dataset.label = t.name || t.loc || '선택 위치'; }
-    if (photoSatelliteEl) photoSatelliteEl.href = window.NaverMapLinks.aerial(lat, lng, t.name || t.loc || '선택 위치');
+    const addrLabel = t.addr || (t.loc ? '서울특별시 종로구 ' + t.loc : (t.name || '선택 위치'));
+    if (photoRoadviewEl) { photoRoadviewEl.href = window.NaverMapLinks.streetFallback(lat, lng, addrLabel); photoRoadviewEl.dataset.lat = lat; photoRoadviewEl.dataset.lng = lng; photoRoadviewEl.dataset.label = addrLabel; }
+    if (photoSatelliteEl) photoSatelliteEl.href = window.NaverMapLinks.aerial(lat, lng, addrLabel);
     if (typeof t.zoneIdx === 'number' && mapLinksEl) {
       let matched = false;
       mapLinksEl.querySelectorAll('a[data-zroute]').forEach(a => {
@@ -5415,6 +5416,7 @@ button{min-height:40px}
       name: z.n,
       sub: `${z.d} · ${z.k} · ${z.a} · ${z.b}면`,
       loc: z.l,
+      addr: '서울특별시 종로구 ' + z.l,
       lat: z.la,
       lng: z.lo,
       zoom: 16,
@@ -5439,6 +5441,7 @@ button{min-height:40px}
       name: bay,
       sub: `${z.n} · ${z.d} · ${z.k}`,
       loc: z.l,
+      addr: '서울특별시 종로구 ' + z.l,
       lat: ll.lat,
       lng: ll.lng,
       zoom: 18,
@@ -7988,10 +7991,10 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
     document.getElementById('banner-mapframe').href=window.NaverMapLinks.map(lat,lng,b[1]+(b[2]?' '+b[2]:''),17);
     document.getElementById('banner-map-place').textContent=b[1]+(b[2]?' · '+b[2]:'');
     document.getElementById('banner-naver').href=window.NaverMapLinks.map(lat,lng,b[1]+(b[2]?' '+b[2]:''),17);
-    var bannerRoad=document.getElementById('banner-road'); bannerRoad.href=window.NaverMapLinks.streetFallback(lat,lng,b[1]+(b[2]?' '+b[2]:'')); bannerRoad.dataset.lat=lat; bannerRoad.dataset.lng=lng; bannerRoad.dataset.label=b[1]+(b[2]?' '+b[2]:'');
+    var bannerRoad=document.getElementById('banner-road'); bannerRoad.href=window.NaverMapLinks.streetFallback(lat,lng,query); bannerRoad.dataset.lat=lat; bannerRoad.dataset.lng=lng; bannerRoad.dataset.label=query;
     var mp=b[5]||0;
     document.getElementById('banner-road').innerHTML='<span class="banner-btn-ico" aria-hidden="true">📷</span>네이버 거리뷰';
-    document.getElementById('banner-sat').href=window.NaverMapLinks.aerial(lat,lng,b[1]+(b[2]?' '+b[2]:''));
+    document.getElementById('banner-sat').href=window.NaverMapLinks.aerial(lat,lng,query);
     document.getElementById('banner-sat').innerHTML='<span class="banner-btn-ico" aria-hidden="true">🛰️</span>네이버 항공뷰 · 일치율 '+mp+'%';
     document.getElementById('banner-match-pct').textContent=mp+'%';
     document.getElementById('banner-match-fill').style.width=mp+'%';
