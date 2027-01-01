@@ -2471,43 +2471,44 @@
 
   /* 근무자 찾기 검색 (시안) */
   .worker-search { display:flex; flex-direction:column; gap:5px; padding:9px 10px 8px; border:1px solid rgba(14,165,233,.45); border-radius:14px; background:linear-gradient(135deg,#F0F9FF,#EFF6FF); box-shadow:0 4px 14px rgba(2,132,199,.10); }
-  .worker-search-label { font-size:13.5px; font-weight:900; color:#0369A1; letter-spacing:-0.01em; line-height:1.35; }
+  .worker-search-label { font-size:15px; font-weight:900; color:#0369A1; letter-spacing:-0.01em; line-height:1.35; }
   .worker-search-row { display:flex; gap:6px; }
-  .worker-search-input { flex:1 1 auto; min-width:0; min-height:42px; padding:8px 11px; border:1px solid #BAE6FD; border-radius:999px; font-size:14.5px; outline:none; box-shadow:inset 0 1px 3px rgba(2,132,199,.08); font-weight:700; color:var(--text); background:#fff; box-sizing:border-box; }
-  .worker-search-btn { flex:0 0 auto; min-height:42px; padding:8px 16px; border:0; border-radius:999px; font-size:14.5px; box-shadow:0 4px 10px rgba(37,99,235,.28); font-weight:900; color:#fff; background:linear-gradient(135deg,#0284C7,#2563EB); cursor:pointer; }
-  .worker-search-hint { font-size:11.5px; line-height:1.4; padding:0 2px; color:#075985; }
+  .worker-search-input { flex:1 1 auto; min-width:0; min-height:46px; padding:9px 13px; border:2px solid #38BDF8; border-radius:999px; font-size:16px; outline:none; box-shadow:inset 0 1px 3px rgba(2,132,199,.08); font-weight:700; color:var(--text); background:#fff; box-sizing:border-box; }
+  .worker-search-btn { flex:0 0 auto; min-height:46px; padding:9px 18px; border:0; border-radius:999px; font-size:16px; box-shadow:0 4px 10px rgba(37,99,235,.28); font-weight:900; color:#fff; background:linear-gradient(135deg,#0284C7,#2563EB); cursor:pointer; }
+  .worker-search-hint { font-size:12.5px; font-weight:700; line-height:1.45; padding:0 2px; color:#075985; }
   .worker-results { display:flex; flex-direction:column; gap:8px; }
   .worker-results[hidden] { display:none; }
-  .worker-card { padding:9px 11px; border:1px solid #E0F2FE; border-radius:13px; box-shadow:0 2px 8px rgba(2,132,199,.07); background:#fff; color:var(--text); }
-  .worker-card-head { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:6px; }
-  .worker-name { font-size:15.5px; font-weight:900; }
-  .worker-place-badge { padding:3px 9px; border-radius:999px; font-size:12.5px; font-weight:900; color:#fff; background:linear-gradient(135deg,#059669,#0D9488); }
-  .worker-line { display:flex; gap:7px; font-size:12.5px; line-height:1.5; }
-  .worker-k { flex:0 0 58px; font-weight:900; color:#0369A1; }
+  .worker-card { padding:13px 14px; border:2px solid #7DD3FC; border-radius:15px; box-shadow:0 4px 14px rgba(2,132,199,.16); background:#fff; color:#0F172A; }
+  .worker-card-head { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:9px; padding-bottom:8px; border-bottom:1px solid #E0F2FE; }
+  .worker-name { font-size:20px; font-weight:900; letter-spacing:-.02em; color:#0F172A; }
+  .worker-place-badge { padding:5px 12px; border-radius:999px; font-size:14px; font-weight:900; color:#fff; background:linear-gradient(135deg,#059669,#0D9488); }
+  .worker-line { display:flex; gap:9px; font-size:14.5px; font-weight:600; line-height:1.65; color:#1E293B; }
+  .worker-k { flex:0 0 66px; font-weight:900; color:#0369A1; }
   .worker-v { flex:1 1 auto; min-width:0; overflow-wrap:anywhere; }
-  .worker-off-days { display:flex; flex-wrap:wrap; gap:4px; padding-top:2px; }
-  .worker-off-day { padding:1px 6px; border-radius:999px; background:#FEF3C7; border:1px solid #FCD34D; font-size:11.5px; font-weight:800; color:#92400E; }
-  .worker-empty { padding:10px; border-radius:11px; background:#fff; font-size:13.5px; line-height:1.5; color:var(--text); }
+  .worker-off-days { display:flex; flex-wrap:wrap; gap:5px; padding-top:3px; }
+  .worker-off-day { padding:3px 9px; border-radius:999px; background:#FEF3C7; border:1.5px solid #F59E0B; font-size:13px; font-weight:900; color:#92400E; }
+  .worker-empty { padding:14px; border:2px solid #7DD3FC; border-radius:13px; background:#fff; font-size:15px; font-weight:700; line-height:1.6; color:#0F172A; }
   /* 근무자 찾기 결과 별도 창 (시안) */
   .worker-modal { position:fixed; inset:0; z-index:1200; display:none; align-items:flex-end; justify-content:center; padding:0 10px calc(10px + env(safe-area-inset-bottom)); box-sizing:border-box; background:rgba(15,23,42,.55); backdrop-filter:blur(3px); }
   .worker-modal.open { display:flex; }
-  .worker-sheet { width:min(460px,100%); max-height:84dvh; display:flex; flex-direction:column; background:var(--card,#fff); color:var(--text); border-radius:20px; box-shadow:0 18px 48px rgba(15,23,42,.38); overflow:hidden; animation:workerSheetUp .28s ease; }
+  .worker-sheet { width:min(480px,100%); max-height:88dvh; border:2px solid rgba(56,189,248,.65); display:flex; flex-direction:column; background:var(--card,#fff); color:var(--text); border-radius:20px; box-shadow:0 18px 48px rgba(15,23,42,.38); overflow:hidden; animation:workerSheetUp .28s ease; }
   @keyframes workerSheetUp { from { transform:translateY(36px); opacity:.4; } to { transform:none; opacity:1; } }
   .worker-sheet-grip { width:40px; height:4px; border-radius:999px; background:#CBD5E1; margin:8px auto 0; flex:0 0 auto; }
-  .worker-sheet-head { display:flex; align-items:center; gap:8px; padding:8px 12px 10px; border-bottom:1px solid rgba(125,211,252,.55); background:linear-gradient(135deg,#E0F2FE,#EFF6FF); }
-  .worker-sheet-title { flex:1 1 auto; min-width:0; font-size:16px; font-weight:900; color:#075985; letter-spacing:-.02em; }
-  .worker-sheet-sub { font-size:11.5px; font-weight:700; color:#0369A1; margin-top:2px; }
+  .worker-sheet-head { display:flex; align-items:center; gap:8px; padding:11px 14px 12px; border-bottom:2px solid rgba(56,189,248,.65); background:linear-gradient(135deg,#E0F2FE,#EFF6FF); }
+  .worker-sheet-title { flex:1 1 auto; min-width:0; font-size:19px; font-weight:900; color:#075985; letter-spacing:-.02em; }
+  .worker-sheet-sub { font-size:13.5px; font-weight:800; color:#0369A1; margin-top:3px; }
   .worker-sheet-foot { flex:0 0 auto; padding:8px 12px 12px; background:#EFF6FF; border-top:1px solid rgba(125,211,252,.55); }
-  .worker-sheet-close-bottom { width:100%; height:44px; border:0; border-radius:12px; background:linear-gradient(135deg,#EF4444,#B91C1C); color:#fff; font-size:15px; font-weight:900; letter-spacing:-.02em; cursor:pointer; box-shadow:0 8px 20px rgba(220,38,38,.35); }
+  .worker-sheet-close-bottom { width:100%; height:50px; border:0; border-radius:12px; background:linear-gradient(135deg,#EF4444,#B91C1C); color:#fff; font-size:17px; font-weight:900; letter-spacing:-.02em; cursor:pointer; box-shadow:0 8px 20px rgba(220,38,38,.35); }
   .worker-sheet-close-bottom:active { transform:scale(.98); }
-  .worker-sheet-body { overflow-y:auto; -webkit-overflow-scrolling:touch; padding:10px 12px 12px; background:#F0F9FF; }
+  .worker-sheet-body { overflow-y:auto; -webkit-overflow-scrolling:touch; padding:12px 13px 14px; background:#E0F2FE; }
   .worker-sheet-body .worker-results { display:flex; }
   body.worker-modal-open { overflow:hidden; }
   @media (prefers-color-scheme: dark) {
     .worker-search { background:rgba(14,165,233,.14); border-color:rgba(56,189,248,.5); }
     .worker-search-label { color:#7DD3FC; }
     .worker-search-hint { color:#BAE6FD; }
-    .worker-card, .worker-empty { background:rgba(255,255,255,.06); border-color:rgba(56,189,248,.35); }
+    .worker-card, .worker-empty { background:#1E293B; border-color:#38BDF8; color:#F8FAFC; }
+    .worker-name { color:#F8FAFC; } .worker-line { color:#E2E8F0; } .worker-k { color:#7DD3FC; }
     .worker-search-input { background:rgba(255,255,255,.08); border-color:rgba(56,189,248,.5); }
     .worker-sheet { background:#0F172A; }
     .worker-sheet-head { background:linear-gradient(135deg,rgba(14,165,233,.22),rgba(37,99,235,.16)); }
@@ -7672,7 +7673,7 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
   }
   var GROUPS=buildGroups();
   // 2027년 1월 근무명령 명단: 실제 이름은 해시로만 보관(공개 페이지 소스에 이름이 남지 않음), 표시는 성○○
-  var WORKER_DIR={"ef525331":["관리A조 순찰","주간 08:00~20:00 · 야간 20:00~08:00","주야비휴","A1"],"fb8b7a66":["관리A조 순찰","주간 08:00~20:00 · 야간 20:00~08:00","주야비휴","A1"],"868744cf":["관리A조 순찰","주간 08:00~20:00 · 야간 20:00~08:00","주야비휴","A2"],"aaf9a8b3":["관리A조 순찰","주간 08:00~20:00 · 야간 20:00~08:00","주야비휴","A2"],"c5c6385c":["관리A조 순찰","주간 08:00~20:00 · 야간 20:00~08:00","주야비휴","A3"],"ac56a2c6":["관리A조 순찰","주간 08:00~20:00 · 야간 20:00~08:00","주야비휴","A3"],"d02f4ce5":["관리A조 순찰","주간 08:00~20:00 · 야간 20:00~08:00","주야비휴","A4a"],"acfc83f1":["관리A조 순찰","주간 08:00~20:00 · 야간 20:00~08:00","주야비휴","A4b"],"5350df9d":["관리A조 순찰","주간 08:00~20:00 · 야간 20:00~08:00","주야비휴 · 12/31 퇴직",""],"24d6171b":["통합상황실","주간 08:00~20:00 · 야간 20:00~08:00","주야비휴","S1"],"c08beb20":["통합상황실","주간 08:00~20:00 · 야간 20:00~08:00","주야비휴","S2"],"0ec8f083":["통합상황실","주간 08:00~20:00 · 야간 20:00~08:00","주야비휴","S3"],"288935ef":["통합상황실","주간 08:00~20:00 · 야간 20:00~08:00","주야비휴","S0"],"c76f6b6c":["방송대 주차장","주간 08:00~20:00 · 야간 20:00~08:00","주야비휴","B1"],"5908a082":["방송대 주차장","주간 08:00~20:00 · 야간 20:00~08:00","주야비휴","B2"],"f8f45b53":["방송대 주차장","주간 08:00~20:00 · 야간 20:00~08:00","주야비휴","B3"],"b611f606":["방송대 주차장","주간 08:00~20:00 · 야간 20:00~08:00","주야비휴","B0"],"21d2bcb9":["시설관리조","09:00~18:00","토·일 휴무","F12345"],"7031be66":["시설관리조","09:00~18:00","토·일 휴무","F12345"],"ad56a459":["통합상황실(주간)","08:00~17:00","월·화 휴무","C김08~17"],"17aef98e":["통합상황실(주간)","10:00~19:00","목·금 휴무","C이10~19"],"d3136b6d":["통합상황실(주간)","12:00~21:00","화·수 휴무","C조12~21"],"99c2cf97":["방송대(외곽)","11:00~20:00","월·화 휴무","F34560"],"b243b0b8":["환경관리 와룡","09:00~18:00","토·일 휴무","F12345"],"d1bcdbbf":["환경관리 와룡","09:00~18:00","토·일 휴무","F12345"],"625db21d":["환경관리 와룡","09:00~18:00","토·일 휴무","F12345"],"a65099d4":["환경관리 와룡","09:00~18:00","토·일 휴무","F12345"],"7f3ea157":["환경관리 숭인도담","09:00~18:00","토·일 휴무","F12345"],"5f39ff62":["환경관리 숭인도담","09:00~18:00","토·일 휴무","F12345"],"967e61af":["환경관리 숭인도담","09:00~18:00","토·일 휴무","F12345"],"82bf4687":["신교 외곽(시급제)","10:30~18:00","토·일 근무","F60"],"16e3a2b0":["상황실 지원근무","09:00~18:00","1/1 신정 지원근무",""],"72e31828":["견인보관소","11:00~20:00","월·화 휴무","F34560"],"175db2d7":["세운상가 1구역(AB)","09:00~18:00 / 10:00~19:00 격주 · 토 08:30~15:00","일요일 휴무",""],"f0e73e08":["세운상가 1구역(AB)","09:00~18:00 / 10:00~19:00 격주 · 토 08:30~15:00","일요일 휴무",""],"bdcb6193":["세운상가 2구역(CD)","09:00~18:00 / 10:00~19:00 격주 · 토 08:30~15:00","일요일 휴무",""],"05adb7d0":["세운상가 2구역(CD)","09:00~18:00 / 10:00~19:00 격주 · 토 08:30~15:00","일요일 휴무",""],"bf2a1967":["낙원상가 앞","09:00~15:30 / 14:30~21:00 등 1인 순환","근무표 참조",""],"8bccf6be":["낙원상가 앞","09:00~15:30 / 14:30~21:00 등 1인 순환","근무표 참조 · 1/31까지 근무",""],"875cd027":["대학로8가길","10:00~21:00 1인 순환 등","근무표 참조",""],"afacd24b":["대학로8가길","10:00~21:00 1인 순환 등","근무표 참조",""],"231012c2":["원서공원 앞","09:00~15:30 / 12:30~19:00 등 1인 순환","근무표 참조 · 1/31까지 근무",""],"e60457bf":["원서공원 앞","09:00~15:30 / 12:30~19:00 등 1인 순환","근무표 참조",""],"c948dc7a":["서인사마당","09:00~21:00 1인 순환","1/3까지 근무 · 이후 공석",""],"0140d0df":["세운상가 1구역(AB)","09:00~18:00 / 10:00~19:00 격주 · 토 08:30~15:00","일요일 휴무 · 12/31 계약만료",""],"e8635501":["대학로8가길","09:30~16:00 / 14:30~21:00 등 1인 순환","근무표 참조 · 12/31 계약만료",""]};
+  var WORKER_DIR={"ef525331":["관리A조 순찰","주간 08:00~20:00 · 야간 20:00~08:00","주야비휴","A1"],"fb8b7a66":["관리A조 순찰","주간 08:00~20:00 · 야간 20:00~08:00","주야비휴","A1"],"868744cf":["관리A조 순찰","주간 08:00~20:00 · 야간 20:00~08:00","주야비휴","A2"],"aaf9a8b3":["관리A조 순찰","주간 08:00~20:00 · 야간 20:00~08:00","주야비휴","A2"],"c5c6385c":["관리A조 순찰","주간 08:00~20:00 · 야간 20:00~08:00","주야비휴","A3"],"ac56a2c6":["관리A조 순찰","주간 08:00~20:00 · 야간 20:00~08:00","주야비휴","A3"],"d02f4ce5":["관리A조 순찰","주간 08:00~20:00 · 야간 20:00~08:00","주야비휴","A4a"],"acfc83f1":["관리A조 순찰","주간 08:00~20:00 · 야간 20:00~08:00","주야비휴","A4b"],"5350df9d":["관리A조 순찰","주간 08:00~20:00 · 야간 20:00~08:00","주야비휴 · 12/31 퇴직",""],"24d6171b":["통합상황실","주간 08:00~20:00 · 야간 20:00~08:00","주야비휴","S1"],"c08beb20":["통합상황실","주간 08:00~20:00 · 야간 20:00~08:00","주야비휴","S2"],"0ec8f083":["통합상황실","주간 08:00~20:00 · 야간 20:00~08:00","주야비휴","S3"],"288935ef":["통합상황실","주간 08:00~20:00 · 야간 20:00~08:00","주야비휴","S0"],"c76f6b6c":["방송대 주차장","주간 08:00~20:00 · 야간 20:00~08:00","주야비휴","B1"],"5908a082":["방송대 주차장","주간 08:00~20:00 · 야간 20:00~08:00","주야비휴","B2"],"f8f45b53":["방송대 주차장","주간 08:00~20:00 · 야간 20:00~08:00","주야비휴","B3"],"b611f606":["방송대 주차장","주간 08:00~20:00 · 야간 20:00~08:00","주야비휴","B0"],"21d2bcb9":["시설관리조","09:00~18:00","토·일 휴무","F12345"],"7031be66":["시설관리조","09:00~18:00","토·일 휴무","F12345"],"a4360595":["통합상황실(주간)","08:00~17:00","월·화 휴무","C김08~17"],"17aef98e":["통합상황실(주간)","10:00~19:00","목·금 휴무","C이10~19"],"d3136b6d":["통합상황실(주간)","12:00~21:00","화·수 휴무","C조12~21"],"99c2cf97":["방송대(외곽)","11:00~20:00","월·화 휴무","F34560"],"b243b0b8":["환경관리 와룡","09:00~18:00","토·일 휴무","F12345"],"d1bcdbbf":["환경관리 와룡","09:00~18:00","토·일 휴무","F12345"],"625db21d":["환경관리 와룡","09:00~18:00","토·일 휴무","F12345"],"a65099d4":["환경관리 와룡","09:00~18:00","토·일 휴무","F12345"],"7f3ea157":["환경관리 숭인도담","09:00~18:00","토·일 휴무","F12345"],"5f39ff62":["환경관리 숭인도담","09:00~18:00","토·일 휴무","F12345"],"967e61af":["환경관리 숭인도담","09:00~18:00","토·일 휴무","F12345"],"82bf4687":["신교 외곽(시급제)","10:30~18:00","토·일 근무","F60"],"16e3a2b0":["상황실 지원근무","09:00~18:00","1/1 신정 지원근무",""],"72e31828":["견인보관소","11:00~20:00","월·화 휴무","F34560"],"175db2d7":["세운상가 1구역(AB)","09:00~18:00 / 10:00~19:00 격주 · 토 08:30~15:00","일요일 휴무",""],"f0e73e08":["세운상가 1구역(AB)","09:00~18:00 / 10:00~19:00 격주 · 토 08:30~15:00","일요일 휴무",""],"bdcb6193":["세운상가 2구역(CD)","09:00~18:00 / 10:00~19:00 격주 · 토 08:30~15:00","일요일 휴무",""],"05adb7d0":["세운상가 2구역(CD)","09:00~18:00 / 10:00~19:00 격주 · 토 08:30~15:00","일요일 휴무",""],"bf2a1967":["낙원상가 앞","09:00~15:30 / 14:30~21:00 등 1인 순환","근무표 참조",""],"8bccf6be":["낙원상가 앞","09:00~15:30 / 14:30~21:00 등 1인 순환","근무표 참조 · 1/31까지 근무",""],"875cd027":["대학로8가길","10:00~21:00 1인 순환 등","근무표 참조",""],"afacd24b":["대학로8가길","10:00~21:00 1인 순환 등","근무표 참조",""],"231012c2":["원서공원 앞","09:00~15:30 / 12:30~19:00 등 1인 순환","근무표 참조 · 1/31까지 근무",""],"e60457bf":["원서공원 앞","09:00~15:30 / 12:30~19:00 등 1인 순환","근무표 참조",""],"c948dc7a":["서인사마당","09:00~21:00 1인 순환","1/3까지 근무 · 이후 공석",""],"0140d0df":["세운상가 1구역(AB)","09:00~18:00 / 10:00~19:00 격주 · 토 08:30~15:00","일요일 휴무 · 12/31 계약만료",""],"e8635501":["대학로8가길","09:30~16:00 / 14:30~21:00 등 1인 순환","근무표 참조 · 12/31 계약만료",""]};
   function nameHash(v){var h=0x811c9dc5;for(var i=0;i<v.length;i++){h^=v.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0;}return ('0000000'+h.toString(16)).slice(-8);}
   function janIso(d){return '2027-01-'+(d<10?'0':'')+d;}
   function buildIndividual(dir,masked){
