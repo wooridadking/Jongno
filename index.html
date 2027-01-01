@@ -7107,6 +7107,9 @@ function zlBuildZone(zi, selBay) {
     for (let k = 0; k < P.length; k++) { const ad = Math.abs(gAll.d[k]); if (ad > 12) nFar++; if (ad > maxD) maxD = ad; }
     corridor = (nFar <= Math.max(1, Math.floor(P.length * 0.08))) && maxD <= 25;
   }
+  // 13-7: 대학로11길 1~12번 본선과 멀리 떨어진 39번을 한 도로로 이어 그리면
+  // 실제 직선 도로가 V자로 꺾여 보이므로, 거리뷰(2026.07) 확인대로 별도 구간으로 나눈다.
+  if (z.n === '13-7 구간') corridor = false;
   const models = [];
   let rot = 0;
   let owFlip = false;
@@ -7517,6 +7520,11 @@ function zlLayoutHtml(zi, opts) {
   if (selBay && BAY_LL[selBay]) {
     const pr = BAY_LL[selBay].split(',');
     const dl = zlDirLabels(parseFloat(pr[0]), parseFloat(pr[1]), rot0);
+    // 13-7 본선(1~12번)은 거리뷰 확인 방향대로 진입·진출 지명을 고정한다.
+    if (ZONES[zi].n === '13-7 구간' && selBay !== '13-7-39') {
+      dl.left = '혜화역·대학로 방향';
+      dl.right = '광화문 방향';
+    }
     dirBadge = `<div class="zl-dir-badge" title="방향 표지는 직선 방향 기준 추정입니다">← ${zlEsc(dl.left)}<br>${zlEsc(dl.right)} →</div>`;
   }
   const z = ZONES[zi];
