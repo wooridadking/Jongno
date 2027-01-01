@@ -2468,6 +2468,54 @@
     .duty-search { background: rgba(245, 158, 11, 0.14); border-color: rgba(251, 191, 36, 0.45); }
     .duty-search-label { color: #93C5FD; }
   }
+
+  /* 근무자 찾기 검색 (시안) */
+  .worker-search { display:flex; flex-direction:column; gap:5px; padding:9px 10px 8px; border:1px solid rgba(14,165,233,.45); border-radius:14px; background:linear-gradient(135deg,#F0F9FF,#EFF6FF); box-shadow:0 4px 14px rgba(2,132,199,.10); }
+  .worker-search-label { font-size:13.5px; font-weight:900; color:#0369A1; letter-spacing:-0.01em; line-height:1.35; }
+  .worker-search-row { display:flex; gap:6px; }
+  .worker-search-input { flex:1 1 auto; min-width:0; min-height:42px; padding:8px 11px; border:1px solid #BAE6FD; border-radius:999px; font-size:14.5px; outline:none; box-shadow:inset 0 1px 3px rgba(2,132,199,.08); font-weight:700; color:var(--text); background:#fff; box-sizing:border-box; }
+  .worker-search-btn { flex:0 0 auto; min-height:42px; padding:8px 16px; border:0; border-radius:999px; font-size:14.5px; box-shadow:0 4px 10px rgba(37,99,235,.28); font-weight:900; color:#fff; background:linear-gradient(135deg,#0284C7,#2563EB); cursor:pointer; }
+  .worker-search-hint { font-size:11.5px; line-height:1.4; padding:0 2px; color:#075985; }
+  .worker-results { display:flex; flex-direction:column; gap:8px; }
+  .worker-results[hidden] { display:none; }
+  .worker-card { padding:9px 11px; border:1px solid #E0F2FE; border-radius:13px; box-shadow:0 2px 8px rgba(2,132,199,.07); background:#fff; color:var(--text); }
+  .worker-card-head { display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:6px; }
+  .worker-name { font-size:15.5px; font-weight:900; }
+  .worker-place-badge { padding:3px 9px; border-radius:999px; font-size:12.5px; font-weight:900; color:#fff; background:linear-gradient(135deg,#059669,#0D9488); }
+  .worker-line { display:flex; gap:7px; font-size:12.5px; line-height:1.5; }
+  .worker-k { flex:0 0 58px; font-weight:900; color:#0369A1; }
+  .worker-v { flex:1 1 auto; min-width:0; overflow-wrap:anywhere; }
+  .worker-off-days { display:flex; flex-wrap:wrap; gap:4px; padding-top:2px; }
+  .worker-off-day { padding:1px 6px; border-radius:999px; background:#FEF3C7; border:1px solid #FCD34D; font-size:11.5px; font-weight:800; color:#92400E; }
+  .worker-empty { padding:10px; border-radius:11px; background:#fff; font-size:13.5px; line-height:1.5; color:var(--text); }
+  /* 근무자 찾기 결과 별도 창 (시안) */
+  .worker-modal { position:fixed; inset:0; z-index:1200; display:none; align-items:flex-end; justify-content:center; padding:0 10px calc(10px + env(safe-area-inset-bottom)); box-sizing:border-box; background:rgba(15,23,42,.55); backdrop-filter:blur(3px); }
+  .worker-modal.open { display:flex; }
+  .worker-sheet { width:min(460px,100%); max-height:84dvh; display:flex; flex-direction:column; background:var(--card,#fff); color:var(--text); border-radius:20px; box-shadow:0 18px 48px rgba(15,23,42,.38); overflow:hidden; animation:workerSheetUp .28s ease; }
+  @keyframes workerSheetUp { from { transform:translateY(36px); opacity:.4; } to { transform:none; opacity:1; } }
+  .worker-sheet-grip { width:40px; height:4px; border-radius:999px; background:#CBD5E1; margin:8px auto 0; flex:0 0 auto; }
+  .worker-sheet-head { display:flex; align-items:center; gap:8px; padding:8px 12px 10px; border-bottom:1px solid rgba(125,211,252,.55); background:linear-gradient(135deg,#E0F2FE,#EFF6FF); }
+  .worker-sheet-title { flex:1 1 auto; min-width:0; font-size:16px; font-weight:900; color:#075985; letter-spacing:-.02em; }
+  .worker-sheet-sub { font-size:11.5px; font-weight:700; color:#0369A1; margin-top:2px; }
+  .worker-sheet-close { flex:0 0 auto; min-width:78px; height:40px; padding:0 14px; border:0; border-radius:999px; background:linear-gradient(135deg,#EF4444,#DC2626); color:#fff; font-size:14.5px; font-weight:900; letter-spacing:-.02em; cursor:pointer; box-shadow:0 4px 12px rgba(220,38,38,.35); }
+  .worker-sheet-close:active { transform:scale(.96); }
+  .worker-sheet-foot { flex:0 0 auto; padding:8px 12px 12px; background:#EFF6FF; border-top:1px solid rgba(125,211,252,.55); }
+  .worker-sheet-close-bottom { width:100%; height:44px; border:0; border-radius:12px; background:linear-gradient(135deg,#EF4444,#B91C1C); color:#fff; font-size:15px; font-weight:900; letter-spacing:-.02em; cursor:pointer; box-shadow:0 8px 20px rgba(220,38,38,.35); }
+  .worker-sheet-close-bottom:active { transform:scale(.98); }
+  .worker-sheet-body { overflow-y:auto; -webkit-overflow-scrolling:touch; padding:10px 12px 12px; background:#F0F9FF; }
+  .worker-sheet-body .worker-results { display:flex; }
+  body.worker-modal-open { overflow:hidden; }
+  @media (prefers-color-scheme: dark) {
+    .worker-search { background:rgba(14,165,233,.14); border-color:rgba(56,189,248,.5); }
+    .worker-search-label { color:#7DD3FC; }
+    .worker-search-hint { color:#BAE6FD; }
+    .worker-card, .worker-empty { background:rgba(255,255,255,.06); border-color:rgba(56,189,248,.35); }
+    .worker-search-input { background:rgba(255,255,255,.08); border-color:rgba(56,189,248,.5); }
+    .worker-sheet { background:#0F172A; }
+    .worker-sheet-head { background:linear-gradient(135deg,rgba(14,165,233,.22),rgba(37,99,235,.16)); }
+    .worker-sheet-title { color:#7DD3FC; } .worker-sheet-sub { color:#BAE6FD; }
+    .worker-sheet-body { background:rgba(14,165,233,.08); }
+  }
   .duty-sep {
     height: 1px;
     background: rgba(128, 128, 128, 0.28);
@@ -3785,12 +3833,37 @@ button{min-height:40px}
         <span class="duty-clock" id="duty-clock" role="timer" aria-label="현재 시간 (한국)"><span class="duty-clock-ico" aria-hidden="true">🕒</span><span class="duty-clock-time" id="duty-clock-time">--:--:--</span></span>
       </div>
       <div class="duty-search">
-        <div class="duty-search-label" id="duty-search-label">[근무일자 검색]</div>
+        <div class="duty-search-label" id="duty-search-label">[관리조 근무일자 검색]</div>
         <div class="duty-nav" role="group" aria-labelledby="duty-search-label">
           <button type="button" class="duty-nav-btn" id="duty-prev" aria-label="전날">◀</button>
           <input type="date" class="duty-date-input" id="duty-date-input" value="2026-12-31" min="2026-12-01" max="2027-01-31" aria-label="근무일자 검색 날짜 선택">
           <button type="button" class="duty-nav-btn" id="duty-next" aria-label="다음날">▶</button>
           <button type="button" class="duty-nav-btn duty-nav-today" id="duty-today">오늘</button>
+        </div>
+      </div>
+
+      <div class="worker-search" id="worker-search">
+        <div class="worker-search-label" id="worker-search-label">[근무자 찾기]</div>
+        <form class="worker-search-row" id="worker-search-form" role="search" autocomplete="off" aria-labelledby="worker-search-label">
+          <input class="worker-search-input" id="worker-search-input" type="search" placeholder="근무자명 입력 (예: 김, 이○○)" aria-label="근무자명 입력" enterkeyhint="search">
+          <button type="submit" class="worker-search-btn">찾기</button>
+        </form>
+        <div class="worker-search-hint">이름을 입력하면 근무지 · 근무시간 · 휴일이 나옵니다. 공개 페이지라 성만 표시(○○)됩니다.</div>
+      </div>
+      <div class="worker-modal" id="worker-modal" role="dialog" aria-modal="true" aria-labelledby="worker-sheet-title" hidden>
+        <div class="worker-sheet">
+          <div class="worker-sheet-grip" aria-hidden="true"></div>
+          <div class="worker-sheet-head">
+            <div style="flex:1 1 auto;min-width:0">
+              <div class="worker-sheet-title" id="worker-sheet-title">근무자 찾기 결과</div>
+              <div class="worker-sheet-sub" id="worker-sheet-sub">근무지 · 근무시간 · 휴일</div>
+            </div>
+            <button type="button" class="worker-sheet-close" id="worker-sheet-close" aria-label="닫기">✕ 닫기</button>
+          </div>
+          <div class="worker-sheet-body" id="worker-sheet-body">
+            <div class="worker-results" id="worker-results" aria-live="polite"></div>
+          </div>
+          <div class="worker-sheet-foot"><button type="button" class="worker-sheet-close-bottom" id="worker-sheet-close-bottom">✕ 닫기</button></div>
         </div>
       </div>
       <div class="duty-group duty-group-team" id="duty-team-group">
@@ -7543,6 +7616,104 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
     });
     document.getElementById('banner-empty').hidden=shown>0;
   });
+})();
+</script>
+
+<script>
+(function(){
+  var input=document.getElementById('worker-search-input');
+  var form=document.getElementById('worker-search-form');
+  var results=document.getElementById('worker-results');
+  var modal=document.getElementById('worker-modal');
+  var sheetBody=document.getElementById('worker-sheet-body');
+  var sheetSub=document.getElementById('worker-sheet-sub');
+  if(!input||!results||!modal) return;
+  function openSheet(){modal.hidden=false;modal.classList.add('open');document.body.classList.add('worker-modal-open');if(sheetBody)sheetBody.scrollTop=0;}
+  function closeSheet(){modal.classList.remove('open');modal.hidden=true;document.body.classList.remove('worker-modal-open');}
+  document.getElementById('worker-sheet-close').addEventListener('click',closeSheet);
+  var closeBottom=document.getElementById('worker-sheet-close-bottom'); if(closeBottom) closeBottom.addEventListener('click',closeSheet);
+  modal.addEventListener('click',function(e){if(e.target===modal)closeSheet();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.classList.contains('open'))closeSheet();});
+  function esc(v){return String(v||'').replace(/[&<>"']/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];});}
+  function splitCrew(v){return String(v||'').split(/\s*·\s*/).map(function(x){return x.trim();}).filter(Boolean);}
+  function patrolText(rec,shift){
+    var p=(typeof dutyPatrolFor==='function')?dutyPatrolFor(currentIso()):{dayMust:'',nightFixed:''};
+    if(shift==='주간') return '필수 '+(p.dayMust||'')+(rec.dayExtra?' · 추가 '+rec.dayExtra:'');
+    return '고정 '+(p.nightFixed||'')+(rec.nightMust?' · 필수 '+rec.nightMust:'')+(rec.nightExtra?' · 추가 '+rec.nightExtra:'');
+  }
+  function currentIso(){
+    var el=document.getElementById('duty-date-input');
+    return (el&&el.value)||'2027-01-01';
+  }
+  function buildGroups(){
+    var groups={};
+    function add(name,place,iso,shift,time,detail){
+      var key=name+'|'+place;
+      if(!groups[key]) groups[key]={name:name,place:place,entries:{},times:{}};
+      if(!groups[key].entries[iso]) groups[key].entries[iso]=[];
+      groups[key].entries[iso].push({shift:shift,time:time,detail:detail||''});
+      groups[key].times[shift+' '+time]=true;
+    }
+    Object.keys(DUTY_CALENDAR).forEach(function(iso){
+      var rec=DUTY_CALENDAR[iso];
+      splitCrew(rec.day).forEach(function(n){add(n,'관리A조 순찰',iso,'주간','08:00~20:00',patrolText(rec,'주간'));});
+      splitCrew(rec.night).forEach(function(n){add(n,'관리A조 순찰',iso,'야간','20:00~08:00',patrolText(rec,'야간'));});
+    });
+    Object.keys(DUTY_SITUATION).forEach(function(iso){
+      var rec=DUTY_SITUATION[iso];
+      splitCrew(rec.sd).forEach(function(n){add(n,'상황실',iso,'주간','08:00~20:00','');});
+      splitCrew(rec.sn).forEach(function(n){add(n,'상황실',iso,'야간','20:00~08:00','');});
+      (rec.sc||[]).forEach(function(v){
+        var m=/^(.+?)\(([^)]+)\)$/.exec(v);
+        if(m) add(m[1],'상황실(주간)',iso,'주간',m[2].replace('~','~'),'');
+        else add(v,'상황실(주간)',iso,'주간','','');
+      });
+      if(rec.sup&&rec.sup.sd){
+        var m2=/^(.+?)\(([^)]+)\)$/.exec(rec.sup.sd);
+        if(m2) add(m2[1],'지원근무',iso,'주간',m2[2],'');
+      }
+    });
+    return Object.keys(groups).map(function(k){return groups[k];});
+  }
+  var GROUPS=buildGroups();
+  function fmtDate(iso){
+    var p=iso.split('-'); var wd=['일','월','화','수','목','금','토'][new Date(Date.UTC(+p[0],+p[1]-1,+p[2])).getUTCDay()];
+    return (+p[1])+'/'+(+p[2])+'('+wd+')';
+  }
+  function render(){
+    var q=input.value.trim().replace(/[\s○]/g,'');
+    if(!q){results.innerHTML='<div class="worker-empty">근무자명을 입력해 주세요. 성만 입력해도 됩니다. (예: 김, 이, 노)</div>';if(sheetSub)sheetSub.textContent='근무자명을 입력해 주세요';openSheet();return;}
+    if(sheetSub)sheetSub.textContent='“'+input.value.trim()+'” 검색 결과 · '+fmtDate(currentIso())+' 기준';
+    var matched=GROUPS.filter(function(g){return g.name.replace(/[\s○]/g,'').indexOf(q)>=0;});
+    if(!matched.length){
+      results.innerHTML='<div class="worker-empty">찾는 근무자가 없습니다. 성만 입력해 보세요. (예: 김, 이, 노, 강, 곽, 라, 정, 임, 조)</div>';
+      openSheet(); return;
+    }
+    var iso=currentIso();
+    var month=iso.slice(0,7);
+    results.innerHTML=matched.map(function(g){
+      var today=g.entries[iso]||[];
+      var status=today.length?today.map(function(e){return e.shift+' '+e.time+(e.detail?' · '+e.detail:'');}).join(' / '):'휴무 (근무 없음)';
+      var next=Object.keys(g.entries).filter(function(d){return d>=iso;}).sort()[0];
+      var nextText=next?(fmtDate(next)+' '+(g.entries[next].map(function(e){return e.shift+' '+e.time;}).join(' / '))):'등록 기간 내 없음';
+      var off=[];
+      Object.keys(DUTY_CALENDAR).filter(function(d){return d.slice(0,7)===month;}).sort().forEach(function(d){
+        if(!g.entries[d]) off.push(d);
+      });
+      var offHtml=off.length?off.map(function(d){return '<span class="worker-off-day">'+fmtDate(d)+'</span>';}).join(''):'<span>해당 월 휴일 없음 (동성 근무자 합산일 수 있음)</span>';
+      return '<div class="worker-card"><div class="worker-card-head"><span class="worker-name">'+esc(g.name)+'</span><span class="worker-place-badge">'+esc(g.place)+'</span></div>'+
+        '<div class="worker-line"><span class="worker-k">근무지</span><span class="worker-v">'+esc(g.place)+'</span></div>'+
+        '<div class="worker-line"><span class="worker-k">근무시간</span><span class="worker-v">'+esc(Object.keys(g.times).join(' · '))+'</span></div>'+
+        '<div class="worker-line"><span class="worker-k">'+esc(fmtDate(iso))+'</span><span class="worker-v">'+esc(status)+'</span></div>'+
+        '<div class="worker-line"><span class="worker-k">다음근무</span><span class="worker-v">'+esc(nextText)+'</span></div>'+
+        '<div class="worker-line"><span class="worker-k">휴일</span><span class="worker-v"><span class="worker-off-days">'+offHtml+'</span></span></div></div>';
+    }).join('');
+    openSheet();
+  }
+  input.addEventListener('input',function(){if(modal.classList.contains('open'))render();});
+  if(form) form.addEventListener('submit',function(e){e.preventDefault();render();input.blur();});
+  var dateInput=document.getElementById('duty-date-input');
+  if(dateInput) dateInput.addEventListener('change',render);
 })();
 </script>
 </body>
