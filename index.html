@@ -8720,7 +8720,8 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
   input.addEventListener('input',function(){if(modal.classList.contains('open'))render();});
   if(form) form.addEventListener('submit',function(e){e.preventDefault();render();input.blur();});
   var dateInput=document.getElementById('duty-date-input');
-  if(dateInput) dateInput.addEventListener('change',render);
+  // 날짜만 바꿀 때는 근무자 찾기 창을 열지 않는다. 이미 결과 창이 열려 있을 때만 새 날짜 기준으로 다시 표시한다.
+  if(dateInput) dateInput.addEventListener('change',function(){if(modal.classList.contains('open'))render();});
 })();
 </script>
 
