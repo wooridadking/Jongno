@@ -8614,11 +8614,12 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
   // 뒤로가기가 카카오맵 화면들을 지나 이 페이지의 처음 기록까지 소진하면 웹이 닫힌다.
   // 그래서 이 페이지 안에 뒤로가기용 기록을 하나 세워 두고, 뒤로가기가 오면
   // 열린 별도 창부터 닫고 기록을 다시 세워 페이지 밖으로 나가지 않게 한다.
+  function pushGuard(){
+    try{ history.pushState({jongnoBackGuard:1},'',location.href); }catch(e){}
+  }
   function arm(){
     try{
-      if(!history.state||history.state.jongnoBackGuard!==1){
-        history.pushState({jongnoBackGuard:1},'',location.href);
-      }
+      if(!history.state||history.state.jongnoBackGuard!==1) pushGuard();
     }catch(e){}
   }
   function clickClose(sel){
@@ -8643,15 +8644,37 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
   arm();
   window.addEventListener('popstate',function(){
     // 뒤로가기로 소진된 기록을 즉시 다시 세워, 몇 번을 눌러도 웹이 닫히지 않게 한다.
-    try{ history.pushState({jongnoBackGuard:1},'',location.href); }catch(e){}
+    pushGuard();
     closeTopLayer();
   });
-  // 카카오맵에서 뒤로 돌아와 페이지가 복원될 때도 기록이 살아 있는지 확인한다.
-  window.addEventListener('pageshow',function(){ arm(); });
+  // 카카오맵 안내를 시작·종료하고 앱에서 이 웹으로 돌아오면, 돌아오는 과정의
+  // 뒤로가기가 기존 방지 기록을 이미 소진한 상태일 수 있다. 그 상태에서 다시
+  // 뒤로가기를 누르면 방지 기록이 없어 웹까지 닫혀 버리므로, 복귀할 때마다
+  // 방지 기록을 새로 세워 둔다.
+  window.addEventListener('pageshow',function(e){
+    if(e.persisted) pushGuard();
+    else arm();
+  });
+  var wasHidden=false;
+  document.addEventListener('visibilitychange',function(){
+    if(document.visibilityState==='hidden'){ wasHidden=true; }
+    else if(document.visibilityState==='visible'&&wasHidden){
+      wasHidden=false;
+      pushGuard();
+    }
+  });
+  window.addEventListener('focus',function(){
+    if(wasHidden){ wasHidden=false; pushGuard(); }
+  });
   // 카카오맵 등 외부 링크는 새 창으로 열어 이 페이지가 그대로 남게 한다.
+  // 클릭(사용자 동작) 시점에 방지 기록을 여럿 세워 두면, 카카오맵에서
+  // 뒤로 돌아온 뒤 뒤로가기를 눌러도 이 페이지 기록 안에서만 움직인다.
   document.addEventListener('click',function(e){
     var a=e.target&&e.target.closest?e.target.closest('a[href^="https://map.kakao.com"]'):null;
-    if(a){ a.target='_blank'; a.rel='noopener noreferrer'; }
+    if(a){
+      a.target='_blank'; a.rel='noopener noreferrer';
+      pushGuard(); pushGuard(); pushGuard();
+    }
   },true);
 })();
 </script>
