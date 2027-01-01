@@ -4046,7 +4046,7 @@ button{min-height:40px}
       <span class="tab-ico" aria-hidden="true">📍</span>
       <span class="tab-lbl"><span class="tab-red">구간·구획<br>찾기</span></span>
     </button>
-    <button class="tab-btn active" data-tab="freeze" type="button" role="tab" aria-selected="true">
+    <button class="tab-btn" data-tab="freeze" type="button" role="tab" aria-selected="false">
       <span class="tab-ico" aria-hidden="true">❄️</span>
       <span class="tab-lbl"><span class="tab-green">주차장<br>동파방지체크</span></span>
     </button>
@@ -4334,7 +4334,7 @@ button{min-height:40px}
   </section>
 
   <!-- 4. 동파방지 -->
-  <section id="panel-freeze" class="panel active">
+  <section id="panel-freeze" class="panel">
     <div class="card">
       <h2 class="card-title card-title-freeze"><span class="freeze-green">❄️ 주차장동파방지체크</span></h2>
       <p class="card-sub">종로구시설관리공단 공영주차장 13곳의 겨울철 동파방지 방법·조치방법·위치·점검사항·복구 기준입니다.</p>
@@ -4660,6 +4660,8 @@ button{min-height:40px}
       btn.classList.add('active');
       btn.setAttribute('aria-selected', 'true');
       document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+      var titles={freeze:'❄️ 주차장 동파방지체크',duty:'📋 관리조 근무상세내역',guide:'ℹ️ 공단 안내'};
+      if (window.__openSearchSheet) window.__openSearchSheet('panel-' + btn.dataset.tab, titles[btn.dataset.tab] || '안내');
     });
   });
 
@@ -8481,6 +8483,7 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
   .search-sheet-body{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:10px;background:#EFF6FF}
   .search-sheet-body>.card{margin:0 0 10px}
   .search-sheet-body>.card:last-child{margin-bottom:0}
+  .search-sheet-body>.panel{margin:0}
   #search-sheet-storage{display:none!important}
   .search-sheet-foot{flex:0 0 auto;padding:8px 12px 12px;background:#EFF6FF;border-top:1px solid rgba(37,99,235,.35)}
   .search-sheet-close{width:100%;height:54px;border:0;border-radius:13px;background:linear-gradient(135deg,#EF4444,#B91C1C);color:#fff;font-size:18px;font-weight:900;letter-spacing:-.02em;cursor:pointer;box-shadow:0 8px 20px rgba(220,38,38,.35)}
