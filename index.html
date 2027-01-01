@@ -8593,5 +8593,53 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
   },true);
 })();
 </script>
+<script id="back-guard">
+(function(){
+  // 카카오맵을 띄운 뒤 뒤로가기를 몇 번 누르면 이 웹페이지까지 닫혀 버리는 것을 막는다.
+  // 네이버 앱 등 인앱 브라우저는 새 창 링크도 같은 화면에서 여는 경우가 많아,
+  // 뒤로가기가 카카오맵 화면들을 지나 이 페이지의 처음 기록까지 소진하면 웹이 닫힌다.
+  // 그래서 이 페이지 안에 뒤로가기용 기록을 하나 세워 두고, 뒤로가기가 오면
+  // 열린 별도 창부터 닫고 기록을 다시 세워 페이지 밖으로 나가지 않게 한다.
+  function arm(){
+    try{
+      if(!history.state||history.state.jongnoBackGuard!==1){
+        history.pushState({jongnoBackGuard:1},'',location.href);
+      }
+    }catch(e){}
+  }
+  function clickClose(sel){
+    var el=document.querySelector(sel);
+    if(el){ el.click(); return true; }
+    return false;
+  }
+  function closeTopLayer(){
+    var zoom=document.getElementById('banner-zoom');
+    if(zoom&&!zoom.hidden) return clickClose('#banner-zoom-close');
+    if(document.querySelector('.zl-modal')) return clickClose('[data-zl-mclose]');
+    var banner=document.getElementById('banner-modal');
+    if(banner&&!banner.hidden) return clickClose('#banner-close-bottom');
+    var worker=document.getElementById('worker-modal');
+    if(worker&&worker.classList.contains('open')) return clickClose('#worker-sheet-close-bottom');
+    var bannerList=document.getElementById('banner-list-modal');
+    if(bannerList&&bannerList.classList.contains('open')) return clickClose('#banner-list-close');
+    var sheet=document.getElementById('search-sheet-modal');
+    if(sheet&&sheet.classList.contains('open')) return clickClose('#search-sheet-close');
+    return false;
+  }
+  arm();
+  window.addEventListener('popstate',function(){
+    // 뒤로가기로 소진된 기록을 즉시 다시 세워, 몇 번을 눌러도 웹이 닫히지 않게 한다.
+    try{ history.pushState({jongnoBackGuard:1},'',location.href); }catch(e){}
+    closeTopLayer();
+  });
+  // 카카오맵에서 뒤로 돌아와 페이지가 복원될 때도 기록이 살아 있는지 확인한다.
+  window.addEventListener('pageshow',function(){ arm(); });
+  // 카카오맵 등 외부 링크는 새 창으로 열어 이 페이지가 그대로 남게 한다.
+  document.addEventListener('click',function(e){
+    var a=e.target&&e.target.closest?e.target.closest('a[href^="https://map.kakao.com"]'):null;
+    if(a){ a.target='_blank'; a.rel='noopener noreferrer'; }
+  },true);
+})();
+</script>
 </body>
 </html>
