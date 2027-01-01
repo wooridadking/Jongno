@@ -5072,24 +5072,6 @@ button{min-height:40px}
     if (iso === dutyShift(now.iso, -1) && now.minutes < 480) return 'night';
     return '';
   }
-  // 관리조 근무시간에만 보여주기: 오늘을 볼 때는 지금 근무 중인 조만 표시
-  // (주간 08:00~20:00 → 주간만 / 야간 20:00~08:00 → 야간만, 어제를 볼 때 새벽 00:00~08:00은 어제 야간조 근무 중 → 야간만)
-  // 다른 날짜를 검색할 때는 근무표 확인용으로 주간·야간 둘 다 표시한다.
-  function applyDutyShiftVisibility(iso) {
-    const dayEl = document.getElementById('duty-day-shift');
-    const nightEl = document.getElementById('duty-night-shift');
-    if (!dayEl || !nightEl || !DUTY_CALENDAR[iso]) return;
-    const now = dutySeoulNow();
-    let show = 'both';
-    if (iso === now.iso) {
-      if (now.minutes >= 480 && now.minutes < 1200) show = 'day';
-      else if (now.minutes >= 1200) show = 'night';
-    } else if (iso === dutyShift(now.iso, -1) && now.minutes < 480) {
-      show = 'night';
-    }
-    dayEl.hidden = show === 'night';
-    nightEl.hidden = show === 'day';
-  }
   function applyDutyBlink(root) {
     const now = dutySeoulNow();
     // 현재 근무시간(주간 08:00~20:00 / 야간 20:00~08:00)에 맞는 해 ☀️ / 달 🌙 아이콘 마크만 깜박임 (배지 틀·글자는 고정)
@@ -5176,7 +5158,6 @@ button{min-height:40px}
       np.innerHTML = patrolInner || patrolHtml({ fixed: pi.nightFixed, must: rec.nightMust, extra: rec.nightExtra || '없음' }, iso, 'night');
     }
     applyDutyBlink();
-    applyDutyShiftVisibility(iso);
     if (sit) {
       hideSit(false);
       set('duty-sit-day-time', DUTY_INFO.dayTime);
@@ -5228,8 +5209,8 @@ button{min-height:40px}
     if (prev) prev.addEventListener('click', () => { const iso = dutyShift(dutyCurrent, -1); dutyFollowingToday = iso === dutySeoulNow().iso; renderDuty(iso); });
     if (next) next.addEventListener('click', () => { const iso = dutyShift(dutyCurrent, 1); dutyFollowingToday = iso === dutySeoulNow().iso; renderDuty(iso); });
     if (today) today.addEventListener('click', () => { dutyFollowingToday = true; renderDuty(dutySeoulNow().iso); });
-    // 열어 둔 페이지에서도 08:00·20:00 전환과 날짜 변경을 반영(30초마다)
-    setInterval(() => { applyDutyBlink(); applyDutyShiftVisibility(dutyCurrent); }, 30000);
+    // 열어 둔 페이지에서도 08:00·20:00 아이콘 깜박임 전환을 반영(30초마다)
+    setInterval(() => { applyDutyBlink(); }, 30000);
   })();
 
 
