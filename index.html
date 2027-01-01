@@ -5632,13 +5632,14 @@ const ZL_NONROAD = new Set([
   "삼청동주민센터공영" // 삼청동 삼청로 — 전 구간 판정 2027-01-01: 주민센터 앞 공영주차장, 삼청로 중심선에서 약 19m 떨어짐
 ]);
 /* 구획이 도로 한쪽에만 있는 구간 (현장 확인 기준, 도면 위쪽=1 / 아래쪽=-1로 강제)
-   12-18 낙산성곽서길: 구획 25면 전부 동대문 방향(동쪽) 한쪽. 좌표 대조 시 3~21번은
+   12-18 낙산성곽서길: 구획 25면 전부 한쪽. 좌표 대조 시 3~21번은
    도로 중심선 동쪽 0.3~4.3m, 1·2·22~25번만 중심선 서쪽으로 찍혀 도면이 양쪽으로
    갈렸던 것을 현장 현황대로 한쪽으로 통일한다 (2027-01-01 확인).
+   도면에서는 위가 아니라 아래쪽에 있다 (2027-01-01 현장 확인).
    13-7 대학로11길(소나무길): 1~12번 전부 도로 북동쪽(상가 쪽) 한 줄, 1번이 북서쪽·12번이
    남동쪽(혜화역 쪽). 네이버 거리뷰 2026.09 사진에서 13-7-2·13-7-9·13-7-10 번호와
    주차 차량이 모두 같은 쪽인 것을 확인 (2027-01-01). 좌표만으로는 양쪽으로 갈려 보였다. */
-const ZL_ONESIDE = { "12-18 구간": 1, "13-7 구간": 1 };
+const ZL_ONESIDE = { "12-18 구간": -1, "13-7 구간": 1 };
 const ZL_ONEWAY = {
   "3-12 구간": { b: 132.2, r: "필운대로1길" },
   "4-3 구간": { b: 163.0, r: "윤보선길" },
@@ -7125,7 +7126,7 @@ function zlLayoutHtml(zi, opts) {
     + `</div>`
     + zlPanBarHtml()
     + `<div class="zl-hint">← 좌우로 밀거나 손가락으로 확대 →</div>`
-    + `<div class="zl-legend">${(() => { const nv = ZL_NAVER_STREET[zi] || []; const actual = ZL_BAY_ROAD[z.n]; const multi = ZL_BAY_ROADS_MULTI[z.n]; const roadNote = actual ? ('구획 도로 ' + actual + ' · ') : (multi ? ('구획 도로 ' + multi.join('·') + ' · ') : ''); return roadNote + (nv.length ? ('거리뷰 ' + nv[0] + ' 기준 · ') : ''); })()}주변 상점·학교·건물 · 연한 회색=인접도로 · 녹색 숫자=구획${res.oneway ? ' · 일방통행' : ''}${res.oneSide ? (z.n === '13-7 구간' ? ' · 구획 1~12번 북동쪽 한쪽' : ' · 구획 동대문 방향 한쪽') : ''} · <a href="https://park.ijongno.co.kr/" target="_blank" rel="noopener" style="color:#2563EB;font-weight:800;text-decoration:underline">공단 주차구간/지도검색</a></div>`
+    + `<div class="zl-legend">${(() => { const nv = ZL_NAVER_STREET[zi] || []; const actual = ZL_BAY_ROAD[z.n]; const multi = ZL_BAY_ROADS_MULTI[z.n]; const roadNote = actual ? ('구획 도로 ' + actual + ' · ') : (multi ? ('구획 도로 ' + multi.join('·') + ' · ') : ''); return roadNote + (nv.length ? ('거리뷰 ' + nv[0] + ' 기준 · ') : ''); })()}주변 상점·학교·건물 · 연한 회색=인접도로 · 녹색 숫자=구획${res.oneway ? ' · 일방통행' : ''}${res.oneSide ? (z.n === '13-7 구간' ? ' · 구획 1~12번 북동쪽 한쪽' : ' · 구획 아래쪽 한쪽') : ''} · <a href="https://park.ijongno.co.kr/" target="_blank" rel="noopener" style="color:#2563EB;font-weight:800;text-decoration:underline">공단 주차구간/지도검색</a></div>`
     + `</div>`;
 }
 
