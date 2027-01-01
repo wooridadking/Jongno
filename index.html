@@ -6227,15 +6227,17 @@ function zlBuildZone(zi, selBay) {
       const dl = zlDirLabels(sp.lat, sp.lng, rot);
       const dline1 = '← ' + dl.left;
       const dline2 = dl.right + ' →';
-      const DFS = 9.5;
-      const dw = Math.min(Wv - 8, Math.max(zlPoiW(dline1, DFS), zlPoiW(dline2, DFS)) + 18), dh = 31;
-      const dcx = Math.max(dw / 2 + 4, Math.min(Wv - dw / 2 - 4, focus.x));
+      const DFS = 8.2;
+      const dw = Math.min(Wv - 8, Math.max(zlPoiW(dline1, DFS), zlPoiW(dline2, DFS)) + 12), dh = 26;
+      // 좌상단 도로명 배지(HTML 오버레이)와 겹치지 않게 표지 왼쪽 끝을 배지 오른쪽으로 민다
+      const badgeW = z.l ? Wv * Math.min(0.55, (zlPoiW(z.l, 13) + 44) / 340) + 4 : 4;
+      const dcx = Math.max(badgeW + dw / 2, Math.min(Wv - dw / 2 - 30, focus.x));
       const dcy = dh / 2 + 4;
       parts.push(`<g pointer-events="none"><title>방향 표지는 직선 방향 기준 추정입니다</title>`
         + `<line x1="${zlFmt(focus.x)}" y1="${zlFmt(dcy + dh / 2)}" x2="${zlFmt(focus.x)}" y2="${zlFmt(Math.max(dcy + dh / 2 + 2, focus.y - 8))}" stroke="#DC2626" stroke-width="1.1" stroke-dasharray="2.5 2.5" opacity="0.55"/>`
         + `<rect x="${zlFmt(dcx - dw / 2)}" y="${zlFmt(dcy - dh / 2)}" width="${zlFmt(dw)}" height="${dh}" rx="${dh / 2}" fill="#0F2A5B" fill-opacity="0.92" stroke="#FFFFFF" stroke-width="1"/>`
-        + `<text x="${zlFmt(dcx)}" y="${zlFmt(dcy - 7.5)}" text-anchor="middle" dominant-baseline="central" font-size="${DFS}" font-weight="900" fill="#FFFFFF" letter-spacing="-0.2" style="font-family:inherit">${zlEsc(dline1)}</text>`
-        + `<text x="${zlFmt(dcx)}" y="${zlFmt(dcy + 7.5)}" text-anchor="middle" dominant-baseline="central" font-size="${DFS}" font-weight="900" fill="#FFFFFF" letter-spacing="-0.2" style="font-family:inherit">${zlEsc(dline2)}</text></g>`);
+        + `<text x="${zlFmt(dcx)}" y="${zlFmt(dcy - 6)}" text-anchor="middle" dominant-baseline="central" font-size="${DFS}" font-weight="900" fill="#FFFFFF" letter-spacing="-0.2" style="font-family:inherit">${zlEsc(dline1)}</text>`
+        + `<text x="${zlFmt(dcx)}" y="${zlFmt(dcy + 6)}" text-anchor="middle" dominant-baseline="central" font-size="${DFS}" font-weight="900" fill="#FFFFFF" letter-spacing="-0.2" style="font-family:inherit">${zlEsc(dline2)}</text></g>`);
     }
   }
 
