@@ -3112,6 +3112,7 @@
 .banner-done-btn .banner-btn-ico{width:32px;height:32px;font-size:17px;background:rgba(255,255,255,.26);color:#fff}
 .banner-done-btn.is-done{background:linear-gradient(145deg,#E7ECF2,#CBD5E1);border-color:#A8B7C9;color:#64748B;box-shadow:0 8px 16px -9px rgba(100,116,139,.7),inset 0 1.5px 0 #fff;text-shadow:none}
 .banner-done-btn.is-done::after{display:none}
+.banner-done-btn.is-confirm{background:linear-gradient(145deg,#FCA5A5,#DC2626 58%,#B91C1C);border-color:#991B1B;color:#fff;font-size:15.5px;box-shadow:0 13px 24px -9px rgba(220,38,38,.85),inset 0 1.5px 0 rgba(255,255,255,.55);text-shadow:0 1.5px 3px rgba(0,0,0,.3)}
 @media(max-width:430px){.banner-title{font-size:16.5px}.banner-place{font-size:13px}.banner-actions a{font-size:14.5px}}
 @media(prefers-reduced-motion:reduce){.banner-sheet,.banner-done-btn::after{animation:none}.banner-item,.banner-actions a,.banner-done-btn{transition:none}}
 @media(prefers-color-scheme:dark){.banner-card{background:linear-gradient(180deg,#16233A,#101A2C);border-color:#2B3D5C}.banner-search{background-color:#1E293B;color:#F8FAFC;border-color:#3B4F6E}.banner-item{background:linear-gradient(180deg,#22314C,#1B2942);border-color:#33465F}.banner-place{color:#F8FAFC}.banner-addr{color:#9FB2CB}.banner-sheet{background:linear-gradient(180deg,#18263F,#111C2E)}.banner-sheet-title{color:#DCE9FD}.banner-item.is-done{background:linear-gradient(180deg,#1C293D,#172335)}}
@@ -3237,7 +3238,7 @@
       <img class="banner-photo" id="banner-photo" alt="현수막 현장사진">
       <button type="button" class="banner-done-btn" id="banner-done-btn"><span class="banner-btn-ico" aria-hidden="true">✅</span>게첩완료</button>
       <iframe class="banner-mapframe" id="banner-mapframe" title="찾아가는 위치 지도" loading="lazy"></iframe>
-      <div class="banner-actions"><a id="banner-kakao" href="#" target="_blank" rel="noopener"><span class="banner-btn-ico" aria-hidden="true">🧭</span>카카오맵 연결</a></div><div class="banner-actions banner-actions-sub"><a class="road" id="banner-road" href="#" target="_blank" rel="noopener"><span class="banner-btn-ico" aria-hidden="true">📷</span>로드뷰</a><a class="alt" id="banner-sat" href="#" target="_blank" rel="noopener"><span class="banner-btn-ico" aria-hidden="true">🛰️</span>위성사진</a></div>
+      <div class="banner-actions"><a class="road" id="banner-road" href="#" target="_blank" rel="noopener"><span class="banner-btn-ico" aria-hidden="true">📷</span>로드뷰</a><a class="alt" id="banner-sat" href="#" target="_blank" rel="noopener"><span class="banner-btn-ico" aria-hidden="true">🛰️</span>위성사진</a></div><div class="banner-actions banner-actions-sub"><a id="banner-kakao" href="#" target="_blank" rel="noopener"><span class="banner-btn-ico" aria-hidden="true">🧭</span>카카오맵 연결</a></div>
     </div>
   </div>
   <div class="tabs-divider" aria-hidden="true"></div>
@@ -6512,7 +6513,8 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
 (function(){
   var BANNERS=[[1, "창이공영", "창신동 23-611"], [2, "창삼공영", "창신동 23-346"], [3, "숭인공영", "숭인동 57-18"], [4, "숭인도담공영", "숭인동 462"], [5, "효자공영", "효자동 68-1"], [6, "신교공영", "신교동 66"], [7, "동묘공영", "숭인동 277-8"], [8, "숭인2동", "종로65길 12-28"], [9, "창신1동", "창신1동주민센터"], [10, "창일공영", "창신동 82"], [11, "숭인1동", "숭인1동주민센터"], [12, "낙산공영", "창신동 23-343"], [13, "사직공영", "사직동 262-84"], [14, "백동공영", "동숭동 2-2"], [15, "동숭공영", "동숭동 31-35"], [16, "혜화동", "대학로 86 방송통신대학교"], [17, "혜화동", "혜화로 19-1"], [18, "명륜국제공영", "명륜1가 7-69"], [19, "선비재공영", "명륜1가 7-32"], [20, "명륜3가공영", "명륜3가 1-29"], [21, "인왕산길공영", "사직동 산1-11"], [22, "평창빛들공영", "평창동 260-4"], [23, "홍지공영", "홍지동 129-33"], [24, "가회동", "와룡동 2-84 인근"], [25, "삼청동", "삼청로 90-1"], [26, "옥인제1공영", "옥인동 47-16"], [27, "누상공영", "누상동 166-50"], [28, "행촌공영", "행촌동 210-35"], [29, "교남공영", "행촌동 1-53"], [30, "1~4가동", "삼일대로 30길 47"], [31, "서울예술고등학교 앞", ""], [32, "5~6가동", "5~6가동주민센터"], [33, "평창해누리공영", "평창동 462-3"], [34, "부암동", "세검정초등학교 앞"], [35, "가회동", "북촌로4길 재동초 앞"], [36, "부암공영", "부암동 369-15"], [37, "부암주민센터 앞", ""], [38, "사직동", "사직공원 교차로"], [39, "이화동", "이화동주민센터 앞"], [40, "혜화동", "성균관로 91 생활관 앞"]];
   var modal=document.getElementById('banner-modal');
-  var DONE_KEY='jongno-banner-done-v1'; var currentBanner=null;
+  var DONE_KEY='jongno-banner-done-v1'; var currentBanner=null; var undoArmed=false; var undoTimer=null;
+  function disarmUndo(){ undoArmed=false; if(undoTimer){ clearTimeout(undoTimer); undoTimer=null; } }
   function loadDone(){ try{ var v=JSON.parse(localStorage.getItem(DONE_KEY)||'[]'); return Array.isArray(v)?v:[]; }catch(e){ return []; } }
   function saveDone(v){ try{ localStorage.setItem(DONE_KEY,JSON.stringify(v)); }catch(e){} }
   function applyDone(){
@@ -6536,7 +6538,8 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
     var btn=document.getElementById('banner-done-btn');
     var isDone=currentBanner!==null&&done.indexOf(currentBanner)>=0;
     btn.classList.toggle('is-done',isDone);
-    btn.innerHTML=isDone?'<span class="banner-btn-ico" aria-hidden="true">↩️</span>게첩완료 해제':'<span class="banner-btn-ico" aria-hidden="true">✅</span>게첩완료';
+    btn.classList.toggle('is-confirm',isDone&&undoArmed);
+    btn.innerHTML=(isDone&&undoArmed)?'<span class="banner-btn-ico" aria-hidden="true">⚠️</span>정말 해제하려면 한 번 더 누르세요':(isDone?'<span class="banner-btn-ico" aria-hidden="true">↩️</span>게첩완료 해제 (두 번 눌러 해제)':'<span class="banner-btn-ico" aria-hidden="true">✅</span>게첩완료');
     var pct=done.length/40*100; var pctText=(pct%1===0?String(pct):pct.toFixed(1));
     var fill=document.getElementById('banner-progress-fill'); if(fill) fill.style.width=pct+'%';
     var label=document.getElementById('banner-progress-label'); if(label) label.textContent=done.length>=40?'🎉 40곳 전부 게첩완료! 수고하셨습니다':'게첩완료 '+done.length+'/40곳';
@@ -6552,13 +6555,20 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
   document.getElementById('banner-done-btn').addEventListener('click',function(){
     if(currentBanner===null) return;
     var done=loadDone(); var i=done.indexOf(currentBanner);
+    if(i>=0&&!undoArmed){
+      // 실수 방지: 해제 첫 번째 누름은 확인 상태로만 바꾸고, 두 번째 눌러야 해제된다.
+      undoArmed=true; applyDone();
+      undoTimer=setTimeout(function(){ disarmUndo(); applyDone(); },3500);
+      return;
+    }
+    disarmUndo();
     if(i>=0) done.splice(i,1); else done.push(currentBanner);
     saveDone(done); applyDone();
   });
   applyDone();
   function q(n,p,a){ return '서울특별시 종로구 '+((a&&a.indexOf('앞')<0&&a.indexOf('인근')<0&&a.indexOf('교차로')<0)?a:(p+' '+(a||''))).trim(); }
   function openBanner(n){
-    var b=BANNERS[n-1]; if(!b) return; currentBanner=n; applyDone();
+    var b=BANNERS[n-1]; if(!b) return; disarmUndo(); currentBanner=n; applyDone();
     var query=q(b[0],b[1],b[2]);
     document.getElementById('banner-sheet-title').textContent=b[0]+'. '+b[1]+(b[2]?' · '+b[2]:'');
     document.getElementById('banner-photo').src='banner/'+String(b[0]).padStart(2,'0')+'.svg';
@@ -6568,7 +6578,7 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
     document.getElementById('banner-sat').href='https://www.google.com/maps/@?api=1&map_action=map&query='+encodeURIComponent(query)+'&zoom=19&basemap=satellite';
     modal.hidden=false; document.body.style.overflow='hidden';
   }
-  function closeBanner(){ modal.hidden=true; document.body.style.overflow=''; document.getElementById('banner-mapframe').src='about:blank'; }
+  function closeBanner(){ disarmUndo(); modal.hidden=true; document.body.style.overflow=''; document.getElementById('banner-mapframe').src='about:blank'; }
   document.querySelectorAll('[data-banner]').forEach(function(el){ el.addEventListener('click',function(){ openBanner(Number(el.getAttribute('data-banner'))); }); });
   document.getElementById('banner-close').addEventListener('click',closeBanner);
   document.getElementById('banner-home').addEventListener('click',function(){ closeBanner(); var card=document.getElementById('banner-card'); if(card){ var y=card.getBoundingClientRect().top+window.scrollY-10; window.scrollTo({top:Math.max(0,y),behavior:'smooth'}); } else { window.scrollTo({top:0,behavior:'smooth'}); } });
