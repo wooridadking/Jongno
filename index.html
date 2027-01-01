@@ -6571,7 +6571,7 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
   function closeBanner(){ modal.hidden=true; document.body.style.overflow=''; document.getElementById('banner-mapframe').src='about:blank'; }
   document.querySelectorAll('[data-banner]').forEach(function(el){ el.addEventListener('click',function(){ openBanner(Number(el.getAttribute('data-banner'))); }); });
   document.getElementById('banner-close').addEventListener('click',closeBanner);
-  document.getElementById('banner-home').addEventListener('click',function(){ closeBanner(); window.scrollTo({top:0,behavior:'smooth'}); });
+  document.getElementById('banner-home').addEventListener('click',function(){ closeBanner(); var card=document.getElementById('banner-card'); if(card){ var y=card.getBoundingClientRect().top+window.scrollY-10; window.scrollTo({top:Math.max(0,y),behavior:'smooth'}); } else { window.scrollTo({top:0,behavior:'smooth'}); } });
   modal.addEventListener('click',function(e){ if(e.target===modal) closeBanner(); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!modal.hidden) closeBanner(); });
   var search=document.getElementById('banner-search');
