@@ -3603,6 +3603,8 @@ button,a{overflow-wrap:anywhere}
 .zl-title .zl-title-bay{color:#FF0000;font-weight:900;animation:zl-title-blink 1.8s ease-in-out infinite}
 .zl-road-badge{position:absolute;left:8px;top:8px;z-index:5;background:rgba(15,23,42,.85);color:#fff;font-size:13px;font-weight:900;letter-spacing:.02em;padding:4px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.55);pointer-events:none;white-space:nowrap}
 .zl-road-badge{top:auto;bottom:8px;font-size:12px;padding:3px 9px;max-width:62%;overflow:hidden;text-overflow:ellipsis}
+.zl-dir-badge{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);z-index:6;background:rgba(15,42,91,.94);color:#fff;font-size:15px;font-weight:900;line-height:1.3;letter-spacing:-.01em;text-align:center;padding:6px 18px;border-radius:999px;border:1.5px solid rgba(255,255,255,.95);pointer-events:none;white-space:nowrap;box-shadow:0 2px 8px rgba(15,23,42,.35)}
+.zl-stage.has-dir .zl-oneway-badge,.zl-modal-stage.has-dir .zl-oneway-badge{bottom:62px}
 @keyframes zl-title-blink{0%{opacity:1}50%{opacity:.35}100%{opacity:1}}
 @keyframes zl-num-blink-strong{0%{fill:#FF0000;opacity:1}50%{fill:#FF0000;opacity:.35}100%{fill:#FF0000;opacity:1}}
 .zl-dot-sel{animation:zl-dot-blink-strong .55s ease-in-out infinite alternate !important}
@@ -6395,23 +6397,6 @@ function zlBuild814(zi, z, P, selBay) {
     parts.push(`<g class="zl-bay zl-num-hit${isSel ? ' zl-bay-sel' : ''}" data-zl-bay="${zlEsc(p.b)}" data-zl-zi="${zi}">`
       + `<text class="zl-num${isSel ? ' zl-num-sel' : ''}" x="${zlFmt(q.x + off[0])}" y="${zlFmt(q.y + off[1])}" text-anchor="middle" font-size="9" font-weight="${isSel ? '900' : '700'}" fill="${isSel ? '#DC2626' : '#15803D'}" stroke="#FFFFFF" stroke-width="${isSel ? '2.4' : '1.8'}" paint-order="stroke" stroke-linejoin="round" style="font-family:inherit;cursor:pointer">${zlEsc(num)}</text></g>`);
   }
-  // 선택 구획 방향 표지 (북쪽 위 도면이라 왼쪽=서쪽, 오른쪽=동쪽)
-  if (selBay && focus) {
-    const sp = P.find(q => q.b === selBay);
-    if (sp) {
-      const dl = zlDirLabels(sp.lat, sp.lng, 0);
-      const dline1 = '← ' + dl.left, dline2 = dl.right + ' →';
-      const DFS = 8.2;
-      const dw = Math.min(W - 8, Math.max(zlPoiW(dline1, DFS), zlPoiW(dline2, DFS)) + 12), dh = 26;
-      const dcx = Math.max(dw / 2 + 4, Math.min(W - dw / 2 - 34, focus.x));
-      const dcy = dh / 2 + 4;
-      parts.push(`<g pointer-events="none"><title>방향 표지는 직선 방향 기준 추정입니다</title>`
-        + `<line x1="${zlFmt(focus.x)}" y1="${zlFmt(dcy + dh / 2)}" x2="${zlFmt(focus.x)}" y2="${zlFmt(Math.max(dcy + dh / 2 + 2, focus.y - 8))}" stroke="#DC2626" stroke-width="1.1" stroke-dasharray="2.5 2.5" opacity="0.55"/>`
-        + `<rect x="${zlFmt(dcx - dw / 2)}" y="${zlFmt(dcy - dh / 2)}" width="${zlFmt(dw)}" height="${dh}" rx="${dh / 2}" fill="#0F2A5B" fill-opacity="0.92" stroke="#FFFFFF" stroke-width="1"/>`
-        + `<text x="${zlFmt(dcx)}" y="${zlFmt(dcy - 6)}" text-anchor="middle" dominant-baseline="central" font-size="${DFS}" font-weight="900" fill="#FFFFFF" letter-spacing="-0.2" style="font-family:inherit">${zlEsc(dline1)}</text>`
-        + `<text x="${zlFmt(dcx)}" y="${zlFmt(dcy + 6)}" text-anchor="middle" dominant-baseline="central" font-size="${DFS}" font-weight="900" fill="#FFFFFF" letter-spacing="-0.2" style="font-family:inherit">${zlEsc(dline2)}</text></g>`);
-    }
-  }
   parts.push(`<rect x="0.6" y="0.6" width="${W - 1.2}" height="${H - 1.2}" rx="12" fill="none" stroke="#D5DEE9" stroke-width="1.2"/>`);
   parts.push(`</svg>`);
   return { W: W, H: H, svg: parts.join(''), rot: 0, segs: 1, corridor: true, focus: null, oneway: false, owFlip: false, nonRoad: false, oneSide: 0, note: '네이버 지도·항공뷰·거리뷰 기준 검토 · 사직로1길·사직로1가길 갈림길 실제 모양(북쪽 위) · 양방향 · 6·7 보도블록 구획 · ' };
@@ -6472,22 +6457,6 @@ function zlBuild314(zi, z, P, selBay) {
     const loff = num === '14' ? [-12, -6] : num === '15' ? [-12, 9] : [12, 3];
     parts.push(`<g class="zl-bay zl-num-hit${isSel ? ' zl-bay-sel' : ''}" data-zl-bay="${zlEsc(p.b)}" data-zl-zi="${zi}">`
       + `<text class="zl-num${isSel ? ' zl-num-sel' : ''}" x="${zlFmt(q.x + loff[0])}" y="${zlFmt(q.y + loff[1])}" text-anchor="middle" font-size="9" font-weight="${isSel ? '900' : '700'}" fill="${isSel ? '#DC2626' : '#15803D'}" stroke="#FFFFFF" stroke-width="${isSel ? '2.4' : '1.8'}" paint-order="stroke" stroke-linejoin="round" style="font-family:inherit;cursor:pointer">${zlEsc(num)}</text></g>`);
-  }
-  if (selBay && focus) {
-    const sp = P.find(q => q.b === selBay);
-    if (sp) {
-      const dl = zlDirLabels(sp.lat, sp.lng, 0);
-      const dline1 = '← ' + dl.left, dline2 = dl.right + ' →';
-      const DFS = 8.2;
-      const dw = Math.min(W - 8, Math.max(zlPoiW(dline1, DFS), zlPoiW(dline2, DFS)) + 12), dh = 26;
-      const dcx = Math.max(dw / 2 + 4, Math.min(W - dw / 2 - 34, focus.x));
-      const dcy = dh / 2 + 4;
-      parts.push(`<g pointer-events="none"><title>방향 표지는 직선 방향 기준 추정입니다</title>`
-        + `<line x1="${zlFmt(focus.x)}" y1="${zlFmt(dcy + dh / 2)}" x2="${zlFmt(focus.x)}" y2="${zlFmt(Math.max(dcy + dh / 2 + 2, focus.y - 8))}" stroke="#DC2626" stroke-width="1.1" stroke-dasharray="2.5 2.5" opacity="0.55"/>`
-        + `<rect x="${zlFmt(dcx - dw / 2)}" y="${zlFmt(dcy - dh / 2)}" width="${zlFmt(dw)}" height="${dh}" rx="${dh / 2}" fill="#0F2A5B" fill-opacity="0.92" stroke="#FFFFFF" stroke-width="1"/>`
-        + `<text x="${zlFmt(dcx)}" y="${zlFmt(dcy - 6)}" text-anchor="middle" dominant-baseline="central" font-size="${DFS}" font-weight="900" fill="#FFFFFF" letter-spacing="-0.2" style="font-family:inherit">${zlEsc(dline1)}</text>`
-        + `<text x="${zlFmt(dcx)}" y="${zlFmt(dcy + 6)}" text-anchor="middle" dominant-baseline="central" font-size="${DFS}" font-weight="900" fill="#FFFFFF" letter-spacing="-0.2" style="font-family:inherit">${zlEsc(dline2)}</text></g>`);
-    }
   }
   parts.push(`<rect x="0.6" y="0.6" width="${W - 1.2}" height="${H - 1.2}" rx="12" fill="none" stroke="#D5DEE9" stroke-width="1.2"/>`);
   parts.push(`</svg>`);
@@ -6562,22 +6531,6 @@ function zlBuild129(zi, z, P, selBay) {
     const off = labelOff[num] || [0, 12];
     parts.push(`<g class="zl-bay zl-num-hit${isSel ? ' zl-bay-sel' : ''}" data-zl-bay="${zlEsc(p.b)}" data-zl-zi="${zi}">`
       + `<text class="zl-num${isSel ? ' zl-num-sel' : ''}" x="${zlFmt(q.x + off[0])}" y="${zlFmt(q.y + off[1])}" text-anchor="middle" font-size="9" font-weight="${isSel ? '900' : '700'}" fill="${isSel ? '#DC2626' : '#15803D'}" stroke="#FFFFFF" stroke-width="${isSel ? '2.4' : '1.8'}" paint-order="stroke" stroke-linejoin="round" style="font-family:inherit;cursor:pointer">${zlEsc(num)}</text></g>`);
-  }
-  if (selBay && focus) {
-    const sp = P.find(q => q.b === selBay);
-    if (sp) {
-      const dl = zlDirLabels(sp.lat, sp.lng, 0);
-      const dline1 = '← ' + dl.left, dline2 = dl.right + ' →';
-      const DFS = 8.2;
-      const dw = Math.min(W - 8, Math.max(zlPoiW(dline1, DFS), zlPoiW(dline2, DFS)) + 12), dh = 26;
-      const dcx = Math.max(dw / 2 + 4, Math.min(W - dw / 2 - 34, focus.x));
-      const dcy = dh / 2 + 4;
-      parts.push(`<g pointer-events="none"><title>방향 표지는 직선 방향 기준 추정입니다</title>`
-        + `<line x1="${zlFmt(focus.x)}" y1="${zlFmt(dcy + dh / 2)}" x2="${zlFmt(focus.x)}" y2="${zlFmt(Math.max(dcy + dh / 2 + 2, focus.y - 8))}" stroke="#DC2626" stroke-width="1.1" stroke-dasharray="2.5 2.5" opacity="0.55"/>`
-        + `<rect x="${zlFmt(dcx - dw / 2)}" y="${zlFmt(dcy - dh / 2)}" width="${zlFmt(dw)}" height="${dh}" rx="${dh / 2}" fill="#0F2A5B" fill-opacity="0.92" stroke="#FFFFFF" stroke-width="1"/>`
-        + `<text x="${zlFmt(dcx)}" y="${zlFmt(dcy - 6)}" text-anchor="middle" dominant-baseline="central" font-size="${DFS}" font-weight="900" fill="#FFFFFF" letter-spacing="-0.2" style="font-family:inherit">${zlEsc(dline1)}</text>`
-        + `<text x="${zlFmt(dcx)}" y="${zlFmt(dcy + 6)}" text-anchor="middle" dominant-baseline="central" font-size="${DFS}" font-weight="900" fill="#FFFFFF" letter-spacing="-0.2" style="font-family:inherit">${zlEsc(dline2)}</text></g>`);
-    }
   }
   parts.push(`<rect x="0.6" y="0.6" width="${W - 1.2}" height="${H - 1.2}" rx="12" fill="none" stroke="#D5DEE9" stroke-width="1.2"/>`);
   parts.push(`</svg>`);
@@ -6791,7 +6744,7 @@ function zlBuildZone(zi, selBay) {
   // (배지·표지가 POI 칩·구획번호 글자 위에 겹치지 않게 도면 안에 자리를 확보)
   const adjRoads = zlAdjRoads(z);
   const adjBand = adjRoads.length ? 30 : 0; // 인접도로 띠 (위·아래)
-  const topExtra = (selBay ? 30 : 16) + adjBand;
+  const topExtra = (selBay ? 42 : 16) + adjBand;
   const botExtra = ((owInfo && !nonRoad) ? 46 : (z.l ? 16 : 0)) + adjBand;
   const Hv = Math.ceil(gMaxY - gMinY + 2 * ZL_PADY + topExtra + botExtra);
   const yShift = ZL_PADY - gMinY + topExtra;
@@ -7027,25 +6980,6 @@ function zlBuildZone(zi, selBay) {
     }
   }
 
-  // 6) 선택 구획 위 방향 표지 (방향 문구 + ← → 기호, 직선 방향 기준 추정)
-  if (selBay && focus) {
-    const sp = P.find(q => q.b === selBay);
-    if (sp) {
-      const dl = zlDirLabels(sp.lat, sp.lng, rot);
-      const dline1 = '← ' + dl.left;
-      const dline2 = dl.right + ' →';
-      const DFS = 8.2;
-      const dw = Math.min(Wv - 8, Math.max(zlPoiW(dline1, DFS), zlPoiW(dline2, DFS)) + 12), dh = 26;
-      // 좌상단 도로명 배지(HTML 오버레이)와 겹치지 않게 표지 왼쪽 끝을 배지 오른쪽으로 민다
-      const dcx = Math.max(dw / 2 + 4, Math.min(Wv - dw / 2 - 34, focus.x));
-      const dcy = dh / 2 + 4;
-      parts.push(`<g pointer-events="none"><title>${nonRoad ? '도로가 아닌 곳이라 방향 표지는 방위 기준 추정입니다' : '방향 표지는 직선 방향 기준 추정입니다'}</title>`
-        + `<line x1="${zlFmt(focus.x)}" y1="${zlFmt(dcy + dh / 2)}" x2="${zlFmt(focus.x)}" y2="${zlFmt(Math.max(dcy + dh / 2 + 2, focus.y - 8))}" stroke="#DC2626" stroke-width="1.1" stroke-dasharray="2.5 2.5" opacity="0.55"/>`
-        + `<rect x="${zlFmt(dcx - dw / 2)}" y="${zlFmt(dcy - dh / 2)}" width="${zlFmt(dw)}" height="${dh}" rx="${dh / 2}" fill="#0F2A5B" fill-opacity="0.92" stroke="#FFFFFF" stroke-width="1"/>`
-        + `<text x="${zlFmt(dcx)}" y="${zlFmt(dcy - 6)}" text-anchor="middle" dominant-baseline="central" font-size="${DFS}" font-weight="900" fill="#FFFFFF" letter-spacing="-0.2" style="font-family:inherit">${zlEsc(dline1)}</text>`
-        + `<text x="${zlFmt(dcx)}" y="${zlFmt(dcy + 6)}" text-anchor="middle" dominant-baseline="central" font-size="${DFS}" font-weight="900" fill="#FFFFFF" letter-spacing="-0.2" style="font-family:inherit">${zlEsc(dline2)}</text></g>`);
-    }
-  }
 
   parts.push(`<rect x="0.6" y="0.6" width="${Wv - 1.2}" height="${Hv - 1.2}" rx="12" fill="none" stroke="#D5DEE9" stroke-width="1.2"/>`);
   parts.push(`</svg>`);
@@ -7093,8 +7027,16 @@ function zlPanBarHtml() {
 function zlLayoutHtml(zi, opts) {
   opts = opts || {};
   const selBay = opts.selBay || null;
-  const res = zlFlipDiagramVertical(zlBuildZone(zi, selBay));
-  if (!res) return '';
+  const res0 = zlBuildZone(zi, selBay);
+  if (!res0) return '';
+  const rot0 = res0.rot || 0;
+  const res = zlFlipDiagramVertical(res0);
+  let dirBadge = '';
+  if (selBay && BAY_LL[selBay]) {
+    const pr = BAY_LL[selBay].split(',');
+    const dl = zlDirLabels(parseFloat(pr[0]), parseFloat(pr[1]), rot0);
+    dirBadge = `<div class="zl-dir-badge" title="방향 표지는 직선 방향 기준 추정입니다">← ${zlEsc(dl.left)}<br>${zlEsc(dl.right)} →</div>`;
+  }
   const z = ZONES[zi];
   const rot = Math.round((res.rot || 0) * 10) / 10;
   const title = `📍 ${zlEsc(z.n)} 위치 도면` + (selBay ? ` · ${zlEsc(selBay)}` : '');
@@ -7107,7 +7049,7 @@ function zlLayoutHtml(zi, opts) {
     + `<button type="button" class="zl-btn zl-wide" data-zl-act="reset">초기화</button>`
     + `<button type="button" class="zl-btn zl-wide" data-zl-act="full">전체화면</button>`
     + `</span></div>`
-    + `<div class="zl-stage" data-zi="${zi}" data-w="${res.W}" data-h="${res.H}"${focusAttr}><div class="zl-pan">${res.svg}</div>`
+    + `<div class="zl-stage${dirBadge ? ' has-dir' : ''}" data-zi="${zi}" data-w="${res.W}" data-h="${res.H}"${focusAttr}><div class="zl-pan">${res.svg}</div>` + dirBadge
     + (res.oneway ? `<div class="zl-oneway-badge" title="차량 진입(왼쪽) → 진출(오른쪽)">일방통행 →</div>` : '')
     + `<div class="zl-north" aria-hidden="true"><svg viewBox="0 0 30 30" width="26" height="26"><circle cx="15" cy="15" r="14" fill="#0F2A5B" stroke="#FFFFFF" stroke-width="1.5"/><g transform="rotate(${rot} 15 15)"><path d="M15 5.5 L19.5 16 L15 13.6 L10.5 16 Z" fill="#FFFFFF"/></g><text x="15" y="24.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="#FFFFFF" style="font-family:inherit">N</text></svg></div>`
     +(zlRoadLabel(z) ? `<div class="zl-road-badge">${res.nonRoad ? '🅿️' : '🛣️'} ${zlEsc(zlRoadLabel(z))}</div>` : '')
@@ -7412,6 +7354,7 @@ function zlLayoutHtml(zi, opts) {
     const title = titleEl ? titleEl.textContent : '📍 위치 도면';
     const northEl = stage.querySelector('.zl-north');
     const owBadgeEl = stage.querySelector('.zl-oneway-badge');
+    const dirBadgeEl = stage.querySelector('.zl-dir-badge');
     const legendEl = layout ? layout.querySelector('.zl-legend') : null;
     const legendHtml = legendEl ? legendEl.innerHTML : '녹색 숫자=구획 뒷자리 · 작은 점=구획 위치 · 가로로 밀기/확대';
     const m = document.createElement('div');
@@ -7420,7 +7363,8 @@ function zlLayoutHtml(zi, opts) {
     m.setAttribute('aria-modal', 'true');
     m.innerHTML = '<div class="zl-modal-head"><span class="zl-modal-title">' + escapeHtml(title) + '</span>'
       + '<button type="button" class="zl-btn zl-wide zl-mclose" data-zl-mclose="1" aria-label="전체화면 닫기">✕ 닫기</button></div>'
-      + '<div class="zl-modal-stage" data-w="' + stage.dataset.w + '" data-h="' + stage.dataset.h + '" data-zi="' + (stage.dataset.zi || '') + '" data-modal="1"' + (stage.dataset.focusX ? ' data-focus-x="' + stage.dataset.focusX + '"' : '') + '><div class="zl-pan">' + svg.outerHTML.replace(/zlx-/g, 'zlmx-').replace(/zlclip-/g, 'zlmclip-') + '</div>'
+      + '<div class="zl-modal-stage' + (dirBadgeEl ? ' has-dir' : '') + '" data-w="' + stage.dataset.w + '" data-h="' + stage.dataset.h + '" data-zi="' + (stage.dataset.zi || '') + '" data-modal="1"' + (stage.dataset.focusX ? ' data-focus-x="' + stage.dataset.focusX + '"' : '') + '><div class="zl-pan">' + svg.outerHTML.replace(/zlx-/g, 'zlmx-').replace(/zlclip-/g, 'zlmclip-') + '</div>'
+      + (dirBadgeEl ? '<div class="zl-dir-badge">' + dirBadgeEl.innerHTML + '</div>' : '')
       + (owBadgeEl ? '<div class="zl-oneway-badge" title="차량 진입(왼쪽) → 진출(오른쪽)">' + owBadgeEl.textContent + '</div>' : '')
       + '<div class="zl-north" aria-hidden="true">' + (northEl ? northEl.innerHTML : '') + '</div></div>'
       + zlPanBarHtml()
