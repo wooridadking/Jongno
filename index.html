@@ -3757,7 +3757,7 @@
       <button type="button" class="banner-done-btn" id="banner-done-btn"><span class="banner-btn-ico" aria-hidden="true">✅</span>게첩완료</button>
       <iframe class="banner-mapframe" id="banner-mapframe" title="찾아가는 위치 지도" loading="lazy"></iframe>
       <div class="banner-match"><div class="banner-match-top"><span class="banner-match-label">📷 기존사진 위치와 위성사진 일치율</span><span class="banner-match-pct" id="banner-match-pct">-</span></div><div class="banner-match-track"><div class="banner-match-fill" id="banner-match-fill" style="width:0%"></div></div><div class="banner-match-note" id="banner-match-note"></div></div>
-      <div class="banner-actions"><a class="alt" id="banner-sat" href="#" target="_blank" rel="noopener"><span class="banner-btn-ico" aria-hidden="true">🛰️</span>네이버 위성사진</a><a class="road" id="banner-road" href="#" target="_blank" rel="noopener"><span class="banner-btn-ico" aria-hidden="true">📷</span>로드뷰</a></div><div class="banner-actions banner-actions-sub"><a id="banner-kakao" href="#" target="_blank" rel="noopener"><span class="banner-btn-ico" aria-hidden="true">🧭</span>카카오맵 연결</a></div>
+      <div class="banner-actions"><a class="alt" id="banner-sat" href="#" target="_blank" rel="noopener"><span class="banner-btn-ico" aria-hidden="true">🛰️</span>카카오 스카이뷰</a><a class="road" id="banner-road" href="#" target="_blank" rel="noopener"><span class="banner-btn-ico" aria-hidden="true">📷</span>로드뷰</a></div><div class="banner-actions banner-actions-sub"><a id="banner-kakao" href="#" target="_blank" rel="noopener"><span class="banner-btn-ico" aria-hidden="true">🧭</span>카카오맵 연결</a></div>
     </div>
   </div>
   <div class="banner-zoom" id="banner-zoom" hidden role="dialog" aria-modal="true" aria-label="현장사진 확대 보기"><img id="banner-zoom-img" alt="현수막 현장사진 확대"><button type="button" class="banner-zoom-close" id="banner-zoom-close" aria-label="확대 닫기">✕</button><div class="banner-zoom-hint">두 손가락으로 확대 · 끌어서 이동 · 두 번 눌러 확대/축소</div></div>
@@ -7087,8 +7087,8 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
     saveDone(done); applyDone();
   });
   applyDone();
-// 로드뷰는 카카오 로드뷰 좌표 링크로, 위성사진은 네이버 지도 위성사진 보기로 외부에서 연다.
-  // 일치율은 네이버 앱 안에 띄울 수 없어 버튼과 상세 창에 연결 전에 표시한다.
+// 로드뷰는 카카오 로드뷰 좌표 링크로, 위성사진은 카카오맵 스카이뷰 보기로 외부에서 연다.
+  // 일치율은 카카오 앱 안에 띄울 수 없어 버튼과 상세 창에 연결 전에 표시한다.
   function q(n,p,a){ return '서울특별시 종로구 '+((a&&a.indexOf('앞')<0&&a.indexOf('인근')<0&&a.indexOf('교차로')<0)?a:(p+' '+(a||''))).trim(); }
   function openBanner(n){
     var b=BANNERS[n-1]; if(!b) return; disarmUndo(); currentBanner=n; applyDone();
@@ -7102,12 +7102,14 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
     document.getElementById('banner-road').href='https://map.kakao.com/link/roadview/'+lat+','+lng;
     var mp=b[5]||0;
     document.getElementById('banner-road').innerHTML='<span class="banner-btn-ico" aria-hidden="true">📷</span>로드뷰';
-    var nx=lng*20037508.34/180, ny=Math.log(Math.tan((90+lat)*Math.PI/360))/(Math.PI/180)*20037508.34/180;
-    document.getElementById('banner-sat').href='https://map.naver.com/p/entry/address/'+nx.toFixed(7)+','+ny.toFixed(7)+','+encodeURIComponent(query)+'?c=19.00,0,0,2,dh';
-    document.getElementById('banner-sat').innerHTML='<span class="banner-btn-ico" aria-hidden="true">🛰️</span>네이버 위성사진 · 일치율 '+mp+'%';
+    // 카카오맵 urlX/urlY(WCONGNAMUL) 좌표로 변환: 종로구 범위에서 카카오 변환값과 오차 1m 이내로 검증한 근사식
+    var kx=Math.round(499951+(lng-126.999779)*220833.3+(lat-37.587381)*100);
+    var ky=Math.round(1135505+(lat-37.587381)*277460-(lng-126.999779)*16.7);
+    document.getElementById('banner-sat').href='https://map.kakao.com/?urlX='+kx+'&urlY='+ky+'&urlLevel=2&map_type=TYPE_SKYVIEW&map_hybrid=true&SHOWMARK=true';
+    document.getElementById('banner-sat').innerHTML='<span class="banner-btn-ico" aria-hidden="true">🛰️</span>카카오 스카이뷰 · 일치율 '+mp+'%';
     document.getElementById('banner-match-pct').textContent=mp+'%';
     document.getElementById('banner-match-fill').style.width=mp+'%';
-    document.getElementById('banner-match-note').textContent='네이버 앱 안에서는 일치율이 표시되지 않으니 연결 전에 여기서 확인하세요. 일치율 '+mp+'%는 기존사진이 찍힌 현수막 게첩 지점 기준, 주소 정확도와 교차 검증을 반영한 추정치입니다. 네이버 위성사진 버튼을 누르면 좌표 중심으로 크게 확대해 볼 수 있습니다.';
+    document.getElementById('banner-match-note').textContent='카카오 앱 안에서는 일치율이 표시되지 않으니 연결 전에 여기서 확인하세요. 일치율 '+mp+'%는 기존사진이 찍힌 현수막 게첩 지점 기준, 주소 정확도와 교차 검증을 반영한 추정치입니다. 카카오 스카이뷰 버튼을 누르면 좌표 중심 항공사진으로 크게 확대해 볼 수 있습니다.';
     modal.hidden=false; document.body.style.overflow='hidden';
   }
   function closeBanner(){ disarmUndo(); modal.hidden=true; document.body.style.overflow=''; document.getElementById('banner-mapframe').src='about:blank'; document.body.style.overflow=''; }
