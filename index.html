@@ -3619,6 +3619,23 @@
 .banner-done-btn.is-done{background:linear-gradient(145deg,#E7ECF2,#CBD5E1);border-color:#A8B7C9;color:#64748B;box-shadow:0 8px 16px -9px rgba(100,116,139,.7),inset 0 1.5px 0 #fff;text-shadow:none}
 .banner-done-btn.is-done::after{display:none}
 .banner-done-btn.is-confirm{background:linear-gradient(145deg,#FCA5A5,#DC2626 58%,#B91C1C);border-color:#991B1B;color:#fff;font-size:15.5px;box-shadow:0 13px 24px -9px rgba(220,38,38,.85),inset 0 1.5px 0 rgba(255,255,255,.55);text-shadow:0 1.5px 3px rgba(0,0,0,.3)}
+
+.banner-photo-wrap{position:relative;margin-top:12px;cursor:zoom-in;-webkit-tap-highlight-color:transparent}
+.banner-photo-wrap .banner-photo{margin-top:0}
+.banner-photo-zoom{position:absolute;right:10px;bottom:10px;padding:6px 11px;border-radius:999px;background:rgba(2,6,23,.72);color:#fff;font-size:12px;font-weight:900;box-shadow:0 4px 12px rgba(0,0,0,.4);pointer-events:none}
+.banner-match{margin-top:12px;padding:11px 13px;border-radius:16px;background:linear-gradient(145deg,#FFF7ED,#FFEDD5);border:1.5px solid #FDBA74;box-shadow:0 8px 18px -10px rgba(194,65,12,.55)}
+.banner-match-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.banner-match-label{font-size:13.5px;font-weight:900;color:#9A3412;line-height:1.35}
+.banner-match-pct{flex:0 0 auto;font-size:24px;font-weight:900;color:#EA580C;letter-spacing:-1px;line-height:1}
+.banner-match-track{height:9px;margin-top:8px;border-radius:999px;background:rgba(154,52,18,.16);overflow:hidden}
+.banner-match-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#F97316,#DC2626);transition:width .45s cubic-bezier(.22,1,.36,1)}
+.banner-match-note{margin-top:7px;font-size:11px;font-weight:700;color:#9A3412;line-height:1.45;opacity:.85}
+.banner-zoom{position:fixed;inset:0;z-index:1200;background:rgba(0,0,0,.96);display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none}
+.banner-zoom[hidden]{display:none}
+.banner-zoom img{max-width:100%;max-height:100%;user-select:none;-webkit-user-drag:none;will-change:transform}
+.banner-zoom-close{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);right:14px;z-index:2;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.16);color:#fff;font-size:20px;font-weight:900;cursor:pointer}
+.banner-zoom-hint{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);transform:translateX(-50%);padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;font-size:12px;font-weight:800;white-space:nowrap;pointer-events:none}
+@media(prefers-color-scheme:dark){.banner-match{background:linear-gradient(145deg,#2A1A10,#241407);border-color:#7C3A12}.banner-match-label,.banner-match-note{color:#FDBA74}}
 @media(max-width:430px){.banner-title{font-size:16.5px}.banner-place{font-size:11px}.banner-addr{font-size:9px}.banner-actions a{font-size:14.5px}}
 @media(prefers-reduced-motion:reduce){.banner-sheet,.banner-done-btn::after{animation:none}.banner-item,.banner-actions a,.banner-done-btn{transition:none}}
 @media(prefers-color-scheme:dark){.banner-card{background:linear-gradient(180deg,#16233A,#101A2C);border-color:#2B3D5C}.banner-search{background-color:#1E293B;color:#F8FAFC;border-color:#3B4F6E}.banner-item{background:linear-gradient(180deg,#22314C,#1B2942);border-color:#33465F}.banner-place{color:#F8FAFC}.banner-addr{color:#9FB2CB}.banner-sheet{background:linear-gradient(180deg,#18263F,#111C2E)}.banner-sheet-title{color:#DCE9FD}}
@@ -3742,12 +3759,14 @@
   <div class="banner-modal" id="banner-modal" hidden role="dialog" aria-modal="true" aria-label="현수막 위치 상세">
     <div class="banner-sheet">
       <div class="banner-sheet-head"><div class="banner-sheet-title" id="banner-sheet-title"></div><button type="button" class="banner-home" id="banner-home" aria-label="홈으로 돌아가기">🏠 홈으로</button><button type="button" class="banner-close" id="banner-close" aria-label="닫기">✕</button></div>
-      <img class="banner-photo" id="banner-photo" alt="현수막 현장사진">
+      <div class="banner-photo-wrap" id="banner-photo-wrap" role="button" tabindex="0" aria-label="현장사진 확대 보기"><img class="banner-photo" id="banner-photo" alt="현수막 현장사진"><span class="banner-photo-zoom">🔍 사진 확대</span></div>
       <button type="button" class="banner-done-btn" id="banner-done-btn"><span class="banner-btn-ico" aria-hidden="true">✅</span>게첩완료</button>
       <iframe class="banner-mapframe" id="banner-mapframe" title="찾아가는 위치 지도" loading="lazy"></iframe>
+      <div class="banner-match" id="banner-match"><div class="banner-match-top"><div class="banner-match-label">📷 기존사진 위치와 로드뷰 일치율</div><div class="banner-match-pct" id="banner-match-pct">-</div></div><div class="banner-match-track"><div class="banner-match-fill" id="banner-match-fill"></div></div><div class="banner-match-note" id="banner-match-note"></div></div>
       <div class="banner-actions"><a class="road" id="banner-road" href="#" target="_blank" rel="noopener"><span class="banner-btn-ico" aria-hidden="true">📷</span>로드뷰</a><a class="alt" id="banner-sat" href="#" target="_blank" rel="noopener"><span class="banner-btn-ico" aria-hidden="true">🛰️</span>위성사진</a></div><div class="banner-actions banner-actions-sub"><a id="banner-kakao" href="#" target="_blank" rel="noopener"><span class="banner-btn-ico" aria-hidden="true">🧭</span>카카오맵 연결</a></div>
     </div>
   </div>
+  <div class="banner-zoom" id="banner-zoom" hidden role="dialog" aria-modal="true" aria-label="현장사진 확대 보기"><img id="banner-zoom-img" alt="현수막 현장사진 확대"><button type="button" class="banner-zoom-close" id="banner-zoom-close" aria-label="확대 닫기">✕</button><div class="banner-zoom-hint">두 손가락으로 확대 · 끌어서 이동 · 두 번 눌러 확대/축소</div></div>
   <div class="tabs-divider" aria-hidden="true"></div>
   <nav class="tabs" role="tablist" aria-label="메뉴">
     <button class="tab-btn active" data-tab="zones" type="button" role="tab" aria-selected="true">
@@ -7023,7 +7042,7 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
 </script>
 <script>
 (function(){
-  var BANNERS=[[1, "창이공영", "창신동 23-611", 37.577605, 127.010329], [2, "창삼공영", "창신동 23-346", 37.576307, 127.012534], [3, "숭인공영", "숭인동 57-18", 37.577273, 127.016791], [4, "숭인도담공영", "숭인동 462", 37.578415, 127.021535], [5, "효자공영", "효자동 68-1", 37.583076, 126.970744], [6, "신교공영", "신교동 66", 37.58409, 126.969819], [7, "동묘공영", "숭인동 277-8", 37.573305, 127.018878], [8, "숭인2동", "종로65길 12-28", 37.575377, 127.020791], [9, "창신1동", "창신1동주민센터", 37.570719, 127.016343], [10, "창일공영", "창신동 82", 37.574876, 127.015057], [11, "숭인1동", "숭인1동주민센터", 37.577823, 127.015628], [12, "낙산공영", "창신동 23-343", 37.577389, 127.012232], [13, "사직공영", "사직동 262-84", 37.574672, 126.966512], [14, "백동공영", "동숭동 2-2", 37.584354, 127.005263], [15, "동숭공영", "동숭동 31-35", 37.580146, 127.005169], [16, "혜화동", "대학로 86 방송통신대학교", 37.579513, 127.002977], [17, "혜화동", "혜화로 19-1", 37.587381, 126.999779], [18, "명륜국제공영", "명륜1가 7-69", 37.590404, 126.996693], [19, "선비재공영", "명륜1가 7-32", 37.588801, 126.996609], [20, "명륜3가공영", "명륜3가 1-29", 37.589122, 126.994133], [21, "인왕산길공영", "사직동 산1-11", 37.576973, 126.964851], [22, "평창빛들공영", "평창동 260-4", 37.602851, 126.968091], [23, "홍지공영", "홍지동 129-33", 37.597665, 126.960204], [24, "가회동", "와룡동 2-84 인근", 37.579928, 126.989272], [25, "삼청동", "삼청로 90-1", 37.583443, 126.981995], [26, "옥인제1공영", "옥인동 47-16", 37.582689, 126.967293], [27, "누상공영", "누상동 166-50", 37.580288, 126.964584], [28, "행촌공영", "행촌동 210-35", 37.575305, 126.963077], [29, "교남공영", "행촌동 1-53", 37.572755, 126.963927], [30, "1~4가동", "삼일대로 30길 47", 37.574492, 126.990233], [31, "서울예술고등학교 앞", "", 37.604863, 126.969694], [32, "5~6가동", "5~6가동주민센터", 37.572061, 127.005031], [33, "평창해누리공영", "평창동 462-3", 37.612545, 126.974809], [34, "부암동", "세검정초등학교 앞", 37.603472, 126.960996], [35, "가회동", "북촌로4길 재동초 앞", 37.579623, 126.986096], [36, "부암공영", "부암동 369-15", 37.593077, 126.960638], [37, "부암주민센터 앞", "", 37.592411, 126.964065], [38, "사직동", "사직공원 교차로", 37.575601, 126.967727], [39, "이화동", "이화동주민센터 앞", 37.57698, 127.004346], [40, "혜화동", "성균관로 91 생활관 앞", 37.590461, 126.998799]];
+  var BANNERS=[[1, "창이공영", "창신동 23-611", 37.577605, 127.010329, 93], [2, "창삼공영", "창신동 23-346", 37.576307, 127.012534, 90], [3, "숭인공영", "숭인동 57-18", 37.577273, 127.016791, 90], [4, "숭인도담공영", "숭인동 462", 37.578415, 127.021535, 91], [5, "효자공영", "효자동 68-1", 37.583076, 126.970744, 89], [6, "신교공영", "신교동 66", 37.58409, 126.969819, 89], [7, "동묘공영", "숭인동 277-8", 37.573305, 127.018878, 86], [8, "숭인2동", "종로65길 12-28", 37.575377, 127.020791, 90], [9, "창신1동", "창신1동주민센터", 37.570719, 127.016343, 87], [10, "창일공영", "창신동 82", 37.574876, 127.015057, 90], [11, "숭인1동", "숭인1동주민센터", 37.577823, 127.015628, 90], [12, "낙산공영", "창신동 23-343", 37.577389, 127.012232, 90], [13, "사직공영", "사직동 262-84", 37.574672, 126.966512, 90], [14, "백동공영", "동숭동 2-2", 37.584354, 127.005263, 89], [15, "동숭공영", "동숭동 31-35", 37.580146, 127.005169, 89], [16, "혜화동", "대학로 86 방송통신대학교", 37.579513, 127.002977, 80], [17, "혜화동", "혜화로 19-1", 37.587381, 126.999779, 92], [18, "명륜국제공영", "명륜1가 7-69", 37.590404, 126.996693, 90], [19, "선비재공영", "명륜1가 7-32", 37.588801, 126.996609, 90], [20, "명륜3가공영", "명륜3가 1-29", 37.589122, 126.994133, 90], [21, "인왕산길공영", "사직동 산1-11", 37.576973, 126.964851, 85], [22, "평창빛들공영", "평창동 260-4", 37.602851, 126.968091, 87], [23, "홍지공영", "홍지동 129-33", 37.597665, 126.960204, 88], [24, "가회동", "와룡동 2-84 인근", 37.579928, 126.989272, 72], [25, "삼청동", "삼청로 90-1", 37.583443, 126.981995, 90], [26, "옥인제1공영", "옥인동 47-16", 37.582689, 126.967293, 89], [27, "누상공영", "누상동 166-50", 37.580288, 126.964584, 89], [28, "행촌공영", "행촌동 210-35", 37.575305, 126.963077, 89], [29, "교남공영", "행촌동 1-53", 37.572755, 126.963927, 89], [30, "1~4가동", "삼일대로 30길 47", 37.574492, 126.990233, 89], [31, "서울예술고등학교 앞", "", 37.604863, 126.969694, 78], [32, "5~6가동", "5~6가동주민센터", 37.572061, 127.005031, 87], [33, "평창해누리공영", "평창동 462-3", 37.612545, 126.974809, 92], [34, "부암동", "세검정초등학교 앞", 37.603472, 126.960996, 78], [35, "가회동", "북촌로4길 재동초 앞", 37.579623, 126.986096, 80], [36, "부암공영", "부암동 369-15", 37.593077, 126.960638, 88], [37, "부암주민센터 앞", "", 37.592411, 126.964065, 82], [38, "사직동", "사직공원 교차로", 37.575601, 126.967727, 75], [39, "이화동", "이화동주민센터 앞", 37.57698, 127.004346, 88], [40, "혜화동", "성균관로 91 생활관 앞", 37.590461, 126.998799, 84]];
   var modal=document.getElementById('banner-modal');
   var DONE_KEY='jongno-banner-done-v1'; var currentBanner=null; var undoArmed=false; var undoTimer=null;
   function disarmUndo(){ undoArmed=false; if(undoTimer){ clearTimeout(undoTimer); undoTimer=null; } }
@@ -7085,6 +7104,11 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
     document.getElementById('banner-mapframe').src='https://maps.google.com/maps?q='+lat+','+lng+'&z=17&output=embed';
     document.getElementById('banner-kakao').href='https://map.kakao.com/link/map/'+encodeURIComponent(b[1])+','+lat+','+lng;
     document.getElementById('banner-road').href='https://map.kakao.com/link/roadview/'+lat+','+lng;
+    var mp=b[5]||0;
+    document.getElementById('banner-match-pct').textContent=mp+'%';
+    document.getElementById('banner-match-fill').style.width=mp+'%';
+    document.getElementById('banner-match-note').textContent='기존사진이 찍힌 현수막 게첩 지점을 기준으로, 로드뷰가 열리는 가장 가까운 도로 위치와의 일치 추정치입니다. 로드뷰를 돌리면 이 지점 부근이 보입니다.';
+    document.getElementById('banner-road').innerHTML='<span class="banner-btn-ico" aria-hidden="true">📷</span>로드뷰 · 일치율 '+mp+'%';
     document.getElementById('banner-sat').href='https://www.google.com/maps/@?api=1&map_action=map&center='+lat+','+lng+'&zoom=19&basemap=satellite';
     modal.hidden=false; document.body.style.overflow='hidden';
   }
@@ -7094,6 +7118,46 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
   document.getElementById('banner-home').addEventListener('click',function(){ closeBanner(); var card=document.getElementById('banner-card'); if(card){ var y=card.getBoundingClientRect().top+window.scrollY-10; window.scrollTo({top:Math.max(0,y),behavior:'smooth'}); } else { window.scrollTo({top:0,behavior:'smooth'}); } });
   modal.addEventListener('click',function(e){ if(e.target===modal) closeBanner(); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!modal.hidden) closeBanner(); });
+
+  // 기존 현장사진만 확대: 전체화면 핀치 줌/드래그/더블탭
+  var zoom=document.getElementById('banner-zoom'), zoomImg=document.getElementById('banner-zoom-img');
+  var zScale=1,zX=0,zY=0; var pointers={}; var lastDist=0,lastTap=0;
+  function zApply(){ zoomImg.style.transform='translate('+zX+'px,'+zY+'px) scale('+zScale+')'; }
+  function zReset(){ zScale=1;zX=0;zY=0;pointers={};lastDist=0;zApply(); }
+  function openZoom(){ zoomImg.src=document.getElementById('banner-photo').src; zReset(); zoom.hidden=false; }
+  function closeZoom(){ zoom.hidden=true; zReset(); }
+  document.getElementById('banner-photo-wrap').addEventListener('click',openZoom);
+  document.getElementById('banner-photo-wrap').addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openZoom(); } });
+  document.getElementById('banner-zoom-close').addEventListener('click',function(e){ e.stopPropagation(); closeZoom(); });
+  zoom.addEventListener('pointerdown',function(e){ zoom.setPointerCapture(e.pointerId); pointers[e.pointerId]={x:e.clientX,y:e.clientY}; });
+  zoom.addEventListener('pointermove',function(e){
+    if(!pointers[e.pointerId]) return;
+    var prev=pointers[e.pointerId]; pointers[e.pointerId]={x:e.clientX,y:e.clientY};
+    var ids=Object.keys(pointers);
+    if(ids.length===2){
+      var a=pointers[ids[0]],b2=pointers[ids[1]];
+      var d=Math.hypot(a.x-b2.x,a.y-b2.y);
+      if(lastDist>0){ zScale=Math.min(5,Math.max(1,zScale*d/lastDist)); }
+      lastDist=d;
+    } else if(ids.length===1&&zScale>1){
+      zX+=e.clientX-prev.x; zY+=e.clientY-prev.y;
+    }
+    zApply();
+  });
+  function zUp(e){
+    delete pointers[e.pointerId];
+    if(Object.keys(pointers).length<2) lastDist=0;
+    if(zScale<=1){ zX=0;zY=0;zApply(); }
+  }
+  zoom.addEventListener('pointerup',zUp); zoom.addEventListener('pointercancel',zUp);
+  zoom.addEventListener('dblclick',function(){ if(zScale>1){zReset();}else{zScale=2.5;zApply();} });
+  zoom.addEventListener('click',function(e){
+    var now=Date.now();
+    if(now-lastTap<320){ if(zScale>1){zReset();}else{zScale=2.5;zApply();} lastTap=0; }
+    else lastTap=now;
+  });
+  zoom.addEventListener('wheel',function(e){ e.preventDefault(); zScale=Math.min(5,Math.max(1,zScale*(e.deltaY<0?1.12:0.89))); if(zScale<=1){zX=0;zY=0;} zApply(); },{passive:false});
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!zoom.hidden){ e.stopPropagation(); closeZoom(); } },true);
   var search=document.getElementById('banner-search');
   search.addEventListener('input',function(){
     var v=search.value.trim(); var shown=0;
