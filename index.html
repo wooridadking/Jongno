@@ -4431,17 +4431,17 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
 .red-design-line .rdl-benz-face{position:absolute;right:-5px;bottom:calc(100% - 4px);z-index:2;font-size:12px;line-height:1;opacity:0;transform:scale(.4) rotate(14deg);transition:opacity .25s ease,transform .3s cubic-bezier(.2,1.6,.4,1);pointer-events:none;filter:drop-shadow(0 1px 2px rgba(15,23,42,.45))}
 .red-design-line.is-benz-frowning .rdl-benz-face{opacity:1;transform:scale(1) rotate(-8deg);animation:rdl-benz-frown-shake .18s ease-in-out infinite alternate}
 @keyframes rdl-benz-frown-shake{0%{margin-right:0}100%{margin-right:1.6px}}
-/* 단속된 차량 표현: 고지서 한 장이 앞유리에 붙고, 견인차가 와서 앞으로 끌고 갈 때 함께 사라진다 (2027-01-02) */
+/* 단속된 차량 표현: 고지서 한 장이 앞유리에 붙고, 견인차가 와서 뒤로 끌고 갈 때 함께 사라진다 (2027-01-02) */
 .red-design-line .rdl-benz-ticket{position:absolute;left:57%;top:10%;z-index:3;width:8px;height:10.5px;padding-top:2.6px;border:.7px solid #B45309;border-radius:1px;background:linear-gradient(#FFF7ED,#FFFFFF 42%,#FEF3C7);color:#B91C1C;font-size:3.9px;font-weight:900;line-height:1;letter-spacing:-.06em;text-align:center;opacity:0;transform:translateY(-9px) rotate(-18deg) scale(1.45);transform-origin:50% 18%;pointer-events:none;box-shadow:0 1px 3px rgba(15,23,42,.5)}
 .red-design-line .rdl-benz-ticket::before{content:"";position:absolute;left:0;right:0;top:0;height:2.4px;background:#DC2626;border-radius:1px 1px 0 0}
 .red-design-line .rdl-benz-ticket::after{content:"";position:absolute;left:1.5px;right:1.5px;bottom:2px;height:3.2px;background:repeating-linear-gradient(to bottom,rgba(100,116,139,.85) 0 .7px,transparent .7px 1.7px)}
 .red-design-line.is-benz-ticketed .rdl-benz-ticket{animation:rdl-benz-ticket-stick .55s cubic-bezier(.2,1.45,.35,1) both}
 @keyframes rdl-benz-ticket-stick{0%{opacity:0;transform:translateY(-9px) rotate(-18deg) scale(1.45)}58%{opacity:1;transform:translateY(1px) rotate(11deg) scale(.94)}78%{opacity:1;transform:translateY(-.4px) rotate(6deg) scale(1.04)}100%{opacity:1;transform:translateY(0) rotate(8deg) scale(1)}}
-/* 단속된 후 견인차가 와서 앞으로 끌고 간다 (2027-01-02):
-   견인차가 부정차량 앞쪽으로 후진해 들어와 붐·후크를 걸고 앞부분을 살짝 들어 올린 뒤, 함께 앞으로(오른쪽) 빠져나간다. */
-.red-design-line .rdl-tow{position:absolute;left:110%;bottom:5px;width:52px;height:22px;z-index:1;opacity:0;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(15,23,42,.4))}
-.red-design-line .rdl-tow svg{display:block;width:100%;height:100%;overflow:visible}
-.red-design-line .rdl-tow-label{position:absolute;left:58%;bottom:calc(100% - 3px);transform:translateX(-50%);padding:0 4px;border:1px solid #D4AF37;border-radius:999px;background:rgba(11,18,32,.9);color:#FFD700;font-size:6.5px;font-weight:900;letter-spacing:.04em;line-height:1.5;white-space:nowrap;box-shadow:0 2px 6px rgba(212,175,55,.5)}
+/* 단속된 후 견인차가 와서 뒤로 끌고 간다 (2027-01-02):
+   견인차가 부정차량 뒤쪽으로 후진해 들어와 붐·후크를 걸고 뒷부분을 살짝 들어 올린 뒤, 함께 뒤로(왼쪽) 빠져나간다. */
+.red-design-line .rdl-tow{position:absolute;left:-60px;bottom:5px;width:52px;height:22px;z-index:1;opacity:0;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(15,23,42,.4))}
+.red-design-line .rdl-tow svg{display:block;width:100%;height:100%;overflow:visible;transform:scaleX(-1)}
+.red-design-line .rdl-tow-label{position:absolute;left:42%;bottom:calc(100% - 3px);transform:translateX(-50%);padding:0 4px;border:1px solid #D4AF37;border-radius:999px;background:rgba(11,18,32,.9);color:#FFD700;font-size:6.5px;font-weight:900;letter-spacing:.04em;line-height:1.5;white-space:nowrap;box-shadow:0 2px 6px rgba(212,175,55,.5)}
 .red-design-line.is-tow-arriving .rdl-tow,.red-design-line.is-tow-hooking .rdl-tow,.red-design-line.is-towing .rdl-tow{opacity:1}
 .red-design-line.is-tow-arriving .rdl-tow{transition:left 1.6s cubic-bezier(.3,.1,.25,1)}
 .red-design-line.is-towing .rdl-tow{transition:left 2.2s cubic-bezier(.55,0,.85,.4)}
@@ -4451,9 +4451,10 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
 .red-design-line.is-tow-hooking .rdl-tow-boom,.red-design-line.is-towing .rdl-tow-boom{transform:rotate(0deg)}
 .red-design-line .rdl-tow-chain{opacity:0;transition:opacity .35s ease .35s}
 .red-design-line.is-tow-hooking .rdl-tow-chain,.red-design-line.is-towing .rdl-tow-chain{opacity:1}
-.red-design-line.is-tow-hooking .rdl-benz{transform-origin:24% 88%;transform:translateY(-1.6px) rotate(-4deg);transition:transform .8s cubic-bezier(.3,.8,.3,1)}
-.red-design-line.is-towing .rdl-benz{transform-origin:24% 88%;transform:translateY(-1.6px) rotate(-3deg);transition:left 2.2s cubic-bezier(.55,0,.85,.4),transform .8s ease}
+.red-design-line.is-tow-hooking .rdl-benz{transform-origin:76% 88%;transform:translateY(-1.6px) rotate(4deg);transition:transform .8s cubic-bezier(.3,.8,.3,1)}
+.red-design-line.is-towing .rdl-benz{transform-origin:76% 88%;transform:translateY(-1.6px) rotate(3deg);transition:left 2.2s cubic-bezier(.55,0,.85,.4),transform .8s ease}
 .red-design-line.is-tow-arriving .rdl-tow-wheel,.red-design-line.is-towing .rdl-tow-wheel,.red-design-line.is-towing .rdl-benz-wheel{transform-box:fill-box;transform-origin:center;animation:rdl-wheel-patrol .7s linear infinite}
+.red-design-line.is-towing .rdl-tow-wheel,.red-design-line.is-towing .rdl-benz-wheel{animation-direction:reverse}
 .red-design-line .rdl-benz-hazard{opacity:0}
 .red-design-line.is-benz-scene .rdl-benz-hazard{animation:rdl-benz-hazard .72s steps(1,end) infinite}
 @keyframes rdl-benz-hazard{0%,49%{opacity:1;filter:drop-shadow(0 0 3px rgba(245,158,11,1))}50%,100%{opacity:0}}
@@ -9598,7 +9599,7 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
   // 부정차량은 30초마다 나타나고, 단속으로 이어지는 요청은 부정차량이 나타나기 10초 전에 차량으로 내려간다.
   // 신호가 단속차량에 닿으면 '접수'가 표시되고, 단속차량은 부정차량이 나타날 자리 앞에 미리 정지한다.
   // 부정차량이 나타나면 그 앞에서 단속중 문구와 함께 카메라로 부정차량 사진을 두 번 찍는 모습을 보여준 뒤 지나가고,
-  // 단속 고지서 한 장이 부정차량 앞유리에 붙고, 단속된 후 견인차가 와서 앞으로 끌고 갈 때 함께 사라진다.
+  // 단속 고지서 한 장이 부정차량 앞유리에 붙고, 단속된 후 견인차가 와서 뒤로 끌고 갈 때 함께 사라진다.
   // 단속차량의 단속 일정은 제거했다: 단속은 이 종 단속요청으로만 일어난다.
   // 단속정보는 저장하지 않는다: 예전에 저장된 정보는 지우고, 새로고침하면 처음부터 종 요청을 기다린다.
   var bell=document.querySelector('.bell-mark');
@@ -9614,9 +9615,9 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
   var BENZ_APPROACH=2200;          // 벤츠 출현 후 단속차량이 그 앞까지 가는 시간
   var BENZ_EXIT=1200;              // 단속차량이 이미 벤츠 자리를 지난 경우 빠져나가는 시간
   var BENZ_DEPART=2400;            // 단속 후 단속차량이 지나가는 시간
-  var TOW_ARRIVE=1600;             // 견인차가 부정차량 앞쪽으로 후진해 들어오는 시간
-  var TOW_HOOK=900;                // 붐·후크를 걸고 앞부분을 들어 올리는 시간
-  var TOW_PULL=2200;               // 견인차가 부정차량을 앞으로 끌고 나가는 시간
+  var TOW_ARRIVE=1600;             // 견인차가 부정차량 뒤쪽으로 후진해 들어오는 시간
+  var TOW_HOOK=900;                // 붐·후크를 걸고 뒷부분을 들어 올리는 시간
+  var TOW_PULL=2200;               // 견인차가 부정차량을 뒤로 끌고 나가는 시간
   var DROP_MS=3500;                // 종에서 전파 신호가 차량까지 이동하는 시간
   var HOLD_MS=900;                 // 출발 전 종 아래에서 전파 신호를 보여주는 시간
   var ANNOUNCE_INTERVAL=30*1000;   // '부정주차단속요청접수' 문구·단속요청은 30초 간격으로 보낸다 (부정차량 출현 주기와 동일)
@@ -9726,7 +9727,7 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
     var lineW=line.clientWidth, carW=car.offsetWidth;
     var patrolLeft=car.getBoundingClientRect().left-line.getBoundingClientRect().left;
     var benzW=benz?(benz.offsetWidth||46):46;
-    var benzLeft=Math.min(lineW-benzW-58, Math.max(lineW*0.52, patrolLeft+carW+52));   // 앞쪽에 견인차가 들어올 자리를 남긴다
+    var benzLeft=Math.min(lineW-benzW-58, Math.max(lineW*0.52, patrolLeft+carW+52));   // 뒤쪽에 견인차가 들어올 자리를 남긴다
     s.benzLeft=benzLeft; s.benzW=benzW;
     if(benz) benz.style.left=benzLeft+'px';
     s.stopLeft=Math.max(2, benzLeft-carW-5);
@@ -9789,7 +9790,7 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
       s.ticketAttachedAt=now;
       line.classList.add('is-benz-ticketed');
     }
-    // 단속이 끝나면 부정차량은 인상을 쓰고, 단속차량이 지나간 뒤 견인차가 와서 앞으로 끌고 간다.
+    // 단속이 끝나면 부정차량은 인상을 쓰고, 단속차량이 지나간 뒤 견인차가 와서 뒤로 끌고 간다.
     if(s.enforceStartedAt && !s.departStartedAt && now-s.enforceStartedAt>=DONE_SHOW){
       s.departStartedAt=now;
       line.classList.add('is-benz-frowning');
@@ -9803,11 +9804,11 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
       s.towArriveStartedAt=now;
       setState('tow-arriving');
       if(tow){
-        tow.style.transition='none'; tow.style.left=(line.clientWidth+8)+'px';
+        tow.style.transition='none'; tow.style.left='-60px';
         void tow.offsetWidth;
         tow.style.transition='';
         line.classList.add('is-tow-arriving');
-        tow.style.left=((s.benzLeft||0)+(s.benzW||46)+6)+'px';
+        tow.style.left=((s.benzLeft||0)-58)+'px';
       }
     }
     if(s.towArriveStartedAt && !s.towHookStartedAt && now-s.towArriveStartedAt>=TOW_ARRIVE){
@@ -9821,8 +9822,8 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
       line.classList.remove('is-tow-hooking');
       line.classList.add('is-towing');
       setState('towing');
-      if(benz) benz.style.left=(line.clientWidth+8)+'px';
-      if(tow) tow.style.left=(line.clientWidth+(s.benzW||46)+14)+'px';
+      if(benz) benz.style.left=(-(s.benzW||46)-8)+'px';
+      if(tow) tow.style.left=(-(s.benzW||46)-66)+'px';
     }
     if(s.towPullStartedAt && now-s.towPullStartedAt>=TOW_PULL){
       var prevBenzAt=s.benzAt;
