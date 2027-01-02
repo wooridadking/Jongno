@@ -4173,6 +4173,17 @@ button{min-height:40px}
 .top-search-grid .search-example{color:#94A3B8}
 }
 </style>
+
+<style id="quick-bay-input-dark-red">
+/* 구간·구획 찾아가기: 깜박임 중지, 숫자 입력하면 진한 적색으로 굵게 표시 */
+.top-search-grid .quick-bay-in,.top-search-grid .quick-bay-in::placeholder{animation:none}
+.top-search-grid .quick-bay-in:not(:placeholder-shown){color:#B91C1C;font-weight:900}
+.top-search-grid .quick-bay-in:focus:not(:placeholder-shown){color:#991B1B}
+@media(prefers-color-scheme:dark){
+.top-search-grid .quick-bay-in:not(:placeholder-shown){color:#F87171}
+.top-search-grid .quick-bay-in:focus:not(:placeholder-shown){color:#FCA5A5}
+}
+</style>
 </head>
 <body>
 <div class="wrap">
