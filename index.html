@@ -4790,7 +4790,7 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
         <h2 class="card-title map-card-title">지도·길찾기</h2>
         <button type="button" class="map-eta" id="map-eta" title="현재 위치에서 실시간으로 계산하는 차량 도착예정시간" aria-live="polite"><span class="eta-ico" aria-hidden="true">🕒</span><span class="eta-label">도착예정시간:</span><span class="eta-value" id="map-eta-value">눌러서 확인</span></button>
       </div>
-      <div class="map-voice-row"><button type="button" class="map-voice" id="map-voice" title="누르면 현재 위치를 따라 실시간으로 음성 길안내합니다">🔊 실시간 음성안내</button></div>
+      <div class="map-voice-row"><button type="button" class="map-voice" id="map-voice" title="누르면 현재 위치를 따라 실시간으로 음성 길안내합니다">🔊 실시간 음성 길안내</button></div>
       <div class="map-target">
         <div class="map-top">
           <div class="map-name" id="map-name" title="2-4 구간"><span class="map-sign-p" aria-hidden="true">P</span><span class="map-sign-txt" id="map-sign-txt"><span class="mn-pre">2-</span><span class="mn-num">4</span><span class="mn-tail">구간</span></span></div>
@@ -6232,14 +6232,14 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
     if (changed && voiceActive) voiceRestart();   // 목적지가 바뀌면 음성안내도 새 목적지로 실시간 재시작
   }
 
-  // ---- 🔊 실시간 음성안내: 현재 위치를 따라가며 회전 지점마다 안내 ----
+  // ---- 🔊 실시간 음성 길안내: 현재 위치를 따라가며 회전 지점마다 안내 ----
   let voiceSeq = 0, voiceActive = false;
   let voiceSteps = [], voiceStepIdx = 1, voiceFarSaid = false, voiceNearSaid = false;
   let voiceLastEtaMin = null, voiceLastEtaSaidAt = 0, voiceRouteBusy = false;
   function voiceBtn(speaking) {
     if (!mapVoiceEl) return;
     mapVoiceEl.classList.toggle('is-speaking', !!speaking);
-    mapVoiceEl.textContent = speaking ? '⏹ 음성 중지' : '🔊 실시간 음성안내';
+    mapVoiceEl.textContent = speaking ? '⏹ 음성 중지' : '🔊 실시간 음성 길안내';
   }
   function voiceSpeak(text, seq) {
     if (!('speechSynthesis' in window) || !text) return;
