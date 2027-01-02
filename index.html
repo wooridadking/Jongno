@@ -4341,7 +4341,15 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
 .bell-mark .bell-ear-right{transform-origin:47px 29px}
 .bell-mark.is-fluttering .bell-ear-right{animation:bell-ear-right-flutter .22s ease-in-out infinite alternate}
 @keyframes bell-ear-right-flutter{0%{transform:rotate(-12deg)}100%{transform:rotate(22deg)}}
-@media(prefers-reduced-motion:reduce){.bell-mark.is-fluttering .bell-ear-right,.bell-announce-chip.is-on{animation:none}}
+/* '부정주차단속요청접수' 시에만 귀 바깥에서 귀 쪽으로 미세하게 모여드는 전파 표시 (2027-01-02) */
+.bell-mark .bell-ear-radio{opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s linear .25s}
+.bell-mark.is-fluttering .bell-ear-radio{opacity:1;visibility:visible;transition:opacity .18s ease}
+.bell-mark .bell-ear-radio path{fill:none;stroke:#FFD700;stroke-width:1.1;stroke-linecap:round;opacity:0}
+.bell-mark.is-fluttering .bell-ear-radio path{animation:bell-ear-receive 1.15s ease-in-out infinite}
+.bell-mark.is-fluttering .bell-ear-radio .ber-2{animation-delay:.38s}
+.bell-mark.is-fluttering .bell-ear-radio .ber-3{animation-delay:.76s}
+@keyframes bell-ear-receive{0%{opacity:0;transform:translateX(1.6px)}45%{opacity:.75}100%{opacity:0;transform:translateX(-1.4px)}}
+@media(prefers-reduced-motion:reduce){.bell-mark.is-fluttering .bell-ear-right,.bell-announce-chip.is-on,.bell-mark.is-fluttering .bell-ear-radio path{animation:none}.bell-mark.is-fluttering .bell-ear-radio path{opacity:.35}}
 .bell-radio .br-halo{fill:#FBBF24;opacity:.12;filter:blur(1.5px)}
 .bell-radio .br-packet{fill:#FFF7D6;stroke:#D97706;stroke-width:.7;filter:drop-shadow(0 0 2px rgba(245,158,11,.7))}
 .bell-radio .br-tail{fill:#F59E0B}
@@ -4433,6 +4441,7 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
         <svg class="bell-mark" viewBox="0 0 64 64" role="img" aria-label="종로구 노란 웃는 종 마크" xmlns="http://www.w3.org/2000/svg">
       <path d="M27.4 11.5C27.4 7.6 29 4.8 32 4.8s4.6 2.8 4.6 6.7Z" fill="#231815" stroke="#231815" stroke-width="1.6" stroke-linejoin="round"/>
       <g class="bell-ear bell-ear-right" aria-hidden="true"><ellipse cx="49" cy="22" rx="2.4" ry="3.9" transform="rotate(26 49 22)" fill="#FFE100" stroke="#231815" stroke-width="1.2"/><ellipse cx="49.4" cy="22" rx="1.1" ry="2.2" transform="rotate(26 49.4 22)" fill="#FFB3C7"/></g>
+      <g class="bell-ear-radio" aria-hidden="true"><path class="ber-1" d="M53.2 18.6Q55.2 22 53.2 25.4"/><path class="ber-2" d="M56 16.9Q58.8 22 56 27.1"/><path class="ber-3" d="M58.8 15.2Q62.2 22 58.8 28.8"/></g>
       <path d="M32 10.5c-9 0-14 5.1-15 13.7-.7 6.8-1.8 18.8-3.4 30.6-.6 3.7 1.4 5.7 4.8 6 6.8.6 20.4.6 27.2 0 3.4-.3 5.4-2.3 4.8-6-1.6-11.8-2.7-23.8-3.4-30.6-.9-8.6-6-13.7-15-13.7Z" fill="#FFE100" stroke="#231815" stroke-width="2.4" stroke-linejoin="round"/>
       <path d="M25.1 28.6v5.2M38.9 28.6v5.2" fill="none" stroke="#231815" stroke-width="2.4" stroke-linecap="round"/>
       <path d="M25 42.4c4.1 4.4 9.9 4.4 14 0" fill="none" stroke="#231815" stroke-width="2.3" stroke-linecap="round"/>
