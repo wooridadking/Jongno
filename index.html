@@ -10207,7 +10207,10 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
   var announceToken=0, announceDropTimer=null, announceMoveTimer=null, announcing=false;
   function positionAnnounce(){
     var r=bell.getBoundingClientRect();
-    announceChip.style.transform='translate(-50%,-100%) translate('+(r.left+r.width/2)+'px,'+(r.top-3)+'px)';
+    // 종이 스크롤로 화면 위에 가려져도 단속요청 문구는 화면 맨 위에 띄워 보이게 한다.
+    var x=Math.max(72,Math.min(window.innerWidth-72,r.left+r.width/2));
+    var y=Math.max(30,Math.min(window.innerHeight-8,r.top-3));
+    announceChip.style.transform='translate(-50%,-100%) translate('+x+'px,'+y+'px)';
   }
   function hideAnnouncement(){
     announcing=false;
@@ -10249,8 +10252,8 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
   }
   function startEnforcementAnnouncement(){
     if(dropInFlight||state) return;
-    if(document.visibilityState!=='visible' || !bellVisible()){
-      // 보지 못한 문구·단속요청으로 접수하지 않게, 보일 때 다시 문구부터 띄운다.
+    if(document.visibilityState!=='visible'){
+      // 종이 화면에 가려져 있어도(스크롤) 단속요청은 진행한다. 페이지 자체가 가려졌을 때만 미룬다.
       if(dropTimer) clearTimeout(dropTimer);
       setState('waiting');
       dropTimer=setTimeout(startEnforcementAnnouncement,1200);
@@ -10260,8 +10263,8 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
   }
   function startEnforcementDrop(){
     if(dropInFlight||state) return;
-    if(document.visibilityState!=='visible' || !bellVisible() || !carReady()){
-      // 보지 못한 단속요청으로 접수하지 않게, 문구부터 다시 띄우고 부정차량 출현도 그만큼 미룬다.
+    if(document.visibilityState!=='visible' || !carReady()){
+      // 종이 가려져 있어도 단속요청을 내린다. 단속차량이 화면을 벗어났을 때만 문구부터 다시 띄운다.
       if(dropTimer) clearTimeout(dropTimer);
       setState('waiting');
       dropTimer=setTimeout(startEnforcementAnnouncement,1200);
@@ -10336,11 +10339,11 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
       if(lastTs==null) lastTs=ts;
       var dt=ts-lastTs; lastTs=ts;
       // 화면이 가려졌거나 프레임이 크게 끊기면, 보지 못한 신호로 접수하지 않는다.
-      if(dt>250 || document.visibilityState!=='visible' || !bellVisible() || !carReady()){ abortDrop(); return; }
+      if(dt>250 || document.visibilityState!=='visible' || !carReady()){ abortDrop(); return; }
       elapsed+=Math.min(dt,50);
       var t=Math.min(1,elapsed/DROP_MS);
       var br=bell.getBoundingClientRect();
-      var sx=br.left+br.width/2, sy=br.bottom-2;
+      var sx=Math.max(8,Math.min(window.innerWidth-8,br.left+br.width/2)), sy=Math.max(6,Math.min(window.innerHeight-6,br.bottom-2));   // 종이 가려졌으면 전파는 화면 위쪽 가장자리에서 쏜다
       var cr=car.getBoundingClientRect();
       var tx=cr.left+cr.width/2, ty=cr.top+2;
       // 전파 경로는 살짝 휘는 곡선이다. 신호점이 그 위를 이동한다.
@@ -10392,8 +10395,8 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
         if(radio.parentNode) radio.parentNode.removeChild(radio);
       },500);
       dropInFlight=false;
-      if(isEnforcement) receive(elapsed>=DROP_MS && bellVisible() && carReady());
-      else if(bellVisible() && carReady()) flashReceived();
+      if(isEnforcement) receive(elapsed>=DROP_MS && carReady());
+      else if(carReady()) flashReceived();
     }
     requestAnimationFrame(frame);
   }
