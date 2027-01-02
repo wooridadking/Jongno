@@ -9524,7 +9524,8 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
   if(!bell||!line||!car) return;
   var COMPLETE_AFTER=10*60*1000;   // 접수 후 10분
   var DONE_SHOW=12000;             // 단속중 문구를 보여주는 시간
-  var DROP_MS=2600;                // 종에서 차량까지 떨어지는 시간
+  var DROP_MS=3500;                // 종에서 단속요청을 먼저 보여준 뒤 차량까지 떨어지는 시간
+  var HOLD_MS=900;                 // 떨어지기 전 종 아래에서 단속요청을 보여주는 시간
   var KEY='jongno-bell-request-v1';
   var reduced=false;
   try{ reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
@@ -9607,7 +9608,9 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
   }
 
   var dropTimer=null;
+  var dropInFlight=false;
   function scheduleDrop(minDelay){
+    if(dropInFlight||state) return;
     if(dropTimer) clearTimeout(dropTimer);
     setState('waiting');
     dropTimer=setTimeout(function(){
@@ -9619,15 +9622,17 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
     }, msToBellPeak(minDelay));
   }
 
-  function receive(){
-    state={receivedAt:Date.now()};   // 종에서 단속요청이 닿았을 때만 접수
+  function receive(requestWitnessed){
+    if(!requestWitnessed) return;   // 종에서 떨어지는 단속요청을 끝까지 본 경우에만 접수
+    state={receivedAt:Date.now()};
     showReceived();
     watch();
   }
 
   function drop(){
+    if(dropInFlight||state) return;
+    dropInFlight=true;
     setState('dropping');
-    if(reduced){ receive(); return; }
     var chip=document.createElement('span');
     chip.className='bell-drop-chip';
     chip.textContent='단속요청';
@@ -9647,22 +9652,36 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
     var carRing=document.createElementNS(NS,'circle'); carRing.setAttribute('class','br-car-ring');
     radio.appendChild(carRing);
     document.documentElement.appendChild(radio);
-    var br=bell.getBoundingClientRect();
-    var sx=br.left+br.width/2, sy=br.bottom-4;
-    var bcx=br.left+br.width/2, bcy=br.top+br.height/2;
-    var start=null;
+    var lastTs=null, elapsed=0, aborted=false;
+    function abortDrop(){
+      if(aborted) return;
+      aborted=true; dropInFlight=false;
+      if(chip.parentNode) chip.parentNode.removeChild(chip);
+      if(radio.parentNode) radio.parentNode.removeChild(radio);
+      hideBadges(); clear(); setState('waiting');
+      scheduleDrop(1800);
+    }
     function frame(ts){
-      if(start==null) start=ts;
-      var t=Math.min(1,(ts-start)/DROP_MS);
+      if(aborted) return;
+      if(lastTs==null) lastTs=ts;
+      var dt=ts-lastTs; lastTs=ts;
+      // 화면이 가려졌거나 프레임이 크게 끊기면, 보지 못한 요청으로 접수하지 않는다.
+      if(dt>250 || document.visibilityState!=='visible' || !bellVisible() || !carReady()){ abortDrop(); return; }
+      elapsed+=Math.min(dt,50);
+      var t=Math.min(1,elapsed/DROP_MS);
+      var br=bell.getBoundingClientRect();
+      var sx=br.left+br.width/2, sy=br.bottom-4;
+      var bcx=br.left+br.width/2, bcy=br.top+br.height/2;
       var cr=car.getBoundingClientRect();
       var tx=cr.left+cr.width/2, ty=cr.top+3;
-      var easeX=t*t*(3-2*t);          // 가로: 부드럽게 차량 쪽으로
-      var easeY=t*t;                  // 세로: 중력처럼 점점 빠르게 낙하
-      var sway=Math.sin(t*Math.PI*5)*(1-t)*14;   // 떨어지며 좌우로 흔들림
+      var fall=Math.max(0,Math.min(1,(elapsed-HOLD_MS)/(DROP_MS-HOLD_MS)));
+      var easeX=fall*fall*(3-2*fall); // 가로: 부드럽게 차량 쪽으로
+      var easeY=fall*fall;            // 세로: 중력처럼 점점 빠르게 낙하
+      var sway=reduced?0:Math.sin(fall*Math.PI*5)*(1-fall)*14;
       var x=sx+(tx-sx)*easeX+sway;
-      var y=sy+(ty-sy)*easeY;
-      var rot=Math.sin(t*Math.PI*5)*(1-t)*16;
-      chip.style.opacity=String(Math.min(1,t*6));
+      var y=(sy+10)+(ty-(sy+10))*easeY;
+      var rot=reduced?0:Math.sin(fall*Math.PI*5)*(1-fall)*16;
+      chip.style.opacity='1';
       chip.style.transform='translate(-50%,-50%) translate('+x+'px,'+y+'px) rotate('+rot+'deg) scale('+(1-t*0.08)+')';
       // 무선 전파: 종→차량 곡선 점선이 차량 쪽으로 흐르고, 종에서 링이 퍼진다
       var mx=(bcx+tx)/2+36, my=(bcy+ty)/2;
@@ -9685,7 +9704,7 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
         }
       }catch(e){}
       // 전파가 차량에 닿을 무렵 차량 둘레에도 링이 퍼진다
-      var cp=Math.max(0,(t-0.72)/0.28);
+      var cp=Math.max(0,(fall-0.72)/0.28);
       carRing.setAttribute('cx',tx); carRing.setAttribute('cy',ty+6);
       carRing.setAttribute('r',String(8+cp*26));
       carRing.style.opacity=String(cp>0?(1-cp)*0.95:0);
@@ -9699,13 +9718,14 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
         if(chip.parentNode) chip.parentNode.removeChild(chip);
         if(radio.parentNode) radio.parentNode.removeChild(radio);
       },350);
-      receive();
+      dropInFlight=false;
+      receive(elapsed>=DROP_MS && bellVisible() && carReady());
     }
     requestAnimationFrame(frame);
   }
 
   // 시작: 기억된 단속정보 없이, 종 흔들림 시점에 단속요청을 떨어뜨린다.
-  clear(); scheduleDrop(1800);
+  clear(); hideBadges(); scheduleDrop(5000);
   document.addEventListener('visibilitychange',function(){
     if(document.visibilityState==='visible') check();
   });
