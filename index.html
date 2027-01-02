@@ -4318,6 +4318,32 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
 .duty-group-sit .duty-group-title{color:#A7F3C7!important}
 }
 </style>
+<style id="bell-request-drop">
+/* 종 흔들림 → 특정 시점(가장 크게 기우는 순간)에 단속요청을 떨어뜨리고, 차량에 닿으면 접수, 10분 뒤 단속완료 (2027-01-02) */
+.bell-drop-chip{position:fixed;left:0;top:0;z-index:1200;pointer-events:none;padding:3px 10px;border-radius:999px;background:linear-gradient(160deg,#FFF7ED,#FFEDD5);border:1.5px solid #EA580C;color:#C2410C;font-family:'Pretendard',-apple-system,'Malgun Gothic',sans-serif;font-size:11px;font-weight:900;letter-spacing:.04em;line-height:1.5;white-space:nowrap;opacity:0;box-shadow:0 6px 16px -4px rgba(234,88,12,.65),inset 0 1px 0 rgba(255,255,255,.8);will-change:transform,opacity}
+.bell-drop-chip::after{content:"";position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);border:3px solid transparent;border-top:5px solid #EA580C;border-bottom:0}
+/* 종에서 차량으로 무선요청 전파: 종에서 퍼지는 전파 링 + 차량으로 흐르는 점선 전파 */
+.bell-radio{position:fixed;inset:0;width:100%;height:100%;z-index:1199;pointer-events:none;overflow:visible}
+.bell-radio .br-path{fill:none;stroke:#F59E0B;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:1 9;filter:drop-shadow(0 0 4px rgba(245,158,11,.9))}
+.bell-radio .br-ring{fill:none;stroke:#FBBF24;stroke-width:2.2;filter:drop-shadow(0 0 5px rgba(251,191,36,.95))}
+.bell-radio .br-dot{fill:#FDE68A;stroke:#D97706;stroke-width:1.2;filter:drop-shadow(0 0 6px rgba(245,158,11,1))}
+.red-design-line[data-bell-request="dropping"] .rdl-request,.red-design-line[data-bell-request="received"] .rdl-request,.red-design-line[data-bell-request="done"] .rdl-request{opacity:0!important}
+.bell-radio .br-car-ring{fill:none;stroke:#22C55E;stroke-width:2.2;filter:drop-shadow(0 0 5px rgba(34,197,94,.9))}
+.red-design-line .rdl-received,.red-design-line .rdl-done{position:absolute;left:calc(100% + 5px);bottom:17px;z-index:3;padding:1px 7px;border-radius:999px;color:#fff;font-size:8.5px;font-weight:900;letter-spacing:.06em;line-height:1.5;white-space:nowrap;opacity:0;pointer-events:none;transform:translateY(4px) scale(.85)}
+.red-design-line .rdl-received{background:linear-gradient(160deg,#F59E0B,#D97706);box-shadow:0 2px 7px rgba(217,119,6,.55)}
+.red-design-line .rdl-done{background:linear-gradient(160deg,#22C55E,#15803D);box-shadow:0 2px 8px rgba(21,128,61,.6)}
+.red-design-line .rdl-car.is-received .rdl-received{opacity:1;animation:rdl-received-pop .55s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes rdl-received-pop{0%{opacity:0;transform:translateY(5px) scale(.6)}55%{opacity:1;transform:translateY(-1px) scale(1.18)}100%{opacity:1;transform:translateY(0) scale(1)}}
+.red-design-line .rdl-car.is-done .rdl-done{opacity:1;animation:rdl-done-pop .75s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes rdl-done-pop{0%{opacity:0;transform:translateY(6px) scale(.5) rotate(-6deg)}45%{opacity:1;transform:translateY(-2px) scale(1.28) rotate(3deg)}70%{transform:translateY(0) scale(.96) rotate(0deg)}100%{opacity:1;transform:translateY(0) scale(1)}}
+.red-design-line .rdl-done::before,.red-design-line .rdl-done::after{content:"✦";position:absolute;top:-7px;color:#FACC15;font-size:9px;line-height:1;opacity:0;text-shadow:0 1px 3px rgba(202,138,4,.8)}
+.red-design-line .rdl-done::before{left:-4px}
+.red-design-line .rdl-done::after{right:-4px}
+.red-design-line .rdl-car.is-done .rdl-done::before{animation:rdl-done-spark .9s ease-out .15s both}
+.red-design-line .rdl-car.is-done .rdl-done::after{animation:rdl-done-spark .9s ease-out .35s both}
+@keyframes rdl-done-spark{0%{opacity:0;transform:translateY(3px) scale(.4) rotate(0deg)}40%{opacity:1}100%{opacity:0;transform:translateY(-7px) scale(1.25) rotate(70deg)}}
+@media(prefers-reduced-motion:reduce){.red-design-line .rdl-car.is-received .rdl-received,.red-design-line .rdl-car.is-done .rdl-done{animation:none;transform:none}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -9484,6 +9510,215 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
     }
     closeSheet();
     if(mainWorkerForm) mainWorkerForm.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));
+  });
+})();
+</script>
+<script id="bell-request-drop-script">
+(function(){
+  // 종이 흔들거리다 가장 크게 기우는 특정 시점에 '단속요청'을 떨어뜨린다.
+  // 떨어진 단속요청이 순찰차에 닿으면 차량에 '접수' 문구가 표시되고,
+  // 접수 후 정확히 10분이 지나면 '단속완료' 애니메이션이 뜬다.
+  // 접수 시각은 저장해 두어, 중간에 새로고침해도 10분 뒤 완료가 이어진다.
+  var bell=document.querySelector('.bell-mark');
+  var line=document.querySelector('.red-design-line');
+  var car=line?line.querySelector('.rdl-car'):null;
+  if(!bell||!line||!car) return;
+  var COMPLETE_AFTER=10*60*1000;   // 접수 후 10분
+  var DONE_SHOW=12000;             // 단속완료 문구를 보여주는 시간
+  var DROP_MS=2600;                // 종에서 차량까지 떨어지는 시간
+  var KEY='jongno-bell-request-v1';
+  var reduced=false;
+  try{ reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
+
+  var received=document.createElement('span');
+  received.className='rdl-received'; received.textContent='접수';
+  var done=document.createElement('span');
+  done.className='rdl-done'; done.textContent='✓ 단속완료';
+  car.appendChild(received); car.appendChild(done);
+
+  function load(){
+    try{ var s=JSON.parse(localStorage.getItem(KEY)||'null'); return (s&&s.receivedAt)?s:null; }catch(e){ return null; }
+  }
+  function save(s){ try{ localStorage.setItem(KEY,JSON.stringify(s)); }catch(e){} }
+  function clear(){ try{ localStorage.removeItem(KEY); }catch(e){} }
+
+  var watchTimer=null;
+  function setState(name){ line.dataset.bellRequest=name; }
+
+  function showReceived(){
+    car.classList.remove('is-done');
+    car.classList.add('is-received');
+    setState('received');
+  }
+  function showDone(){
+    car.classList.remove('is-received');
+    car.classList.add('is-done');
+    setState('done');
+  }
+  function hideBadges(){
+    car.classList.remove('is-received'); car.classList.remove('is-done');
+  }
+
+  // 접수 후 10분이 됐는지 지켜보다가 단속완료를 띄운다.
+  function watch(){
+    if(watchTimer) clearInterval(watchTimer);
+    watchTimer=setInterval(check,500);
+    check();
+  }
+  function check(){
+    var s=load();
+    if(!s){ if(watchTimer) clearInterval(watchTimer); return; }
+    var now=Date.now();
+    if(!s.doneShownAt && now-s.receivedAt>=COMPLETE_AFTER){
+      s.doneShownAt=now; save(s);
+      showDone();
+    }
+    if(s.doneShownAt && now-s.doneShownAt>=DONE_SHOW){
+      if(watchTimer) clearInterval(watchTimer);
+      hideBadges(); clear(); setState('idle');
+      scheduleDrop(18000);   // 잠시 쉬었다가 다음 단속요청을 떨어뜨린다
+    }
+  }
+
+  // 종 흔들림(bell-sway 2.8초)의 15% 지점 = 가장 크게 기우는 순간까지 남은 시간
+  function msToBellPeak(minDelay){
+    var dur=2800, peak=420, phase=null;
+    try{
+      var anims=bell.getAnimations?bell.getAnimations():[];
+      for(var i=0;i<anims.length;i++){
+        if(anims[i].animationName==='bell-sway' && anims[i].currentTime!=null){
+          phase=anims[i].currentTime%dur; break;
+        }
+      }
+    }catch(e){}
+    if(phase==null) return Math.max(minDelay,3000);
+    var wait=peak-phase; if(wait<0) wait+=dur;
+    while(wait<minDelay) wait+=dur;
+    return wait;
+  }
+
+  function carReady(){
+    var r=car.getBoundingClientRect();
+    var cx=r.left+r.width/2;
+    // 차량이 화면 안에 있고, 빠르게 빠져나가는 구간이 아닐 때만 떨어뜨린다
+    return cx>8 && cx<window.innerWidth*0.78 && r.top>0 && r.bottom<window.innerHeight;
+  }
+  function bellVisible(){
+    var r=bell.getBoundingClientRect();
+    return r.bottom>0 && r.top<window.innerHeight;
+  }
+
+  var dropTimer=null;
+  function scheduleDrop(minDelay){
+    if(dropTimer) clearTimeout(dropTimer);
+    setState('waiting');
+    dropTimer=setTimeout(function(){
+      if(document.visibilityState!=='visible' || !bellVisible() || !carReady()){
+        scheduleDrop(1200);   // 다음 흔들림 시점에 다시 시도
+        return;
+      }
+      drop();
+    }, msToBellPeak(minDelay));
+  }
+
+  function receive(){
+    save({receivedAt:Date.now()});
+    showReceived();
+    watch();
+  }
+
+  function drop(){
+    setState('dropping');
+    if(reduced){ receive(); return; }
+    var chip=document.createElement('span');
+    chip.className='bell-drop-chip';
+    chip.textContent='단속요청';
+    chip.setAttribute('aria-hidden','true');
+    document.documentElement.appendChild(chip);
+    // 종에서 차량으로 무선요청 전파 표시: 종에서 전파 링이 퍼지고,
+    // 점선 전파와 빛점이 종에서 차량 쪽으로 흘러간다.
+    var NS='http://www.w3.org/2000/svg';
+    var radio=document.createElementNS(NS,'svg');
+    radio.setAttribute('class','bell-radio');
+    radio.setAttribute('aria-hidden','true');
+    var rPath=document.createElementNS(NS,'path'); rPath.setAttribute('class','br-path');
+    radio.appendChild(rPath);
+    var rings=[], dots=[], i;
+    for(i=0;i<3;i++){ var ring=document.createElementNS(NS,'circle'); ring.setAttribute('class','br-ring'); radio.appendChild(ring); rings.push(ring); }
+    for(i=0;i<4;i++){ var dot=document.createElementNS(NS,'circle'); dot.setAttribute('class','br-dot'); dot.setAttribute('r','3.4'); radio.appendChild(dot); dots.push(dot); }
+    var carRing=document.createElementNS(NS,'circle'); carRing.setAttribute('class','br-car-ring');
+    radio.appendChild(carRing);
+    document.documentElement.appendChild(radio);
+    var br=bell.getBoundingClientRect();
+    var sx=br.left+br.width/2, sy=br.bottom-4;
+    var bcx=br.left+br.width/2, bcy=br.top+br.height/2;
+    var start=null;
+    function frame(ts){
+      if(start==null) start=ts;
+      var t=Math.min(1,(ts-start)/DROP_MS);
+      var cr=car.getBoundingClientRect();
+      var tx=cr.left+cr.width/2, ty=cr.top+3;
+      var easeX=t*t*(3-2*t);          // 가로: 부드럽게 차량 쪽으로
+      var easeY=t*t;                  // 세로: 중력처럼 점점 빠르게 낙하
+      var sway=Math.sin(t*Math.PI*5)*(1-t)*14;   // 떨어지며 좌우로 흔들림
+      var x=sx+(tx-sx)*easeX+sway;
+      var y=sy+(ty-sy)*easeY;
+      var rot=Math.sin(t*Math.PI*5)*(1-t)*16;
+      chip.style.opacity=String(Math.min(1,t*6));
+      chip.style.transform='translate(-50%,-50%) translate('+x+'px,'+y+'px) rotate('+rot+'deg) scale('+(1-t*0.08)+')';
+      // 무선 전파: 종→차량 곡선 점선이 차량 쪽으로 흐르고, 종에서 링이 퍼진다
+      var mx=(bcx+tx)/2+36, my=(bcy+ty)/2;
+      rPath.setAttribute('d','M'+bcx+' '+bcy+' Q'+mx+' '+my+' '+tx+' '+ty);
+      rPath.style.strokeDashoffset=String(-(ts/28)%10);
+      rPath.style.opacity=String(Math.min(1,t*5)*(t>0.92?(1-t)/0.08:1)*0.95);
+      for(var ri=0;ri<rings.length;ri++){
+        var rp=((ts/1100)+ri/rings.length)%1;
+        rings[ri].setAttribute('cx',bcx); rings[ri].setAttribute('cy',bcy);
+        rings[ri].setAttribute('r',String(10+rp*34));
+        rings[ri].style.opacity=String((1-rp)*0.9*Math.min(1,t*5));
+      }
+      try{
+        var len=rPath.getTotalLength();
+        for(var di=0;di<dots.length;di++){
+          var dp=((ts/1500)+di/dots.length)%1;
+          var pt=rPath.getPointAtLength(len*dp);
+          dots[di].setAttribute('cx',pt.x); dots[di].setAttribute('cy',pt.y);
+          dots[di].style.opacity=String(Math.sin(dp*Math.PI)*Math.min(1,t*5));
+        }
+      }catch(e){}
+      // 전파가 차량에 닿을 무렵 차량 둘레에도 링이 퍼진다
+      var cp=Math.max(0,(t-0.72)/0.28);
+      carRing.setAttribute('cx',tx); carRing.setAttribute('cy',ty+6);
+      carRing.setAttribute('r',String(8+cp*26));
+      carRing.style.opacity=String(cp>0?(1-cp)*0.95:0);
+      if(t<1){ requestAnimationFrame(frame); return; }
+      // 차량에 닿았다: 요청 칩과 전파가 사라지고 차량에 '접수' 표시
+      chip.style.transition='opacity .25s ease, transform .25s ease';
+      chip.style.opacity='0';
+      radio.style.transition='opacity .3s ease';
+      radio.style.opacity='0';
+      setTimeout(function(){
+        if(chip.parentNode) chip.parentNode.removeChild(chip);
+        if(radio.parentNode) radio.parentNode.removeChild(radio);
+      },350);
+      receive();
+    }
+    requestAnimationFrame(frame);
+  }
+
+  // 시작: 저장된 접수가 있으면 이어가고, 없으면 종 흔들림 시점에 떨어뜨린다.
+  var s=load(), now=Date.now();
+  if(s && !s.doneShownAt && now-s.receivedAt<COMPLETE_AFTER){
+    showReceived(); watch();
+  }else if(s && !s.doneShownAt){
+    s.doneShownAt=now; save(s); showDone(); watch();
+  }else if(s && s.doneShownAt && now-s.doneShownAt<DONE_SHOW){
+    showDone(); watch();
+  }else{
+    clear(); scheduleDrop(1800);
+  }
+  document.addEventListener('visibilitychange',function(){
+    if(document.visibilityState==='visible') check();
   });
 })();
 </script>
