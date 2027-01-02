@@ -4321,17 +4321,15 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
 </style>
 <style id="bell-request-drop">
 /* 종 단속요청은 무제한: 종의 귀가 팔랑팔랑 거리면서 '부정주차단속요청접수' 문구를 30초 간격으로 띄우고,
-   그 뒤 3초 후에 단속차량에 단속요청을 내린다. 부정차량은 30초마다 나타나고, 단속으로 이어지는 요청은
+   그 뒤 3초 후에 단속차량에 전파만 쏜다. 부정차량은 30초마다 나타나고, 단속으로 이어지는 요청은
    부정차량이 나타나기 10초 전에 차량으로 내려간다. 단속차량의 단속 일정은 없다. (2027-01-02) */
-.bell-drop-chip{position:fixed;left:0;top:0;z-index:1200;pointer-events:none;padding:0 4px;border-radius:999px;background:rgba(11,18,32,.9);border:1px solid #D4AF37;color:#FFD700;font-family:'Pretendard',-apple-system,'Malgun Gothic',sans-serif;font-size:7px;font-weight:900;letter-spacing:.02em;line-height:1.45;white-space:nowrap;opacity:0;box-shadow:0 2px 6px -2px rgba(212,175,55,.8),inset 0 1px 0 rgba(255,255,255,.8);will-change:transform,opacity}
-.bell-drop-chip::after{content:"";position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);border:3px solid transparent;border-top:4px solid #D4AF37;border-bottom:0}
 /* 단속요청은 전파만으로 표시한다 (2027-01-02)
    종에서 차량으로 가늘고 옅은 전파 곡선과 퍼져 나가는 전파 호, 작은 신호점만 보여준다.
    종 단속요청 횟수에는 제한이 없다. */
 .bell-radio{position:fixed;inset:0;width:100%;height:100%;z-index:1199;pointer-events:none;overflow:visible}
 .bell-radio .br-wave-line{fill:none;stroke:rgba(212,175,55,.38);stroke-width:.8;stroke-linecap:round;stroke-dasharray:2 5}
 .bell-radio .br-wave-arc{fill:none;stroke:#D4AF37;stroke-width:1;stroke-linecap:round;filter:drop-shadow(0 0 2px rgba(245,158,11,.55))}
-/* 종의 귀가 팔랑팔랑 거리면서 띄우는 '부정주차단속요청접수' 문구 (30초 간격, 3초 뒤 단속요청 내림). 입 모양은 움직이지 않는다. */
+/* 종의 귀가 팔랑팔랑 거리면서 띄우는 '부정주차단속요청접수' 문구 (30초 간격, 3초 뒤 전파만 쏨). 입 모양은 움직이지 않는다. */
 .bell-announce-chip{position:fixed;left:0;top:0;z-index:1201;pointer-events:none;padding:1px 6px;border-radius:999px;background:rgba(11,18,32,.92);border:1px solid #D4AF37;color:#FFD700;font-family:'Pretendard',-apple-system,'Malgun Gothic',sans-serif;font-size:8px;font-weight:900;letter-spacing:.04em;line-height:1.5;white-space:nowrap;opacity:0;box-shadow:0 2px 7px -2px rgba(212,175,55,.85),inset 0 1px 0 rgba(255,255,255,.8);will-change:transform,opacity}
 .bell-announce-chip.is-on{opacity:1;animation:bell-announce-pop .35s cubic-bezier(.2,1.6,.4,1) both}
 @keyframes bell-announce-pop{0%{margin-top:4px}100%{margin-top:0}}
@@ -9571,7 +9569,7 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
 <script id="bell-request-drop-script">
 (function(){
   // 종에서 단속요청은 무제한이다: 횟수 제한 없이 매 주기마다 보낸다. (2027-01-02)
-  // 종의 귀가 팔랑팔랑 거리면서 '부정주차단속요청접수' 문구를 30초 간격으로 띄우고, 그 뒤 3초 후에 단속차량에 단속요청을 내린다.
+  // 종의 귀가 팔랑팔랑 거리면서 '부정주차단속요청접수' 문구를 30초 간격으로 띄우고, 그 뒤 3초 후에 단속차량에 전파만 쏜다.
   // 부정차량은 30초마다 나타나고, 단속으로 이어지는 요청은 부정차량이 나타나기 10초 전에 차량으로 내려간다.
   // 신호가 단속차량에 닿으면 '접수'가 표시되고, 단속차량은 부정차량이 나타날 자리 앞에 미리 정지한다.
   // 부정차량이 나타나면 그 앞에서 단속중 문구와 함께 카메라로 부정차량 사진을 두 번 찍는 모습을 보여준 뒤 지나가고,
@@ -9592,7 +9590,7 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
   var BENZ_DEPART=2400;            // 단속 후 단속차량이 지나가는 시간
   var BENZ_LEAVE=1600;             // 그 뒤 벤츠가 떠나는 시간
   var DROP_MS=3500;                // 종에서 전파 신호가 차량까지 이동하는 시간
-  var HOLD_MS=900;                 // 출발 전 종 아래에서 신호와 단속요청을 보여주는 시간
+  var HOLD_MS=900;                 // 출발 전 종 아래에서 전파 신호를 보여주는 시간
   var ANNOUNCE_INTERVAL=30*1000;   // '부정주차단속요청접수' 문구·단속요청은 30초 간격으로 보낸다 (부정차량 출현 주기와 동일)
   var ANNOUNCE_TO_DROP=3000;       // 문구를 띄운 뒤 3초 후에 단속차량에 단속요청을 내린다
   var KEY='jongno-bell-request-v1';
@@ -9915,12 +9913,7 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
     if(isEnforcement && state) return;
     dropInFlight=true;
     if(isEnforcement) setState('dropping');
-    var chip=document.createElement('span');
-    chip.className='bell-drop-chip';
-    chip.textContent='단속요청';
-    chip.setAttribute('aria-hidden','true');
-    document.documentElement.appendChild(chip);
-    // 단속요청은 전파만으로 보낸다: 종에서 차량으로 가늘고 옅은 전파 곡선과 퍼져 나가는 전파 호,
+    // 종에서 단속요청 문구는 내리지 않는다: 전파만 쏜다. 종에서 차량으로 가늘고 옅은 전파 곡선과 퍼져 나가는 전파 호,
     // 작은 신호점이 차량까지 이동하고, 닿으면 차량에서 수신 링이 한 번만 옅게 퍼진다.
     var NS='http://www.w3.org/2000/svg';
     var radio=document.createElementNS(NS,'svg');
@@ -9943,7 +9936,6 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
     function abortDrop(){
       if(aborted) return;
       aborted=true; dropInFlight=false;
-      if(chip.parentNode) chip.parentNode.removeChild(chip);
       if(radio.parentNode) radio.parentNode.removeChild(radio);
       if(isEnforcement){
         hideBadges(); resetBenzScene(); clear(); setState('waiting');
@@ -9997,22 +9989,17 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
         tails[i].setAttribute('r',String(1.1-i*0.4));
         tails[i].style.opacity=String(prog>0.02?fadeIn*(0.28-i*0.12):0);
       }
-      // 단속요청 글자는 신호점 옆에 붙어 함께 이동한다 (매우 작은 금색 글자 유지)
-      chip.style.opacity='1';
-      chip.style.transform='translate(-50%,-100%) translate('+pos.x+'px,'+(pos.y-7)+'px)';
+      // 문구 없이 전파(곡선·호·신호점)만 차량 쪽으로 이동한다.
       // 신호가 차량에 닿을 무렵 수신 링이 한 번만 퍼진다
       var cp=Math.max(0,(fall-0.86)/0.14);
       carRing.setAttribute('cx',tx); carRing.setAttribute('cy',ty+4);
       carRing.setAttribute('r',String(6+cp*22));
       carRing.style.opacity=String(cp>0?(1-cp)*0.45:0);
       if(t<1){ requestAnimationFrame(frame); return; }
-      // 차량에 닿았다: 전파와 글자가 사라지고 차량에 '접수' 표시
-      chip.style.transition='opacity .25s ease';
-      chip.style.opacity='0';
+      // 차량에 닿았다: 전파가 사라지고 차량에 '접수' 표시
       radio.style.transition='opacity .3s ease';
       radio.style.opacity='0';
       setTimeout(function(){
-        if(chip.parentNode) chip.parentNode.removeChild(chip);
         if(radio.parentNode) radio.parentNode.removeChild(radio);
       },350);
       dropInFlight=false;
