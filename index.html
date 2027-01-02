@@ -1795,6 +1795,8 @@
   }
   .zone-item:last-child { margin-bottom: 0; }
   .zone-item.open { box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08); }
+  .zone-item .zone-chev{margin-left:auto;font-size:15px;font-weight:900;color:#B45309;line-height:1;flex:none}
+
   .zone-row {
     display: flex;
     align-items: center;
@@ -4900,7 +4902,7 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
         <h2 class="card-title">종로구 전체 구간 목록</h2>
         <span class="zone-result-count" id="zone-count"></span>
       </div>
-      <p class="card-sub">동·노상/노외를 고르거나 구간번호·구획번호·위치로 찾습니다. 동 이름이나 시작번호(예: 13)로도 찾을 수 있습니다. 구간을 누르면 지도·길찾기 메뉴로 연결됩니다.</p>
+      <p class="card-sub">동·노상/노외를 고르거나 구간번호·구획번호·위치로 찾습니다. 동 이름이나 시작번호(예: 13)로도 찾을 수 있습니다. 구간을 누르면 구획이 펼쳐지고, 구획을 누르면 지도·길찾기 메뉴로 연결됩니다.</p>
       <form class="zone-search-form" id="zone-search-form" role="search" autocomplete="off">
         <input id="zone-search" class="input" type="search" enterkeyhint="search" placeholder="예: 9-9, 2-4, 북촌로, 13" autocomplete="off" aria-label="구간·구획 검색">
         <button type="submit" class="zone-search-btn" id="zone-search-btn">찾기</button>
@@ -4916,7 +4918,7 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
         <span class="filter-label">구분</span>
         <div class="chips" id="kind-chips" role="group" aria-label="노상·노외 선택"></div>
       </div>
-      <div class="kind-hint" id="kind-hint" role="note">※ 구간을 누르면 지도·길찾기 메뉴로 연결됩니다.</div>
+      <div class="kind-hint" id="kind-hint" role="note">※ 구간을 누르면 구획이 펼쳐집니다. 구획을 누르면 지도·길찾기 메뉴로 연결됩니다.</div>
       <div class="zone-list" id="zone-list"></div>
     </div>
 
@@ -5899,9 +5901,10 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
           if (bayTok && b.indexOf(bayTok) === 0) cls += b === bayTok ? ' bay-hit bay-exact' : ' bay-hit';
           return `<div class="bay-cell"><button type="button" class="${cls}" data-bay="${escapeHtml(b)}" data-zi="${i}" aria-label="${escapeHtml(b)} 검색">${escapeHtml(b)}</button></div>`;
         }).join('')}</div>
-        <p class="zd-hint">구획번호를 누르면 해당 구획 위치가 지도에 표시됩니다.</p>`;
+        <p class="zd-hint"><strong style="color:#D40000;font-weight:900">구획번호를 누르면 지도·길찾기 메뉴로 이동합니다.</strong></p>`;
     } else {
-      html += `<p class="zd-hint">개별 구획번호 목록은 제공되지 않습니다. 위치·면수는 구간 단위 기준입니다.</p>`;
+      html += `<p class="zd-hint">개별 구획번호 목록은 제공되지 않습니다. 위치·면수는 구간 단위 기준입니다.</p>
+        <button type="button" class="zone-map-btn" data-map-zone="${i}" aria-label="${escapeHtml(z.n)} 지도·길찾기 열기">🗺️ 지도·길찾기 열기</button>`;
     }
     return html + '</div>';
   }
@@ -5911,10 +5914,11 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
     const kindCls = z.k === '노상' ? 'zk-on' : 'zk-off';
     return `<div class="zone-item ${z.k === '노외' ? 'kind-off' : 'kind-on'}${open ? ' open' : ''}" data-zi="${i}">
         <div class="zone-row">
-          <button type="button" class="zone-open" data-map-zone="${i}" aria-label="${escapeHtml(z.n)} 지도·길찾기 열기">
+          <button type="button" class="zone-open" data-toggle-zone="${i}" aria-expanded="${open ? 'true' : 'false'}" aria-label="${escapeHtml(z.n)} 구획 ${open ? '접기' : '펼치기'}">
             <span class="zone-kind-ico" aria-hidden="true">${z.k === '노외' ? '🅿️' : '🛣️'}</span>
             <span class="zone-name">${escapeHtml(z.n)}</span>
             <span class="zone-meta">${escapeHtml(z.d)} · <span class="${kindCls}">${escapeHtml(z.k)}</span> · ${z.b}면</span>
+            <span class="zone-chev" aria-hidden="true">${open ? '▴' : '▾'}</span>
           </button>
         </div>
         ${open ? zoneDetailHtml(i, bayTok) : ''}
