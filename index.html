@@ -9098,5 +9098,214 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
   window.addEventListener('pageshow',function(){ apply(true); });
 })();
 </script>
+<style id="input-sheet-style">
+  /* 입력 별도 창: 구획찾기·근무자 찾기 입력란을 누르면 별도 창에서 입력하고 그 창에서 실행 */
+  .input-sheet-modal{position:fixed;inset:0;height:100dvh;height:calc(100svh / .85);max-height:calc(100svh / .85);z-index:1300;display:none;align-items:flex-end;justify-content:center;padding:0 8px calc(8px + env(safe-area-inset-bottom));box-sizing:border-box;background:rgba(15,23,42,.58);backdrop-filter:blur(3px)}
+  .input-sheet-modal.open{display:flex}
+  .input-sheet{width:min(520px,100%);max-height:92dvh;max-height:calc(92svh / .85);display:flex;flex-direction:column;background:var(--card,#fff);color:var(--text,#0F172A);border:2px solid rgba(37,99,235,.55);border-radius:20px;box-shadow:0 18px 48px rgba(15,23,42,.42);overflow:hidden;animation:workerSheetUp .28s ease}
+  .input-sheet-grip{width:40px;height:4px;border-radius:999px;background:#CBD5E1;margin:8px auto 0;flex:0 0 auto}
+  .input-sheet-head{flex:0 0 auto;padding:10px 14px 11px;border-bottom:2px solid rgba(37,99,235,.45);background:linear-gradient(135deg,#DBEAFE,#EFF6FF)}
+  .input-sheet-title{font-size:19px;font-weight:900;color:#1E3A8A;letter-spacing:-.02em}
+  .input-sheet-sub{font-size:13px;font-weight:800;color:#0369A1;margin-top:3px}
+  .input-sheet-body{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px 14px 14px;background:#EFF6FF}
+  .input-sheet-foot{flex:0 0 auto;padding:8px 12px 12px;background:#EFF6FF;border-top:1px solid rgba(37,99,235,.35)}
+  .input-sheet-close{width:100%;height:54px;border:0;border-radius:14px;background:linear-gradient(135deg,#EF4444,#B91C1C);color:#fff;font-size:18px;font-weight:900;letter-spacing:-.02em;cursor:pointer;box-shadow:0 8px 20px rgba(220,38,38,.35)}
+  .input-sheet-close:active{transform:scale(.98)}
+  body.input-sheet-open{overflow:hidden}
+  .input-sheet .is-bay-row{display:flex;align-items:flex-end;justify-content:center;gap:8px}
+  .input-sheet .is-bay-field{flex:1 1 0;min-width:0;text-align:center}
+  .input-sheet .is-bay-label{display:block;font-size:13px;font-weight:900;color:#0369A1;margin-bottom:6px}
+  .input-sheet .is-bay-in{width:100%;height:64px;padding:0;border:2px solid #93C5FD;border-radius:14px;background:#fff;font-size:28px;font-weight:800;text-align:center;color:var(--text,#0F172A);box-sizing:border-box;outline:none}
+  .input-sheet .is-bay-in::placeholder{color:#9AA8BC;font-weight:700;opacity:1}
+  .input-sheet .is-bay-in:not(:placeholder-shown){color:#B91C1C;font-weight:900}
+  .input-sheet .is-bay-in:focus{border-color:#2563EB;box-shadow:0 0 0 3px rgba(37,99,235,.20)}
+  .input-sheet .is-bay-sep{flex:0 0 auto;font-size:24px;font-weight:900;color:#94A3B8;line-height:64px}
+  .input-sheet .is-worker-in{width:100%;min-height:64px;padding:10px 16px;border:2px solid #A5B4FC;border-radius:14px;background:#fff;font-size:22px;font-weight:800;color:var(--text,#0F172A);box-sizing:border-box;outline:none}
+  .input-sheet .is-worker-in:focus{border-color:#6366F1;box-shadow:0 0 0 3px rgba(99,102,241,.20)}
+  .input-sheet .is-hint{font-size:13.5px;font-weight:700;line-height:1.55;color:#075985;margin-top:12px;text-align:center}
+  .input-sheet .is-err{margin-top:12px;padding:10px 12px;border:1.5px solid #FCA5A5;border-radius:12px;background:#FEF2F2;color:#B91C1C;font-size:14.5px;font-weight:800;text-align:center}
+  .input-sheet .is-err[hidden]{display:none}
+  .input-sheet .is-submit{width:100%;height:58px;margin-top:16px;border:0;border-radius:14px;color:#fff;font-size:19px;font-weight:900;letter-spacing:-.02em;cursor:pointer;box-shadow:var(--btn-shadow,0 6px 16px -4px rgba(37,99,235,.55))}
+  .input-sheet .is-submit:active{transform:scale(.985)}
+  .input-sheet .is-submit-bay{background:var(--btn-blue,linear-gradient(160deg,#60A5FA,#2563EB 55%,#1D4ED8))}
+  .input-sheet .is-submit-worker{background:var(--btn-lav,linear-gradient(160deg,#A5B4FC,#6366F1 55%,#4338CA))}
+  .top-search-grid .quick-bay-in,.top-search-grid .worker-search-input{cursor:pointer}
+  @media (prefers-color-scheme:dark){
+    .input-sheet{background:#0F172A}
+    .input-sheet-head{background:linear-gradient(135deg,rgba(37,99,235,.28),rgba(14,165,233,.16))}
+    .input-sheet-title{color:#BFDBFE}
+    .input-sheet-sub{color:#7DD3FC}
+    .input-sheet-body,.input-sheet-foot{background:rgba(37,99,235,.10)}
+    .input-sheet .is-bay-in,.input-sheet .is-worker-in{background:#1E293B;color:#F8FAFC}
+    .input-sheet .is-bay-in:not(:placeholder-shown){color:#F87171}
+    .input-sheet .is-bay-label,.input-sheet .is-hint{color:#BAE6FD}
+    .input-sheet .is-err{background:rgba(185,28,28,.18);color:#FCA5A5}
+  }
+</style>
+<div class="input-sheet-modal" id="input-sheet-modal" role="dialog" aria-modal="true" aria-labelledby="input-sheet-title" hidden>
+  <div class="input-sheet">
+    <div class="input-sheet-grip" aria-hidden="true"></div>
+    <div class="input-sheet-head">
+      <div class="input-sheet-title" id="input-sheet-title">입력</div>
+      <div class="input-sheet-sub" id="input-sheet-sub"></div>
+    </div>
+    <div class="input-sheet-body">
+      <form id="input-sheet-bay-form" role="search" autocomplete="off" hidden>
+        <div class="is-bay-row">
+          <label class="is-bay-field"><span class="is-bay-label">구간 앞</span><input class="is-bay-in" id="is-bay-a" type="text" inputmode="numeric" maxlength="4" placeholder="12" autocomplete="off" enterkeyhint="next" aria-label="구간 번호 앞자리"></label>
+          <span class="is-bay-sep" aria-hidden="true">-</span>
+          <label class="is-bay-field"><span class="is-bay-label">구간 뒤</span><input class="is-bay-in" id="is-bay-b" type="text" inputmode="numeric" maxlength="4" placeholder="18" autocomplete="off" enterkeyhint="next" aria-label="구간 번호 뒷자리"></label>
+          <span class="is-bay-sep" aria-hidden="true">-</span>
+          <label class="is-bay-field"><span class="is-bay-label">구획</span><input class="is-bay-in" id="is-bay-c" type="text" inputmode="numeric" maxlength="4" placeholder="8" autocomplete="off" enterkeyhint="search" aria-label="구획 번호"></label>
+        </div>
+        <div class="is-hint">예: 12-18-8 · 구간만 입력해도 찾아갑니다</div>
+        <div class="is-err" id="is-bay-err" role="alert" hidden></div>
+        <button type="submit" class="is-submit is-submit-bay">📍 찾아가기</button>
+      </form>
+      <form id="input-sheet-worker-form" role="search" autocomplete="off" hidden>
+        <input class="is-worker-in" id="is-worker-in" type="search" placeholder="근무자명 입력 (예: 홍길동)" aria-label="근무자명 입력" enterkeyhint="search">
+        <div class="is-hint">성, 이름을 정확히 입력해야만 검색됩니다. 표시는 성○○으로 나오고, 근무지 · 근무시간 · 휴일이 표시됩니다. (2027년 1월 근무명령 기준)</div>
+        <div class="is-err" id="is-worker-err" role="alert" hidden></div>
+        <button type="submit" class="is-submit is-submit-worker">👤 찾기</button>
+      </form>
+    </div>
+    <div class="input-sheet-foot"><button type="button" class="input-sheet-close" id="input-sheet-close">✕ 닫기</button></div>
+  </div>
+</div>
+<script id="input-sheet-script">
+(function(){
+  var modal=document.getElementById('input-sheet-modal');
+  var title=document.getElementById('input-sheet-title');
+  var sub=document.getElementById('input-sheet-sub');
+  var bayForm=document.getElementById('input-sheet-bay-form');
+  var workerForm=document.getElementById('input-sheet-worker-form');
+  var bayErr=document.getElementById('is-bay-err');
+  var workerErr=document.getElementById('is-worker-err');
+  var mainBay=['quick-bay-a','quick-bay-b','quick-bay-c'].map(function(id){return document.getElementById(id);});
+  var sheetBay=['is-bay-a','is-bay-b','is-bay-c'].map(function(id){return document.getElementById(id);});
+  var mainWorker=document.getElementById('worker-search-input');
+  var sheetWorker=document.getElementById('is-worker-in');
+  var mainBayForm=document.getElementById('quick-bay-form');
+  var mainWorkerForm=document.getElementById('worker-search-form');
+  if(!modal||!bayForm||!workerForm||mainBay.indexOf(null)>=0||sheetBay.indexOf(null)>=0||!mainWorker||!sheetWorker) return;
+
+  // 본문 입력란은 별도 창을 여는 버튼 역할만 한다(본문에서 바로 키보드가 뜨지 않게).
+  mainBay.concat([mainWorker]).forEach(function(inp){
+    inp.readOnly=true;
+    inp.setAttribute('aria-haspopup','dialog');
+  });
+
+  function syncBayToSheet(){ sheetBay.forEach(function(inp,i){ inp.value=mainBay[i].value; }); }
+  function syncBayToMain(){ mainBay.forEach(function(inp,i){ inp.value=sheetBay[i].value; }); }
+  function showErr(el,msg){ el.textContent=msg; el.hidden=false; }
+  function hideErr(el){ el.hidden=true; el.textContent=''; }
+
+  function openSheet(kind,focusIdx){
+    var isBay=(kind==='bay');
+    bayForm.hidden=!isBay;
+    workerForm.hidden=isBay;
+    hideErr(bayErr); hideErr(workerErr);
+    if(isBay){
+      syncBayToSheet();
+      title.textContent='🗺️ 구간·구획 찾아가기';
+      sub.textContent='구획번호를 입력하고 찾아가기를 누르세요';
+    }else{
+      sheetWorker.value=mainWorker.value;
+      title.textContent='👤 근무자 찾기';
+      sub.textContent='근무자명을 입력하고 찾기를 누르세요';
+    }
+    modal.hidden=false;
+    modal.classList.add('open');
+    document.body.classList.add('input-sheet-open');
+    var target=isBay?sheetBay[Math.min(focusIdx||0,2)]:sheetWorker;
+    try{ target.focus({preventScroll:true}); }catch(e){ try{target.focus();}catch(e2){} }
+    try{ target.select(); }catch(e){}
+  }
+  function closeSheet(){
+    modal.classList.remove('open');
+    modal.hidden=true;
+    document.body.classList.remove('input-sheet-open');
+  }
+  document.getElementById('input-sheet-close').addEventListener('click',closeSheet);
+  modal.addEventListener('click',function(e){ if(e.target===modal) closeSheet(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&modal.classList.contains('open')) closeSheet(); });
+  window.addEventListener('popstate',function(){ if(modal.classList.contains('open')) closeSheet(); });
+
+  mainBay.forEach(function(inp,idx){
+    inp.addEventListener('click',function(e){ e.preventDefault(); openSheet('bay',idx); });
+    inp.addEventListener('focus',function(){ inp.blur(); });
+  });
+  mainWorker.addEventListener('click',function(e){ e.preventDefault(); openSheet('worker',0); });
+  mainWorker.addEventListener('focus',function(){ mainWorker.blur(); });
+
+  // 본문 버튼을 눌렀는데 아직 입력이 없으면 별도 입력 창을 연다.
+  var mainBayBtn=document.getElementById('quick-bay-btn');
+  if(mainBayBtn) mainBayBtn.addEventListener('click',function(e){
+    if(!mainBay.some(function(inp){return inp.value.trim();})){ e.preventDefault(); openSheet('bay',0); }
+  },true);
+  var mainWorkerBtn=mainWorkerForm?mainWorkerForm.querySelector('.worker-search-btn'):null;
+  if(mainWorkerBtn) mainWorkerBtn.addEventListener('click',function(e){
+    if(!mainWorker.value.trim()){ e.preventDefault(); openSheet('worker',0); }
+  },true);
+
+  // 별도 창 구획 입력: 숫자만, '-' 등으로 나누어 붙여넣으면 칸별로 나눠 담고, 본문 입력란과 동기화한다.
+  sheetBay.forEach(function(inp,idx){
+    inp.addEventListener('input',function(){
+      hideErr(bayErr);
+      var v=inp.value;
+      if(/[-.\/\s]/.test(v)){
+        var parts=v.split(/[-.\/\s]+/).filter(function(p){return p!=='';});
+        if(parts.length>1){
+          for(var j=0;j<parts.length&&idx+j<3;j++) sheetBay[idx+j].value=parts[j].replace(/\D+/g,'').slice(0,4);
+          var focusIdx=Math.min(idx+parts.length-1,2);
+          for(var k=idx+parts.length;k<3;k++){ if(!sheetBay[k].value){ focusIdx=k; break; } }
+          syncBayToMain();
+          try{ sheetBay[focusIdx].focus(); }catch(e){}
+          return;
+        }
+        inp.value=v.replace(/\D+/g,'').slice(0,4);
+        syncBayToMain();
+        if(idx<2){ try{ sheetBay[idx+1].focus(); }catch(e){} }
+        return;
+      }
+      var digits=v.replace(/\D+/g,'').slice(0,4);
+      if(digits!==v) inp.value=digits;
+      syncBayToMain();
+    });
+    inp.addEventListener('keydown',function(e){
+      if(e.key==='-'||e.key==='.'||e.key==='/'||e.key===' '){
+        e.preventDefault(); hideErr(bayErr);
+        if(idx<2){ try{ sheetBay[idx+1].focus(); }catch(err){} }
+      }
+    });
+  });
+  sheetWorker.addEventListener('input',function(){ hideErr(workerErr); mainWorker.value=sheetWorker.value; });
+
+  bayForm.addEventListener('submit',function(e){
+    e.preventDefault();
+    syncBayToMain();
+    if(mainBayForm) mainBayForm.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));
+    var err=document.getElementById('quick-bay-err');
+    if(err&&!err.hidden){
+      showErr(bayErr,err.textContent);
+      var firstEmpty=sheetBay.filter(function(inp){return !inp.value.trim();})[0]||sheetBay[0];
+      try{ firstEmpty.focus(); }catch(e2){}
+      return;
+    }
+    closeSheet();
+  });
+  workerForm.addEventListener('submit',function(e){
+    e.preventDefault();
+    mainWorker.value=sheetWorker.value;
+    if(!sheetWorker.value.trim()){
+      showErr(workerErr,'성, 이름을 정확히 입력해야만 검색됩니다. (예: 홍길동)');
+      try{ sheetWorker.focus(); }catch(e2){}
+      return;
+    }
+    closeSheet();
+    if(mainWorkerForm) mainWorkerForm.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));
+  });
+})();
+</script>
 </body>
 </html>
