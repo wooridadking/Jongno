@@ -2046,7 +2046,7 @@
     .map-eta .eta-label { font-size: 10px; }
     .map-eta .eta-value { font-size: 11.5px; }
   }
-  /* 가는 길 도로 CCTV — 도착예정시간 아래, 경로 근처 실시간 영상 */
+  /* 현재위치 도로 CCTV — 도착예정시간 아래, 현재 위치에서 가장 가까운 실시간 영상 */
   .map-cctv {
     border: 1px solid rgba(212,175,55,.75); border-radius: 14px; padding: 8px 10px 9px;
     background: linear-gradient(135deg, #FFF9E6 0%, #FFF3D6 100%);
@@ -4837,9 +4837,9 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
         <button type="button" class="map-eta" id="map-eta" title="현재 위치에서 실시간으로 계산하는 차량 도착예정시간" aria-live="polite"><span class="eta-ico" aria-hidden="true">🕒</span><span class="eta-label">도착예정시간:</span><span class="eta-value" id="map-eta-value">눌러서 확인</span></button>
       </div>
       <div class="map-cctv" id="map-cctv">
-        <div class="cctv-head"><span class="cctv-title">📹 가는 길 도로 CCTV</span><span class="cctv-status" id="cctv-status">현재 위치 확인 중…</span></div>
+        <div class="cctv-head"><span class="cctv-title">📹 현재위치 도로 CCTV</span><span class="cctv-status" id="cctv-status">현재 위치 확인 중…</span></div>
         <div class="cctv-screen" id="cctv-screen" hidden>
-          <video id="cctv-video" muted playsinline controls preload="none" aria-label="가는 길 도로 CCTV 실시간 영상"></video>
+          <video id="cctv-video" muted playsinline controls preload="none" aria-label="현재위치 도로 CCTV 실시간 영상"></video>
           <span class="cctv-live">● LIVE</span>
         </div>
         <div class="cctv-meta" id="cctv-meta" hidden>
@@ -4854,7 +4854,7 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
             <a href="https://topis.seoul.go.kr/map/openCctvMap.do" target="_blank" rel="noopener noreferrer">📹 TOPIS에서 크게 보기</a>
           </div>
         </div>
-        <p class="cctv-note">목적지까지 가는 길에 도로 CCTV가 있으면 실시간 화면을 보여줍니다. 직접 연결이 막히면 중계 연결과 서울시 TOPIS 공식 화면으로 차례로 바꿔 연결합니다. · 출처: 서울시 TOPIS · 서울경찰청</p>
+        <p class="cctv-note">현재 위치에서 가장 가까운 도로 CCTV를 실시간 화면으로 보여줍니다. 위치가 바뀌면 가까운 순서로 다시 찾습니다. 직접 연결이 막히면 중계 연결과 서울시 TOPIS 공식 화면으로 차례로 바꿔 연결합니다. · 출처: 서울시 TOPIS · 서울경찰청</p>
       </div>
       <div class="map-target">
         <div class="map-top">
@@ -6175,13 +6175,12 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
   let mapSelBay = null;        // 지도 카드에 표시 중인 구획(깜박임 강조 대상)
   let mapLayoutReady = false;  // 위치 도면 생성기(ZL_* 상수) 초기화 후 true
 
-  // ---- 도착예정시간·가는 길 도로 CCTV: 현재 위치를 실시간(watchPosition)으로 따라 계산 ----
+  // ---- 도착예정시간·현재위치 도로 CCTV: 현재 위치를 실시간(watchPosition)으로 따라 계산 ----
   const mapEtaEl = document.getElementById('map-eta');
   const mapEtaValueEl = document.getElementById('map-eta-value');
   let etaDest = null;        // {lat,lng,name,loc}
   let etaPos = null;         // {lat,lng,at,accuracy} — 실시간 현재 위치
   let etaArrivalAt = 0;      // 도착 예정 시각(ms)
-  let etaRouteCoords = null; // 현재 위치→목적지 경로선 [[lng,lat],…]
   let etaSeq = 0;
   let etaWatchId = null;     // watchPosition id (실시간 위치 추적)
   let etaLastCalcAt = 0, etaLastCalcPos = null, etaCalcBusy = false, etaCalcQueued = false, etaCalcTimer = null, etaLocateAt = 0;
@@ -6240,8 +6239,6 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
         const data = await res.json();
         if (data && data.routes && data.routes[0] && isFinite(data.routes[0].duration)) {
           mins = etaRouteMins(data.routes[0].duration, data.routes[0].distance);
-          const coords = data.routes[0].geometry && data.routes[0].geometry.coordinates;
-          if (coords && coords.length > 1) etaRouteCoords = coords;   // 가는 길 CCTV를 고를 경로선
         }
       } finally { if (timer) clearTimeout(timer); }
     } catch (e) { /* 아래 거리 추정으로 대체 */ }
@@ -6259,6 +6256,7 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
     etaPos = { lat: pos.coords.latitude, lng: pos.coords.longitude, at: Date.now(), accuracy: pos.coords.accuracy };
     if (mapEtaEl) mapEtaEl.classList.add('is-live');
     etaCalc(false);            // 움직일 때마다 현재 위치 기준으로 다시 계산
+    cctvUpdate();              // 현재위치 도로 CCTV도 새 위치에서 가장 가까운 순서로 다시 찾기
   }
   function etaStartWatch() {
     if (!navigator.geolocation) { etaSet('위치 미지원'); return false; }
@@ -6295,12 +6293,12 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
   function etaSetDest(t) {
     const changed = !etaDest || etaDest.lat !== t.lat || etaDest.lng !== t.lng;
     if (changed || etaDest.name !== t.name || etaDest.loc !== (t.loc || '')) etaDest = { lat: t.lat, lng: t.lng, name: t.name, loc: t.loc || '' };
-    if (changed) { etaArrivalAt = 0; etaLastCalcPos = null; etaRouteCoords = null; }
+    if (changed) { etaArrivalAt = 0; etaLastCalcPos = null; }
     etaLocate(true);   // 목적지를 정할 때마다 현재 위치를 새로 받아 실시간 추적·재계산 시작
-    if (changed) cctvReset();   // 목적지가 바뀌면 가는 길 CCTV도 새 경로로 다시 찾는다
+    // 목적지가 바뀌어도 CCTV는 현재위치 기준이라 그대로 둔다.
   }
 
-  // ---- 📹 가는 길 도로 CCTV: 경로 근처 서울시 TOPIS 공개 카메라 실시간 영상 ----
+  // ---- 📹 현재위치 도로 CCTV: 스마트폰 현재 위치에서 가장 가까운 서울시 TOPIS 공개 카메라 실시간 영상 ----
   // 정밀분석(2027-01-02): 이 페이지는 github.io(다른 출처)에서 열리므로 TOPIS 목록·영상 서버가
   // 교차 출처 요청을 막으면 직접 연결이 실패한다. 그래서 ①직접 ②중계(프록시) ③TOPIS 공식 화면
   // 순서로 차례로 연결을 시도하고, 어느 단계에서든 성공하면 그 화면을 보여준다.
@@ -6321,9 +6319,10 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
     u => 'https://api.allorigins.win/raw?url=' + encodeURIComponent(u)
   ];
   let cctvListPromise = null;   // TOPIS 카메라 목록(좌표·HLS) 캐시
-  let cctvOnRoute = [];         // 경로 근처 카메라 [{name,lat,lng,url,alongM,offM}]
+  let cctvNearby = [];          // 현재 위치에서 가까운 순서 카메라 [{name,lat,lng,url,distM}]
   let cctvIdx = 0, cctvCurrentUrl = '', cctvHls = null, cctvSeq = 0, cctvFailStreak = 0;
-  let cctvAttempt = 0, cctvPlaying = false, cctvWatchdog = null, cctvRouteApprox = false;
+  let cctvAttempt = 0, cctvPlaying = false, cctvWatchdog = null;
+  let cctvLastMatchAt = 0, cctvLastMatchPos = null;   // 위치 이동 시 재탐색 간격 제한
   let cctvFallbackKey = '', cctvFallbackAt = 0;
   function cctvSetStatus(t) { if (cctvStatusEl) cctvStatusEl.textContent = t; }
   function cctvNum(v) { const n = parseFloat(v); return isFinite(n) ? n : null; }
@@ -6407,42 +6406,23 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
     cctvListPromise.catch(() => { cctvListPromise = null; });   // 실패하면 다음에 다시 시도
     return cctvListPromise;
   }
-  function cctvSegDistM(p, a, b) {
-    const kx = 111320 * Math.cos(p.lat * Math.PI / 180), ky = 110540;
-    const px = p.lng * kx, py = p.lat * ky, ax = a.lng * kx, ay = a.lat * ky, bx = b.lng * kx, by = b.lat * ky;
-    const dx = bx - ax, dy = by - ay, len2 = dx * dx + dy * dy;
-    let t = len2 ? ((px - ax) * dx + (py - ay) * dy) / len2 : 0;
-    t = Math.max(0, Math.min(1, t));
-    const cx = ax + t * dx, cy = ay + t * dy;
-    return { distM: Math.hypot(px - cx, py - cy), t: t, segM: Math.sqrt(len2) };
-  }
-  function cctvMatchRoute(list, coords, radiusM) {
-    if (!coords || coords.length < 2) return [];
-    const pts = coords.map(c => ({ lng: c[0], lat: c[1] }));
-    const cum = [0];
-    for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + etaHaversineKm(pts[i - 1], pts[i]) * 1000);
-    const matched = [];
-    for (const cam of list) {
-      let best = null;
-      for (let i = 1; i < pts.length; i++) {
-        const r = cctvSegDistM(cam, pts[i - 1], pts[i]);
-        if (!best || r.distM < best.offM) best = { offM: r.distM, alongM: cum[i - 1] + r.t * r.segM };
-        if (best.offM < 30) break;
-      }
-      if (best && best.offM <= radiusM) matched.push(Object.assign({}, cam, best));
-    }
-    matched.sort((a, b) => a.alongM - b.alongM);
-    return matched;
+  function cctvMatchCurrent(list, pos) {
+    // 목적지·경로와 무관하게, 스마트폰 현재 위치에서 가까운 순서로만 고른다.
+    return list
+      .map(cam => Object.assign({}, cam, { distM: etaHaversineKm(pos, cam) * 1000 }))
+      .filter(cam => cam.distM <= 10000)          // 현재 위치 10km 이내만
+      .sort((a, b) => a.distM - b.distM)
+      .slice(0, 20);                              // 가까운 20곳을 ‹ › 로 넘겨 본다
   }
   function cctvFmtDist(m) {
     if (m < 1000) return '약 ' + Math.max(10, Math.round(m / 10) * 10) + 'm';
     return '약 ' + (Math.round(m / 100) / 10) + 'km';
   }
   function cctvRenderMeta() {
-    const cam = cctvOnRoute[cctvIdx];
+    const cam = cctvNearby[cctvIdx];
     if (!cam) return;
     if (cctvNameEl) cctvNameEl.textContent = cam.name;
-    if (cctvDistEl) cctvDistEl.textContent = '현재 위치에서 ' + cctvFmtDist(cam.alongM) + ' 앞 · 경로에서 ' + cctvFmtDist(cam.offM) + ' · ' + (cctvIdx + 1) + '/' + cctvOnRoute.length;
+    if (cctvDistEl) cctvDistEl.textContent = '현재 위치에서 ' + cctvFmtDist(cam.distM) + ' · 가까운 순 ' + (cctvIdx + 1) + '/' + cctvNearby.length;
   }
   function cctvDestroyHls() {
     if (cctvHls) { try { cctvHls.destroy(); } catch (e) {} cctvHls = null; }
@@ -6459,7 +6439,7 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
     if (cctvMetaEl) cctvMetaEl.hidden = true;
     if (cctvFallbackEl) cctvFallbackEl.hidden = false;
     if (cctvFrameEl && !cctvFrameEl.getAttribute('src')) cctvFrameEl.src = CCTV_FRAME_URL;
-    cctvFallbackKey = etaDest ? etaDest.lat + ',' + etaDest.lng : '';
+    cctvFallbackKey = etaPos ? etaPos.lat.toFixed(3) + ',' + etaPos.lng.toFixed(3) : '';
     cctvFallbackAt = Date.now();
     cctvSetStatus(status || 'TOPIS 공식 화면');
   }
@@ -6525,14 +6505,14 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
   function cctvOnPlayFail(seq) {
     if (seq !== cctvSeq || cctvPlaying) return;
     if (cctvWatchdog) { clearTimeout(cctvWatchdog); cctvWatchdog = null; }
-    const cam = cctvOnRoute[cctvIdx];
+    const cam = cctvNearby[cctvIdx];
     // 같은 카메라를 중계 연결로 차례로 다시 시도한다.
     if (cam && cctvAttempt < CCTV_PROXIES.length) { cctvPlay(cam, cctvAttempt + 1); return; }
     cctvFailStreak++;
-    if (cctvOnRoute.length > 1 && cctvFailStreak < Math.min(3, cctvOnRoute.length)) {
-      cctvIdx = (cctvIdx + 1) % cctvOnRoute.length;   // 안 나오는 카메라는 다음 카메라로 넘긴다
+    if (cctvNearby.length > 1 && cctvFailStreak < Math.min(3, cctvNearby.length)) {
+      cctvIdx = (cctvIdx + 1) % cctvNearby.length;   // 안 나오는 카메라는 다음 카메라로 넘긴다
       cctvCurrentUrl = '';
-      cctvPlay(cctvOnRoute[cctvIdx], 0);
+      cctvPlay(cctvNearby[cctvIdx], 0);
     } else {
       cctvShowFallback('TOPIS 공식 화면으로 연결');
     }
@@ -6545,15 +6525,15 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
     cctvVideoEl.addEventListener('error', () => cctvOnPlayFail(cctvSeq), true);
     // TOPIS 영상은 약 30초 뒤 멈추므로, 끝나면 같은 카메라를 다시 연결해 실시간을 잇는다.
     cctvVideoEl.addEventListener('ended', () => {
-      const cam = cctvOnRoute[cctvIdx];
+      const cam = cctvNearby[cctvIdx];
       if (cam && cctvPlaying) { cctvPlaying = false; cctvCurrentUrl = ''; cctvPlay(cam, cctvAttempt); }
     });
   }
   function cctvShow(idx) {
-    if (!cctvOnRoute.length) return;
-    cctvIdx = ((idx % cctvOnRoute.length) + cctvOnRoute.length) % cctvOnRoute.length;
+    if (!cctvNearby.length) return;
+    cctvIdx = ((idx % cctvNearby.length) + cctvNearby.length) % cctvNearby.length;
     cctvFailStreak = 0;
-    cctvPlay(cctvOnRoute[cctvIdx], 0);
+    cctvPlay(cctvNearby[cctvIdx], 0);
   }
   const cctvPrevEl = document.getElementById('cctv-prev');
   const cctvNextEl = document.getElementById('cctv-next');
@@ -6562,62 +6542,61 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
   const cctvRetryEl = document.getElementById('cctv-retry');
   if (cctvRetryEl) cctvRetryEl.addEventListener('click', () => {
     cctvListPromise = null; cctvCurrentUrl = ''; cctvFailStreak = 0; cctvFallbackKey = ''; cctvFallbackAt = 0; cctvHideFallback();
-    cctvSetStatus('다시 연결 중…'); cctvUpdate();
+    cctvSetStatus('다시 연결 중…'); cctvUpdate(true);
   });
-  async function cctvUpdate() {
-    if (!etaDest) return;
-    // 공식 화면으로 연결된 뒤에는 5초 재계산마다 다시 시도해 화면이 깜박이지 않게 한다.
-    if (cctvFallbackEl && !cctvFallbackEl.hidden &&
-        cctvFallbackKey === etaDest.lat + ',' + etaDest.lng &&
+  async function cctvUpdate(force) {
+    // 지도·길찾기 창이 열려 있을 때만 현재위치 CCTV를 찾고 재생한다.
+    if (!mapCardEl || !mapCardEl.closest('#search-sheet-body')) return;
+    if (!etaPos) { cctvSetStatus('현재 위치 확인 중…'); return; }
+    const pos = { lat: etaPos.lat, lng: etaPos.lng };
+    const posKey = pos.lat.toFixed(3) + ',' + pos.lng.toFixed(3);
+    // 공식 화면으로 연결된 뒤에는 같은 자리에서 5초 재계산마다 다시 시도해 화면이 깜박이지 않게 한다.
+    if (!force && cctvFallbackEl && !cctvFallbackEl.hidden &&
+        cctvFallbackKey === posKey &&
         Date.now() - cctvFallbackAt < 60000) return;
-    // 경로 조회가 실패해도 현재 위치→목적지 직선으로 가는 길 카메라를 찾는다.
-    let coords = etaRouteCoords;
-    cctvRouteApprox = false;
-    if ((!coords || coords.length < 2) && etaPos) {
-      coords = [[etaPos.lng, etaPos.lat], [etaDest.lng, etaDest.lat]];
-      cctvRouteApprox = true;
-    }
-    if (!coords) { cctvSetStatus('가는 길 확인 중…'); return; }
-    const dest = etaDest;
-    if (!cctvOnRoute.length && cctvFallbackEl && cctvFallbackEl.hidden) cctvSetStatus('가는 길 CCTV 찾는 중…');
+    // 위치가 조금씩 흔들릴 때마다 다시 찾지 않도록, 50m 이상 움직이거나 4초가 지났을 때만 재탐색한다.
+    if (!force && cctvLastMatchPos &&
+        Date.now() - cctvLastMatchAt < 4000 &&
+        etaHaversineKm(cctvLastMatchPos, pos) * 1000 < 50) return;
+    cctvLastMatchAt = Date.now(); cctvLastMatchPos = pos;
+    if (!cctvNearby.length && cctvFallbackEl && cctvFallbackEl.hidden) cctvSetStatus('현재위치 CCTV 찾는 중…');
     let list;
     try { list = await cctvLoadList(); }
     catch (e) {
-      if (etaDest === dest) cctvShowFallback('TOPIS 공식 화면으로 연결');
+      cctvShowFallback('TOPIS 공식 화면으로 연결');
       return;
     }
-    if (etaDest !== dest) return;   // 그 사이 목적지가 바뀌면 버린다
-    const matched = cctvMatchRoute(list, coords, cctvRouteApprox ? 1500 : 600);
+    if (!etaPos) return;
+    const matched = cctvMatchCurrent(list, pos);
     if (!matched.length) {
-      cctvOnRoute = []; cctvCurrentUrl = '';
-      cctvShowFallback('가는 길 CCTV · TOPIS 화면');
+      cctvNearby = []; cctvCurrentUrl = '';
+      cctvShowFallback('현재위치 근처 CCTV 없음 · TOPIS 화면');
       return;
     }
     const curUrl = cctvCurrentUrl;
-    cctvOnRoute = matched;
+    cctvNearby = matched;
     const keep = matched.findIndex(c => c.url === curUrl);
     if (keep >= 0 && (cctvPlaying || (cctvScreenEl && !cctvScreenEl.hidden))) { cctvIdx = keep; cctvRenderMeta(); return; }
-    const firstAhead = matched.findIndex(c => c.alongM > 200);
-    cctvShow(firstAhead >= 0 ? firstAhead : 0);
+    cctvShow(0);   // 현재 위치에서 가장 가까운 카메라부터
   }
   function cctvReset() {
-    cctvOnRoute = []; cctvIdx = 0; cctvCurrentUrl = ''; cctvFailStreak = 0; cctvSeq++; cctvPlaying = false; cctvFallbackKey = ''; cctvFallbackAt = 0;
+    cctvNearby = []; cctvIdx = 0; cctvCurrentUrl = ''; cctvFailStreak = 0; cctvSeq++; cctvPlaying = false; cctvFallbackKey = ''; cctvFallbackAt = 0; cctvLastMatchAt = 0; cctvLastMatchPos = null;
     if (cctvWatchdog) { clearTimeout(cctvWatchdog); cctvWatchdog = null; }
     cctvDestroyHls(); cctvHideFallback();
     if (cctvVideoEl) { cctvVideoEl.pause(); cctvVideoEl.removeAttribute('src'); }
     if (cctvScreenEl) cctvScreenEl.hidden = true;
     if (cctvMetaEl) cctvMetaEl.hidden = true;
-    cctvSetStatus('가는 길 확인 중…');
+    cctvSetStatus('현재 위치 확인 중…');
   }
   function cctvStop() {   // 닫기 버튼을 누르면 영상도 자동 종료
     cctvSeq++; cctvPlaying = false;
     if (cctvWatchdog) { clearTimeout(cctvWatchdog); cctvWatchdog = null; }
     cctvDestroyHls(); cctvHideFallback();
     if (cctvVideoEl) { cctvVideoEl.pause(); cctvVideoEl.removeAttribute('src'); try { cctvVideoEl.load(); } catch (e) {} }
-    cctvCurrentUrl = '';
+    cctvCurrentUrl = ''; cctvLastMatchAt = 0; cctvLastMatchPos = null;   // 다시 열면 현재 위치에서 바로 다시 찾는다
   }
   window.__stopRoadCctv = cctvStop;
-  window.__etaRefreshRealtime = function() { if (etaDest) etaLocate(true); };   // 지도 창을 열 때마다 현재 위치 기준 실시간 재설정
+  window.__etaRefreshRealtime = function() { etaLocate(true); cctvUpdate(true); };   // 지도 창을 열 때마다 현재 위치 기준 도착예정시간·CCTV 실시간 재설정
   window.__stopRoadCctv = cctvStop;
 
   function to6(v) { return Number(v).toFixed(6); }
