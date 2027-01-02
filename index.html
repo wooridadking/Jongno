@@ -4335,7 +4335,9 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
 .bell-announce-chip{position:fixed;left:0;top:0;z-index:1201;pointer-events:none;padding:1px 6px;border-radius:999px;background:rgba(11,18,32,.92);border:1px solid #D4AF37;color:#FFD700;font-family:'Pretendard',-apple-system,'Malgun Gothic',sans-serif;font-size:8px;font-weight:900;letter-spacing:.04em;line-height:1.5;white-space:nowrap;opacity:0;box-shadow:0 2px 7px -2px rgba(212,175,55,.85),inset 0 1px 0 rgba(255,255,255,.8);will-change:transform,opacity}
 .bell-announce-chip.is-on{opacity:1;animation:bell-announce-pop .35s cubic-bezier(.2,1.6,.4,1) both}
 @keyframes bell-announce-pop{0%{margin-top:4px}100%{margin-top:0}}
-.bell-mark .bell-ear{transform-box:view-box}
+/* 종의 귀는 '부정주차단속요청접수' 시에만 나타난다: 평소에는 숨기고, 문구가 떠 있는 동안(is-fluttering)에만 보인다. (2027-01-02) */
+.bell-mark .bell-ear{transform-box:view-box;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s linear .25s}
+.bell-mark.is-fluttering .bell-ear{opacity:1;visibility:visible;transition:opacity .18s ease}
 .bell-mark .bell-ear-left{transform-origin:17px 29px}
 .bell-mark .bell-ear-right{transform-origin:47px 29px}
 .bell-mark.is-fluttering .bell-ear-left{animation:bell-ear-left-flutter .22s ease-in-out infinite alternate}
