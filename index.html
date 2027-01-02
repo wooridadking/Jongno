@@ -157,16 +157,16 @@
   .pp-chip.pp-on.selected { background: #2563EB; border-color: #2563EB; }
   .pp-chip.pp-off.selected { background: #D97706; border-color: #D97706; }
   .pp-list { display: flex; flex-direction: column; gap: 8px; }
-  .pp-item { position: relative; border: 1.5px solid #E2E8F0; border-left: 5px solid #2563EB; border-radius: 12px; padding: 10px 112px 10px 12px; background: #FFF; }
+  .pp-item { position: relative; display: block; width: 100%; box-sizing: border-box; border: 1.5px solid #E2E8F0; border-left: 5px solid #2563EB; border-radius: 12px; padding: 10px 12px; background: #FFF; font-family: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .pp-item:active { transform: translateY(1px); }
   .pp-item.pp-off-item { border-left-color: #D97706; }
   .pp-top { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
   .pp-name { font-size: 15.5px; font-weight: 900; color: #0F172A; }
   .pp-badge { font-size: 11px; font-weight: 900; color: #FFF; background: #2563EB; border-radius: 999px; padding: 2px 8px; }
   .pp-badge.off { background: #D97706; }
   .pp-op { font-size: 11px; font-weight: 800; color: #64748B; }
-  .pp-addr { margin-top: 3px; font-size: 13px; font-weight: 700; color: #334155; }
-  .pp-meta { margin-top: 2px; font-size: 12.5px; color: #64748B; line-height: 1.45; }
-  .pp-map { position: absolute; top: 10px; right: 10px; background: #FEE500; color: #191919; text-decoration: none; font-size: 12.5px; font-weight: 900; padding: 8px 11px; border-radius: 999px; white-space: nowrap; box-shadow: 0 2px 6px rgba(25,25,25,.14); }
+  .pp-addr { display: block; margin-top: 3px; font-size: 13px; font-weight: 700; color: #334155; }
+  .pp-meta { display: block; margin-top: 2px; font-size: 12.5px; color: #64748B; line-height: 1.45; }
   .pp-source { margin-top: 10px; font-size: 11.5px; line-height: 1.55; color: #64748B; }
   .pp-empty { padding: 18px 8px; text-align: center; font-size: 13.5px; font-weight: 700; color: #64748B; }
   @media (prefers-color-scheme: dark) {
@@ -2002,8 +2002,8 @@
   #map-card .map-card-title {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
-    font-size: 19.5px;
+    gap: 6px;
+    font-size: 17.5px;
     font-weight: 900;
     letter-spacing: -0.02em;
     line-height: 1.3;
@@ -2022,10 +2022,11 @@
     #map-card .map-card-title::before { background: #22C55E; }
   }
   /* 지도·길찾기 제목 오른쪽 도착예정시간 — 네이비·금색 배지 */
-  .map-title-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+  .map-title-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 0; }
+  .map-title-row .map-card-title { flex: 0 0 auto; white-space: nowrap; }
   .map-eta {
-    flex: 0 1 auto; margin-left: auto; display: inline-flex; align-items: center; gap: 5px;
-    min-height: 30px; padding: 4px 10px; border-radius: 999px; cursor: pointer;
+    flex: 0 1 auto; min-width: 0; margin-left: auto; display: inline-flex; align-items: center; gap: 4px;
+    min-height: 30px; padding: 4px 6px; border-radius: 999px; cursor: pointer;
     border: 1px solid rgba(212,175,55,.85);
     background: linear-gradient(135deg, #0B2447 0%, #123B73 100%);
     box-shadow: 0 2px 7px rgba(11,36,71,.28), inset 0 1px 0 rgba(255,255,255,.22);
@@ -2034,14 +2035,14 @@
   .map-eta:active { transform: translateY(1px); }
   .map-eta.is-live .eta-ico { animation: eta-live-pulse 1.6s ease-in-out infinite; }
   @keyframes eta-live-pulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
-  .map-eta .eta-ico { font-size: 13px; line-height: 1; }
-  .map-eta .eta-label { font-size: 11.5px; font-weight: 800; letter-spacing: -.02em; color: #F3D27A; }
-  .map-eta .eta-value { font-size: 13.5px; font-weight: 900; letter-spacing: -.02em; color: #FFFFFF; font-variant-numeric: tabular-nums; }
+  .map-eta .eta-ico { font-size: 12px; line-height: 1; }
+  .map-eta .eta-label { font-size: 10px; font-weight: 800; letter-spacing: -.02em; color: #F3D27A; }
+  .map-eta .eta-value { font-size: 11px; font-weight: 900; letter-spacing: -.02em; color: #FFFFFF; font-variant-numeric: tabular-nums; }
   .map-eta .eta-value b { color: #FFD34D; font-weight: 900; }
   @media (max-width: 360px) {
     .map-eta { padding: 4px 8px; gap: 4px; }
-    .map-eta .eta-label { font-size: 11px; }
-    .map-eta .eta-value { font-size: 12.5px; }
+    .map-eta .eta-label { font-size: 10px; }
+    .map-eta .eta-value { font-size: 11.5px; }
   }
   /* 음성듣기 — 도착예정시간 아래 오른쪽, 누르면 음성 길안내 */
   .map-voice-row { display: flex; justify-content: flex-end; margin-top: -2px; }
@@ -4073,7 +4074,7 @@ button{min-height:40px}
 <style id="button-unified-soft">
 /* 버튼 모양 통일·세련되고 은은한 색 (2027-01-01): 둥근 사각 14px, 차분한 색조, 부드러운 그림자 */
 :root{--btn-r:14px;--btn-blue:linear-gradient(160deg,#6E8AAC,#526F8F);--btn-sage:linear-gradient(160deg,#7FA08E,#5F8270);--btn-lav:linear-gradient(160deg,#8B8DB0,#6E7096);--btn-rose:linear-gradient(160deg,#BE7B7B,#A35D5D);--btn-amber:linear-gradient(160deg,#EED9A0,#DEC27E);--btn-terra:linear-gradient(160deg,#BE8A6E,#A06A50);--btn-peri:linear-gradient(160deg,#8A96B8,#6B789C);--btn-pale:linear-gradient(180deg,#F7F9FB,#EDF2F6);--btn-shadow:0 4px 12px -6px rgba(51,71,94,.45),inset 0 1px 0 rgba(255,255,255,.35)}
-.jump-row .jump-zones-btn,.top-search-grid .quick-bay-btn,.top-search-grid .worker-search-btn,.quick-bay-btn,.worker-search-btn,.zone-search-btn,.empty-all-btn,.btn-primary,.btn-sm,.zd-btn,.zone-map-btn,.zone-item .zone-map-btn,.map-fill-btn,.banner-toggle,.banner-done-btn,.banner-actions a,.banner-close-bottom,.search-sheet-close,.worker-sheet-close-bottom,.zl-modal-stage .zl-mclose,.duty-nav-btn,.chip,.pp-chip,.patrol-item,.banner-item,.banner-home,.call-link,.ext-link,.map-link,.photo-link,.pp-map,.tab-btn,.bay-btn{border-radius:var(--btn-r)!important}
+.jump-row .jump-zones-btn,.top-search-grid .quick-bay-btn,.top-search-grid .worker-search-btn,.quick-bay-btn,.worker-search-btn,.zone-search-btn,.empty-all-btn,.btn-primary,.btn-sm,.zd-btn,.zone-map-btn,.zone-item .zone-map-btn,.map-fill-btn,.banner-toggle,.banner-done-btn,.banner-actions a,.banner-close-bottom,.search-sheet-close,.worker-sheet-close-bottom,.zl-modal-stage .zl-mclose,.duty-nav-btn,.chip,.pp-chip,.patrol-item,.banner-item,.banner-home,.call-link,.ext-link,.map-link,.photo-link,.tab-btn,.bay-btn{border-radius:var(--btn-r)!important}
 .jump-row .jump-zones-btn{background:var(--btn-blue);box-shadow:var(--btn-shadow);border-color:rgba(255,255,255,.35)}
 .jump-row .jump-parking-btn{background:var(--btn-sage)}
 .top-search-grid .quick-bay-btn,.quick-bay-btn{background:var(--btn-blue);box-shadow:var(--btn-shadow)}
@@ -4108,7 +4109,7 @@ button{min-height:40px}
 .banner-close-bottom,.search-sheet-close,.worker-sheet-close-bottom,.zl-modal-stage .zl-mclose{background:var(--btn-rose);box-shadow:var(--btn-shadow)}
 .banner-home{background:var(--btn-pale)!important;color:#40536B!important;border:1px solid #D8E0E7!important;box-shadow:0 2px 7px -4px rgba(51,71,94,.35)!important}
 .banner-close,.banner-zoom-close{border-radius:var(--btn-r)!important}
-.map-link,.map-link-primary,.pp-map,.kakao-map-open,.map-preview-open{background:var(--btn-amber)!important;color:#4A3D1E!important;border-color:#D8BE78!important;box-shadow:0 3px 9px -5px rgba(122,96,40,.55)!important}
+.map-link,.map-link-primary,.kakao-map-open,.map-preview-open{background:var(--btn-amber)!important;color:#4A3D1E!important;border-color:#D8BE78!important;box-shadow:0 3px 9px -5px rgba(122,96,40,.55)!important}
 .photo-link{background:var(--btn-terra)!important;color:#fff!important;border-color:transparent!important;box-shadow:var(--btn-shadow)!important;text-shadow:none!important}
 #photo-skyview,.photo-link.sky,.photo-link.alt{background:var(--btn-peri)!important}
 .zone-map-btn,.zone-item .zone-map-btn,.map-fill-btn{background:var(--btn-blue)!important;color:#fff!important;border-color:transparent!important;box-shadow:var(--btn-shadow)!important}
@@ -4785,7 +4786,7 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
     <div class="card" id="map-card">
       <div class="map-title-row">
         <h2 class="card-title map-card-title">지도·길찾기</h2>
-        <button type="button" class="map-eta" id="map-eta" title="현재 위치에서 실시간으로 계산하는 차량 도착예정시간" aria-live="polite"><span class="eta-ico" aria-hidden="true">🕒</span><span class="eta-label">도착예정시간:</span><span class="eta-value" id="map-eta-value">눌러서 확인</span></button>
+        <button type="button" class="map-eta" id="map-eta" title="현재 위치에서 실시간으로 계산하는 차량 실시간도착예정시간" aria-live="polite"><span class="eta-ico" aria-hidden="true">🕒</span><span class="eta-label">실시간도착예정시간:</span><span class="eta-value" id="map-eta-value">눌러서 확인</span></button>
       </div>
       <div class="map-voice-row"><button type="button" class="map-voice" id="map-voice" title="누르면 현재 위치를 따라 실시간으로 음성 길안내합니다">🔊 실시간 음성안내</button></div>
       <div class="map-target">
@@ -4899,7 +4900,7 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
         <h2 class="card-title">종로구 전체 구간 목록</h2>
         <span class="zone-result-count" id="zone-count"></span>
       </div>
-      <p class="card-sub">동·노상/노외를 고르거나 구간번호·구획번호·위치로 찾습니다. 동 이름이나 시작번호(예: 13)로도 찾을 수 있습니다. 구간을 누르면 위치·시간대·구획번호가 펼쳐지고, 오른쪽 ‘지도’를 누르면 위 지도·길찾기에 표시됩니다.</p>
+      <p class="card-sub">동·노상/노외를 고르거나 구간번호·구획번호·위치로 찾습니다. 동 이름이나 시작번호(예: 13)로도 찾을 수 있습니다. 구간을 누르면 지도·길찾기 메뉴로 연결됩니다.</p>
       <form class="zone-search-form" id="zone-search-form" role="search" autocomplete="off">
         <input id="zone-search" class="input" type="search" enterkeyhint="search" placeholder="예: 9-9, 2-4, 북촌로, 13" autocomplete="off" aria-label="구간·구획 검색">
         <button type="submit" class="zone-search-btn" id="zone-search-btn">찾기</button>
@@ -4915,7 +4916,7 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
         <span class="filter-label">구분</span>
         <div class="chips" id="kind-chips" role="group" aria-label="노상·노외 선택"></div>
       </div>
-      <div class="kind-hint" id="kind-hint" role="note">※ 구간을 누르면 구획이 펼쳐집니다.</div>
+      <div class="kind-hint" id="kind-hint" role="note">※ 구간을 누르면 지도·길찾기 메뉴로 연결됩니다.</div>
       <div class="zone-list" id="zone-list"></div>
     </div>
 
@@ -4924,7 +4925,7 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
         <h2 class="card-title">🅿️ 노상·노외주차장 검색</h2>
         <span class="zone-result-count" id="pp-count"></span>
       </div>
-      <p class="card-sub">종로구 공영주차장을 이름·동·주소로 찾고, 노상·노외로 나눠 볼 수 있습니다. 주차장 오른쪽 위 카카오맵 버튼을 누르면 지도로 이어집니다.</p>
+      <p class="card-sub">종로구 공영주차장을 이름·동·주소로 찾고, 노상·노외로 나눠 볼 수 있습니다. 주차장을 누르면 지도·길찾기 메뉴로 연결됩니다.</p>
       <form class="zone-search-form" id="pp-search-form" role="search" autocomplete="off">
         <input id="pp-search" class="input" type="search" enterkeyhint="search" placeholder="예: 서인사마당, 견지동, 청계, 비봉" autocomplete="off" aria-label="노상·노외주차장 검색">
         <button type="submit" class="zone-search-btn">찾기</button>
@@ -5396,16 +5397,30 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
         return;
       }
       listEl.innerHTML = rows.map(p => {
-        const mapUrl = window.KakaoMapLinks.map(p.lat, p.lon, p.name + ' 공영주차장');
-        return '<div class="pp-item' + (p.kind === '노외' ? ' pp-off-item' : '') + '">' +
-          '<a class="pp-map" href="' + mapUrl + '" target="_blank" rel="noopener noreferrer" aria-label="' + escapeHtml(p.name) + ' 카카오맵 연결">🧭 카카오맵</a>' +
-          '<div class="pp-top"><span class="pp-name">' + escapeHtml(p.name) + '</span>' +
+        return '<button type="button" class="pp-item' + (p.kind === '노외' ? ' pp-off-item' : '') + '" data-pp-index="' + PUBLIC_PARKING.indexOf(p) + '" aria-label="' + escapeHtml(p.name) + ' 지도·길찾기 열기">' +
+          '<span class="pp-top"><span class="pp-name">' + escapeHtml(p.name) + '</span>' +
           '<span class="pp-badge' + (p.kind === '노외' ? ' off' : '') + '">' + p.kind + '</span>' +
-          '<span class="pp-op">' + escapeHtml(p.op) + '</span></div>' +
-          '<div class="pp-addr">' + escapeHtml(p.dong) + ' · ' + escapeHtml(p.addr) + '</div>' +
-          '<div class="pp-meta">' + p.spaces.toLocaleString() + '면 · ' + escapeHtml(p.fee) + ' · ' + escapeHtml(p.hours) + '</div></div>';
+          '<span class="pp-op">' + escapeHtml(p.op) + '</span></span>' +
+          '<span class="pp-addr">' + escapeHtml(p.dong) + ' · ' + escapeHtml(p.addr) + '</span>' +
+          '<span class="pp-meta">' + p.spaces.toLocaleString() + '면 · ' + escapeHtml(p.fee) + ' · ' + escapeHtml(p.hours) + '</span></button>';
       }).join('');
     }
+    listEl.addEventListener('click', e => {
+      const item = e.target.closest('[data-pp-index]');
+      if (!item) return;
+      const p = PUBLIC_PARKING[Number(item.dataset.ppIndex)];
+      if (!p) return;
+      applyMapTarget({
+        name: p.name + ' 공영주차장',
+        sub: p.dong + ' · ' + p.kind + ' · ' + p.op + ' · ' + p.spaces.toLocaleString() + '면 · ' + p.fee + ' · ' + p.hours,
+        loc: p.addr,
+        addr: '서울특별시 종로구 ' + p.addr,
+        lat: p.lat,
+        lng: p.lon
+      }, false);
+      mapSelBay = null;
+      if (window.__openSearchSheet) window.__openSearchSheet(['map-card'], '🗺️ 지도·길찾기');
+    });
     input.addEventListener('input', render);
     if (form) form.addEventListener('submit', e => { e.preventDefault(); render(); input.blur(); });
     document.querySelectorAll('.pp-chip').forEach(chip => {
@@ -5896,12 +5911,11 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
     const kindCls = z.k === '노상' ? 'zk-on' : 'zk-off';
     return `<div class="zone-item ${z.k === '노외' ? 'kind-off' : 'kind-on'}${open ? ' open' : ''}" data-zi="${i}">
         <div class="zone-row">
-          <button type="button" class="zone-open" data-toggle-zone="${i}" aria-expanded="${open ? 'true' : 'false'}"${open ? ` aria-controls="zone-detail-${i}"` : ''}>
+          <button type="button" class="zone-open" data-map-zone="${i}" aria-label="${escapeHtml(z.n)} 지도·길찾기 열기">
             <span class="zone-kind-ico" aria-hidden="true">${z.k === '노외' ? '🅿️' : '🛣️'}</span>
             <span class="zone-name">${escapeHtml(z.n)}</span>
             <span class="zone-meta">${escapeHtml(z.d)} · <span class="${kindCls}">${escapeHtml(z.k)}</span> · ${z.b}면</span>
           </button>
-          <button type="button" class="zone-map-btn" data-map-zone="${i}" aria-label="${escapeHtml(z.n)} 지도·길찾기">🗺️ 지도</button>
         </div>
         ${open ? zoneDetailHtml(i, bayTok) : ''}
       </div>`;
@@ -6109,8 +6123,9 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
   }
   function etaRender() {
     if (!etaArrivalAt) return;
-    const remainMin = Math.max(1, Math.round((etaArrivalAt - Date.now()) / 60000));
-    etaSet('약 <b>' + remainMin + '분</b> · ' + etaClock(etaArrivalAt) + ' 도착');
+    const remainSec = Math.max(1, Math.ceil((etaArrivalAt - Date.now()) / 1000));
+    const remainMin = Math.floor(remainSec / 60), sec = remainSec % 60;
+    etaSet('약 <b>' + remainMin + '분 ' + String(sec).padStart(2,'0') + '초</b> · ' + etaClock(etaArrivalAt) + ' 도착');
   }
   function etaHaversineKm(a, b) {
     const R = 6371, rad = Math.PI / 180;
@@ -6139,9 +6154,13 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
       const url = 'https://router.project-osrm.org/route/v1/driving/' +
         from.lng.toFixed(6) + ',' + from.lat.toFixed(6) + ';' +
         dest.lng.toFixed(6) + ',' + dest.lat.toFixed(6) + '?overview=false';
-      const res = await fetch(url);
-      const data = await res.json();
-      if (data && data.routes && data.routes[0] && isFinite(data.routes[0].duration)) mins = data.routes[0].duration / 60;
+      const ctl = ('AbortController' in window) ? new AbortController() : null;
+      const timer = ctl ? setTimeout(() => ctl.abort(), 6000) : null;
+      try {
+        const res = await fetch(url, ctl ? { signal: ctl.signal } : undefined);
+        const data = await res.json();
+        if (data && data.routes && data.routes[0] && isFinite(data.routes[0].duration)) mins = data.routes[0].duration / 60;
+      } finally { if (timer) clearTimeout(timer); }
     } catch (e) { /* 아래 거리 추정으로 대체 */ }
     etaCalcBusy = false;
     if (seq === etaSeq && etaDest === dest) {
@@ -6163,12 +6182,12 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
     if (!navigator.geolocation) { etaSet('위치 미지원'); return false; }
     if (etaWatchId != null) return true;
     etaWatchId = navigator.geolocation.watchPosition(etaOnPos, err => {
-      if (err && err.code === 1) { etaSet('위치 허용 필요'); if (mapEtaEl) mapEtaEl.classList.remove('is-live'); }
+      if (err && err.code === 1) { etaSet('위치 허용 필요'); if (mapEtaEl) mapEtaEl.classList.remove('is-live'); try { navigator.geolocation.clearWatch(etaWatchId); } catch (e) {} etaWatchId = null; }
     }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });   // 캐시 없이 실시간 위치
     return true;
   }
-  function etaLocate() {
-    if (Date.now() - etaLocateAt < 800) return;   // 창 열기·목적지 설정이 겹쳐도 현재 위치 확인은 한 번만
+  function etaLocate(force) {
+    if (!force && Date.now() - etaLocateAt < 800) return;   // 창 열기·목적지 설정이 겹쳐도 현재 위치 확인은 한 번만
     etaLocateAt = Date.now();
     if (!etaStartWatch()) return;
     if (!etaPos) etaSet('현재위치 확인 중…');
@@ -6176,8 +6195,12 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
       { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 });   // 캐시 없는 현재 위치로 즉시 재계산
     if (etaPos) etaCalc(true);
   }
-  if (mapEtaEl) mapEtaEl.addEventListener('click', etaLocate);
+  if (mapEtaEl) mapEtaEl.addEventListener('click', () => etaLocate(true));
   setInterval(etaRender, 1000);   // 남은 시간을 1초마다 실시간으로 다시 표시
+  setInterval(() => {              // 지도·길찾기 창이 열려 있으면 5초마다 현재 위치를 새로 받아 경로 재계산
+    const modal = document.getElementById('search-sheet-modal');
+    if (etaDest && modal && modal.classList.contains('open') && mapCardEl && mapCardEl.closest('#search-sheet-body')) etaLocate(true);
+  }, 5000);
   if (navigator.permissions && navigator.permissions.query) {
     navigator.permissions.query({ name: 'geolocation' }).then(st => {
       if (st.state === 'granted') etaStartWatch();   // 이미 허용돼 있으면 실시간 추적 자동 시작
@@ -6186,9 +6209,9 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
   }
   function etaSetDest(t) {
     const changed = !etaDest || etaDest.lat !== t.lat || etaDest.lng !== t.lng;
-    etaDest = { lat: t.lat, lng: t.lng, name: t.name, loc: t.loc || '' };
+    if (changed || etaDest.name !== t.name || etaDest.loc !== (t.loc || '')) etaDest = { lat: t.lat, lng: t.lng, name: t.name, loc: t.loc || '' };
     if (changed) { etaArrivalAt = 0; etaLastCalcPos = null; }
-    etaLocate();   // 목적지를 정할 때마다 현재 위치를 새로 받아 실시간 추적·재계산 시작
+    etaLocate(true);   // 목적지를 정할 때마다 현재 위치를 새로 받아 실시간 추적·재계산 시작
     if (changed && voiceActive) voiceRestart();   // 목적지가 바뀌면 음성안내도 새 목적지로 실시간 재시작
   }
 
@@ -6280,7 +6303,7 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
     if (!voiceActive || voiceLastEtaMin == null) return;
     if (Math.abs(mins - voiceLastEtaMin) >= 2 && Date.now() - voiceLastEtaSaidAt > 60000) {
       voiceLastEtaMin = mins; voiceLastEtaSaidAt = Date.now();
-      voiceSpeak('도착예정시간이 바뀌었습니다. 약 ' + mins + '분, ' + etaClock(etaArrivalAt) + ' 도착 예정입니다.', voiceSeq);
+      voiceSpeak('실시간도착예정시간이 바뀌었습니다. 약 ' + mins + '분, ' + etaClock(etaArrivalAt) + ' 도착 예정입니다.', voiceSeq);
     }
   }
   function voiceStop() {
@@ -6315,7 +6338,7 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
     }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 });
   }
   if (mapVoiceEl) mapVoiceEl.addEventListener('click', voiceGuide);
-  window.__etaRefreshRealtime = function() { if (etaDest) etaLocate(); };   // 지도 창을 열 때마다 현재 위치 기준 실시간 재설정
+  window.__etaRefreshRealtime = function() { if (etaDest) etaLocate(true); };   // 지도 창을 열 때마다 현재 위치 기준 실시간 재설정
   window.__stopVoiceGuide = voiceStop;   // 닫기 버튼을 누르면 음성안내 자동 종료
   if ('speechSynthesis' in window) speechSynthesis.getVoices();
 
@@ -6374,6 +6397,15 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
         gen.innerHTML = '<span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기';
       }
       activeLinkIdx = t.zoneIdx;
+    } else if (mapLinksEl) {
+      mapLinksEl.querySelectorAll('a[data-zroute]').forEach(a => { a.hidden = true; });
+      const gen = document.getElementById('map-generic');
+      if (gen) {
+        gen.hidden = false;
+        gen.href = window.KakaoMapLinks.route(lat, lng, t.name || t.loc || '선택 위치');
+        gen.innerHTML = '<span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기';
+      }
+      if (mapZoneLayoutEl) { mapZoneLayoutEl.hidden = true; mapZoneLayoutEl.innerHTML = ''; }
     }
     setMapName(t.name);
     const nmLen = (t.name || '').length;
