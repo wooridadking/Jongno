@@ -2032,6 +2032,8 @@
     font-family: inherit; white-space: nowrap; -webkit-tap-highlight-color: transparent;
   }
   .map-eta:active { transform: translateY(1px); }
+  .map-eta.is-live .eta-ico { animation: eta-live-pulse 1.6s ease-in-out infinite; }
+  @keyframes eta-live-pulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
   .map-eta .eta-ico { font-size: 13px; line-height: 1; }
   .map-eta .eta-label { font-size: 11.5px; font-weight: 800; letter-spacing: -.02em; color: #F3D27A; }
   .map-eta .eta-value { font-size: 13.5px; font-weight: 900; letter-spacing: -.02em; color: #FFFFFF; font-variant-numeric: tabular-nums; }
@@ -2062,36 +2064,6 @@
     gap: 8px;
     min-width: 0;
   }
-  /* 구간/구획명 → 카카오맵 버튼 동선 화살표 (───▶) */
-  .map-arrow {
-    flex: 0 0 auto;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    height: 22px;
-    color: #C2410C;
-    filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.9));
-    animation: map-arrow-nudge 1.05s ease-in-out infinite;
-    will-change: transform;
-    pointer-events: none;
-  }
-  .map-arrow svg { display: block; width: 44px; height: 17px; }
-  @keyframes map-arrow-nudge {
-    0%, 100% { transform: translateX(0); }
-    50% { transform: translateX(4px); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .map-arrow { animation: none; }
-  }
-  @media (prefers-color-scheme: dark) {
-    .map-arrow { color: #FDBA74; filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.55)); }
-  }
-  .map-top.no-arrow .map-arrow { display: none; }
-  .map-top.no-arrow .map-links { margin-left: auto; }
-  @media (max-width: 344px) {
-    .map-arrow svg { width: 34px; }
-  }
-  .map-arrow { margin-left: auto; }
   /* 🅿️ 도로표지판 3D 배지 — 구획번호/구간명 */
   .map-name {
     flex: 0 1 auto;
@@ -2160,7 +2132,6 @@
   @media (max-width: 380px) {
     #map-card { padding: 11px 12px 12px; }
     .map-top { gap: 6px; }
-    .map-arrow svg { width: 30px; height: 15px; }
     .map-link { padding: 7px 8px; gap: 3px; font-size: 12px; }
     .ml-ico { font-size: 11px; }
     .map-name { padding: 3px 7px 3px 4px; gap: 4px; }
@@ -4585,7 +4556,6 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
 /* 모든 모션 천천히 (2027-01-02 재설정): 종·단속·견인·페이지 반복 모션을 추가로 약 20% 천천히 */
 .tab-red{animation-duration:1.704s}
 .dong-chips .chip.selected .chip-num:not(.is-none),.dongmap-pin.is-on{animation-duration:1.56s}
-.map-arrow{animation-duration:1.488s}
 .map-sign-txt .mn-pre,.map-sign-txt .mn-num{animation-duration:1.56s}
 .duty-shift-icon.duty-shift-blink{animation-duration:1.98s}
 .patrol-twice{animation-duration:1.704s}
@@ -4599,7 +4569,7 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
 .worker-sheet,.banner-sheet,.search-sheet,.input-sheet{animation-duration:.396s}
 .red-design-line .rdl-light-red,.red-design-line .rdl-light-blue{animation-duration:1.56s}
 .red-design-line .rdl-headlight-beam{transition-duration:.852s}
-@media(prefers-reduced-motion:reduce){.tab-red,.dong-chips .chip.selected .chip-num:not(.is-none),.dongmap-pin.is-on,.map-arrow,.map-sign-txt .mn-pre,.map-sign-txt .mn-num,.duty-shift-icon.duty-shift-blink,.patrol-twice,.zl-pulse,.zl-dot-sel,.zl-num-sel,.zl-title .zl-title-bay,.banner-scroll-hint .banner-scroll-arrow,.banner-done-btn::after,.zl-down-arrow,.top-search-grid .quick-bay-in,.top-search-grid .quick-bay-in::placeholder{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.tab-red,.dong-chips .chip.selected .chip-num:not(.is-none),.dongmap-pin.is-on,.map-sign-txt .mn-pre,.map-sign-txt .mn-num,.duty-shift-icon.duty-shift-blink,.patrol-twice,.zl-pulse,.zl-dot-sel,.zl-num-sel,.zl-title .zl-title-bay,.banner-scroll-hint .banner-scroll-arrow,.banner-done-btn::after,.zl-down-arrow,.top-search-grid .quick-bay-in,.top-search-grid .quick-bay-in::placeholder{animation:none!important}}
 </style>
 </head>
 <body>
@@ -4815,9 +4785,9 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
     <div class="card" id="map-card">
       <div class="map-title-row">
         <h2 class="card-title map-card-title">지도·길찾기</h2>
-        <button type="button" class="map-eta" id="map-eta" title="현재 위치에서 선택한 구간·구획까지 차량 도착예정시간" aria-live="polite"><span class="eta-ico" aria-hidden="true">🕒</span><span class="eta-label">도착예정시간:</span><span class="eta-value" id="map-eta-value">눌러서 확인</span></button>
+        <button type="button" class="map-eta" id="map-eta" title="현재 위치에서 실시간으로 계산하는 차량 도착예정시간" aria-live="polite"><span class="eta-ico" aria-hidden="true">🕒</span><span class="eta-label">도착예정시간:</span><span class="eta-value" id="map-eta-value">눌러서 확인</span></button>
       </div>
-      <div class="map-voice-row"><button type="button" class="map-voice" id="map-voice" title="누르면 현재 위치에서 선택한 구간·구획까지 음성으로 길안내합니다">🔊 음성듣기</button></div>
+      <div class="map-voice-row"><button type="button" class="map-voice" id="map-voice" title="누르면 현재 위치를 따라 실시간으로 음성 길안내합니다">🔊 실시간 음성안내</button></div>
       <div class="map-target">
         <div class="map-top">
           <div class="map-name" id="map-name" title="2-4 구간"><span class="map-sign-p" aria-hidden="true">P</span><span class="map-sign-txt" id="map-sign-txt"><span class="mn-pre">2-</span><span class="mn-num">4</span><span class="mn-tail">구간</span></span></div>
@@ -6122,13 +6092,16 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
   let mapSelBay = null;        // 지도 카드에 표시 중인 구획(깜박임 강조 대상)
   let mapLayoutReady = false;  // 위치 도면 생성기(ZL_* 상수) 초기화 후 true
 
-  // ---- 도착예정시간: 현재 위치 → 선택 구간·구획 차량 경로(OSRM) 기준 ----
+  // ---- 도착예정시간·음성안내: 현재 위치를 실시간(watchPosition)으로 따라 계산 ----
   const mapEtaEl = document.getElementById('map-eta');
   const mapEtaValueEl = document.getElementById('map-eta-value');
-  let etaDest = null;        // {lat,lng,name}
-  let etaPos = null;         // {lat,lng,at}
+  const mapVoiceEl = document.getElementById('map-voice');
+  let etaDest = null;        // {lat,lng,name,loc}
+  let etaPos = null;         // {lat,lng,at,accuracy} — 실시간 현재 위치
   let etaArrivalAt = 0;      // 도착 예정 시각(ms)
   let etaSeq = 0;
+  let etaWatchId = null;     // watchPosition id (실시간 위치 추적)
+  let etaLastCalcAt = 0, etaLastCalcPos = null, etaCalcBusy = false, etaCalcQueued = false;
   function etaSet(html) { if (mapEtaValueEl) mapEtaValueEl.innerHTML = html; }
   function etaClock(ms) {
     try { return new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(ms)); }
@@ -6145,55 +6118,81 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
     const h = Math.sin(dLat/2)**2 + Math.cos(a.lat*rad) * Math.cos(b.lat*rad) * Math.sin(dLng/2)**2;
     return 2 * R * Math.asin(Math.sqrt(h));
   }
-  async function etaCalc() {
+  async function etaCalc(force) {
     if (!etaDest || !etaPos) return;
-    const seq = ++etaSeq;
-    etaSet('계산 중…');
+    const now = Date.now();
+    const movedM = etaLastCalcPos ? etaHaversineKm(etaLastCalcPos, etaPos) * 1000 : 9999;
+    if (!force && now - etaLastCalcAt < 12000 && movedM < 25) return;   // 실시간이되 경로 조회는 12초·25m 간격으로 제한
+    if (!force && now - etaLastCalcAt < 4000) return;
+    if (etaCalcBusy) { etaCalcQueued = true; return; }
+    etaCalcBusy = true; etaCalcQueued = false;
+    etaLastCalcAt = now; etaLastCalcPos = { lat: etaPos.lat, lng: etaPos.lng };
+    const seq = ++etaSeq, from = etaPos, dest = etaDest;
+    if (!etaArrivalAt) etaSet('현재위치 계산 중…');
     let mins = null;
     try {
       const url = 'https://router.project-osrm.org/route/v1/driving/' +
-        etaPos.lng.toFixed(6) + ',' + etaPos.lat.toFixed(6) + ';' +
-        etaDest.lng.toFixed(6) + ',' + etaDest.lat.toFixed(6) + '?overview=false';
+        from.lng.toFixed(6) + ',' + from.lat.toFixed(6) + ';' +
+        dest.lng.toFixed(6) + ',' + dest.lat.toFixed(6) + '?overview=false';
       const res = await fetch(url);
       const data = await res.json();
       if (data && data.routes && data.routes[0] && isFinite(data.routes[0].duration)) mins = data.routes[0].duration / 60;
     } catch (e) { /* 아래 거리 추정으로 대체 */ }
-    if (seq !== etaSeq) return;
-    if (mins == null) mins = Math.max(2, etaHaversineKm(etaPos, etaDest) * 1.35 / 22 * 60); // 도심 평균속도 추정
-    etaArrivalAt = Date.now() + mins * 60000;
-    etaRender();
+    etaCalcBusy = false;
+    if (seq === etaSeq && etaDest === dest) {
+      if (mins == null) mins = Math.max(2, etaHaversineKm(from, dest) * 1.35 / 22 * 60);
+      const prevMin = etaArrivalAt ? Math.round((etaArrivalAt - Date.now()) / 60000) : null;
+      etaArrivalAt = Date.now() + mins * 60000;
+      etaRender();
+      voiceEtaUpdate(prevMin, Math.max(1, Math.round(mins)));
+    }
+    if (etaCalcQueued) etaCalc(true);
+  }
+  function etaOnPos(pos) {
+    etaPos = { lat: pos.coords.latitude, lng: pos.coords.longitude, at: Date.now(), accuracy: pos.coords.accuracy };
+    if (mapEtaEl) mapEtaEl.classList.add('is-live');
+    etaCalc(false);            // 움직일 때마다 현재 위치 기준으로 다시 계산
+    voiceOnPos();              // 음성안내 중이면 위치에 맞춰 다음 안내를 말한다
+  }
+  function etaStartWatch() {
+    if (!navigator.geolocation) { etaSet('위치 미지원'); return false; }
+    if (etaWatchId != null) return true;
+    etaWatchId = navigator.geolocation.watchPosition(etaOnPos, err => {
+      if (err && err.code === 1) { etaSet('위치 허용 필요'); if (mapEtaEl) mapEtaEl.classList.remove('is-live'); }
+    }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });   // 캐시 없이 실시간 위치
+    return true;
   }
   function etaLocate() {
-    if (!navigator.geolocation) { etaSet('위치 미지원'); return; }
-    etaSet('위치 확인 중…');
-    navigator.geolocation.getCurrentPosition(pos => {
-      etaPos = { lat: pos.coords.latitude, lng: pos.coords.longitude, at: Date.now() };
-      etaCalc();
-    }, () => { etaSet('위치 허용 필요'); }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 120000 });
+    if (!etaStartWatch()) return;
+    if (!etaPos) etaSet('현재위치 확인 중…');
+    navigator.geolocation.getCurrentPosition(etaOnPos, () => { if (!etaPos) etaSet('위치 허용 필요'); },
+      { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 });
+    if (etaPos) etaCalc(true);
   }
   if (mapEtaEl) mapEtaEl.addEventListener('click', etaLocate);
-  setInterval(etaRender, 30000);
-  // 위치 권한이 이미 허용돼 있으면 묻지 않고 자동 계산
+  setInterval(etaRender, 5000);
   if (navigator.permissions && navigator.permissions.query) {
     navigator.permissions.query({ name: 'geolocation' }).then(st => {
-      if (st.state === 'granted') etaLocate();
-      st.onchange = () => { if (st.state === 'granted') etaLocate(); };
+      if (st.state === 'granted') etaStartWatch();   // 이미 허용돼 있으면 실시간 추적 자동 시작
+      st.onchange = () => { if (st.state === 'granted') etaStartWatch(); };
     }).catch(() => {});
   }
   function etaSetDest(t) {
+    const changed = !etaDest || etaDest.lat !== t.lat || etaDest.lng !== t.lng;
     etaDest = { lat: t.lat, lng: t.lng, name: t.name, loc: t.loc || '' };
-    etaArrivalAt = 0;
-    if (etaPos && Date.now() - etaPos.at < 180000) etaCalc();
-    else if (etaPos) etaLocate();
+    if (changed) { etaArrivalAt = 0; etaLastCalcPos = null; }
+    if (etaPos) { etaStartWatch(); etaCalc(true); }
+    if (changed && voiceActive) voiceRestart();   // 목적지가 바뀌면 음성안내도 새 목적지로 실시간 재시작
   }
 
-  // ---- 🔊 음성듣기: 누르면 현재 위치 → 선택 구간·구획 음성 길안내 ----
-  const mapVoiceEl = document.getElementById('map-voice');
-  let voiceSeq = 0;
+  // ---- 🔊 실시간 음성안내: 현재 위치를 따라가며 회전 지점마다 안내 ----
+  let voiceSeq = 0, voiceActive = false;
+  let voiceSteps = [], voiceStepIdx = 1, voiceFarSaid = false, voiceNearSaid = false;
+  let voiceLastEtaMin = null, voiceLastEtaSaidAt = 0, voiceRouteBusy = false;
   function voiceBtn(speaking) {
     if (!mapVoiceEl) return;
     mapVoiceEl.classList.toggle('is-speaking', !!speaking);
-    mapVoiceEl.textContent = speaking ? '⏹ 음성 중지' : '🔊 음성듣기';
+    mapVoiceEl.textContent = speaking ? '⏹ 음성 중지' : '🔊 실시간 음성안내';
   }
   function voiceSpeak(text, seq) {
     if (!('speechSynthesis' in window) || !text) return;
@@ -6201,7 +6200,6 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
     u.lang = 'ko-KR'; u.rate = 0.95; u.pitch = 1;
     const ko = speechSynthesis.getVoices().find(v => /^ko/i.test(v.lang));
     if (ko) u.voice = ko;
-    u.onend = u.onerror = () => { if (seq === voiceSeq && !speechSynthesis.speaking && !speechSynthesis.pending) voiceBtn(false); };
     speechSynthesis.speak(u);
   }
   function voiceDist(m) {
@@ -6209,60 +6207,105 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
     if (m < 1000) return Math.max(10, Math.round(m / 10) * 10) + '미터';
     return (Math.round(m / 100) / 10) + '킬로미터';
   }
-  function voiceStepText(step) {
+  function voiceStepAction(step) {
     const man = step.maneuver || {};
     const road = step.name ? step.name + ' 방향으로 ' : '';
-    const dist = voiceDist(step.distance);
     const mod = man.modifier || '';
-    let act = '';
-    if (man.type === 'depart') act = '출발합니다';
-    else if (man.type === 'arrive') act = '목적지 부근에 도착했습니다';
-    else if (mod.indexOf('left') >= 0) act = road + '좌회전하세요';
-    else if (mod.indexOf('right') >= 0) act = road + '우회전하세요';
-    else if (mod === 'uturn') act = '유턴하세요';
-    else if (man.type === 'roundabout' || man.type === 'rotary') act = '회전교차로를 통과하세요';
-    else act = road + '직진하세요';
-    return (dist && man.type !== 'arrive' ? dist + ' ' : '') + act + '.';
+    if (man.type === 'arrive') return '목적지 부근에 도착했습니다';
+    if (mod === 'uturn') return '유턴하세요';
+    if (mod.indexOf('left') >= 0) return road + '좌회전하세요';
+    if (mod.indexOf('right') >= 0) return road + '우회전하세요';
+    if (man.type === 'roundabout' || man.type === 'rotary') return '회전교차로를 통과하세요';
+    return road + '직진하세요';
   }
-  async function voiceGuideRoute(pos, seq) {
+  function voiceStepPoint(step) {
+    const loc = step && step.maneuver && step.maneuver.location;
+    return (loc && isFinite(loc[0]) && isFinite(loc[1])) ? { lng: loc[0], lat: loc[1] } : null;
+  }
+  async function voiceFetchRoute(seq, announce) {
+    if (!etaPos || !etaDest || voiceRouteBusy) return;
+    voiceRouteBusy = true;
     try {
       const url = 'https://router.project-osrm.org/route/v1/driving/' +
-        pos.lng.toFixed(6) + ',' + pos.lat.toFixed(6) + ';' +
+        etaPos.lng.toFixed(6) + ',' + etaPos.lat.toFixed(6) + ';' +
         etaDest.lng.toFixed(6) + ',' + etaDest.lat.toFixed(6) + '?overview=false&steps=true';
       const res = await fetch(url);
       const data = await res.json();
-      if (seq !== voiceSeq) return;
+      if (seq !== voiceSeq || !voiceActive) return;
       const route = data && data.routes && data.routes[0];
       const steps = route && route.legs && route.legs[0] && route.legs[0].steps;
       if (!steps || !steps.length) throw new Error('no route');
+      voiceSteps = steps; voiceStepIdx = 1; voiceFarSaid = false; voiceNearSaid = false;
       etaArrivalAt = Date.now() + route.duration * 1000;
       etaRender();
       const mins = Math.max(1, Math.round(route.duration / 60));
-      voiceSpeak('예상 소요시간 약 ' + mins + '분, ' + etaClock(etaArrivalAt) + ' 도착 예정입니다.', seq);
-      steps.slice(0, 10).forEach(st => voiceSpeak(voiceStepText(st), seq));
-      if (steps.length > 10) voiceSpeak('이후 경로는 카카오맵 길찾기를 눌러 확인하세요.', seq);
+      voiceLastEtaMin = mins; voiceLastEtaSaidAt = Date.now();
+      if (announce) {
+        voiceSpeak('현재 위치에서 예상 소요시간 약 ' + mins + '분, ' + etaClock(etaArrivalAt) + ' 도착 예정입니다.', seq);
+        const next = voiceSteps[voiceStepIdx], pt = voiceStepPoint(next);
+        if (next && pt) { const d0 = etaHaversineKm(etaPos, pt) * 1000; if (d0 <= 160) voiceFarSaid = true; voiceSpeak(voiceDist(d0) + ' 앞, ' + voiceStepAction(next) + '.', seq); }
+      }
     } catch (e) {
-      if (seq === voiceSeq) voiceSpeak('경로를 불러오지 못했습니다. 카카오맵 길찾기를 눌러 상세 길안내를 확인하세요.', seq);
+      if (seq === voiceSeq && voiceActive && announce) voiceSpeak('경로를 불러오지 못했습니다. 카카오맵 길찾기를 눌러 상세 길안내를 확인하세요.', seq);
+    } finally { voiceRouteBusy = false; }
+  }
+  function voiceOnPos() {
+    if (!voiceActive || !etaPos || !etaDest) return;
+    const seq = voiceSeq;
+    if (etaHaversineKm(etaPos, etaDest) * 1000 <= 50) {
+      voiceSpeak('목적지 부근에 도착했습니다. 길안내를 마칩니다.', seq);
+      voiceStop(); return;
     }
+    const step = voiceSteps[voiceStepIdx], pt = voiceStepPoint(step);
+    if (!step || !pt) return;
+    const distM = etaHaversineKm(etaPos, pt) * 1000;
+    if (distM <= 160 && !voiceFarSaid) {
+      voiceFarSaid = true;
+      if (distM > 60) voiceSpeak(voiceDist(distM) + ' 앞, ' + voiceStepAction(step) + '.', seq);
+    }
+    if (distM <= 45 && !voiceNearSaid) {
+      voiceNearSaid = true;
+      voiceSpeak('곧, ' + voiceStepAction(step) + '.', seq);
+    }
+    if (distM <= 25) { voiceStepIdx++; voiceFarSaid = false; voiceNearSaid = false; }
+  }
+  function voiceEtaUpdate(prevMin, mins) {
+    if (!voiceActive || voiceLastEtaMin == null) return;
+    if (Math.abs(mins - voiceLastEtaMin) >= 2 && Date.now() - voiceLastEtaSaidAt > 60000) {
+      voiceLastEtaMin = mins; voiceLastEtaSaidAt = Date.now();
+      voiceSpeak('도착예정시간이 바뀌었습니다. 약 ' + mins + '분, ' + etaClock(etaArrivalAt) + ' 도착 예정입니다.', voiceSeq);
+    }
+  }
+  function voiceStop() {
+    voiceActive = false; voiceSeq++; voiceSteps = [];
+    if ('speechSynthesis' in window) speechSynthesis.cancel();
+    voiceBtn(false);
+  }
+  function voiceRestart() {
+    const seq = ++voiceSeq;
+    voiceSteps = []; voiceStepIdx = 1; voiceFarSaid = false; voiceNearSaid = false;
+    const destName = etaDest.name + (etaDest.loc ? ', ' + etaDest.loc : '');
+    voiceSpeak('목적지가 ' + destName + '로 바뀌었습니다. 실시간 길안내를 다시 시작합니다.', seq);
+    if (etaPos) voiceFetchRoute(seq, true);
   }
   function voiceGuide() {
     if (!('speechSynthesis' in window)) { if (mapVoiceEl) mapVoiceEl.textContent = '🔊 음성 미지원'; return; }
-    if (speechSynthesis.speaking || speechSynthesis.pending) {
-      voiceSeq++; speechSynthesis.cancel(); voiceBtn(false); return;
-    }
+    if (voiceActive) { voiceStop(); return; }
     if (!etaDest) return;
+    voiceActive = true;
     const seq = ++voiceSeq;
     voiceBtn(true);
     const destName = etaDest.name + (etaDest.loc ? ', ' + etaDest.loc : '');
-    voiceSpeak(destName + ' 길안내를 시작합니다.', seq);  // 누른 즉시 안내 시작(음성 권한 유지)
-    if (etaPos && Date.now() - etaPos.at < 180000) { voiceGuideRoute(etaPos, seq); return; }
-    if (!navigator.geolocation) { voiceSpeak('현재 위치를 확인할 수 없습니다. 카카오맵 길찾기를 눌러 확인하세요.', seq); return; }
+    voiceSpeak(destName + ' 실시간 길안내를 시작합니다.', seq);
+    etaStartWatch();   // 현재 위치 실시간 추적 시작
+    if (etaPos && Date.now() - etaPos.at < 30000) { voiceFetchRoute(seq, true); return; }
+    if (!navigator.geolocation) { voiceSpeak('현재 위치를 확인할 수 없습니다. 카카오맵 길찾기를 눌러 확인하세요.', seq); voiceStop(); return; }
     navigator.geolocation.getCurrentPosition(pos => {
-      etaPos = { lat: pos.coords.latitude, lng: pos.coords.longitude, at: Date.now() };
-      if (seq === voiceSeq) voiceGuideRoute(etaPos, seq);
+      etaOnPos(pos);
+      if (seq === voiceSeq && voiceActive) voiceFetchRoute(seq, true);
     }, () => {
-      if (seq === voiceSeq) voiceSpeak('위치 허용이 필요합니다. 위치를 허용한 뒤 다시 눌러주세요.', seq);
-    }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 120000 });
+      if (seq === voiceSeq) { voiceSpeak('위치 허용이 필요합니다. 위치를 허용한 뒤 다시 눌러주세요.', seq); voiceStop(); }
+    }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 });
   }
   if (mapVoiceEl) mapVoiceEl.addEventListener('click', voiceGuide);
   if ('speechSynthesis' in window) speechSynthesis.getVoices();
@@ -6327,8 +6370,6 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
     const nmLen = (t.name || '').length;
     mapNameEl.classList.toggle('is-long', nmLen > 8 && nmLen <= 13);
     mapNameEl.classList.toggle('is-xlong', nmLen > 13);
-    const mapTopEl = mapNameEl.parentElement;
-    if (mapTopEl) mapTopEl.classList.toggle('no-arrow', nmLen > 7);
     mapSubEl.textContent = t.sub;
     mapLocEl.textContent = t.loc || '';
     mapLocEl.hidden = !t.loc;
