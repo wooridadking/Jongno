@@ -7116,6 +7116,10 @@ function zlBuildZone(zi, selBay) {
 
   // 일방통행 확인 구간: PCA 가로축이 차량 진행 방향과 반대면 180° 뒤집어 '진입(왼쪽) → 진출(오른쪽)'으로 맞춘다
   const owInfo = ZL_ONEWAY[z.n] || null;
+  // 13-7: 2027-01-02 사용자 지시로 도면 위치를 반대로 둔다.
+  // 1번(북서·광화문 쪽)이 왼쪽, 12번(남동·혜화역 쪽)이 오른쪽이며,
+  // 차량 진행(북서행)은 화면 왼쪽 방향이다. 구획은 북동쪽(위쪽) 그대로.
+  const owRev = z.n === '13-7 구간';
   const nonRoad = z.k === '노외' || ZL_NONROAD.has(z.n);
   function zlOwNeedFlip(rotDeg) {
     if (!owInfo) return false;
@@ -7142,7 +7146,7 @@ function zlBuildZone(zi, selBay) {
   let owFlip = false;
   if (corridor) {
     const m0 = zlSegRaw(allIdx, P);
-    if (owInfo && zlOwNeedFlip(m0.rot || 0)) { zlFlipModel(m0); owFlip = true; }
+    if (owInfo && !owRev && zlOwNeedFlip(m0.rot || 0)) { zlFlipModel(m0); owFlip = true; }
     models.push(m0);
     rot = m0.rot || 0;
   } else {
@@ -7150,7 +7154,7 @@ function zlBuildZone(zi, selBay) {
     const main = cl[0] || allIdx;
     const ax = zlPcaAxis(main.map(i => P[i]));
     rot = Math.atan2(ax.uy, ax.ux) * 180 / Math.PI;
-    if (owInfo && zlOwNeedFlip(rot)) { owFlip = true; rot += 180; if (rot > 180) rot -= 360; }
+    if (owInfo && !owRev && zlOwNeedFlip(rot)) { owFlip = true; rot += 180; if (rot > 180) rot -= 360; }
     const clusters = cl.map(idxs => {
       let cx = 0, cy = 0;
       for (const i of idxs) { cx += P[i].x; cy += P[i].y; }
@@ -7399,8 +7403,9 @@ function zlBuildZone(zi, selBay) {
         let bi = Math.round(axp / Math.max(1, sg.W) * (nS - 1));
         if (bi < 0) bi = 0; if (bi > nS - 1) bi = nS - 1;
         const yc = yo + sm[bi].yc;
-        const x1 = xo + axp - al / 2, x2 = xo + axp + al / 2, xt = x2 - hl;
-        const dstr = 'M' + zlFmt(x1) + ' ' + zlFmt(yc) + ' H' + zlFmt(x2 - hl * 0.6)
+        const adir = owRev ? -1 : 1; // 13-7은 진행 방향이 화면 왼쪽
+        const x1 = xo + axp - adir * al / 2, x2 = xo + axp + adir * al / 2, xt = x2 - adir * hl;
+        const dstr = 'M' + zlFmt(x1) + ' ' + zlFmt(yc) + ' H' + zlFmt(x2 - adir * hl * 0.6)
           + ' M' + zlFmt(xt) + ' ' + zlFmt(yc - ah) + ' L' + zlFmt(x2) + ' ' + zlFmt(yc) + ' L' + zlFmt(xt) + ' ' + zlFmt(yc + ah);
         // 화살표도 실제 도로 곡선 방향으로 기울인다
         const b0 = Math.max(0, bi - 2), b1 = Math.min(nS - 1, bi + 2);
@@ -7493,7 +7498,7 @@ function zlBuildZone(zi, selBay) {
 
   parts.push(`<rect x="0.6" y="0.6" width="${Wv - 1.2}" height="${Hv - 1.2}" rx="12" fill="none" stroke="#D5DEE9" stroke-width="1.2"/>`);
   parts.push(`</svg>`);
-  return { W: Wv, H: Hv, svg: parts.join(''), rot: rot, segs: segs.length, corridor: corridor, focus: focus, oneway: !!owInfo && !nonRoad, owFlip: owFlip, nonRoad: nonRoad, oneSide: oneSide, adj: adjRoads.length > 0 };
+  return { W: Wv, H: Hv, svg: parts.join(''), rot: rot, segs: segs.length, corridor: corridor, focus: focus, oneway: !!owInfo && !nonRoad, owFlip: owFlip, owRev: owRev, nonRoad: nonRoad, oneSide: oneSide, adj: adjRoads.length > 0 };
 }
 
 /* ---- 전 도면 위아래 방향 바꾸기 (2027-01-01 사용자 승인 시안 기준) ----
@@ -7549,8 +7554,8 @@ function zlLayoutHtml(zi, opts) {
     const dl = zlDirLabels(parseFloat(pr[0]), parseFloat(pr[1]), rot0);
     // 13-7 본선(1~12번)은 거리뷰 확인 방향대로 진입·진출 지명을 고정한다.
     if (ZONES[zi].n === '13-7 구간' && selBay !== '13-7-39') {
-      dl.left = '혜화역·대학로 방향';
-      dl.right = '광화문 방향';
+      dl.left = '광화문 방향';
+      dl.right = '혜화역·대학로 방향';
     }
     dirBadge = `<div class="zl-dir-badge" title="방향 표지는 직선 방향 기준 추정입니다">← ${zlEsc(dl.left)}<br>${zlEsc(dl.right)} →</div>`;
   }
@@ -7567,7 +7572,9 @@ function zlLayoutHtml(zi, opts) {
     + `<button type="button" class="zl-btn zl-wide" data-zl-act="full">전체화면</button>`
     + `</span></div>`
     + `<div class="zl-stage${dirBadge ? ' has-dir' : ''}" data-zi="${zi}" data-w="${res.W}" data-h="${res.H}"${focusAttr}><div class="zl-pan">${res.svg}</div>` + dirBadge
-    + (res.oneway ? `<div class="zl-oneway-badge" title="차량 진입(왼쪽) → 진출(오른쪽)">일방통행 →</div>` : '')
+    + (res.oneway ? (res.owRev
+      ? `<div class="zl-oneway-badge" title="차량 진입(오른쪽) → 진출(왼쪽)">← 일방통행</div>`
+      : `<div class="zl-oneway-badge" title="차량 진입(왼쪽) → 진출(오른쪽)">일방통행 →</div>`) : '')
     + `<div class="zl-north" aria-hidden="true"><svg viewBox="0 0 30 30" width="26" height="26"><circle cx="15" cy="15" r="14" fill="#0F2A5B" stroke="#FFFFFF" stroke-width="1.5"/><g transform="rotate(${rot} 15 15)"><path d="M15 5.5 L19.5 16 L15 13.6 L10.5 16 Z" fill="#FFFFFF"/></g><text x="15" y="24.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="#FFFFFF" style="font-family:inherit">N</text></svg></div>`
     +(zlRoadLabel(z) ? `<div class="zl-road-badge">${res.nonRoad ? '🅿️' : '🛣️'} ${zlEsc(zlRoadLabel(z))}</div>` : '')
     + `</div>`
