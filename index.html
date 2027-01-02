@@ -4405,14 +4405,16 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
 @media(prefers-reduced-motion:reduce){.red-design-line .rdl-car{animation:none!important;left:12px}.red-design-line .rdl-car svg,.red-design-line .rdl-wheel{animation:none!important}}
 .red-design-line .rdl-received,.red-design-line .rdl-done{position:absolute;left:calc(100% + 3px);bottom:17px;z-index:3;padding:0 4px;border:1px solid #D4AF37;border-radius:999px;color:#FFD700;font-size:6.5px;font-weight:900;letter-spacing:.06em;line-height:1.5;white-space:nowrap;opacity:0;pointer-events:none;transform:translateY(4px) scale(.85)}
 .red-design-line .rdl-received{background:rgba(11,18,32,.9);box-shadow:0 2px 6px rgba(212,175,55,.5)}
-.red-design-line .rdl-done{background:rgba(11,18,32,.9);box-shadow:0 2px 6px rgba(212,175,55,.5)}
+/* 단속중일 때 단속중 문구는 적색으로 깜박인다 (2027-01-02) */
+.red-design-line .rdl-done{border-color:#EF4444;background:rgba(11,18,32,.92);color:#FF3131;box-shadow:0 2px 8px rgba(239,68,68,.75);text-shadow:0 0 5px rgba(239,68,68,.95)}
 .red-design-line .rdl-car.is-received .rdl-received{opacity:1;animation:rdl-received-pop .55s cubic-bezier(.2,1.6,.4,1) both}
 @keyframes rdl-received-pop{0%{opacity:0;transform:translateY(5px) scale(.6)}55%{opacity:1;transform:translateY(-1px) scale(1.18)}100%{opacity:1;transform:translateY(0) scale(1)}}
-.red-design-line .rdl-car.is-done .rdl-done{opacity:1;animation:rdl-done-pop .75s cubic-bezier(.2,1.6,.4,1) both}
+.red-design-line .rdl-car.is-done .rdl-done{opacity:1;animation:rdl-done-pop .75s cubic-bezier(.2,1.6,.4,1) both,rdl-done-blink .65s ease-in-out .75s infinite alternate}
+@keyframes rdl-done-blink{0%{opacity:1;filter:brightness(1.25)}100%{opacity:.12;filter:brightness(.8)}}
 /* 종 요청 단속중이 이미 떠 있으면 카메라 옆 단속중과 겹쳐 보이지 않게 한다 */
 .red-design-line .rdl-car.is-done .rdl-status{opacity:0!important;animation:none}
 @keyframes rdl-done-pop{0%{opacity:0;transform:translateY(6px) scale(.5) rotate(-6deg)}45%{opacity:1;transform:translateY(-2px) scale(1.28) rotate(3deg)}70%{transform:translateY(0) scale(.96) rotate(0deg)}100%{opacity:1;transform:translateY(0) scale(1)}}
-.red-design-line .rdl-done::before,.red-design-line .rdl-done::after{content:"✦";position:absolute;top:-7px;color:#FFD700;font-size:6px;line-height:1;opacity:0;text-shadow:0 1px 3px rgba(202,138,4,.8)}
+.red-design-line .rdl-done::before,.red-design-line .rdl-done::after{content:"✦";position:absolute;top:-7px;color:#FF3131;font-size:6px;line-height:1;opacity:0;text-shadow:0 1px 3px rgba(239,68,68,.9)}
 .red-design-line .rdl-done::before{left:-4px}
 .red-design-line .rdl-done::after{right:-4px}
 .red-design-line .rdl-car.is-done .rdl-done::before{animation:rdl-done-spark .9s ease-out .15s both}
