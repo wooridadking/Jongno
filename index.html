@@ -4466,7 +4466,8 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
 .red-design-line.is-towing .rdl-tow-chain{opacity:1}
 @keyframes rdl-tow-chain-work{0%,30%{opacity:0}42%,100%{opacity:1}}
 .red-design-line.is-tow-hooking .rdl-benz{transform-origin:76% 88%;animation:rdl-benz-lift-work 3.6s ease both}
-@keyframes rdl-benz-lift-work{0%,58%{transform:translateY(0) rotate(0deg)}72%{transform:translateY(-.7px) rotate(2deg)}84%{transform:translateY(-1.9px) rotate(4.4deg)}92%{transform:translateY(-1.35px) rotate(3.6deg)}100%{transform:translateY(-1.6px) rotate(4deg)}}
+/* 부정차량 뒤집어지는 표현 삭제 (2027-01-02): 견인으로 들어 올릴 때도 차량은 기울거나 뒤집히지 않고 수평을 유지한다. */
+@keyframes rdl-benz-lift-work{0%,58%{transform:translateY(0)}72%{transform:translateY(-.7px)}84%{transform:translateY(-1.9px)}92%{transform:translateY(-1.35px)}100%{transform:translateY(-1.6px)}}
 /* 견인 작업 디테일 (2027-01-02): 작업자가 내려 안전콘을 놓고, 아웃리거를 펴고,
    후크·안전체인을 걸어 윈치를 감아 뒷부분을 들어 올린 뒤 확인하고 차에 탄다. */
 .red-design-line .rdl-tow-work{position:absolute;left:50%;bottom:calc(100% - 3px);transform:translateX(-50%) translateY(3px) scale(.85);padding:0 5px;border:1px solid #F59E0B;border-radius:999px;background:rgba(69,26,3,.92);color:#FDE68A;font-size:6.5px;font-weight:900;letter-spacing:.03em;line-height:1.55;white-space:nowrap;opacity:0;box-shadow:0 2px 7px rgba(245,158,11,.55)}
@@ -4496,7 +4497,7 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
 .red-design-line .rdl-tow-tension{opacity:0;transform-box:fill-box;transform-origin:center}
 .red-design-line.is-tow-hooking .rdl-tow-tension{animation:rdl-tow-tension-work 3.6s ease both}
 @keyframes rdl-tow-tension-work{0%,76%{opacity:0;transform:scale(.5)}86%{opacity:1;transform:scale(1.25)}96%,100%{opacity:0;transform:scale(.8)}}
-.red-design-line.is-towing .rdl-benz{transform-origin:76% 88%;transform:translateY(-1.6px) rotate(3deg);transition:left 2.2s cubic-bezier(.55,0,.85,.4),transform .8s ease}
+.red-design-line.is-towing .rdl-benz{transform:translateY(-1.6px);transition:left 2.2s cubic-bezier(.55,0,.85,.4),transform .8s ease}
 .red-design-line.is-tow-arriving .rdl-tow-wheel,.red-design-line.is-towing .rdl-tow-wheel,.red-design-line.is-towing .rdl-benz-wheel{transform-box:fill-box;transform-origin:center;animation:rdl-wheel-patrol .7s linear infinite}
 .red-design-line.is-towing .rdl-tow-wheel,.red-design-line.is-towing .rdl-benz-wheel{animation-direction:reverse}
 .red-design-line .rdl-benz-hazard{opacity:0}
