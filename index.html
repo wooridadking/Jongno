@@ -9205,19 +9205,24 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
 </script>
 
 <style id="zone-13-7-10-road">
-/* 13-7 구간 도로 시안 (2027-01-02 사진 반영): 흰 도로 한쪽에 13-7-8·9·10·11·12 구획을 이어 붙이고,
-   가운데 13-7-10 구획 안에 부정주차 차량이 주차된 모습으로 둔다. 단속·견인 흐름은 기존 그대로다. */
-.red-design-line .rdl-road137{position:absolute;left:0;right:0;bottom:1px;height:19px;z-index:0;pointer-events:none;border-radius:3px;background:linear-gradient(180deg,#FFFFFF,#FFFFFF 42%,#F8FAFC);box-shadow:inset 0 1px 0 rgba(15,42,91,.20),inset 0 -1px 0 rgba(15,42,91,.24),0 1px 3px rgba(15,23,42,.16)}
-.red-design-line .rdl-road137::before{content:"";position:absolute;left:4px;right:4px;bottom:1px;height:1.5px;background:rgba(15,42,91,.28);border-radius:2px}
-.red-design-line .rdl-road137-bays{position:absolute;left:50%;transform:translateX(-50%);bottom:9px;width:290px;height:9px;display:grid;grid-template-columns:repeat(5,58px);border-top:1.5px solid rgba(15,42,91,.72);border-bottom:1.5px solid rgba(15,42,91,.72);background:rgba(255,255,255,.72)}
-.red-design-line .rdl-road137-cell{position:relative;display:flex;align-items:flex-start;justify-content:center;padding-top:10px;border-left:1.5px solid rgba(15,42,91,.72);color:#0F2A5B;font-size:7px;font-weight:900;letter-spacing:-.02em;line-height:1;white-space:nowrap}
-.red-design-line .rdl-road137-cell:last-child{border-right:1.5px solid rgba(15,42,91,.72)}
-.red-design-line .rdl-road137-cell.is-target{background:rgba(212,175,55,.18);box-shadow:inset 0 0 0 1.5px #0F2A5B;color:#7C2D12}
+/* 13-7 구간 실제도로 시안 (2027-01-02 대학로11길 거리뷰 참고): 붉은 보도·노란 연석선·살몬색 노면과
+   파란 포장 구간, 가로수, 한쪽 면 연속 구획(13-7-8~12) 가운데 13-7-10에 부정주차 차량. 단속·견인 흐름은 기존 그대로다. */
+.red-design-line .rdl-road137{position:absolute;left:0;right:0;bottom:0;height:24px;z-index:0;pointer-events:none;border-radius:3px;background:linear-gradient(90deg,transparent 0 16%,rgba(168,208,238,.72) 16% 57%,transparent 57%) bottom/100% 12px no-repeat,linear-gradient(180deg,#E9B49B 0 4px,#F0C75E 4px 5.5px,#F7DCC9 5.5px 62%,#F3CDB6 100%);box-shadow:inset 0 1px 0 rgba(90,40,25,.35),inset 0 -1px 0 rgba(90,40,25,.4),0 1px 3px rgba(15,23,42,.16)}
+.red-design-line .rdl-road137::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:repeating-linear-gradient(90deg,transparent 0 30px,rgba(52,64,38,.75) 30px 33px,transparent 33px 62px),radial-gradient(circle at 31px 1px,rgba(62,112,58,.9) 0 4px,transparent 5px),radial-gradient(circle at 93px 1px,rgba(62,112,58,.9) 0 4px,transparent 5px),radial-gradient(circle at 155px 1px,rgba(62,112,58,.9) 0 4px,transparent 5px),radial-gradient(circle at 217px 1px,rgba(62,112,58,.9) 0 4px,transparent 5px),radial-gradient(circle at 279px 1px,rgba(62,112,58,.9) 0 4px,transparent 5px),radial-gradient(circle at 341px 1px,rgba(62,112,58,.9) 0 4px,transparent 5px)}
+.red-design-line .rdl-road137::after{content:"대학로11길 ← 북서";position:absolute;right:7px;bottom:1px;color:#7C2D12;font-size:7px;font-weight:900;letter-spacing:.02em;text-shadow:0 0 3px rgba(255,255,255,.95),0 1px 0 rgba(255,255,255,.9);white-space:nowrap}
+.red-design-line .rdl-road137-bays{position:absolute;left:50%;transform:translateX(-50%);bottom:10px;width:290px;height:9px;display:grid;grid-template-columns:repeat(5,58px);border-top:1.5px solid rgba(18,49,94,.6);border-bottom:1.5px solid rgba(18,49,94,.6);background:rgba(255,255,255,.5);box-shadow:0 1px 2px rgba(90,40,25,.18)}
+.red-design-line .rdl-road137-cell{position:relative;display:flex;align-items:flex-start;justify-content:center;padding-top:10px;border-left:1.5px solid rgba(18,49,94,.6);color:#0B2447;font-size:8.5px;font-weight:900;letter-spacing:-.02em;line-height:1;white-space:nowrap;text-shadow:0 0 3px rgba(255,255,255,.95),0 1px 0 rgba(255,255,255,.95),0 0 6px rgba(255,255,255,.8)}
+.red-design-line .rdl-road137-cell:last-child{border-right:1.5px solid rgba(18,49,94,.6)}
+.red-design-line .rdl-road137-cell.is-target{background:rgba(255,255,255,.82);box-shadow:inset 0 0 0 1.5px #FFFFFF,inset 0 0 0 3px rgba(18,49,94,.85);color:#9A3412}
 .red-design-line .rdl-benz{left:calc(50% - 23px)}
 .red-design-line .rdl-benz-label{display:none}
-.red-design-line:not(.is-towing) .rdl-benz{transform:translateX(0);transition:opacity .996s ease}
-@media(max-width:360px){.red-design-line .rdl-road137-bays{width:270px;grid-template-columns:repeat(5,54px)}.red-design-line .rdl-road137-cell{font-size:6.5px}}
-@media(prefers-reduced-motion:reduce){.red-design-line .rdl-road137{transition:none}}
+.red-design-line:not(.is-towing) .rdl-benz{transform:translateX(0);transition:left 2.6s cubic-bezier(.35,.1,.65,.9),opacity .996s ease}
+.red-design-line.is-towing .rdl-benz{transition:left 4.08s cubic-bezier(.35,.1,.65,.9),transform 1.14s ease}
+.red-design-line .rdl-road137-cell{transition:background .6s ease,box-shadow .6s ease,color .6s ease}
+.red-design-line.is-benz-roaming .rdl-benz-wheel{transform-box:fill-box;transform-origin:center;animation:rdl-wheel-patrol 1.44s linear infinite}
+.red-design-line.is-benz-roaming.is-roam-left .rdl-benz-wheel{animation-direction:reverse}
+@media(max-width:360px){.red-design-line .rdl-road137-bays{width:270px;grid-template-columns:repeat(5,54px)}.red-design-line .rdl-road137-cell{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.red-design-line .rdl-road137,.red-design-line .rdl-road137-cell{transition:none}.red-design-line:not(.is-towing) .rdl-benz{transition:none}.red-design-line.is-benz-roaming .rdl-benz-wheel{animation:none}}
 </style>
 <style id="search-sheet-style">
   /* 검색 별도 창: 구간·구획/주차장 검색 결과를 별도 창에 표시, 맨 아래 닫기 */
@@ -9867,17 +9872,56 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
     if(paths[6]) paths[6].style.display='none';
   }
   window.__rdlRandomBenzVariant=randomizeBenz;
-  // 13-7-10 구획에 부정주차 차량이 먼저 서 있다. 단속요청을 접수하면 단속차량이 그 구획 앞까지 도착해 정지한다.
+  // 부정차량은 표시된 13-7 구간(13-7-8~13-7-12)을 옮겨다닌다: 단속요청 접수 전까지 옆 구획으로 천천히 이동하고,
+  // 강조 표시(is-target)도 차량이 선 구획을 따라간다. 접수하면 그 구획에 멈춰 단속·견인이 그 자리에서 이어진다. (2027-01-02 시안)
+  var BENZ_BAYS=[8,9,10,11,12];
+  var benzBayIdx=2;              // 처음에는 가운데 13-7-10 구획
+  var benzBayDir=1;
+  var benzRoamTimer=null;
+  function benzBayCellW(){
+    var bays=line.querySelector('.rdl-road137-bays');
+    return bays?((bays.offsetWidth||290)/BENZ_BAYS.length):58;
+  }
+  function benzBayOffsetPx(benzW){
+    return Math.round((benzBayIdx-2)*benzBayCellW()-(benzW||46)/2);
+  }
+  function placeBenzInBay(){
+    if(!benz) return;
+    var benzW=benz.offsetWidth||46;
+    benz.style.left='calc(50% + '+benzBayOffsetPx(benzW)+'px)';
+    var cells=line.querySelectorAll('.rdl-road137-cell');
+    for(var i=0;i<cells.length;i++) cells[i].classList.toggle('is-target',i===benzBayIdx);
+    line.dataset.benzBay='13-7-'+BENZ_BAYS[benzBayIdx];
+  }
+  function roamBenz(){
+    if(reduced||state||document.visibilityState!=='visible') return;
+    if(!line.classList.contains('is-benz-scene')) return;
+    if(line.classList.contains('is-tow-arriving')||line.classList.contains('is-tow-hooking')||line.classList.contains('is-towing')) return;
+    var next=benzBayIdx+benzBayDir;
+    if(next<0||next>=BENZ_BAYS.length){ benzBayDir=-benzBayDir; next=benzBayIdx+benzBayDir; }
+    benzBayIdx=next;
+    line.classList.toggle('is-roam-left',benzBayDir<0);
+    line.classList.add('is-benz-roaming');
+    placeBenzInBay();
+    setTimeout(function(){ line.classList.remove('is-benz-roaming'); },2650);
+  }
+  function startBenzRoam(){
+    if(benzRoamTimer) clearInterval(benzRoamTimer);
+    if(reduced) return;
+    benzRoamTimer=setInterval(roamBenz,3400);
+  }
+  // 단속요청을 접수하면 부정차량이 그때 선 구획 앞까지 단속차량이 도착해 정지한다.
   function prepareStop(now){
     var s=state; if(!s) return;
     s.prepareStartedAt=now;
-    s.sceneStartedAt=now;   // 부정차량은 이미 13-7-10 구획에 서 있다
+    s.sceneStartedAt=now;   // 부정차량은 이미 13-7 구간 구획에 서 있다
     var lineW=line.clientWidth, carW=car.offsetWidth;
     var patrolLeft=car.getBoundingClientRect().left-line.getBoundingClientRect().left;
     var benzW=benz?(benz.offsetWidth||46):46;
-    var benzLeft=Math.round((lineW-benzW)/2);   // 13-7-10 구획은 행 가운데, 부정주차 차량은 그 구획 가운데에 주차
-    s.benzLeft=benzLeft; s.benzW=benzW;
-    if(benz) benz.style.left='calc(50% - '+(benzW/2)+'px)';   // 행 폭 측정 시점과 무관하게 13-7-10 구획 가운데
+    var benzLeft=Math.round(lineW/2+benzBayOffsetPx(benzW));   // 부정차량이 옮겨다니다 멈춘 13-7 구획 가운데
+    s.benzLeft=benzLeft; s.benzW=benzW; s.benzBay='13-7-'+BENZ_BAYS[benzBayIdx];
+    line.classList.remove('is-benz-roaming');
+    placeBenzInBay();   // 행 폭 측정 시점과 무관하게 현재 구획 가운데에 고정
     s.stopLeft=Math.max(2, benzLeft-carW-5);
     car.style.left=patrolLeft+'px';
     void car.offsetWidth;
@@ -9894,13 +9938,15 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
     }
     setState('received');
   }
-  // 부정주차 차량을 13-7-10 구획에 세운다: 페이지 시작과 견인 완료 뒤 다음 주기에 새 차량이 구획에 서서 단속요청을 기다린다.
+  // 부정주차 차량을 13-7 구간에 세운다: 페이지 시작과 견인 완료 뒤 다음 주기에 새 차량이 현재 구획에 서서
+  // 표시된 13-7-8~12 구획을 옮겨다니며 단속요청을 기다린다.
   function standBenz(){
     randomizeBenz();
-    if(benz) benz.style.left='calc(50% - '+((benz.offsetWidth||46)/2)+'px)';   // 13-7-10 구획 가운데에 주차
+    if(benz){ benz.style.transition='none'; placeBenzInBay(); void benz.offsetWidth; benz.style.transition=''; }
+    else placeBenzInBay();
     void line.offsetWidth;
     line.classList.add('is-benz-scene');
-    line.dataset.benzBay='13-7-10';
+    startBenzRoam();
   }
 
   // 접수 후 부정차량 출현·단속·퇴장까지 지켜본다.
@@ -9922,7 +9968,7 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
       car.classList.add('is-benz-approach');
       car.style.left=s.stopLeft+'px';
     }
-    // 단속차량이 13-7-10 구획 앞에 도착해 정지하면, 카메라와 함께 단속중이 뜨고 접수 문구는 사라진다.
+    // 단속차량이 부정차량이 멈춘 13-7 구획 앞에 도착해 정지하면, 카메라와 함께 단속중이 뜨고 접수 문구는 사라진다.
     if(s.sceneStartedAt && !s.enforceStartedAt && now-s.prepareStartedAt>=s.approachMs){
       s.enforceStartedAt=now;
       showDone();
@@ -9981,7 +10027,7 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
       var prevBenzAt=s.benzAt;
       if(watchTimer) clearInterval(watchTimer);
       hideBadges(); resetBenzScene(); clear(); setState('idle');
-      standBenz();   // 다음 부정주차 차량이 13-7-10 구획에 서서 다음 단속요청을 기다린다
+      standBenz();   // 다음 부정주차 차량이 13-7 구간에 서서 구획을 옮겨다니며 다음 단속요청을 기다린다
       // 종 단속요청은 무제한: 다음 부정차량(30초 뒤) 출현 13초 전에 문구를 띄우고 3초 뒤 단속요청을 내린다.
       scheduleCycle(prevBenzAt+BENZ_INTERVAL);
     }
@@ -10148,6 +10194,7 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
       if(radio.parentNode) radio.parentNode.removeChild(radio);
       if(isEnforcement){
         hideBadges(); resetBenzScene(); clear(); setState('waiting');
+        placeBenzInBay(); line.classList.add('is-benz-scene'); startBenzRoam();   // 부정차량은 13-7 구간을 계속 옮겨다닌다
         startRequestRetry();   // 종 단속요청은 무제한이라 문구부터 다시 띄운다
       }
     }
@@ -10221,7 +10268,7 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
   // 시작: 기억된 단속정보 없이, 첫 문구는 종 흔들림 3초 전에 띄우고 단속요청은 종 흔들림 시점에 내리며 첫 부정차량은 그 10초 뒤에 나타난다.
   // 이후에도 문구·단속요청은 30초 간격으로 보내고 3초 뒤 단속요청을 내리며, 부정차량은 30초마다 나타난다 (무제한).
   clear(); hideBadges(); resetBenzScene();
-  standBenz();   // 처음부터 13-7-10 구획에 부정주차 차량이 서 있다
+  standBenz();   // 처음부터 13-7-10 구획에 부정주차 차량이 서서 13-7 구간을 옮겨다닌다
   if(window.__rdlRandomVehicle) window.__rdlRandomVehicle();
   scheduleCycle(Date.now()+msToBellPeak(FIRST_REQUEST_DELAY)+REQUEST_BEFORE);
   document.addEventListener('visibilitychange',function(){
