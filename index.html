@@ -4320,21 +4320,24 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
 }
 </style>
 <style id="bell-request-drop">
-/* 종 흔들림 → 특정 시점(가장 크게 기우는 순간)에 단속요청을 떨어뜨리고, 차량에 닿으면 접수, 접수 3초 뒤 부정차량 출현·도착하면 단속중 (2027-01-02) */
+/* 종 단속요청은 무제한: 부정차량이 30초마다 나타나고, 나타나기 10초 전에 종에서 단속요청을 보낸다.
+   단속차량은 접수 받고 부정차량 앞에 정지해 단속중·카메라를 표시한다. 단속차량의 단속 일정은 없다. (2027-01-02) */
 .bell-drop-chip{position:fixed;left:0;top:0;z-index:1200;pointer-events:none;padding:0 4px;border-radius:999px;background:rgba(11,18,32,.9);border:1px solid #D4AF37;color:#FFD700;font-family:'Pretendard',-apple-system,'Malgun Gothic',sans-serif;font-size:7px;font-weight:900;letter-spacing:.02em;line-height:1.45;white-space:nowrap;opacity:0;box-shadow:0 2px 6px -2px rgba(212,175,55,.8),inset 0 1px 0 rgba(255,255,255,.8);will-change:transform,opacity}
 .bell-drop-chip::after{content:"";position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);border:3px solid transparent;border-top:4px solid #D4AF37;border-bottom:0}
-/* 단속요청은 미세한 전파로 표시한다 (2027-01-02)
-   굵은 신호점 대신, 종에서 차량으로 이어지는 가늘고 옅은 금색 전파 곡선 1줄과
-   그 위를 이동하는 작은 신호점만 보여준다. 전파 1번 = 단속 1번은 그대로다. */
+/* 단속요청은 레이더 전파로 표시한다 (2027-01-02)
+   종에서 차량 방향으로 레이더 호가 퍼져 나가고, 부채꼴 스윕이 차량 쪽을 훑으며,
+   작은 신호점이 차량까지 이동한다. 종 단속요청 횟수에는 제한이 없다. */
 .bell-radio{position:fixed;inset:0;width:100%;height:100%;z-index:1199;pointer-events:none;overflow:visible}
-.bell-radio .br-wave{fill:none;stroke:#D4AF37;stroke-width:.8;stroke-linecap:round;stroke-dasharray:2 4}
+.bell-radio .br-radar-sector{fill:#FBBF24;stroke:none}
+.bell-radio .br-radar-arc{fill:none;stroke:#D4AF37;stroke-width:1.3;stroke-linecap:round;filter:drop-shadow(0 0 2px rgba(245,158,11,.65))}
+.bell-radio .br-radar-sweep{stroke:#FFD700;stroke-width:1.6;stroke-linecap:round;filter:drop-shadow(0 0 3px rgba(255,215,0,.9))}
 .bell-radio .br-halo{fill:#FBBF24;opacity:.12;filter:blur(1.5px)}
 .bell-radio .br-packet{fill:#FFF7D6;stroke:#D97706;stroke-width:.7;filter:drop-shadow(0 0 2px rgba(245,158,11,.7))}
 .bell-radio .br-tail{fill:#F59E0B}
 .bell-radio .br-car-ring{fill:none;stroke:#FBBF24;stroke-width:.9}
 .red-design-line[data-bell-request="dropping"] .rdl-request,.red-design-line[data-bell-request="received"] .rdl-request,.red-design-line[data-bell-request="done"] .rdl-request{opacity:0!important}
-/* 무선전파 1번에 단속 1번: 차량은 평소 순찰 주행만 하고, 단속 정지·카메라·단속중은
-   종 신호를 접수한 뒤 3초 뒤 부정차량이 나타나고, 그 앞에 도착하면 한 번만(is-enforcing) 일어난다. */
+/* 단속차량의 단속 일정은 제거했다: 차량은 평소 순찰 주행만 하고, 단속 정지·카메라·단속중은
+   종 단속요청을 접수한 뒤 부정차량 앞에 정지했을 때만(is-enforcing) 일어난다. */
 .red-design-line .rdl-car{animation:rdl-patrol-drive 29s linear infinite!important}
 @keyframes rdl-patrol-drive{0%{left:-46px}82%{left:100%}100%{left:100%}}
 .red-design-line .rdl-car svg{animation:rdl-patrol-bob 1.6s ease-in-out infinite!important}
@@ -4348,8 +4351,22 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
 .red-design-line .rdl-hazard{animation:none!important;opacity:0!important}
 .red-design-line .rdl-brake{animation:none!important;opacity:.35!important}
 .red-design-line .rdl-car.is-enforcing,.red-design-line .rdl-car.is-enforcing svg,.red-design-line .rdl-car.is-enforcing .rdl-wheel{animation-play-state:paused!important}
-.red-design-line .rdl-car.is-enforcing .rdl-flash{animation:rdl-flash-once .9s ease both!important}
-@keyframes rdl-flash-once{0%,100%{opacity:0;transform:scale(.7) rotate(-8deg)}18%,55%{opacity:1;transform:scale(1.25) rotate(6deg)}}
+/* 사진은 두 번 찍는다: 단속 5초 동안 촬영 순간(플래시·찰칵)은 두 번뿐이다 (2027-01-02) */
+.red-design-line .rdl-car.is-enforcing .rdl-flash{animation:rdl-camera-shoot 5s ease both!important;filter:drop-shadow(0 0 3px rgba(255,215,0,.95))}
+@keyframes rdl-camera-shoot{0%{opacity:0;transform:scale(.7) rotate(-8deg)}8%{opacity:1;transform:scale(1) rotate(-4deg)}15%{opacity:1;transform:scale(1.35) rotate(5deg)}22%{opacity:1;transform:scale(1) rotate(0deg)}55%{opacity:1;transform:scale(1) rotate(0deg)}62%{opacity:1;transform:scale(1.35) rotate(-5deg)}70%{opacity:1;transform:scale(1) rotate(0deg)}92%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.8)}}
+/* 카메라에서 부정차량 쪽으로 뻗는 촬영 플래시 빛 */
+.red-design-line .rdl-car.is-enforcing .rdl-flash::after{content:"";position:absolute;left:11px;top:2px;width:30px;height:12px;background:linear-gradient(90deg,rgba(255,255,255,.95),rgba(255,215,0,.55) 45%,rgba(255,215,0,0));clip-path:polygon(0 38%,100% 0,100% 100%,0 62%);opacity:0;pointer-events:none;animation:rdl-shutter-beam 5s ease both}
+@keyframes rdl-shutter-beam{0%,11%,19%,58%,66%,100%{opacity:0}15%,62%{opacity:1}}
+/* 매우 작은 금색 '찰칵' 글자가 촬영 순간마다 뜬다 */
+.red-design-line .rdl-shutter{position:absolute;right:-16px;top:-9px;z-index:4;padding:0 3px;border:1px solid #D4AF37;border-radius:999px;background:rgba(11,18,32,.9);color:#FFD700;font-size:6px;font-weight:900;letter-spacing:.04em;line-height:1.5;white-space:nowrap;opacity:0;pointer-events:none}
+.red-design-line .rdl-car.is-enforcing .rdl-shutter{animation:rdl-shutter-pop 5s ease both}
+@keyframes rdl-shutter-pop{0%,11%,19%,58%,66%,100%{opacity:0;transform:translateY(2px) scale(.8)}15%,62%{opacity:1;transform:translateY(0) scale(1.12)}}
+/* 촬영 중인 부정차량 둘레에 사진 프레임과 플래시 번짐이 표시된다 */
+.red-design-line:has(.rdl-car.is-enforcing) .rdl-benz::before{content:"";position:absolute;inset:-4px -3px -2px;border:1.2px solid rgba(255,215,0,.95);border-radius:4px;box-shadow:0 0 0 1px rgba(11,18,32,.55),0 0 8px rgba(255,215,0,.8);pointer-events:none;animation:rdl-photo-frame 5s ease both}
+@keyframes rdl-photo-frame{0%,11%,19%,58%,66%,100%{opacity:.55}15%,62%{opacity:1}}
+.red-design-line:has(.rdl-car.is-enforcing) .rdl-benz::after{content:"";position:absolute;inset:-2px;border-radius:4px;background:radial-gradient(ellipse at 30% 45%,rgba(255,255,255,.8),rgba(255,255,255,0) 60%);opacity:0;pointer-events:none;animation:rdl-benz-flash 5s ease both}
+@keyframes rdl-benz-flash{0%,11%,19%,58%,66%,100%{opacity:0}15%,62%{opacity:.45}}
+@media(prefers-reduced-motion:reduce){.red-design-line .rdl-car.is-enforcing .rdl-flash,.red-design-line .rdl-car.is-enforcing .rdl-flash::after,.red-design-line .rdl-car.is-enforcing .rdl-shutter,.red-design-line:has(.rdl-car.is-enforcing) .rdl-benz::before,.red-design-line:has(.rdl-car.is-enforcing) .rdl-benz::after{animation:none!important}.red-design-line .rdl-car.is-enforcing .rdl-flash{opacity:1}}
 .red-design-line .rdl-car.is-enforcing::before{animation:rdl-glow-once 5s ease both!important}
 @keyframes rdl-glow-once{0%,100%{opacity:0}12%,82%{opacity:.9}}
 .red-design-line .rdl-car.is-enforcing .rdl-door{animation:rdl-door-once 5s ease both!important}
@@ -4451,7 +4468,7 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
       </div>
       <div class="worker-search-hint top-search-hint">성, 이름을 정확히 입력해야만 검색됩니다. 표시는 성○○으로 나오고, 근무지 · 근무시간 · 휴일이 표시됩니다. (2027년 1월 근무명령 기준)</div>
     </div>
-    <div class="red-design-line" aria-hidden="true"><span class="rdl-benz"><span class="rdl-benz-label">부정주차</span><svg viewBox="0 0 120 46" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="rdlBenzBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4B5563"/><stop offset=".45" stop-color="#111827"/><stop offset="1" stop-color="#030712"/></linearGradient><linearGradient id="rdlBenzGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#BAE6FD"/><stop offset=".55" stop-color="#1E3A5F"/><stop offset="1" stop-color="#0B1220"/></linearGradient></defs><path d="M4 34c-.4-4.6 2.4-7.4 8-8.4l15-2.8 9.8-8.6c2-1.8 4.6-2.7 7.4-2.7h24c3.4 0 6.5 1.3 8.7 3.7l8.4 8.2 17.4 2.4c7.4 1 12.3 5 12.3 10.2v2H4Z" fill="url(#rdlBenzBody)" stroke="#000000" stroke-width="1.6" stroke-linejoin="round"/><path d="M34 21.2l7.6-6.6c1-.9 2.3-1.3 3.7-1.3H58v7.9Z" fill="url(#rdlBenzGlass)"/><path d="M61.5 13.3h6.4c1.8 0 3.5.7 4.7 2l6 5.9H61.5Z" fill="url(#rdlBenzGlass)"/><path d="M7 28.6c16-1.8 34-2.4 52-1.8 18 .5 36 2 54 4.2" fill="none" stroke="#E5E7EB" stroke-width="1.3" opacity=".85"/><path d="M59 21v13M82 22.4v11.6" stroke="#6B7280" stroke-width="1" opacity=".8"/><rect x="63" y="24" width="6" height="1.7" rx=".85" fill="#D1D5DB"/><rect x="86" y="25" width="6" height="1.7" rx=".85" fill="#D1D5DB"/><path d="M104 25.4c4 .6 7.4 2.2 9.6 4.8l-9 .2Z" fill="#FEF3C7" stroke="#D97706" stroke-width=".8"/><rect x="4.4" y="26.4" width="5" height="3.4" rx="1.2" fill="#DC2626"/><circle cx="108.5" cy="23.4" r="4.1" fill="#111827" stroke="#E5E7EB" stroke-width="1.1"/><path d="M108.5 19.8v3.6M105.4 25.2l3.1-1.8 3.1 1.8" fill="none" stroke="#F9FAFB" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><circle class="rdl-benz-hazard" cx="8" cy="32.6" r="4.4" fill="#FBBF24" stroke="#B45309" stroke-width="1.3"/><circle class="rdl-benz-hazard" cx="111" cy="32.6" r="4.4" fill="#FBBF24" stroke="#B45309" stroke-width="1.3"/><path d="M5 38h14M42 38h36M100 38h14" stroke="#374151" stroke-width="2.2" stroke-linecap="round"/><g class="rdl-benz-wheel"><circle cx="30" cy="38" r="7.6" fill="#030712"/><circle cx="30" cy="38" r="4.4" fill="#E5E7EB"/><path d="M30 34v8M26.6 38h6.8M27.6 35.4l4.8 5.2M32.4 35.4l-4.8 5.2" stroke="#6B7280" stroke-width="1.1"/><circle cx="30" cy="38" r="1.4" fill="#111827"/></g><g class="rdl-benz-wheel"><circle cx="89" cy="38" r="7.6" fill="#030712"/><circle cx="89" cy="38" r="4.4" fill="#E5E7EB"/><path d="M89 34v8M85.6 38h6.8M86.6 35.4l4.8 5.2M91.4 35.4l-4.8 5.2" stroke="#6B7280" stroke-width="1.1"/><circle cx="89" cy="38" r="1.4" fill="#111827"/></g></svg></span><span class="rdl-car"><span class="rdl-request">단속요청</span><span class="rdl-request rdl-request-2">단속요청</span><span class="rdl-status">단속중</span><span class="rdl-status rdl-status-2">단속중</span><span class="rdl-flash">📸</span><svg viewBox="0 0 120 54" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="rdlBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#EDF2F7"/><stop offset="1" stop-color="#CBD5E1"/></linearGradient><linearGradient id="rdlGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7DD3FC"/><stop offset=".55" stop-color="#1E3A5F"/><stop offset="1" stop-color="#0F2440"/></linearGradient><linearGradient id="rdlBeam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FDE68A" stop-opacity=".95"/><stop offset=".55" stop-color="#FDE68A" stop-opacity=".5"/><stop offset="1" stop-color="#FDE68A" stop-opacity="0"/></linearGradient><linearGradient id="rdlStripe" x1="0" y1="0" x2="1" y2="0"><stop class="rdl-stripe-stop-1" offset="0" stop-color="#1E40AF"/><stop class="rdl-stripe-stop-2" offset=".6" stop-color="#2563EB"/><stop class="rdl-stripe-stop-3" offset="1" stop-color="#38BDF8"/></linearGradient></defs><rect class="rdl-lightbar" x="42" y="2.5" width="36" height="7" rx="3.5" fill="#1F2937"/><rect class="rdl-light-red" x="44" y="4" width="15" height="4" rx="2" fill="#EF4444"/><rect class="rdl-light-blue" x="61" y="4" width="15" height="4" rx="2" fill="#2563EB"/><path class="rdl-body" d="M7 39c-.6-6.5 2.2-10.6 8.4-12.2l13.4-3.4 9.6-10.2c2-2.1 4.7-3.2 7.6-3.2h25.4c3.4 0 6.6 1.4 8.9 3.9l9.2 10 15.2 3c6 1.2 10.3 6.4 10.3 12.5V42H7Z" fill="url(#rdlBody)" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/><path class="rdl-glass-a" d="M35.5 22.4 43.6 13c1-1.1 2.4-1.7 3.9-1.7H58v11.1Z" fill="url(#rdlGlass)"/><path class="rdl-glass-b" d="M61.5 11.3h9.1c1.9 0 3.7.8 5 2.2l7.6 8.9H61.5Z" fill="url(#rdlGlass)"/><path class="rdl-glass-shine" d="M40 18.5 46 12.8h3.4L44 18.5Z" fill="#E0F2FE" opacity=".75"/><path class="rdl-stripe" d="M8 31.5h106v6.2H8Z" fill="url(#rdlStripe)"/><text class="rdl-vehicle-text" x="46" y="36.2" font-size="6.4" font-weight="900" letter-spacing="1.2" fill="#FFFFFF" font-family="inherit">순찰</text><path d="M59 23v15M84 24.5v13.5M32 24v14" stroke="#94A3B8" stroke-width="1.1" opacity=".8"/><rect x="63" y="26" width="6" height="1.8" rx=".9" fill="#64748B"/><rect x="88" y="27" width="6" height="1.8" rx=".9" fill="#64748B"/><g class="rdl-door"><path class="rdl-door-body" d="M61.5 11.3h9.1c1.9 0 3.7.8 5 2.2l7.6 8.9v15.4H61.5Z" fill="#F8FAFC" stroke="#334155" stroke-width="1.4" stroke-linejoin="round"/><path class="rdl-door-glass" d="M63.5 13.2h6.6c1.4 0 2.7.6 3.7 1.7l5.4 6.3H63.5Z" fill="#1E3A5F"/><path class="rdl-door-stripe" d="M61.5 31.5h21.7v6.2H61.5Z" fill="#2563EB"/><rect x="63" y="26" width="6" height="1.8" rx=".9" fill="#64748B"/></g><path class="rdl-mirror" d="M83 21.5h6.5l2.4 3.4h-6.2Z" fill="#334155"/><path class="rdl-headlight" d="M104 28.5c3.8.8 7 2.6 9.2 5.2l-8.6.4Z" fill="#FDE68A" stroke="#D97706" stroke-width=".8"/><path class="rdl-headlight-beam" d="M109 29 L195 15 L195 49 L109 36 Z" fill="url(#rdlBeam)"/><rect class="rdl-brake" x="6.4" y="28.6" width="4.6" height="4" rx="1.4" fill="#DC2626"/><circle class="rdl-hazard rdl-hazard-rear" cx="8" cy="37.2" r="5.4" fill="#FBBF24" stroke="#B45309" stroke-width="1.6"/><circle class="rdl-hazard rdl-hazard-front" cx="111.5" cy="37.2" r="5.4" fill="#FBBF24" stroke="#B45309" stroke-width="1.6"/><path d="M7 42h13M42 42h38M102 42h12" stroke="#475569" stroke-width="2.4" stroke-linecap="round"/><g class="rdl-wheel"><circle cx="31" cy="42" r="8.6" fill="#111827"/><circle cx="31" cy="42" r="5" fill="#E5E7EB"/><path d="M31 37.4v9.2M26.4 42h9.2M27.8 38.8l6.4 6.4M34.2 38.8l-6.4 6.4" stroke="#64748B" stroke-width="1.3"/><circle cx="31" cy="42" r="1.7" fill="#334155"/></g><g class="rdl-wheel"><circle cx="91" cy="42" r="8.6" fill="#111827"/><circle cx="91" cy="42" r="5" fill="#E5E7EB"/><path d="M91 37.4v9.2M86.4 42h9.2M87.8 38.8l6.4 6.4M94.2 38.8l-6.4 6.4" stroke="#64748B" stroke-width="1.3"/><circle cx="91" cy="42" r="1.7" fill="#334155"/></g></svg></span></div>
+    <div class="red-design-line" aria-hidden="true"><span class="rdl-benz"><span class="rdl-benz-label">부정주차</span><svg viewBox="0 0 120 46" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="rdlBenzBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4B5563"/><stop offset=".45" stop-color="#111827"/><stop offset="1" stop-color="#030712"/></linearGradient><linearGradient id="rdlBenzGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#BAE6FD"/><stop offset=".55" stop-color="#1E3A5F"/><stop offset="1" stop-color="#0B1220"/></linearGradient></defs><path d="M4 34c-.4-4.6 2.4-7.4 8-8.4l15-2.8 9.8-8.6c2-1.8 4.6-2.7 7.4-2.7h24c3.4 0 6.5 1.3 8.7 3.7l8.4 8.2 17.4 2.4c7.4 1 12.3 5 12.3 10.2v2H4Z" fill="url(#rdlBenzBody)" stroke="#000000" stroke-width="1.6" stroke-linejoin="round"/><path d="M34 21.2l7.6-6.6c1-.9 2.3-1.3 3.7-1.3H58v7.9Z" fill="url(#rdlBenzGlass)"/><path d="M61.5 13.3h6.4c1.8 0 3.5.7 4.7 2l6 5.9H61.5Z" fill="url(#rdlBenzGlass)"/><path d="M7 28.6c16-1.8 34-2.4 52-1.8 18 .5 36 2 54 4.2" fill="none" stroke="#E5E7EB" stroke-width="1.3" opacity=".85"/><path d="M59 21v13M82 22.4v11.6" stroke="#6B7280" stroke-width="1" opacity=".8"/><rect x="63" y="24" width="6" height="1.7" rx=".85" fill="#D1D5DB"/><rect x="86" y="25" width="6" height="1.7" rx=".85" fill="#D1D5DB"/><path d="M104 25.4c4 .6 7.4 2.2 9.6 4.8l-9 .2Z" fill="#FEF3C7" stroke="#D97706" stroke-width=".8"/><rect x="4.4" y="26.4" width="5" height="3.4" rx="1.2" fill="#DC2626"/><circle cx="108.5" cy="23.4" r="4.1" fill="#111827" stroke="#E5E7EB" stroke-width="1.1"/><path d="M108.5 19.8v3.6M105.4 25.2l3.1-1.8 3.1 1.8" fill="none" stroke="#F9FAFB" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/><circle class="rdl-benz-hazard" cx="8" cy="32.6" r="4.4" fill="#FBBF24" stroke="#B45309" stroke-width="1.3"/><circle class="rdl-benz-hazard" cx="111" cy="32.6" r="4.4" fill="#FBBF24" stroke="#B45309" stroke-width="1.3"/><path d="M5 38h14M42 38h36M100 38h14" stroke="#374151" stroke-width="2.2" stroke-linecap="round"/><g class="rdl-benz-wheel"><circle cx="30" cy="38" r="7.6" fill="#030712"/><circle cx="30" cy="38" r="4.4" fill="#E5E7EB"/><path d="M30 34v8M26.6 38h6.8M27.6 35.4l4.8 5.2M32.4 35.4l-4.8 5.2" stroke="#6B7280" stroke-width="1.1"/><circle cx="30" cy="38" r="1.4" fill="#111827"/></g><g class="rdl-benz-wheel"><circle cx="89" cy="38" r="7.6" fill="#030712"/><circle cx="89" cy="38" r="4.4" fill="#E5E7EB"/><path d="M89 34v8M85.6 38h6.8M86.6 35.4l4.8 5.2M91.4 35.4l-4.8 5.2" stroke="#6B7280" stroke-width="1.1"/><circle cx="89" cy="38" r="1.4" fill="#111827"/></g></svg></span><span class="rdl-car"><span class="rdl-request">단속요청</span><span class="rdl-request rdl-request-2">단속요청</span><span class="rdl-status">단속중</span><span class="rdl-status rdl-status-2">단속중</span><span class="rdl-flash">📸</span><span class="rdl-shutter">찰칵</span><svg viewBox="0 0 120 54" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="rdlBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#EDF2F7"/><stop offset="1" stop-color="#CBD5E1"/></linearGradient><linearGradient id="rdlGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7DD3FC"/><stop offset=".55" stop-color="#1E3A5F"/><stop offset="1" stop-color="#0F2440"/></linearGradient><linearGradient id="rdlBeam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FDE68A" stop-opacity=".95"/><stop offset=".55" stop-color="#FDE68A" stop-opacity=".5"/><stop offset="1" stop-color="#FDE68A" stop-opacity="0"/></linearGradient><linearGradient id="rdlStripe" x1="0" y1="0" x2="1" y2="0"><stop class="rdl-stripe-stop-1" offset="0" stop-color="#1E40AF"/><stop class="rdl-stripe-stop-2" offset=".6" stop-color="#2563EB"/><stop class="rdl-stripe-stop-3" offset="1" stop-color="#38BDF8"/></linearGradient></defs><rect class="rdl-lightbar" x="42" y="2.5" width="36" height="7" rx="3.5" fill="#1F2937"/><rect class="rdl-light-red" x="44" y="4" width="15" height="4" rx="2" fill="#EF4444"/><rect class="rdl-light-blue" x="61" y="4" width="15" height="4" rx="2" fill="#2563EB"/><path class="rdl-body" d="M7 39c-.6-6.5 2.2-10.6 8.4-12.2l13.4-3.4 9.6-10.2c2-2.1 4.7-3.2 7.6-3.2h25.4c3.4 0 6.6 1.4 8.9 3.9l9.2 10 15.2 3c6 1.2 10.3 6.4 10.3 12.5V42H7Z" fill="url(#rdlBody)" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/><path class="rdl-glass-a" d="M35.5 22.4 43.6 13c1-1.1 2.4-1.7 3.9-1.7H58v11.1Z" fill="url(#rdlGlass)"/><path class="rdl-glass-b" d="M61.5 11.3h9.1c1.9 0 3.7.8 5 2.2l7.6 8.9H61.5Z" fill="url(#rdlGlass)"/><path class="rdl-glass-shine" d="M40 18.5 46 12.8h3.4L44 18.5Z" fill="#E0F2FE" opacity=".75"/><path class="rdl-stripe" d="M8 31.5h106v6.2H8Z" fill="url(#rdlStripe)"/><text class="rdl-vehicle-text" x="46" y="36.2" font-size="6.4" font-weight="900" letter-spacing="1.2" fill="#FFFFFF" font-family="inherit">순찰</text><path d="M59 23v15M84 24.5v13.5M32 24v14" stroke="#94A3B8" stroke-width="1.1" opacity=".8"/><rect x="63" y="26" width="6" height="1.8" rx=".9" fill="#64748B"/><rect x="88" y="27" width="6" height="1.8" rx=".9" fill="#64748B"/><g class="rdl-door"><path class="rdl-door-body" d="M61.5 11.3h9.1c1.9 0 3.7.8 5 2.2l7.6 8.9v15.4H61.5Z" fill="#F8FAFC" stroke="#334155" stroke-width="1.4" stroke-linejoin="round"/><path class="rdl-door-glass" d="M63.5 13.2h6.6c1.4 0 2.7.6 3.7 1.7l5.4 6.3H63.5Z" fill="#1E3A5F"/><path class="rdl-door-stripe" d="M61.5 31.5h21.7v6.2H61.5Z" fill="#2563EB"/><rect x="63" y="26" width="6" height="1.8" rx=".9" fill="#64748B"/></g><path class="rdl-mirror" d="M83 21.5h6.5l2.4 3.4h-6.2Z" fill="#334155"/><path class="rdl-headlight" d="M104 28.5c3.8.8 7 2.6 9.2 5.2l-8.6.4Z" fill="#FDE68A" stroke="#D97706" stroke-width=".8"/><path class="rdl-headlight-beam" d="M109 29 L195 15 L195 49 L109 36 Z" fill="url(#rdlBeam)"/><rect class="rdl-brake" x="6.4" y="28.6" width="4.6" height="4" rx="1.4" fill="#DC2626"/><circle class="rdl-hazard rdl-hazard-rear" cx="8" cy="37.2" r="5.4" fill="#FBBF24" stroke="#B45309" stroke-width="1.6"/><circle class="rdl-hazard rdl-hazard-front" cx="111.5" cy="37.2" r="5.4" fill="#FBBF24" stroke="#B45309" stroke-width="1.6"/><path d="M7 42h13M42 42h38M102 42h12" stroke="#475569" stroke-width="2.4" stroke-linecap="round"/><g class="rdl-wheel"><circle cx="31" cy="42" r="8.6" fill="#111827"/><circle cx="31" cy="42" r="5" fill="#E5E7EB"/><path d="M31 37.4v9.2M26.4 42h9.2M27.8 38.8l6.4 6.4M34.2 38.8l-6.4 6.4" stroke="#64748B" stroke-width="1.3"/><circle cx="31" cy="42" r="1.7" fill="#334155"/></g><g class="rdl-wheel"><circle cx="91" cy="42" r="8.6" fill="#111827"/><circle cx="91" cy="42" r="5" fill="#E5E7EB"/><path d="M91 37.4v9.2M86.4 42h9.2M87.8 38.8l6.4 6.4M94.2 38.8l-6.4 6.4" stroke="#64748B" stroke-width="1.3"/><circle cx="91" cy="42" r="1.7" fill="#334155"/></g></svg></span></div>
     <div class="duty-banner" id="duty-banner" aria-label="날짜별 관리A조 근무자·순찰구역">
       <div class="duty-head">
         <div class="duty-date" id="duty-date">🐴 2026년 12월 31일 (목)</div>
@@ -9189,10 +9206,9 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
 </script>
 <script id="rdl-random-enforce">
 (function(){
-  // 순찰차 차량 종류: 매일 차량을 바꿔가며 보여주고, 3시간마다 업데이트한다.
-  // 무선전파 1번에 단속 1번이라 단속 횟수는 항상 1번이고, 단속 자체는 종 신호 스크립트가 한 번만 실행한다.
-  // 서울(Asia/Seoul) 날짜와 3시간 구간(0~2시,3~5시,…,21~23시)을 씨앗으로 삼아
-  // 같은 구간에서는 모든 기기가 같은 위치·횟수를 보고, 구간이 바뀌면 새 패턴으로 갈아탄다.
+  // 단속차량의 단속 일정은 제거했다 (2027-01-02): 정지 위치·단속 횟수·문구 일정은 없고,
+  // 단속은 종 단속요청 스크립트만 실행한다. 여기서는 야간 라이트와 차량 종류만 정한다.
+  // 차량 종류는 부정차량이 나타나는 30초 주기마다 무작위로 바꿀 수 있게 공개한다.
   var line=document.querySelector('.red-design-line');
   if(!line) return;
   function seoulParts(){
@@ -9205,34 +9221,6 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
       var d=new Date();
       return {date:d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(), hour:d.getHours()};
     }
-  }
-  function seedRand(str){
-    var h=2166136261;
-    for(var i=0;i<str.length;i++){ h^=str.charCodeAt(i); h=Math.imul(h,16777619); }
-    return function(){
-      h+=0x6D2B79F5;
-      var t=h;
-      t=Math.imul(t^(t>>>15),t|1);
-      t^=t+Math.imul(t^(t>>>7),t|61);
-      return ((t^(t>>>14))>>>0)/4294967296;
-    };
-  }
-  function patternFor(key){
-    var rand=seedRand('jongno-rdl:'+key);
-    var count=1;   // 무선전파 1번에 단속 1번
-    var stops;
-    if(count===1){
-      // 단속중 배지가 화면 밖으로 나가지 않게 16~62% 사이에서 멈춘다.
-      stops=[Math.round(16+rand()*46)];
-    }else{
-      var first=Math.round(14+rand()*24);            // 14~38%
-      var second=Math.min(64,first+22+Math.round(rand()*14));
-      stops=[first,second];
-    }
-    var labels=stops.map(function(){ rand(); return '단속중'; });
-    var vehicles=['suv','sedan','van','pickup'];
-    var vehicle=vehicles[Math.floor(rand()*vehicles.length)];
-    return {count:count,stops:stops,labels:labels,vehicle:vehicle};
   }
   var VEHICLES={
     suv:{name:'순찰 SUV',lightbar:[42,2.5,36],lights:[44,61,4],body:'M7 39c-.6-6.5 2.2-10.6 8.4-12.2l13.4-3.4 9.6-10.2c2-2.1 4.7-3.2 7.6-3.2h25.4c3.4 0 6.6 1.4 8.9 3.9l9.2 10 15.2 3c6 1.2 10.3 6.4 10.3 12.5V42H7Z',glassA:'M35.5 22.4 43.6 13c1-1.1 2.4-1.7 3.9-1.7H58v11.1Z',glassB:'M61.5 11.3h9.1c1.9 0 3.7.8 5 2.2l7.6 8.9H61.5Z',shine:'M40 18.5 46 12.8h3.4L44 18.5Z',stripe:'M8 31.5h106v6.2H8Z',text:[46,36.2],door:'M61.5 11.3h9.1c1.9 0 3.7.8 5 2.2l7.6 8.9v15.4H61.5Z',doorGlass:'M63.5 13.2h6.6c1.4 0 2.7.6 3.7 1.7l5.4 6.3H63.5Z',doorStripe:'M61.5 31.5h21.7v6.2H61.5Z',mirror:'M83 21.5h6.5l2.4 3.4h-6.2Z',headlight:'M104 28.5c3.8.8 7 2.6 9.2 5.2l-8.6.4Z',colors:['#1E40AF','#2563EB','#38BDF8']},
@@ -9260,43 +9248,25 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
     line.dataset.rdlVehicle=key;
     line.dataset.rdlVehicleName=v.name;
   }
-  var currentKey='';
-  function apply(restart){
+  // 야간(18시~07시)에는 차 라이트를 켠다. 단속 일정은 없다.
+  function applyNight(){
     var p=seoulParts();
-    // 야간(18시~07시)에는 차 라이트를 켠다.
     var night=(p.hour>=18||p.hour<7);
     line.classList.toggle('rdl-night',night);
     line.dataset.rdlNight=night?'on':'off';
-    var key=p.date+'#'+Math.floor(p.hour/3);
-    if(key===currentKey) return;
-    currentKey=key;
-    var pat=patternFor(key);
-    line.style.setProperty('--rdl-stop1',pat.stops[0]+'%');
-    line.style.setProperty('--rdl-stop2',(pat.stops[1]!=null?pat.stops[1]:pat.stops[0])+'%');
-    line.classList.toggle('rdl-two',pat.count===2);
-    applyVehicle(pat.vehicle);
-    line.dataset.rdlKey=key;
-    line.dataset.rdlStops=pat.count+':'+pat.stops.join('%,')+'%';
-    line.dataset.rdlLabels=pat.labels.join(',');
-    var badges=line.querySelectorAll('.rdl-status');
-    badges.forEach(function(b,i){ var label=pat.labels[Math.min(i,pat.labels.length-1)]; b.textContent=label; });
-    var requests=line.querySelectorAll('.rdl-request');
-    requests.forEach(function(r,i){ var label=pat.labels[Math.min(i,pat.labels.length-1)]; r.classList.toggle('is-on',label==='단속중'); });
-    line.dataset.rdlRequests=pat.labels.map(function(l){ return l==='단속중'?'단속요청':'-'; }).join(',');
-    if(restart){
-      // 새 패턴이 중간부터 어긋나 보이지 않게 애니메이션을 처음부터 다시 시작한다.
-      line.classList.add('rdl-restart');
-      void line.offsetWidth;
-      line.classList.remove('rdl-restart');
-    }
   }
-  apply(true);
-  // 3시간 경계를 넘으면 바로 업데이트하고, 잠들었다 깨어난 경우에도 확인한다.
-  setInterval(function(){ apply(true); },30000);
+  var vehicleKeys=['suv','sedan','van','pickup'];
+  // 차량 종류를 무작위로 바꾼다 (종 단속요청 스크립트가 30초 주기마다 호출).
+  window.__rdlRandomVehicle=function(){
+    applyVehicle(vehicleKeys[Math.floor(Math.random()*vehicleKeys.length)]);
+  };
+  window.__rdlRandomVehicle();
+  applyNight();
+  setInterval(applyNight,30000);
   document.addEventListener('visibilitychange',function(){
-    if(document.visibilityState==='visible') apply(true);
+    if(document.visibilityState==='visible') applyNight();
   });
-  window.addEventListener('pageshow',function(){ apply(true); });
+  window.addEventListener('pageshow',applyNight);
 })();
 </script>
 <style id="input-sheet-style">
@@ -9562,17 +9532,20 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
 </script>
 <script id="bell-request-drop-script">
 (function(){
-  // 종이 흔들거리다 가장 크게 기우는 특정 시점에 무선 신호 패킷 1개를 보낸다.
-  // 신호가 순찰차에 닿을 때만 차량에 '접수' 문구가 표시되고,
-  // 접수하면 3초 뒤에 부정주차 벤츠가 나타나고, 단속차량이 거기 도착하면 멈춰 단속중을 띄운 뒤 지나간다.
-  // 다음 무선 신호는 그 단속이 끝난 뒤에만 다시 보낸다. (무선전파 1번 = 단속 1번)
+  // 종에서 단속요청은 무제한이다: 횟수 제한 없이 매 주기마다 보낸다. (2027-01-02)
+  // 부정차량은 30초마다 나타나고, 종은 부정차량이 나타나기 10초 전에 단속요청을 보낸다.
+  // 신호가 단속차량에 닿으면 '접수'가 표시되고, 단속차량은 부정차량이 나타날 자리 앞에 미리 정지한다.
+  // 부정차량이 나타나면 그 앞에서 단속중 문구와 함께 카메라로 부정차량 사진을 두 번 찍는 모습을 보여준 뒤 지나가고, 부정차량도 떠난다.
+  // 단속차량의 단속 일정은 제거했다: 단속은 이 종 단속요청으로만 일어난다.
   // 단속정보는 저장하지 않는다: 예전에 저장된 정보는 지우고, 새로고침하면 처음부터 종 요청을 기다린다.
   var bell=document.querySelector('.bell-mark');
   var line=document.querySelector('.red-design-line');
   var car=line?line.querySelector('.rdl-car'):null;
   var benz=line?line.querySelector('.rdl-benz'):null;
   if(!bell||!line||!car) return;
-  var BENZ_APPEAR_AFTER=3*1000;    // 접수 후 3초 뒤에 부정차량(벤츠) 출현
+  var BENZ_INTERVAL=30*1000;       // 부정주차는 30초마다 출현한다
+  var REQUEST_BEFORE=10*1000;      // 부정차량이 나타나기 10초 전에 종에서 단속요청
+  var FIRST_REQUEST_DELAY=5000;    // 첫 단속요청은 화면을 연 뒤 5초 이후 종 흔들림 시점 (첫 부정차량은 그 10초 뒤)
   var DONE_SHOW=5000;              // 단속 1번을 보여주는 시간 (정지·카메라·단속중)
   var BENZ_APPROACH=2200;          // 벤츠 출현 후 단속차량이 그 앞까지 가는 시간
   var BENZ_EXIT=1200;              // 단속차량이 이미 벤츠 자리를 지난 경우 빠져나가는 시간
@@ -9619,11 +9592,11 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
     car.classList.remove('is-benz-approach'); car.classList.remove('is-benz-depart');
     car.style.left=''; if(benz) benz.style.left='';
   }
-  // 단속 직전: 부정주차 벤츠가 출현하고, 단속차량이 그 앞까지 가서 멈춘다.
-  function startBenzScene(now){
+  // 접수 직후: 부정차량이 나타날 자리를 정하고, 단속차량이 그 앞까지 가서 미리 정지한다.
+  // 부정차량 자체는 출현 시각(단속요청 10초 뒤)에 showBenz()로 나타난다.
+  function prepareStop(now){
     var s=state; if(!s) return;
-    s.sceneStartedAt=now;
-    line.classList.add('is-benz-scene');
+    s.prepareStartedAt=now;
     var lineW=line.clientWidth, carW=car.offsetWidth;
     var patrolLeft=car.getBoundingClientRect().left-line.getBoundingClientRect().left;
     var benzW=benz?(benz.offsetWidth||46):46;
@@ -9643,10 +9616,18 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
       car.classList.add('is-benz-depart');
       car.style.left=(lineW+8)+'px';
     }
+    setState('received');
+  }
+  // 부정차량 출현: 단속차량은 이미 그 앞에 정지해 있다.
+  function showBenz(now){
+    var s=state; if(!s) return;
+    s.sceneStartedAt=now;
+    s.benzShownAt=now;
+    line.classList.add('is-benz-scene');
     setState('benz');
   }
 
-  // 접수 후 3초 뒤 벤츠 장면을 시작한다.
+  // 접수 후 부정차량 출현·단속·퇴장까지 지켜본다.
   function watch(){
     if(watchTimer) clearInterval(watchTimer);
     watchTimer=setInterval(check,200);
@@ -9656,11 +9637,11 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
     var s=state;
     if(!s){ if(watchTimer) clearInterval(watchTimer); return; }
     var now=Date.now();
-    // 접수 후 3초 뒤 부정차량이 나타나게 벤츠 장면을 시작한다. 도착하면 아래에서 단속중이 뜬다.
-    // 안 보이면 보일 때까지 기다리므로, 보지 못한 단속이 지나가 버리지 않는다.
-    if(!s.sceneStartedAt && now-s.receivedAt>=BENZ_APPEAR_AFTER &&
-       document.visibilityState==='visible' && carReady()){
-      startBenzScene(now);
+    // 부정차량은 단속요청 10초 뒤(benzAt)에 나타난다. 화면이 가려져 있으면 보일 때까지 기다리므로,
+    // 보지 못한 출현·단속이 지나가 버리지 않는다.
+    if(!s.sceneStartedAt && now>=s.benzAt &&
+       document.visibilityState==='visible' && bellVisible()){
+      showBenz(now);
     }
     if(s.reenterAt && !s.reentered && now>=s.reenterAt){
       s.reentered=true;
@@ -9671,8 +9652,8 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
       car.classList.add('is-benz-approach');
       car.style.left=s.stopLeft+'px';
     }
-    // 단속차량이 벤츠 앞에 멈추면 카메라와 함께 단속중이 뜨고 접수 문구는 사라진다.
-    if(s.sceneStartedAt && !s.enforceStartedAt && now-s.sceneStartedAt>=s.approachMs){
+    // 부정차량이 나타나고 단속차량이 그 앞에 정지해 있으면, 카메라와 함께 단속중이 뜨고 접수 문구는 사라진다.
+    if(s.sceneStartedAt && !s.enforceStartedAt && now-s.prepareStartedAt>=s.approachMs){
       s.enforceStartedAt=now;
       showDone();
     }
@@ -9690,9 +9671,11 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
       line.classList.add('is-benz-leaving');
     }
     if(s.benzLeaveStartedAt && now-s.benzLeaveStartedAt>=BENZ_LEAVE){
+      var prevBenzAt=s.benzAt;
       if(watchTimer) clearInterval(watchTimer);
       hideBadges(); resetBenzScene(); clear(); setState('idle');
-      scheduleDrop(18000);   // 장면이 끝난 뒤에만 다음 무선 신호를 보낸다
+      // 종 단속요청은 무제한: 다음 부정차량(30초 뒤) 출현 10초 전에 또 단속요청을 보낸다.
+      scheduleCycle(prevBenzAt+BENZ_INTERVAL);
     }
   }
 
@@ -9726,24 +9709,44 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
 
   var dropTimer=null;
   var dropInFlight=false;
-  function scheduleDrop(minDelay){
+  var nextBenzAt=0;   // 다음 부정차량 출현 예정 시각
+  // 부정차량 출현 시각을 정하면, 그 10초 전에 종 단속요청을 보낸다. 횟수 제한은 없다.
+  function scheduleCycle(benzAt){
     if(dropInFlight||state) return;
+    var now=Date.now();
+    // 화면이 오래 가려져 예정 시각을 이미 지났으면, 놓친 주기는 건너뛰고 곧 다시 시작한다.
+    if(benzAt-REQUEST_BEFORE<=now) benzAt=now+FIRST_REQUEST_DELAY+REQUEST_BEFORE;
+    nextBenzAt=benzAt;
     if(dropTimer) clearTimeout(dropTimer);
     setState('waiting');
-    dropTimer=setTimeout(function(){
-      if(document.visibilityState!=='visible' || !bellVisible() || !carReady()){
-        scheduleDrop(1200);   // 다음 흔들림 시점에 다시 시도
-        return;
-      }
-      drop();
-    }, msToBellPeak(minDelay));
+    dropTimer=setTimeout(startRequest, Math.max(0,(benzAt-REQUEST_BEFORE)-Date.now()));
+  }
+  function startRequest(){
+    if(dropInFlight||state) return;
+    if(document.visibilityState!=='visible' || !bellVisible() || !carReady()){
+      // 보지 못한 단속요청으로 접수하지 않게, 보일 때 다시 시도하고 부정차량 출현도 그 10초 뒤로 미룬다.
+      if(dropTimer) clearTimeout(dropTimer);
+      setState('waiting');
+      dropTimer=setTimeout(startRequest,1200);
+      return;
+    }
+    // 단속요청을 보내는 순간부터 정확히 10초 뒤에 부정차량이 나타난다.
+    nextBenzAt=Date.now()+REQUEST_BEFORE;
+    if(window.__rdlRandomVehicle) window.__rdlRandomVehicle();
+    drop();
   }
 
   function receive(requestWitnessed){
-    if(!requestWitnessed) return;   // 종에서 떨어지는 단속요청을 끝까지 본 경우에만 접수
-    state={receivedAt:Date.now()};
+    if(!requestWitnessed){ startRequestRetry(); return; }   // 종 단속요청을 끝까지 본 경우에만 접수
+    state={receivedAt:Date.now(), benzAt:nextBenzAt};
     showReceived();
+    prepareStop(Date.now());   // 접수 받고 부정차량 앞에 미리 정지한다
     watch();
+  }
+  function startRequestRetry(){
+    if(dropTimer) clearTimeout(dropTimer);
+    setState('waiting');
+    dropTimer=setTimeout(startRequest,1800);
   }
 
   function drop(){
@@ -9755,14 +9758,18 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
     chip.textContent='단속요청';
     chip.setAttribute('aria-hidden','true');
     document.documentElement.appendChild(chip);
-    // 단속요청은 미세한 전파로 보낸다: 가늘고 옅은 금색 전파 곡선 1줄 위에
-    // 작은 신호점 하나가 이동하고, 닿으면 차량에서 수신 링이 한 번만 옅게 퍼진다.
+    // 단속요청은 레이더 전파로 보낸다: 종에서 차량 방향으로 레이더 호가 퍼지고 부채꼴 스윕이 훑으며,
+    // 작은 신호점이 차량까지 이동하고, 닿으면 차량에서 수신 링이 한 번만 옅게 퍼진다.
     var NS='http://www.w3.org/2000/svg';
     var radio=document.createElementNS(NS,'svg');
     radio.setAttribute('class','bell-radio');
     radio.setAttribute('aria-hidden','true');
-    var wave=document.createElementNS(NS,'path'); wave.setAttribute('class','br-wave');
-    radio.appendChild(wave);
+    var sector=document.createElementNS(NS,'path'); sector.setAttribute('class','br-radar-sector');
+    radio.appendChild(sector);
+    var arcs=[], ai;
+    for(ai=0;ai<4;ai++){ var arc=document.createElementNS(NS,'path'); arc.setAttribute('class','br-radar-arc'); radio.appendChild(arc); arcs.push(arc); }
+    var sweep=document.createElementNS(NS,'line'); sweep.setAttribute('class','br-radar-sweep');
+    radio.appendChild(sweep);
     var tails=[], ti;
     for(ti=0;ti<2;ti++){ var tail=document.createElementNS(NS,'circle'); tail.setAttribute('class','br-tail'); radio.appendChild(tail); tails.push(tail); }
     var halo=document.createElementNS(NS,'circle'); halo.setAttribute('class','br-halo'); halo.setAttribute('r','8');
@@ -9779,7 +9786,7 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
       if(chip.parentNode) chip.parentNode.removeChild(chip);
       if(radio.parentNode) radio.parentNode.removeChild(radio);
       hideBadges(); resetBenzScene(); clear(); setState('waiting');
-      scheduleDrop(1800);
+      startRequestRetry();   // 종 단속요청은 무제한이라 다시 보낸다
     }
     function frame(ts){
       if(aborted) return;
@@ -9804,9 +9811,25 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
       var prog=fall*fall*(3-2*fall);   // 출발·도착은 부드럽게, 중간은 빠르게
       var pos=pointAt(prog);
       var fadeIn=Math.min(1,t*5)*(t>0.94?(1-t)/0.06:1);
-      wave.setAttribute('d','M'+sx+' '+sy+' Q'+mx+' '+my+' '+tx+' '+ty);
-      wave.style.opacity=String(fadeIn*0.32);
-      wave.style.strokeDashoffset=String(-elapsed/45);
+      // 레이더 전파: 종(sx,sy)에서 차량(tx,ty) 방향으로 호가 퍼지고 스윕이 부채꼴을 훑는다.
+      var dist=Math.sqrt((tx-sx)*(tx-sx)+(ty-sy)*(ty-sy))||1;
+      var ang=Math.atan2(ty-sy,tx-sx), spread=0.42;
+      var reach=dist*Math.max(prog,0.12);
+      sector.setAttribute('d','M'+sx+' '+sy+' L'+(sx+Math.cos(ang-spread)*reach)+' '+(sy+Math.sin(ang-spread)*reach)+
+        ' A'+reach+' '+reach+' 0 0 1 '+(sx+Math.cos(ang+spread)*reach)+' '+(sy+Math.sin(ang+spread)*reach)+' Z');
+      sector.style.opacity=String(fadeIn*0.07);
+      for(var ai2=0;ai2<arcs.length;ai2++){
+        var ph=((elapsed/1300)+(ai2/arcs.length))%1;
+        var rr=Math.max(2,ph*dist);
+        arcs[ai2].setAttribute('d','M'+(sx+Math.cos(ang-spread)*rr)+' '+(sy+Math.sin(ang-spread)*rr)+
+          ' A'+rr+' '+rr+' 0 0 1 '+(sx+Math.cos(ang+spread)*rr)+' '+(sy+Math.sin(ang+spread)*rr));
+        arcs[ai2].style.opacity=String(fadeIn*(1-ph)*0.75);
+      }
+      var sweepAng=ang+Math.sin(elapsed/420)*spread;
+      sweep.setAttribute('x1',sx); sweep.setAttribute('y1',sy);
+      sweep.setAttribute('x2',sx+Math.cos(sweepAng)*reach);
+      sweep.setAttribute('y2',sy+Math.sin(sweepAng)*reach);
+      sweep.style.opacity=String(fadeIn*0.55);
       packet.setAttribute('cx',pos.x); packet.setAttribute('cy',pos.y);
       packet.style.opacity=String(fadeIn*0.75);
       halo.setAttribute('cx',pos.x); halo.setAttribute('cy',pos.y);
@@ -9842,8 +9865,11 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
     requestAnimationFrame(frame);
   }
 
-  // 시작: 기억된 단속정보 없이, 종 흔들림 시점에 무선 신호 패킷 1개를 보낸다.
-  clear(); hideBadges(); resetBenzScene(); scheduleDrop(5000);
+  // 시작: 기억된 단속정보 없이, 첫 단속요청은 종 흔들림 시점에 보내고 첫 부정차량은 그 10초 뒤에 나타난다.
+  // 이후 부정차량은 30초마다 나타나고, 종은 매번 출현 10초 전에 단속요청을 보낸다 (무제한).
+  clear(); hideBadges(); resetBenzScene();
+  if(window.__rdlRandomVehicle) window.__rdlRandomVehicle();
+  scheduleCycle(Date.now()+msToBellPeak(FIRST_REQUEST_DELAY)+REQUEST_BEFORE);
   document.addEventListener('visibilitychange',function(){
     if(document.visibilityState==='visible') check();
   });
