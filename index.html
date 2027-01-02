@@ -4126,6 +4126,13 @@ button{min-height:40px}
 .zone-detail .bay-btn{background:linear-gradient(180deg,#2A3B52,#223248);color:#D7E2EE;box-shadow:inset 0 0 0 1px #3D4E63}
 .zone-detail.is-off .bay-btn{background:linear-gradient(180deg,#3D3527,#322B20);color:#E4D3AC;box-shadow:inset 0 0 0 1px #5A4E36}
 }
+/* 도면 제목 아래 왼쪽: 이쁜 아래 화살표 (2027-01-02 사용자 표시 위치) */
+.zl-title{flex:1 1 100%}
+.zl-down-arrow{flex:0 0 auto;width:44px;height:44px;margin:0 auto 0 2px;padding:0;border:2px solid #FFFFFF;border-radius:50%;background:linear-gradient(160deg,#FF7A90 0%,#F43F5E 55%,#E11D48 100%);box-shadow:0 6px 14px -6px rgba(225,29,72,.65),inset 0 1px 0 rgba(255,255,255,.55);cursor:pointer;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;animation:zl-down-bounce 1.6s ease-in-out infinite}
+.zl-down-arrow svg{display:block}
+.zl-down-arrow:active{transform:scale(.94)}
+@keyframes zl-down-bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+@media(prefers-reduced-motion:reduce){.zl-down-arrow{animation:none}}
 </style>
 
 <style id="patrol-extra-color">
@@ -7596,6 +7603,7 @@ function zlLayoutHtml(zi, opts) {
   const focusAttr = res.focus ? ` data-focus-x="${zlFmt(res.focus.x)}"` : '';
   return `<div class="zd-layout" data-zi="${zi}"${selBay ? ` data-selbay="${zlEsc(selBay)}"` : ''}>`
     + `<div class="zl-head"><span class="zl-title">${title}</span>`
+    + `<button type="button" class="zl-down-arrow" data-zl-act="down" aria-label="아래 도면으로 이동" title="아래 도면 보기"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 6.5 L12 13 L19 6.5" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 12.5 L12 19 L19 12.5" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`
     + `<span class="zl-ctrls">`
     + `<button type="button" class="zl-btn zl-zoom" data-zl-act="out" aria-label="축소">−</button>`
     + `<button type="button" class="zl-btn zl-zoom" data-zl-act="in" aria-label="확대">+</button>`
@@ -7957,14 +7965,15 @@ function zlLayoutHtml(zi, opts) {
     else if (act === 'out') zlZoomAt(stage, 1 / 1.7, stage.clientWidth / 2, stage.clientHeight / 2);
     else if (act === 'reset') zlResetZoom(stage);
     else if (act === 'full') zlOpenFull(stage, layout);
+    else if (act === 'down') stage.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
   zoneListEl.addEventListener('click', function (e) {
-    const btn = e.target && e.target.closest ? e.target.closest('.zl-btn') : null;
+    const btn = e.target && e.target.closest ? e.target.closest('.zl-btn,.zl-down-arrow') : null;
     if (btn) zlHandleCtrl(btn);
   });
   if (mapZoneLayoutEl) {
     mapZoneLayoutEl.addEventListener('click', function (e) {
-      const btn = e.target && e.target.closest ? e.target.closest('.zl-btn') : null;
+      const btn = e.target && e.target.closest ? e.target.closest('.zl-btn,.zl-down-arrow') : null;
       if (btn) zlHandleCtrl(btn);
     });
   }
