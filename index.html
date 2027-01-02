@@ -438,7 +438,7 @@
     display: block;
     filter: drop-shadow(0 2px 4px rgba(2, 6, 23, 0.45));
     transform-origin: 50% 8%;
-    animation: bell-sway 2.8s ease-in-out infinite;
+    animation: bell-sway 3.3s ease-in-out infinite;
     will-change: transform;
   }
   @keyframes bell-sway {
@@ -4331,21 +4331,21 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
 .bell-radio .br-wave-arc{fill:none;stroke:#D4AF37;stroke-width:1;stroke-linecap:round;filter:drop-shadow(0 0 2px rgba(245,158,11,.55))}
 /* 종의 귀가 팔랑팔랑 거리면서 띄우는 '부정주차단속요청접수' 문구 (30초 간격, 3초 뒤 전파만 쏨). 입 모양은 움직이지 않는다. */
 .bell-announce-chip{position:fixed;left:0;top:0;z-index:1201;pointer-events:none;padding:1px 6px;border-radius:999px;background:rgba(11,18,32,.92);border:1px solid #D4AF37;color:#FFD700;font-family:'Pretendard',-apple-system,'Malgun Gothic',sans-serif;font-size:8px;font-weight:900;letter-spacing:.04em;line-height:1.5;white-space:nowrap;opacity:0;box-shadow:0 2px 7px -2px rgba(212,175,55,.85),inset 0 1px 0 rgba(255,255,255,.8);will-change:transform,opacity}
-.bell-announce-chip.is-on{opacity:1;animation:bell-announce-pop .35s cubic-bezier(.2,1.6,.4,1) both}
+.bell-announce-chip.is-on{opacity:1;animation:bell-announce-pop .42s cubic-bezier(.2,1.6,.4,1) both}
 @keyframes bell-announce-pop{0%{margin-top:4px}100%{margin-top:0}}
 /* 종의 귀는 '부정주차단속요청접수' 시에만 나타난다: 평소에는 숨기고, 문구가 떠 있는 동안(is-fluttering)에만 보인다. (2027-01-02) */
-.bell-mark .bell-ear{transform-box:view-box;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s linear .25s}
-.bell-mark.is-fluttering .bell-ear{opacity:1;visibility:visible;transition:opacity .18s ease}
+.bell-mark .bell-ear{transform-box:view-box;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s linear .3s}
+.bell-mark.is-fluttering .bell-ear{opacity:1;visibility:visible;transition:opacity .22s ease}
 .bell-mark .bell-ear-right{transform-origin:47px 29px}
-.bell-mark.is-fluttering .bell-ear-right{animation:bell-ear-right-flutter .22s ease-in-out infinite alternate}
+.bell-mark.is-fluttering .bell-ear-right{animation:bell-ear-right-flutter .26s ease-in-out infinite alternate}
 @keyframes bell-ear-right-flutter{0%{transform:rotate(-12deg)}100%{transform:rotate(22deg)}}
 /* '부정주차단속요청접수' 시에만 귀 바깥에서 귀 쪽으로 미세하게 모여드는 전파 표시 (2027-01-02) */
-.bell-mark .bell-ear-radio{opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s linear .25s}
-.bell-mark.is-fluttering .bell-ear-radio{opacity:1;visibility:visible;transition:opacity .18s ease}
+.bell-mark .bell-ear-radio{opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s linear .3s}
+.bell-mark.is-fluttering .bell-ear-radio{opacity:1;visibility:visible;transition:opacity .22s ease}
 .bell-mark .bell-ear-radio path{fill:none;stroke:#FFD700;stroke-width:1.1;stroke-linecap:round;opacity:0}
-.bell-mark.is-fluttering .bell-ear-radio path{animation:bell-ear-receive 1.15s ease-in-out infinite}
-.bell-mark.is-fluttering .bell-ear-radio .ber-2{animation-delay:.38s}
-.bell-mark.is-fluttering .bell-ear-radio .ber-3{animation-delay:.76s}
+.bell-mark.is-fluttering .bell-ear-radio path{animation:bell-ear-receive 1.36s ease-in-out infinite}
+.bell-mark.is-fluttering .bell-ear-radio .ber-2{animation-delay:.45s}
+.bell-mark.is-fluttering .bell-ear-radio .ber-3{animation-delay:.9s}
 @keyframes bell-ear-receive{0%{opacity:0;transform:translateX(1.6px)}45%{opacity:.75}100%{opacity:0;transform:translateX(-1.4px)}}
 @media(prefers-reduced-motion:reduce){.bell-mark.is-fluttering .bell-ear-right,.bell-announce-chip.is-on,.bell-mark.is-fluttering .bell-ear-radio path{animation:none}.bell-mark.is-fluttering .bell-ear-radio path{opacity:.35}}
 .bell-radio .br-halo{fill:#FBBF24;opacity:.12;filter:blur(1.5px)}
@@ -4355,11 +4355,11 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
 .red-design-line[data-bell-request="dropping"] .rdl-request,.red-design-line[data-bell-request="received"] .rdl-request,.red-design-line[data-bell-request="done"] .rdl-request{opacity:0!important}
 /* 단속차량의 단속 일정은 제거했다: 차량은 평소 순찰 주행만 하고, 단속 정지·카메라·단속중은
    종 단속요청을 접수한 뒤 부정차량 앞에 정지했을 때만(is-enforcing) 일어난다. */
-.red-design-line .rdl-car{animation:rdl-patrol-drive 29s linear infinite!important}
+.red-design-line .rdl-car{animation:rdl-patrol-drive 34s linear infinite!important}
 @keyframes rdl-patrol-drive{0%{left:-46px}82%{left:100%}100%{left:100%}}
-.red-design-line .rdl-car svg{animation:rdl-patrol-bob 1.6s ease-in-out infinite!important}
+.red-design-line .rdl-car svg{animation:rdl-patrol-bob 1.9s ease-in-out infinite!important}
 @keyframes rdl-patrol-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-.6px)}}
-.red-design-line .rdl-wheel{animation:rdl-wheel-patrol 2.4s linear infinite!important}
+.red-design-line .rdl-wheel{animation:rdl-wheel-patrol 2.85s linear infinite!important}
 @keyframes rdl-wheel-patrol{to{transform:rotate(360deg)}}
 .red-design-line .rdl-status,.red-design-line .rdl-request{display:none!important}
 .red-design-line .rdl-flash{animation:none!important;opacity:0}
@@ -4368,48 +4368,48 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
 .red-design-line .rdl-hazard{animation:none!important;opacity:0!important}
 .red-design-line .rdl-brake{animation:none!important;opacity:.35!important}
 .red-design-line .rdl-car.is-enforcing,.red-design-line .rdl-car.is-enforcing svg,.red-design-line .rdl-car.is-enforcing .rdl-wheel{animation-play-state:paused!important}
-/* 단속 상황 디테일 재구성 (2027-01-02): 현장 확인 → 번호판 확인 → 사진 두 번 → 고지서 작성·부착 → 복귀, 총 6.8초 */
-.red-design-line .rdl-car.is-enforcing .rdl-flash{animation:rdl-camera-shoot 6.8s ease both!important;filter:drop-shadow(0 0 3px rgba(255,215,0,.95))}
+/* 단속 상황 디테일 재구성 (2027-01-02): 현장 확인 → 번호판 확인 → 사진 두 번 → 고지서 작성·부착 → 복귀, 총 8초 */
+.red-design-line .rdl-car.is-enforcing .rdl-flash{animation:rdl-camera-shoot 8s ease both!important;filter:drop-shadow(0 0 3px rgba(255,215,0,.95))}
 @keyframes rdl-camera-shoot{0%,28%{opacity:0;transform:translate(24px,1px) scale(.7) rotate(-8deg)}32%{opacity:1;transform:translate(27px,0) scale(1) rotate(-4deg)}36%{opacity:1;transform:translate(28px,-1px) scale(1.35) rotate(5deg)}41%{opacity:1;transform:translate(34px,0) scale(1)}52%{opacity:1;transform:translate(46px,0) scale(1)}58%{opacity:1;transform:translate(48px,-1px) scale(1.35) rotate(-5deg)}64%{opacity:1;transform:translate(48px,0) scale(1)}70%,100%{opacity:0;transform:translate(44px,1px) scale(.8)}}
 /* 카메라에서 부정차량 쪽으로 뻗는 촬영 플래시 빛 */
-.red-design-line .rdl-car.is-enforcing .rdl-flash::after{content:"";position:absolute;left:11px;top:2px;width:30px;height:12px;background:linear-gradient(90deg,rgba(255,255,255,.95),rgba(255,215,0,.55) 45%,rgba(255,215,0,0));clip-path:polygon(0 38%,100% 0,100% 100%,0 62%);opacity:0;pointer-events:none;animation:rdl-shutter-beam 6.8s ease both}
+.red-design-line .rdl-car.is-enforcing .rdl-flash::after{content:"";position:absolute;left:11px;top:2px;width:30px;height:12px;background:linear-gradient(90deg,rgba(255,255,255,.95),rgba(255,215,0,.55) 45%,rgba(255,215,0,0));clip-path:polygon(0 38%,100% 0,100% 100%,0 62%);opacity:0;pointer-events:none;animation:rdl-shutter-beam 8s ease both}
 @keyframes rdl-shutter-beam{0%,32%,40%,54%,62%,100%{opacity:0}36%,58%{opacity:1}}
 /* 매우 작은 금색 '찰칵' 글자가 촬영 순간마다 뜬다 */
 .red-design-line .rdl-shutter{position:absolute;right:-16px;top:-9px;z-index:4;padding:0 3px;border:1px solid #D4AF37;border-radius:999px;background:rgba(11,18,32,.9);color:#FFD700;font-size:6px;font-weight:900;letter-spacing:.04em;line-height:1.5;white-space:nowrap;opacity:0;pointer-events:none}
-.red-design-line .rdl-car.is-enforcing .rdl-shutter{animation:rdl-shutter-pop 6.8s ease both}
+.red-design-line .rdl-car.is-enforcing .rdl-shutter{animation:rdl-shutter-pop 8s ease both}
 @keyframes rdl-shutter-pop{0%,32%{opacity:0;transform:translate(24px,2px) scale(.8)}36%{opacity:1;transform:translate(27px,0) scale(1.12)}41%,54%{opacity:0;transform:translate(44px,2px) scale(.8)}58%{opacity:1;transform:translate(47px,0) scale(1.12)}63%,100%{opacity:0;transform:translate(47px,2px) scale(.8)}}
 /* 촬영 중인 부정차량 둘레에 사진 프레임과 플래시 번짐이 표시된다 */
-.red-design-line:has(.rdl-car.is-enforcing) .rdl-benz::before{content:"";position:absolute;inset:-4px -3px -2px;border:1.2px solid rgba(255,215,0,.95);border-radius:4px;box-shadow:0 0 0 1px rgba(11,18,32,.55),0 0 8px rgba(255,215,0,.8);pointer-events:none;animation:rdl-photo-frame 6.8s ease both}
+.red-design-line:has(.rdl-car.is-enforcing) .rdl-benz::before{content:"";position:absolute;inset:-4px -3px -2px;border:1.2px solid rgba(255,215,0,.95);border-radius:4px;box-shadow:0 0 0 1px rgba(11,18,32,.55),0 0 8px rgba(255,215,0,.8);pointer-events:none;animation:rdl-photo-frame 8s ease both}
 @keyframes rdl-photo-frame{0%,18%{opacity:0}26%,66%{opacity:.55}36%,58%{opacity:1}74%,100%{opacity:0}}
-.red-design-line:has(.rdl-car.is-enforcing) .rdl-benz::after{content:"";position:absolute;inset:-2px;border-radius:4px;background:radial-gradient(ellipse at 30% 45%,rgba(255,255,255,.8),rgba(255,255,255,0) 60%);opacity:0;pointer-events:none;animation:rdl-benz-flash 6.8s ease both}
+.red-design-line:has(.rdl-car.is-enforcing) .rdl-benz::after{content:"";position:absolute;inset:-2px;border-radius:4px;background:radial-gradient(ellipse at 30% 45%,rgba(255,255,255,.8),rgba(255,255,255,0) 60%);opacity:0;pointer-events:none;animation:rdl-benz-flash 8s ease both}
 @keyframes rdl-benz-flash{0%,32%,40%,54%,62%,100%{opacity:0}36%,58%{opacity:.45}}
 @media(prefers-reduced-motion:reduce){.red-design-line .rdl-car.is-enforcing .rdl-flash,.red-design-line .rdl-car.is-enforcing .rdl-flash::after,.red-design-line .rdl-car.is-enforcing .rdl-shutter,.red-design-line:has(.rdl-car.is-enforcing) .rdl-benz::before,.red-design-line:has(.rdl-car.is-enforcing) .rdl-benz::after{animation:none!important}.red-design-line .rdl-car.is-enforcing .rdl-flash{opacity:1}}
-.red-design-line .rdl-car.is-enforcing::before{animation:rdl-glow-once 6.8s ease both!important}
+.red-design-line .rdl-car.is-enforcing::before{animation:rdl-glow-once 8s ease both!important}
 @keyframes rdl-glow-once{0%,100%{opacity:0}8%,92%{opacity:.9}}
-.red-design-line .rdl-car.is-enforcing .rdl-door{animation:rdl-door-once 6.8s ease both!important}
+.red-design-line .rdl-car.is-enforcing .rdl-door{animation:rdl-door-once 8s ease both!important}
 @keyframes rdl-door-once{0%{transform:scaleX(1) skewY(0deg)}7%,90%{transform:scaleX(.32) skewY(-5deg)}97%,100%{transform:scaleX(1) skewY(0deg)}}
 /* 단속원이 내려 부정차량 뒤로 걸어가 번호판을 확인하고, 위치를 바꿔 사진 두 번(36%·58%) 찍은 뒤
    클립보드에 고지서를 작성해 앞유리에 붙이고 다시 차에 탄다. */
 .red-design-line .rdl-officer{position:absolute;left:calc(100% - 17px);bottom:-3px;width:15px;height:24px;z-index:3;opacity:0;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(15,23,42,.45))}
 .red-design-line .rdl-officer svg{display:block;width:100%;height:100%;overflow:visible}
-.red-design-line .rdl-car.is-enforcing .rdl-officer{animation:rdl-officer-out 6.8s ease both}
+.red-design-line .rdl-car.is-enforcing .rdl-officer{animation:rdl-officer-out 8s ease both}
 @keyframes rdl-officer-out{0%{opacity:0;transform:translate(-11px,2px) scale(.82)}6%{opacity:1;transform:translate(-4px,0) scale(.95)}12%{opacity:1;transform:translate(8px,-1px)}18%{opacity:1;transform:translate(22px,0)}24%{opacity:1;transform:translate(29px,2px) rotate(11deg)}31%{opacity:1;transform:translate(29px,0) rotate(0deg)}36%{opacity:1;transform:translate(29px,-.7px) rotate(-2deg)}44%{opacity:1;transform:translate(40px,-1px)}52%{opacity:1;transform:translate(49px,0)}58%{opacity:1;transform:translate(49px,-.7px) rotate(-2deg)}66%{opacity:1;transform:translate(47px,1px) rotate(5deg)}76%{opacity:1;transform:translate(50px,0) rotate(0deg)}83%{opacity:1;transform:translate(54px,-1px) rotate(-4deg)}89%{opacity:1;transform:translate(34px,0)}95%{opacity:1;transform:translate(6px,1px) scale(.92)}100%{opacity:0;transform:translate(-11px,2px) scale(.82)}}
 .red-design-line .rdl-officer .rdl-officer-arm{transform-box:fill-box;transform-origin:left center}
-.red-design-line .rdl-car.is-enforcing .rdl-officer-arm{animation:rdl-officer-aim 6.8s ease both}
+.red-design-line .rdl-car.is-enforcing .rdl-officer-arm{animation:rdl-officer-aim 8s ease both}
 @keyframes rdl-officer-aim{0%,18%{transform:rotate(38deg)}24%,30%{transform:rotate(18deg)}34%,40%{transform:rotate(0deg)}46%{transform:rotate(28deg)}54%,62%{transform:rotate(0deg)}68%,78%{transform:rotate(24deg)}83%{transform:rotate(-12deg)}89%,100%{transform:rotate(38deg)}}
 .red-design-line .rdl-officer-clipboard{position:absolute;right:-7px;top:8px;width:8px;height:10px;z-index:2;border:.8px solid #92400E;border-radius:1px;background:linear-gradient(#FDE68A 0 2px,#FFF7ED 2px);opacity:0;transform:rotate(-8deg);pointer-events:none;box-shadow:0 1px 2px rgba(15,23,42,.45)}
 .red-design-line .rdl-officer-clipboard::before{content:"";position:absolute;left:1.2px;right:1.2px;top:3.4px;height:4.8px;background:repeating-linear-gradient(to bottom,rgba(100,116,139,.9) 0 .7px,transparent .7px 1.6px)}
 .red-design-line .rdl-officer-clipboard::after{content:"";position:absolute;right:-3px;top:2px;width:5px;height:1.4px;border-radius:1px;background:#DC2626;transform:rotate(38deg);transform-origin:left center}
-.red-design-line .rdl-car.is-enforcing .rdl-officer-clipboard{animation:rdl-officer-clipboard-work 6.8s ease both}
+.red-design-line .rdl-car.is-enforcing .rdl-officer-clipboard{animation:rdl-officer-clipboard-work 8s ease both}
 @keyframes rdl-officer-clipboard-work{0%,62%{opacity:0;transform:translateY(3px) rotate(-14deg)}68%,80%{opacity:1;transform:translateY(0) rotate(-8deg)}86%,100%{opacity:0;transform:translateY(2px) rotate(-12deg)}}
 .red-design-line .rdl-plate-check{position:absolute;left:-7px;top:38%;z-index:4;font-size:9px;line-height:1;opacity:0;pointer-events:none;filter:drop-shadow(0 1px 2px rgba(15,23,42,.5))}
-.red-design-line:has(.rdl-car.is-enforcing) .rdl-plate-check{animation:rdl-plate-check-work 6.8s ease both}
+.red-design-line:has(.rdl-car.is-enforcing) .rdl-plate-check{animation:rdl-plate-check-work 8s ease both}
 @keyframes rdl-plate-check-work{0%,16%{opacity:0;transform:translate(-3px,2px) scale(.7) rotate(-12deg)}23%,32%{opacity:1;transform:translate(0,0) scale(1) rotate(0deg)}38%,100%{opacity:0;transform:translate(3px,-2px) scale(.8)}}
 .red-design-line .rdl-enforce-work{position:absolute;left:50%;bottom:-11px;transform:translateX(-50%) translateY(2px) scale(.85);z-index:5;padding:0 5px;border:1px solid #EF4444;border-radius:999px;background:rgba(69,10,10,.92);color:#FECACA;font-size:6.5px;font-weight:900;letter-spacing:.03em;line-height:1.55;white-space:nowrap;opacity:0;pointer-events:none;box-shadow:0 2px 7px rgba(239,68,68,.5)}
-.red-design-line:has(.rdl-car.is-enforcing) .rdl-enforce-work{opacity:1;transform:translateX(-50%) translateY(0) scale(1);transition:opacity .3s ease,transform .3s cubic-bezier(.2,1.6,.4,1)}
+.red-design-line:has(.rdl-car.is-enforcing) .rdl-enforce-work{opacity:1;transform:translateX(-50%) translateY(0) scale(1);transition:opacity .36s ease,transform .36s cubic-bezier(.2,1.6,.4,1)}
 .red-design-line .rdl-car.is-enforcing .rdl-flash{z-index:5}
 @media(prefers-reduced-motion:reduce){.red-design-line .rdl-car.is-enforcing .rdl-officer,.red-design-line .rdl-car.is-enforcing .rdl-officer-arm,.red-design-line .rdl-car.is-enforcing .rdl-officer-clipboard,.red-design-line:has(.rdl-car.is-enforcing) .rdl-plate-check{animation:none!important}.red-design-line .rdl-car.is-enforcing .rdl-officer{opacity:1;transform:translateX(34px)}.red-design-line .rdl-car.is-enforcing .rdl-officer-clipboard{opacity:1}}
-.red-design-line .rdl-car.is-enforcing .rdl-hazard{animation:rdl-hazard-once .72s steps(1,end) infinite!important}
+.red-design-line .rdl-car.is-enforcing .rdl-hazard{animation:rdl-hazard-once .85s steps(1,end) infinite!important}
 @keyframes rdl-hazard-once{0%,49%{opacity:1;filter:drop-shadow(0 0 4px rgba(245,158,11,1))}50%,100%{opacity:0}}
 .red-design-line .rdl-car.is-enforcing .rdl-brake{opacity:1!important}
 @media(prefers-reduced-motion:reduce){.red-design-line .rdl-car{animation:none!important;left:12px}.red-design-line .rdl-car svg,.red-design-line .rdl-wheel{animation:none!important}}
@@ -4417,9 +4417,9 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
 .red-design-line .rdl-received{background:rgba(11,18,32,.9);box-shadow:0 2px 6px rgba(212,175,55,.5)}
 /* 단속중일 때 단속중 문구는 적색으로 깜박인다 (2027-01-02) */
 .red-design-line .rdl-done{border-color:#EF4444;background:rgba(11,18,32,.92);color:#FF3131;box-shadow:0 2px 8px rgba(239,68,68,.75);text-shadow:0 0 5px rgba(239,68,68,.95)}
-.red-design-line .rdl-car.is-received .rdl-received{opacity:1;animation:rdl-received-pop .55s cubic-bezier(.2,1.6,.4,1) both}
+.red-design-line .rdl-car.is-received .rdl-received{opacity:1;animation:rdl-received-pop .65s cubic-bezier(.2,1.6,.4,1) both}
 @keyframes rdl-received-pop{0%{opacity:0;transform:translateY(5px) scale(.6)}55%{opacity:1;transform:translateY(-1px) scale(1.18)}100%{opacity:1;transform:translateY(0) scale(1)}}
-.red-design-line .rdl-car.is-done .rdl-done{opacity:1;animation:rdl-done-pop .75s cubic-bezier(.2,1.6,.4,1) both,rdl-done-blink .65s ease-in-out .75s infinite alternate}
+.red-design-line .rdl-car.is-done .rdl-done{opacity:1;animation:rdl-done-pop .9s cubic-bezier(.2,1.6,.4,1) both,rdl-done-blink .77s ease-in-out .9s infinite alternate}
 @keyframes rdl-done-blink{0%{opacity:1;filter:brightness(1.25)}100%{opacity:.12;filter:brightness(.8)}}
 /* 종 요청 단속중이 이미 떠 있으면 카메라 옆 단속중과 겹쳐 보이지 않게 한다 */
 .red-design-line .rdl-car.is-done .rdl-status{opacity:0!important;animation:none}
@@ -4427,25 +4427,25 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
 .red-design-line .rdl-done::before,.red-design-line .rdl-done::after{content:"✦";position:absolute;top:-7px;color:#FF3131;font-size:6px;line-height:1;opacity:0;text-shadow:0 1px 3px rgba(239,68,68,.9)}
 .red-design-line .rdl-done::before{left:-4px}
 .red-design-line .rdl-done::after{right:-4px}
-.red-design-line .rdl-car.is-done .rdl-done::before{animation:rdl-done-spark .9s ease-out .15s both}
-.red-design-line .rdl-car.is-done .rdl-done::after{animation:rdl-done-spark .9s ease-out .35s both}
+.red-design-line .rdl-car.is-done .rdl-done::before{animation:rdl-done-spark 1.06s ease-out .18s both}
+.red-design-line .rdl-car.is-done .rdl-done::after{animation:rdl-done-spark 1.06s ease-out .42s both}
 @keyframes rdl-done-spark{0%{opacity:0;transform:translateY(3px) scale(.4) rotate(0deg)}40%{opacity:1}100%{opacity:0;transform:translateY(-7px) scale(1.25) rotate(70deg)}}
 @media(prefers-reduced-motion:reduce){.red-design-line .rdl-car.is-received .rdl-received,.red-design-line .rdl-car.is-done .rdl-done{animation:none;transform:none}}
 /* 부정주차 차량(벤츠) 출현 → 단속차량이 그 앞에서 단속하고 지나감 (2027-01-02)
    벤츠는 주차 차선(살짝 위)에 서고, 단속차량은 아래 차선에서 그 뒤에 멈춰 촬영한 뒤 지나간다. */
-.red-design-line .rdl-benz{position:absolute;left:62%;bottom:9px;width:46px;height:16px;z-index:0;opacity:0;transform:translateX(24px);pointer-events:none;filter:drop-shadow(0 2px 2px rgba(15,23,42,.4));transition:opacity .7s ease,transform 1.4s cubic-bezier(.22,.8,.3,1)}
+.red-design-line .rdl-benz{position:absolute;left:62%;bottom:9px;width:46px;height:16px;z-index:0;opacity:0;transform:translateX(24px);pointer-events:none;filter:drop-shadow(0 2px 2px rgba(15,23,42,.4));transition:opacity .83s ease,transform 1.65s cubic-bezier(.22,.8,.3,1)}
 .red-design-line .rdl-benz svg{display:block;width:100%;height:100%;overflow:visible}
 .red-design-line .rdl-benz-label{position:absolute;left:50%;bottom:calc(100% - 1px);transform:translateX(-50%);padding:0 4px;border:1px solid #D4AF37;border-radius:999px;background:rgba(11,18,32,.9);color:#FFD700;font-size:6.5px;font-weight:900;letter-spacing:.04em;line-height:1.5;white-space:nowrap;box-shadow:0 2px 6px rgba(212,175,55,.5)}
 .red-design-line.is-benz-scene .rdl-benz{opacity:1;transform:translateX(0)}
 /* 단속후 부정차량은 인상을 쓴다 (2027-01-02) */
-.red-design-line .rdl-benz-face{position:absolute;right:-5px;bottom:calc(100% - 4px);z-index:2;font-size:12px;line-height:1;opacity:0;transform:scale(.4) rotate(14deg);transition:opacity .25s ease,transform .3s cubic-bezier(.2,1.6,.4,1);pointer-events:none;filter:drop-shadow(0 1px 2px rgba(15,23,42,.45))}
-.red-design-line.is-benz-frowning .rdl-benz-face{opacity:1;transform:scale(1) rotate(-8deg);animation:rdl-benz-frown-shake .18s ease-in-out infinite alternate}
+.red-design-line .rdl-benz-face{position:absolute;right:-5px;bottom:calc(100% - 4px);z-index:2;font-size:12px;line-height:1;opacity:0;transform:scale(.4) rotate(14deg);transition:opacity .3s ease,transform .36s cubic-bezier(.2,1.6,.4,1);pointer-events:none;filter:drop-shadow(0 1px 2px rgba(15,23,42,.45))}
+.red-design-line.is-benz-frowning .rdl-benz-face{opacity:1;transform:scale(1) rotate(-8deg);animation:rdl-benz-frown-shake .22s ease-in-out infinite alternate}
 @keyframes rdl-benz-frown-shake{0%{margin-right:0}100%{margin-right:1.6px}}
 /* 단속된 차량 표현: 고지서 한 장이 앞유리에 붙고, 견인차가 와서 뒤로 끌고 갈 때 함께 사라진다 (2027-01-02) */
 .red-design-line .rdl-benz-ticket{position:absolute;left:57%;top:10%;z-index:3;width:8px;height:10.5px;padding-top:2.6px;border:.7px solid #B45309;border-radius:1px;background:linear-gradient(#FFF7ED,#FFFFFF 42%,#FEF3C7);color:#B91C1C;font-size:3.9px;font-weight:900;line-height:1;letter-spacing:-.06em;text-align:center;opacity:0;transform:translateY(-9px) rotate(-18deg) scale(1.45);transform-origin:50% 18%;pointer-events:none;box-shadow:0 1px 3px rgba(15,23,42,.5)}
 .red-design-line .rdl-benz-ticket::before{content:"";position:absolute;left:0;right:0;top:0;height:2.4px;background:#DC2626;border-radius:1px 1px 0 0}
 .red-design-line .rdl-benz-ticket::after{content:"";position:absolute;left:1.5px;right:1.5px;bottom:2px;height:3.2px;background:repeating-linear-gradient(to bottom,rgba(100,116,139,.85) 0 .7px,transparent .7px 1.7px)}
-.red-design-line.is-benz-ticketed .rdl-benz-ticket{animation:rdl-benz-ticket-stick .55s cubic-bezier(.2,1.45,.35,1) both}
+.red-design-line.is-benz-ticketed .rdl-benz-ticket{animation:rdl-benz-ticket-stick .65s cubic-bezier(.2,1.45,.35,1) both}
 @keyframes rdl-benz-ticket-stick{0%{opacity:0;transform:translateY(-9px) rotate(-18deg) scale(1.45)}58%{opacity:1;transform:translateY(1px) rotate(11deg) scale(.94)}78%{opacity:1;transform:translateY(-.4px) rotate(6deg) scale(1.04)}100%{opacity:1;transform:translateY(0) rotate(8deg) scale(1)}}
 /* 단속된 후 견인차가 와서 뒤로 끌고 간다 (2027-01-02):
    견인차가 부정차량 뒤쪽으로 후진해 들어와 붐·후크를 걸고 뒷부분을 살짝 들어 올린 뒤, 함께 뒤로(왼쪽) 빠져나간다. */
@@ -4453,61 +4453,80 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
 .red-design-line .rdl-tow svg{display:block;width:100%;height:100%;overflow:visible;transform:scaleX(-1)}
 .red-design-line .rdl-tow-label{position:absolute;left:42%;bottom:calc(100% - 3px);transform:translateX(-50%);padding:0 4px;border:1px solid #D4AF37;border-radius:999px;background:rgba(11,18,32,.9);color:#FFD700;font-size:6.5px;font-weight:900;letter-spacing:.04em;line-height:1.5;white-space:nowrap;box-shadow:0 2px 6px rgba(212,175,55,.5)}
 .red-design-line.is-tow-arriving .rdl-tow,.red-design-line.is-tow-hooking .rdl-tow,.red-design-line.is-towing .rdl-tow{opacity:1}
-.red-design-line.is-tow-arriving .rdl-tow{transition:left 1.6s cubic-bezier(.3,.1,.25,1)}
-.red-design-line.is-towing .rdl-tow{transition:left 2.2s cubic-bezier(.55,0,.85,.4)}
+.red-design-line.is-tow-arriving .rdl-tow{transition:left 1.9s cubic-bezier(.3,.1,.25,1)}
+.red-design-line.is-towing .rdl-tow{transition:left 2.6s cubic-bezier(.55,0,.85,.4)}
 .red-design-line .rdl-tow-beacon{opacity:0}
-.red-design-line.is-tow-arriving .rdl-tow-beacon,.red-design-line.is-tow-hooking .rdl-tow-beacon,.red-design-line.is-towing .rdl-tow-beacon{animation:rdl-benz-hazard .72s steps(1,end) infinite}
+.red-design-line.is-tow-arriving .rdl-tow-beacon,.red-design-line.is-tow-hooking .rdl-tow-beacon,.red-design-line.is-towing .rdl-tow-beacon{animation:rdl-benz-hazard .85s steps(1,end) infinite}
 .red-design-line .rdl-tow-boom{transform-box:fill-box;transform-origin:88% 88%;transform:rotate(7deg)}
-.red-design-line.is-tow-hooking .rdl-tow-boom{animation:rdl-tow-boom-work 3.6s ease both}
+.red-design-line.is-tow-hooking .rdl-tow-boom{animation:rdl-tow-boom-work 4.25s ease both}
 .red-design-line.is-towing .rdl-tow-boom{transform:rotate(-1deg)}
 @keyframes rdl-tow-boom-work{0%,16%{transform:rotate(7deg)}34%,52%{transform:rotate(11deg)}72%{transform:rotate(3deg)}86%{transform:rotate(-1.5deg)}100%{transform:rotate(-1deg)}}
 .red-design-line .rdl-tow-chain{opacity:0}
-.red-design-line.is-tow-hooking .rdl-tow-chain{animation:rdl-tow-chain-work 3.6s ease both}
+.red-design-line.is-tow-hooking .rdl-tow-chain{animation:rdl-tow-chain-work 4.25s ease both}
 .red-design-line.is-towing .rdl-tow-chain{opacity:1}
 @keyframes rdl-tow-chain-work{0%,30%{opacity:0}42%,100%{opacity:1}}
-.red-design-line.is-tow-hooking .rdl-benz{transform-origin:76% 88%;animation:rdl-benz-lift-work 3.6s ease both}
+.red-design-line.is-tow-hooking .rdl-benz{transform-origin:76% 88%;animation:rdl-benz-lift-work 4.25s ease both}
 /* 부정차량 뒤집어지는 표현 삭제 (2027-01-02): 견인으로 들어 올릴 때도 차량은 기울거나 뒤집히지 않고 수평을 유지한다. */
 @keyframes rdl-benz-lift-work{0%,58%{transform:translateY(0)}72%{transform:translateY(-.7px)}84%{transform:translateY(-1.9px)}92%{transform:translateY(-1.35px)}100%{transform:translateY(-1.6px)}}
 /* 견인 작업 디테일 (2027-01-02): 작업자가 내려 안전콘을 놓고, 아웃리거를 펴고,
    후크·안전체인을 걸어 윈치를 감아 뒷부분을 들어 올린 뒤 확인하고 차에 탄다. */
 .red-design-line .rdl-tow-work{position:absolute;left:50%;bottom:calc(100% - 3px);transform:translateX(-50%) translateY(3px) scale(.85);padding:0 5px;border:1px solid #F59E0B;border-radius:999px;background:rgba(69,26,3,.92);color:#FDE68A;font-size:6.5px;font-weight:900;letter-spacing:.03em;line-height:1.55;white-space:nowrap;opacity:0;box-shadow:0 2px 7px rgba(245,158,11,.55)}
 .red-design-line.is-tow-hooking .rdl-tow-label,.red-design-line.is-towing .rdl-tow-label{opacity:0}
-.red-design-line.is-tow-hooking .rdl-tow-work,.red-design-line.is-towing .rdl-tow-work{opacity:1;transform:translateX(-50%) translateY(0) scale(1);transition:opacity .3s ease,transform .3s cubic-bezier(.2,1.6,.4,1)}
+.red-design-line.is-tow-hooking .rdl-tow-work,.red-design-line.is-towing .rdl-tow-work{opacity:1;transform:translateX(-50%) translateY(0) scale(1);transition:opacity .36s ease,transform .36s cubic-bezier(.2,1.6,.4,1)}
 .red-design-line .rdl-tow-worker{position:absolute;left:1px;bottom:-3px;width:14px;height:23px;z-index:4;opacity:0;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(15,23,42,.5))}
 .red-design-line .rdl-tow-worker svg{display:block;width:100%;height:100%;overflow:visible}
-.red-design-line.is-tow-hooking .rdl-tow-worker{animation:rdl-tow-worker-work 3.6s ease both}
+.red-design-line.is-tow-hooking .rdl-tow-worker{animation:rdl-tow-worker-work 4.25s ease both}
 @keyframes rdl-tow-worker-work{0%{opacity:0;transform:translate(0,-4px) scale(.85)}9%{opacity:1;transform:translate(2px,0) scale(1)}18%{opacity:1;transform:translate(14px,-1px)}27%{opacity:1;transform:translate(27px,0)}36%{opacity:1;transform:translate(39px,-1px)}46%,62%{opacity:1;transform:translate(42px,1px) rotate(9deg)}70%{opacity:1;transform:translate(39px,0) rotate(-3deg)}80%{opacity:1;transform:translate(27px,-1px)}90%{opacity:1;transform:translate(12px,0)}97%,100%{opacity:0;transform:translate(1px,-4px) scale(.85)}}
 .red-design-line .rdl-tow-worker-arm{transform-box:fill-box;transform-origin:left center}
-.red-design-line.is-tow-hooking .rdl-tow-worker-arm{animation:rdl-tow-worker-arm-work 3.6s ease both}
+.red-design-line.is-tow-hooking .rdl-tow-worker-arm{animation:rdl-tow-worker-arm-work 4.25s ease both}
 @keyframes rdl-tow-worker-arm-work{0%,34%{transform:rotate(34deg)}46%,64%{transform:rotate(-16deg)}74%,100%{transform:rotate(34deg)}}
 .red-design-line .rdl-tow-cone{position:absolute;right:-7px;bottom:-3px;width:9px;height:11px;z-index:3;opacity:0;pointer-events:none;background:linear-gradient(to bottom,#F97316 0 34%,#FFF7ED 34% 52%,#EA580C 52% 100%);clip-path:polygon(38% 0,62% 0,88% 88%,100% 88%,100% 100%,0 100%,0 88%,12% 88%);filter:drop-shadow(0 1px 1px rgba(15,23,42,.45))}
-.red-design-line.is-tow-hooking .rdl-tow-cone{animation:rdl-tow-cone-work 3.6s ease both}
+.red-design-line.is-tow-hooking .rdl-tow-cone{animation:rdl-tow-cone-work 4.25s ease both}
 @keyframes rdl-tow-cone-work{0%,20%{opacity:0;transform:translate(-18px,-5px) rotate(-14deg) scale(.7)}30%,88%{opacity:1;transform:translate(0,0) rotate(0deg) scale(1)}96%,100%{opacity:0;transform:translate(-10px,-3px) scale(.8)}}
 .red-design-line .rdl-tow-outrigger{opacity:0;transform-box:fill-box;transform-origin:85% 8%}
-.red-design-line.is-tow-hooking .rdl-tow-outrigger{animation:rdl-tow-outrigger-work 3.6s ease both}
+.red-design-line.is-tow-hooking .rdl-tow-outrigger{animation:rdl-tow-outrigger-work 4.25s ease both}
 .red-design-line.is-towing .rdl-tow-outrigger{opacity:0}
 @keyframes rdl-tow-outrigger-work{0%,12%{opacity:0;transform:rotate(-38deg) scaleY(.45)}28%,90%{opacity:1;transform:rotate(0deg) scaleY(1)}100%{opacity:0;transform:rotate(-38deg) scaleY(.45)}}
 .red-design-line .rdl-tow-winch{transform-box:fill-box;transform-origin:center}
-.red-design-line.is-tow-hooking .rdl-tow-winch{animation:rdl-tow-winch-work 3.6s ease both}
+.red-design-line.is-tow-hooking .rdl-tow-winch{animation:rdl-tow-winch-work 4.25s ease both}
 @keyframes rdl-tow-winch-work{0%,52%{transform:rotate(0deg)}86%,100%{transform:rotate(540deg)}}
 .red-design-line .rdl-tow-safety-chain{opacity:0;stroke-dasharray:3 2}
-.red-design-line.is-tow-hooking .rdl-tow-safety-chain{animation:rdl-tow-safety-work 3.6s ease both}
+.red-design-line.is-tow-hooking .rdl-tow-safety-chain{animation:rdl-tow-safety-work 4.25s ease both}
 .red-design-line.is-towing .rdl-tow-safety-chain{opacity:.95}
 @keyframes rdl-tow-safety-work{0%,58%{opacity:0}70%,100%{opacity:.95}}
 .red-design-line .rdl-tow-tension{opacity:0;transform-box:fill-box;transform-origin:center}
-.red-design-line.is-tow-hooking .rdl-tow-tension{animation:rdl-tow-tension-work 3.6s ease both}
+.red-design-line.is-tow-hooking .rdl-tow-tension{animation:rdl-tow-tension-work 4.25s ease both}
 @keyframes rdl-tow-tension-work{0%,76%{opacity:0;transform:scale(.5)}86%{opacity:1;transform:scale(1.25)}96%,100%{opacity:0;transform:scale(.8)}}
-.red-design-line.is-towing .rdl-benz{transform:translateY(-1.6px);transition:left 2.2s cubic-bezier(.55,0,.85,.4),transform .8s ease}
-.red-design-line.is-tow-arriving .rdl-tow-wheel,.red-design-line.is-towing .rdl-tow-wheel,.red-design-line.is-towing .rdl-benz-wheel{transform-box:fill-box;transform-origin:center;animation:rdl-wheel-patrol .7s linear infinite}
+.red-design-line.is-towing .rdl-benz{transform:translateY(-1.6px);transition:left 2.6s cubic-bezier(.55,0,.85,.4),transform .95s ease}
+.red-design-line.is-tow-arriving .rdl-tow-wheel,.red-design-line.is-towing .rdl-tow-wheel,.red-design-line.is-towing .rdl-benz-wheel{transform-box:fill-box;transform-origin:center;animation:rdl-wheel-patrol .83s linear infinite}
 .red-design-line.is-towing .rdl-tow-wheel,.red-design-line.is-towing .rdl-benz-wheel{animation-direction:reverse}
 .red-design-line .rdl-benz-hazard{opacity:0}
-.red-design-line.is-benz-scene .rdl-benz-hazard{animation:rdl-benz-hazard .72s steps(1,end) infinite}
+.red-design-line.is-benz-scene .rdl-benz-hazard{animation:rdl-benz-hazard .85s steps(1,end) infinite}
 @keyframes rdl-benz-hazard{0%,49%{opacity:1;filter:drop-shadow(0 0 3px rgba(245,158,11,1))}50%,100%{opacity:0}}
-.red-design-line .rdl-car.is-benz-approach{animation:none!important;transition:left 2.2s cubic-bezier(.3,.1,.25,1)}
-.red-design-line .rdl-car.is-benz-depart{animation:none!important;transition:left 2.4s cubic-bezier(.55,0,.85,.4)}
+.red-design-line .rdl-car.is-benz-approach{animation:none!important;transition:left 2.6s cubic-bezier(.3,.1,.25,1)}
+.red-design-line .rdl-car.is-benz-depart{animation:none!important;transition:left 2.8s cubic-bezier(.55,0,.85,.4)}
 /* 벤츠 앞에서는 접수·단속중 글자가 벤츠와 겹치지 않게 단속차량 뒤쪽에 표시한다 */
 .red-design-line.is-benz-scene .rdl-received,.red-design-line.is-benz-scene .rdl-done{left:auto;right:calc(100% + 3px)}
 @media(prefers-reduced-motion:reduce){.red-design-line .rdl-benz,.red-design-line .rdl-car.is-benz-approach,.red-design-line .rdl-car.is-benz-depart{transition:none}.red-design-line.is-benz-scene .rdl-benz-hazard{animation:none;opacity:1}.red-design-line.is-benz-frowning .rdl-benz-face{animation:none}.red-design-line.is-benz-ticketed .rdl-benz-ticket{animation:none;opacity:1;transform:rotate(8deg)}.red-design-line .rdl-tow{transition:none!important}.red-design-line.is-towing .rdl-benz{transition:none;opacity:0}.red-design-line.is-tow-hooking .rdl-tow-worker,.red-design-line.is-tow-hooking .rdl-tow-cone,.red-design-line.is-tow-hooking .rdl-tow-boom,.red-design-line.is-tow-hooking .rdl-benz{animation:none!important}.red-design-line.is-tow-hooking .rdl-tow-worker{opacity:1;transform:translateX(39px)}.red-design-line.is-tow-hooking .rdl-tow-cone{opacity:1}}
+
+/* 모든 모션 좀 천천히 (2027-01-02): 페이지 반복 모션도 약 18% 천천히 */
+.tab-red{animation-duration:1.42s}
+.dong-chips .chip.selected .chip-num:not(.is-none),.dongmap-pin.is-on{animation-duration:1.3s}
+.map-arrow{animation-duration:1.24s}
+.map-sign-txt .mn-pre,.map-sign-txt .mn-num{animation-duration:1.3s}
+.duty-shift-icon.duty-shift-blink{animation-duration:1.65s}
+.patrol-twice{animation-duration:1.42s}
+.zl-pulse{animation-duration:1.3s}.zl-pulse2{animation-delay:.65s}
+.zl-dot-sel{animation-duration:.65s!important}
+.zl-num-sel,.zl-title .zl-title-bay{animation-duration:2.12s!important}
+.banner-scroll-hint .banner-scroll-arrow{animation-duration:1.65s}
+.banner-done-btn::after{animation-duration:3.3s}
+.zl-down-arrow{animation-duration:1.9s}
+.top-search-grid .quick-bay-in,.top-search-grid .quick-bay-in::placeholder{animation-duration:2.12s}
+.worker-sheet,.banner-sheet,.search-sheet,.input-sheet{animation-duration:.33s}
+.red-design-line .rdl-light-red,.red-design-line .rdl-light-blue{animation-duration:1.3s}
+.red-design-line .rdl-headlight-beam{transition-duration:.71s}
+@media(prefers-reduced-motion:reduce){.tab-red,.dong-chips .chip.selected .chip-num:not(.is-none),.dongmap-pin.is-on,.map-arrow,.map-sign-txt .mn-pre,.map-sign-txt .mn-num,.duty-shift-icon.duty-shift-blink,.patrol-twice,.zl-pulse,.zl-dot-sel,.zl-num-sel,.zl-title .zl-title-bay,.banner-scroll-hint .banner-scroll-arrow,.banner-done-btn::after,.zl-down-arrow,.top-search-grid .quick-bay-in,.top-search-grid .quick-bay-in::placeholder{animation:none!important}}
 </style>
 </head>
 <body>
@@ -9658,15 +9677,15 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
   var BENZ_INTERVAL=30*1000;       // 부정주차는 30초마다 출현한다
   var REQUEST_BEFORE=10*1000;      // 부정차량이 나타나기 10초 전에 종에서 단속요청
   var FIRST_REQUEST_DELAY=5000;    // 첫 단속요청은 화면을 연 뒤 5초 이후 종 흔들림 시점 (첫 부정차량은 그 10초 뒤)
-  var DONE_SHOW=6800;              // 단속 상황 디테일 재구성 시간 (현장·번호판 확인·사진 두 번·고지서 작성/부착·복귀)
-  var BENZ_APPROACH=2200;          // 벤츠 출현 후 단속차량이 그 앞까지 가는 시간
-  var BENZ_EXIT=1200;              // 단속차량이 이미 벤츠 자리를 지난 경우 빠져나가는 시간
-  var BENZ_DEPART=2400;            // 단속 후 단속차량이 지나가는 시간
-  var TOW_ARRIVE=1600;             // 견인차가 부정차량 뒤쪽으로 후진해 들어오는 시간
-  var TOW_HOOK=3600;               // 작업자가 내려 안전콘·아웃리거·후크·안전체인·윈치로 뒷부분을 들어 올리는 견인 작업 시간
-  var TOW_PULL=2200;               // 견인차가 부정차량을 뒤로 끌고 나가는 시간
-  var DROP_MS=3500;                // 종에서 전파 신호가 차량까지 이동하는 시간
-  var HOLD_MS=900;                 // 출발 전 종 아래에서 전파 신호를 보여주는 시간
+  var DONE_SHOW=8000;              // 단속 상황 디테일 재구성 시간 (현장·번호판 확인·사진 두 번·고지서 작성/부착·복귀)
+  var BENZ_APPROACH=2600;          // 벤츠 출현 후 단속차량이 그 앞까지 가는 시간
+  var BENZ_EXIT=1400;              // 단속차량이 이미 벤츠 자리를 지난 경우 빠져나가는 시간
+  var BENZ_DEPART=2800;            // 단속 후 단속차량이 지나가는 시간
+  var TOW_ARRIVE=1900;             // 견인차가 부정차량 뒤쪽으로 후진해 들어오는 시간
+  var TOW_HOOK=4250;               // 작업자가 내려 안전콘·아웃리거·후크·안전체인·윈치로 뒷부분을 들어 올리는 견인 작업 시간
+  var TOW_PULL=2600;               // 견인차가 부정차량을 뒤로 끌고 나가는 시간
+  var DROP_MS=4100;                // 종에서 전파 신호가 차량까지 이동하는 시간
+  var HOLD_MS=1050;                 // 출발 전 종 아래에서 전파 신호를 보여주는 시간
   var ANNOUNCE_INTERVAL=30*1000;   // '부정주차단속요청접수' 문구·단속요청은 30초 간격으로 보낸다 (부정차량 출현 주기와 동일)
   var ANNOUNCE_TO_DROP=3000;       // 문구를 띄운 뒤 3초 후에 단속차량에 단속요청을 내린다
   var KEY='jongno-bell-request-v1';
@@ -9834,14 +9853,14 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
     }
     if(s.enforceStartedAt && !s.departStartedAt && enforceWork){
       var enforceMs=now-s.enforceStartedAt;
-      enforceWork.textContent=enforceMs<1200?'현장 확인':(enforceMs<2400?'번호판 확인':(enforceMs<4200?'차량 촬영':(enforceMs<5600?'고지서 작성':'고지서 부착')));
+      enforceWork.textContent=enforceMs<1400?'현장 확인':(enforceMs<2800?'번호판 확인':(enforceMs<4950?'차량 촬영':(enforceMs<6600?'고지서 작성':'고지서 부착')));
     }
     // 현장·번호판 확인과 사진 두 번, 고지서 작성을 마친 뒤 앞유리에 붙인다.
-    if(s.enforceStartedAt && !s.ticketAttachedAt && now-s.enforceStartedAt>=5600){
+    if(s.enforceStartedAt && !s.ticketAttachedAt && now-s.enforceStartedAt>=6600){
       s.ticketAttachedAt=now;
       line.classList.add('is-benz-ticketed');
     }
-    // 단속이 끝나면 부정차량은 인상을 쓰고, 단속차량이 지나간 뒤 견인차가 와서 뒤로 끌고 간다.
+    // 단속이 끝나면 부정차량은 인상을 쓰고, 단속차량이 지나가는 동안 견인차가 와서 뒤로 끌고 간다.
     if(s.enforceStartedAt && !s.departStartedAt && now-s.enforceStartedAt>=DONE_SHOW){
       s.departStartedAt=now;
       line.classList.add('is-benz-frowning');
@@ -9851,7 +9870,8 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
       car.style.left=(line.clientWidth+8)+'px';
       setState('benz-depart');
     }
-    if(s.departStartedAt && !s.towArriveStartedAt && now-s.departStartedAt>=BENZ_DEPART){
+    // 모션을 천천히 해도 30초 주기를 유지하도록, 견인차는 단속차량이 지나가는 동안 뒤쪽으로 들어온다.
+    if(s.departStartedAt && !s.towArriveStartedAt){
       s.towArriveStartedAt=now;
       setState('tow-arriving');
       if(tow){
@@ -9870,7 +9890,7 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
     }
     if(s.towHookStartedAt && !s.towPullStartedAt && towWork){
       var hookMs=now-s.towHookStartedAt;
-      towWork.textContent=hookMs<900?'안전콘 설치':(hookMs<1900?'후크 연결':(hookMs<2800?'윈치 감기':'들어올림 확인'));
+      towWork.textContent=hookMs<1050?'안전콘 설치':(hookMs<2250?'후크 연결':(hookMs<3300?'윈치 감기':'들어올림 확인'));
     }
     if(s.towHookStartedAt && !s.towPullStartedAt && now-s.towHookStartedAt>=TOW_HOOK){
       s.towPullStartedAt=now;
@@ -9890,9 +9910,9 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
     }
   }
 
-  // 종 흔들림(bell-sway 2.8초)의 15% 지점 = 가장 크게 기우는 순간까지 남은 시간
+  // 종 흔들림(bell-sway 3.3초)의 15% 지점 = 가장 크게 기우는 순간까지 남은 시간
   function msToBellPeak(minDelay){
-    var dur=2800, peak=420, phase=null;
+    var dur=3300, peak=495, phase=null;
     try{
       var anims=bell.getAnimations?bell.getAnimations():[];
       for(var i=0;i<anims.length;i++){
@@ -10080,11 +10100,11 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
       // 전파만 표시한다: 종에서 차량으로 이어지는 옅은 전파 곡선과, 종에서 퍼져 나가는 전파 호.
       waveLine.setAttribute('d','M'+sx+' '+sy+' Q'+mx+' '+my+' '+tx+' '+ty);
       waveLine.style.opacity=String(fadeIn*0.9);
-      waveLine.style.strokeDashoffset=String(-elapsed/45);
+      waveLine.style.strokeDashoffset=String(-elapsed/53);
       var dist=Math.sqrt((tx-sx)*(tx-sx)+(ty-sy)*(ty-sy))||1;
       var ang=Math.atan2(ty-sy,tx-sx), spread=0.5;
       for(var ai2=0;ai2<arcs.length;ai2++){
-        var ph=((elapsed/1500)+(ai2/arcs.length))%1;
+        var ph=((elapsed/1770)+(ai2/arcs.length))%1;
         var rr=Math.max(2,ph*dist);
         arcs[ai2].setAttribute('d','M'+(sx+Math.cos(ang-spread)*rr)+' '+(sy+Math.sin(ang-spread)*rr)+
           ' A'+rr+' '+rr+' 0 0 1 '+(sx+Math.cos(ang+spread)*rr)+' '+(sy+Math.sin(ang+spread)*rr));
@@ -10093,7 +10113,7 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
       packet.setAttribute('cx',pos.x); packet.setAttribute('cy',pos.y);
       packet.style.opacity=String(fadeIn*0.75);
       halo.setAttribute('cx',pos.x); halo.setAttribute('cy',pos.y);
-      halo.setAttribute('r',String(4+Math.sin(ts/180)*0.9));
+      halo.setAttribute('r',String(4+Math.sin(ts/212)*0.9));
       halo.style.opacity=String(fadeIn*0.12);
       for(var i=0;i<tails.length;i++){
         var tp=pointAt(prog-(i+1)*0.05);
@@ -10109,11 +10129,11 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
       carRing.style.opacity=String(cp>0?(1-cp)*0.45:0);
       if(t<1){ requestAnimationFrame(frame); return; }
       // 차량에 닿았다: 전파가 사라지고 차량에 '접수' 표시
-      radio.style.transition='opacity .3s ease';
+      radio.style.transition='opacity .36s ease';
       radio.style.opacity='0';
       setTimeout(function(){
         if(radio.parentNode) radio.parentNode.removeChild(radio);
-      },350);
+      },420);
       dropInFlight=false;
       if(isEnforcement) receive(elapsed>=DROP_MS && bellVisible() && carReady());
       else if(bellVisible() && carReady()) flashReceived();
