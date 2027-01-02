@@ -4320,7 +4320,7 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
 }
 </style>
 <style id="bell-request-drop">
-/* 종 단속요청은 무제한: 종의 귀가 팔랑팔랑 거리면서 '부정주차단속요청' 문구를 20초 간격으로 띄우고,
+/* 종 단속요청은 무제한: 종의 귀가 팔랑팔랑 거리면서 '부정주차단속요청접수' 문구를 20초 간격으로 띄우고,
    그 뒤 3초 후에 단속차량에 단속요청을 내린다. 부정차량은 30초마다 나타나고, 단속으로 이어지는 요청은
    부정차량이 나타나기 10초 전에 차량으로 내려간다. 단속차량의 단속 일정은 없다. (2027-01-02) */
 .bell-drop-chip{position:fixed;left:0;top:0;z-index:1200;pointer-events:none;padding:0 4px;border-radius:999px;background:rgba(11,18,32,.9);border:1px solid #D4AF37;color:#FFD700;font-family:'Pretendard',-apple-system,'Malgun Gothic',sans-serif;font-size:7px;font-weight:900;letter-spacing:.02em;line-height:1.45;white-space:nowrap;opacity:0;box-shadow:0 2px 6px -2px rgba(212,175,55,.8),inset 0 1px 0 rgba(255,255,255,.8);will-change:transform,opacity}
@@ -4331,7 +4331,7 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
 .bell-radio{position:fixed;inset:0;width:100%;height:100%;z-index:1199;pointer-events:none;overflow:visible}
 .bell-radio .br-wave-line{fill:none;stroke:rgba(212,175,55,.38);stroke-width:.8;stroke-linecap:round;stroke-dasharray:2 5}
 .bell-radio .br-wave-arc{fill:none;stroke:#D4AF37;stroke-width:1;stroke-linecap:round;filter:drop-shadow(0 0 2px rgba(245,158,11,.55))}
-/* 종의 귀가 팔랑팔랑 거리면서 띄우는 '부정주차단속요청' 문구 (20초 간격, 3초 뒤 단속요청 내림). 입 모양은 움직이지 않는다. */
+/* 종의 귀가 팔랑팔랑 거리면서 띄우는 '부정주차단속요청접수' 문구 (20초 간격, 3초 뒤 단속요청 내림). 입 모양은 움직이지 않는다. */
 .bell-announce-chip{position:fixed;left:0;top:0;z-index:1201;pointer-events:none;padding:1px 6px;border-radius:999px;background:rgba(11,18,32,.92);border:1px solid #D4AF37;color:#FFD700;font-family:'Pretendard',-apple-system,'Malgun Gothic',sans-serif;font-size:8px;font-weight:900;letter-spacing:.04em;line-height:1.5;white-space:nowrap;opacity:0;box-shadow:0 2px 7px -2px rgba(212,175,55,.85),inset 0 1px 0 rgba(255,255,255,.8);will-change:transform,opacity}
 .bell-announce-chip.is-on{opacity:1;animation:bell-announce-pop .35s cubic-bezier(.2,1.6,.4,1) both}
 @keyframes bell-announce-pop{0%{margin-top:4px}100%{margin-top:0}}
@@ -9553,7 +9553,7 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
 <script id="bell-request-drop-script">
 (function(){
   // 종에서 단속요청은 무제한이다: 횟수 제한 없이 매 주기마다 보낸다. (2027-01-02)
-  // 종의 귀가 팔랑팔랑 거리면서 '부정주차단속요청' 문구를 20초 간격으로 띄우고, 그 뒤 3초 후에 단속차량에 단속요청을 내린다.
+  // 종의 귀가 팔랑팔랑 거리면서 '부정주차단속요청접수' 문구를 20초 간격으로 띄우고, 그 뒤 3초 후에 단속차량에 단속요청을 내린다.
   // 부정차량은 30초마다 나타나고, 단속으로 이어지는 요청은 부정차량이 나타나기 10초 전에 차량으로 내려간다.
   // 신호가 단속차량에 닿으면 '접수'가 표시되고, 단속차량은 부정차량이 나타날 자리 앞에 미리 정지한다.
   // 부정차량이 나타나면 그 앞에서 단속중 문구와 함께 카메라로 부정차량 사진을 두 번 찍는 모습을 보여준 뒤 지나가고,
@@ -9575,7 +9575,7 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
   var BENZ_LEAVE=1600;             // 그 뒤 벤츠가 떠나는 시간
   var DROP_MS=3500;                // 종에서 전파 신호가 차량까지 이동하는 시간
   var HOLD_MS=900;                 // 출발 전 종 아래에서 신호와 단속요청을 보여주는 시간
-  var ANNOUNCE_INTERVAL=20*1000;   // 종에서 단속요청은 20초 간격으로 보낸다 ('부정주차단속요청' 문구도 20초 간격)
+  var ANNOUNCE_INTERVAL=20*1000;   // 종에서 단속요청은 20초 간격으로 보낸다 ('부정주차단속요청접수' 문구도 20초 간격)
   var ANNOUNCE_TO_DROP=3000;       // 문구를 띄운 뒤 3초 후에 단속차량에 단속요청을 내린다
   var KEY='jongno-bell-request-v1';
   var reduced=false;
@@ -9737,10 +9737,10 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
   var nextBenzAt=0;   // 다음 부정차량 출현 예정 시각
   var announceTickerStarted=false;
 
-  // '부정주차단속요청' 문구: 종의 귀가 팔랑팔랑 거리는 동안 종 위에 띄운다.
+  // '부정주차단속요청접수' 문구: 종의 귀가 팔랑팔랑 거리는 동안 종 위에 띄운다.
   var announceChip=document.createElement('span');
   announceChip.className='bell-announce-chip';
-  announceChip.textContent='부정주차단속요청';
+  announceChip.textContent='부정주차단속요청접수';
   announceChip.setAttribute('aria-hidden','true');
   document.documentElement.appendChild(announceChip);
   var announceToken=0, announceDropTimer=null, announceMoveTimer=null, announcing=false;
