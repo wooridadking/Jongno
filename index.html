@@ -9250,32 +9250,45 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
 .red-design-line .rdl-return-inner{position:absolute;inset:0}
 .red-design-line .rdl-return-driver,.red-design-line .rdl-return-lover{position:absolute;bottom:0;width:11px;height:17px;filter:drop-shadow(0 1px 1px rgba(15,23,42,.4))}
 .red-design-line .rdl-return-driver{left:13px}
+.red-design-line .rdl-return-driver,.red-design-line .rdl-return-lover{transform-origin:50% 100%}
 .red-design-line .rdl-return-lover{left:31px}
 .red-design-line .rdl-return-driver svg,.red-design-line .rdl-return-lover svg{display:block;width:100%;height:100%;overflow:visible;transform:scaleX(-1)}
 .red-design-line .rdl-return-heart{position:absolute;left:26px;bottom:14px;color:#EC4899;font-size:7px;line-height:1;text-shadow:0 0 3px rgba(255,255,255,.95)}
 .red-design-line .rdl-return-speech{position:absolute;left:50%;bottom:16px;transform:translateX(-50%) translateY(2px) scale(.85);padding:0 6px;border:1.2px solid #0B1220;border-radius:9px;background:#FFFFFF;color:#0B1220;font-size:8.5px;font-weight:900;letter-spacing:-.02em;line-height:1.35;white-space:nowrap;opacity:0;box-shadow:0 3px 8px rgba(15,23,42,.35)}
 .red-design-line .rdl-return-speech::after{content:"";position:absolute;left:50%;bottom:-5px;width:7px;height:7px;background:#FFFFFF;border-right:1.2px solid #0B1220;border-bottom:1.2px solid #0B1220;transform:translateX(-50%) rotate(45deg) skew(12deg,12deg)}
 .red-design-line .rdl-return-mark{position:absolute;left:43px;bottom:15px;color:#DC2626;font-size:10px;font-weight:900;line-height:1;opacity:0;text-shadow:0 0 3px #FFFFFF,0 1px 0 #FFFFFF}
+/* 바닥 종이·전화 (2027-01-02): 남자가 빈 구획 바닥의 종이를 집어들고 전화한 뒤 둘이 사라진다. */
+.red-design-line .rdl-return-paper{position:absolute;left:43px;bottom:0;z-index:7;padding:0 2px;border:1px solid #94A3B8;border-top:2.5px solid #DC2626;border-radius:1.5px;background:#FFFFFF;color:#B91C1C;font-size:5.5px;font-weight:900;line-height:1.25;white-space:nowrap;opacity:0;box-shadow:0 1px 2px rgba(15,23,42,.35);transform:rotate(-9deg)}
+.red-design-line .rdl-return-phone{position:absolute;left:40px;bottom:12px;z-index:8;font-size:8px;line-height:1;opacity:0;filter:drop-shadow(0 1px 1px rgba(15,23,42,.45))}
+.red-design-line .rdl-return-phone-wave{position:absolute;left:48px;bottom:16px;z-index:8;color:#2563EB;font-size:7px;font-weight:900;line-height:1;opacity:0;text-shadow:0 0 3px #FFFFFF}
 .red-design-line.is-couple-return .rdl-return-couple{opacity:1}
-.red-design-line.is-couple-return .rdl-return-inner{animation:rdl-couple-return-walk 7.2s ease both}
-.red-design-line.is-couple-return .rdl-return-driver{animation:rdl-couple-search-a 7.2s ease both}
-.red-design-line.is-couple-return .rdl-return-lover{animation:rdl-couple-search-b 7.2s ease both}
-.red-design-line.is-couple-return .rdl-return-heart{animation:rdl-couple-heart-break 7.2s ease both}
-.red-design-line.is-couple-return .rdl-return-speech-a{animation:rdl-couple-speech-a 7.2s ease both}
-.red-design-line.is-couple-return .rdl-return-speech-b{animation:rdl-couple-speech-b 7.2s ease both}
-.red-design-line.is-couple-return .rdl-return-mark{animation:rdl-couple-mark-pop 7.2s ease both}
-.red-design-line.is-couple-return .rdl-return-driver .rdl-driver-leg,.red-design-line.is-couple-return .rdl-return-lover .rdl-lover-leg{transform-box:fill-box;transform-origin:50% 0;animation:rdl-couple-legs 7.2s ease-in-out both}
+.red-design-line.is-couple-return .rdl-return-inner{animation:rdl-couple-return-walk 11.6s ease both}
+.red-design-line.is-couple-return .rdl-return-driver{animation:rdl-couple-search-a 11.6s ease both}
+.red-design-line.is-couple-return .rdl-return-lover{animation:rdl-couple-search-b 11.6s ease both}
+.red-design-line.is-couple-return .rdl-return-heart{animation:rdl-couple-heart-break 11.6s ease both}
+.red-design-line.is-couple-return .rdl-return-speech-a{animation:rdl-couple-speech-a 11.6s ease both}
+.red-design-line.is-couple-return .rdl-return-speech-b{animation:rdl-couple-speech-b 11.6s ease both}
+.red-design-line.is-couple-return .rdl-return-mark{animation:rdl-couple-mark-pop 11.6s ease both}
+.red-design-line.is-couple-return .rdl-return-speech-c{animation:rdl-couple-speech-c 11.6s ease both}
+.red-design-line.is-couple-return .rdl-return-paper{animation:rdl-couple-paper-pickup 11.6s ease both}
+.red-design-line.is-couple-return .rdl-return-phone{animation:rdl-couple-phone-call 11.6s ease both}
+.red-design-line.is-couple-return .rdl-return-phone-wave{animation:rdl-couple-phone-wave 11.6s ease both}
+.red-design-line.is-couple-return .rdl-return-driver .rdl-driver-leg,.red-design-line.is-couple-return .rdl-return-lover .rdl-lover-leg{transform-box:fill-box;transform-origin:50% 0;animation:rdl-couple-legs 11.6s ease-in-out both}
 .red-design-line.is-couple-return .rdl-return-driver .rdl-driver-leg-b,.red-design-line.is-couple-return .rdl-return-lover .rdl-lover-leg-b{animation-name:rdl-couple-legs-b}
-@keyframes rdl-couple-return-walk{0%{opacity:0;transform:translateX(78px)}6%{opacity:1}28%{opacity:1;transform:translateX(6px)}33%,76%{opacity:1;transform:translateX(0)}84%{opacity:1;transform:translateX(18px)}96%{opacity:.35;transform:translateX(58px)}100%{opacity:0;transform:translateX(72px)}}
-@keyframes rdl-couple-search-a{0%,33%{transform:rotate(0)}40%{transform:rotate(-6deg) translateY(-1px)}47%{transform:rotate(5deg)}54%{transform:rotate(-4deg) translateY(1px)}61%{transform:rotate(3deg)}68%,76%{transform:rotate(0) translateY(1px)}84%,100%{transform:rotate(4deg) translateY(1px)}}
-@keyframes rdl-couple-search-b{0%,35%{transform:rotate(0)}42%{transform:rotate(6deg) translateY(-1px)}49%{transform:rotate(-5deg)}56%{transform:rotate(4deg) translateY(1px)}63%{transform:rotate(-3deg)}70%,78%{transform:rotate(0) translateY(1px)}86%,100%{transform:rotate(4deg) translateY(1px)}}
-@keyframes rdl-couple-heart-break{0%,34%{opacity:1;transform:scale(1)}42%{opacity:1;transform:scale(1.35) rotate(-8deg)}50%,100%{opacity:0;transform:scale(.6) translateY(3px)}}
-@keyframes rdl-couple-speech-a{0%,36%{opacity:0;transform:translateX(-50%) translateY(2px) scale(.85)}42%,58%{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}64%,100%{opacity:0;transform:translateX(-50%) translateY(-2px) scale(.92)}}
-@keyframes rdl-couple-speech-b{0%,62%{opacity:0;transform:translateX(-50%) translateY(2px) scale(.85)}68%,84%{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}90%,100%{opacity:0;transform:translateX(-50%) translateY(-2px) scale(.92)}}
-@keyframes rdl-couple-mark-pop{0%,36%{opacity:0;transform:scale(.5) rotate(-8deg)}42%{opacity:1;transform:scale(1.25) rotate(4deg)}48%,76%{opacity:1;transform:scale(1) rotate(0)}84%,100%{opacity:0;transform:scale(.7)}}
-@keyframes rdl-couple-legs{0%{transform:rotate(-13deg)}4%{transform:rotate(13deg)}8%{transform:rotate(-13deg)}12%{transform:rotate(13deg)}16%{transform:rotate(-13deg)}20%{transform:rotate(13deg)}24%{transform:rotate(-13deg)}28%,76%{transform:rotate(0)}80%{transform:rotate(13deg)}84%{transform:rotate(-13deg)}88%{transform:rotate(13deg)}92%{transform:rotate(-13deg)}96%,100%{transform:rotate(0)}}
-@keyframes rdl-couple-legs-b{0%{transform:rotate(13deg)}4%{transform:rotate(-13deg)}8%{transform:rotate(13deg)}12%{transform:rotate(-13deg)}16%{transform:rotate(13deg)}20%{transform:rotate(-13deg)}24%{transform:rotate(13deg)}28%,76%{transform:rotate(0)}80%{transform:rotate(-13deg)}84%{transform:rotate(13deg)}88%{transform:rotate(-13deg)}92%{transform:rotate(13deg)}96%,100%{transform:rotate(0)}}
-@media(prefers-reduced-motion:reduce){.red-design-line.is-couple-return .rdl-return-inner,.red-design-line.is-couple-return .rdl-return-driver,.red-design-line.is-couple-return .rdl-return-lover,.red-design-line.is-couple-return .rdl-return-heart,.red-design-line.is-couple-return .rdl-return-mark,.red-design-line.is-couple-return .rdl-return-driver .rdl-driver-leg,.red-design-line.is-couple-return .rdl-return-lover .rdl-lover-leg{animation:none}.red-design-line.is-couple-return .rdl-return-speech-a{animation:none;opacity:1;transform:translateX(-50%)}.red-design-line.is-couple-return .rdl-return-speech-b{animation:none;opacity:0}.red-design-line.is-couple-return .rdl-return-mark{opacity:1}}
+@keyframes rdl-couple-return-walk{0%{opacity:0;transform:translateX(78px)}4%{opacity:1}17%{opacity:1;transform:translateX(5px)}20%,84%{opacity:1;transform:translateX(0)}90%{opacity:1;transform:translateX(24px)}97%{opacity:.35;transform:translateX(60px)}100%{opacity:0;transform:translateX(74px)}}
+@keyframes rdl-couple-search-a{0%,20%{transform:rotate(0)}25%{transform:rotate(-7deg) translateY(-1px)}30%{transform:rotate(6deg)}35%{transform:rotate(-5deg) translateY(1px)}40%{transform:rotate(4deg)}45%,49%{transform:rotate(0) translateY(1px)}54%{transform:rotate(17deg) translate(2px,2.5px)}58%{transform:rotate(19deg) translate(2.5px,3px)}63%{transform:rotate(2deg) translateY(0)}68%,82%{transform:rotate(-3deg) translateY(.5px)}88%,100%{transform:rotate(5deg) translateY(1px)}}
+@keyframes rdl-couple-search-b{0%,21%{transform:rotate(0)}26%{transform:rotate(7deg) translateY(-1px)}31%{transform:rotate(-6deg)}36%{transform:rotate(5deg) translateY(1px)}41%{transform:rotate(-4deg)}46%,60%{transform:rotate(0) translateY(1px)}66%,82%{transform:rotate(3deg) translateY(1px)}88%,100%{transform:rotate(5deg) translateY(1px)}}
+@keyframes rdl-couple-heart-break{0%,21%{opacity:1;transform:scale(1)}27%{opacity:1;transform:scale(1.35) rotate(-8deg)}34%,100%{opacity:0;transform:scale(.6) translateY(3px)}}
+@keyframes rdl-couple-speech-a{0%,22%{opacity:0;transform:translateX(-50%) translateY(2px) scale(.85)}26%,36%{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}40%,100%{opacity:0;transform:translateX(-50%) translateY(-2px) scale(.92)}}
+@keyframes rdl-couple-speech-b{0%,39%{opacity:0;transform:translateX(-50%) translateY(2px) scale(.85)}43%,50%{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}54%,100%{opacity:0;transform:translateX(-50%) translateY(-2px) scale(.92)}}
+@keyframes rdl-couple-speech-c{0%,64%{opacity:0;transform:translateX(-50%) translateY(2px) scale(.85)}68%,81%{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}85%,100%{opacity:0;transform:translateX(-50%) translateY(-2px) scale(.92)}}
+@keyframes rdl-couple-paper-pickup{0%,17%{opacity:0;transform:translate(0,0) rotate(-9deg)}21%,53%{opacity:1;transform:translate(0,0) rotate(-9deg)}58%{opacity:1;transform:translate(-1px,-2px) rotate(-4deg)}63%,84%{opacity:1;transform:translate(-3px,-7px) rotate(-6deg)}88%,100%{opacity:1;transform:translate(-3px,-6px) rotate(-6deg)}}
+@keyframes rdl-couple-phone-call{0%,61%{opacity:0;transform:translate(2px,3px) rotate(18deg) scale(.8)}65%,82%{opacity:1;transform:translate(0,0) rotate(-12deg) scale(1)}86%,100%{opacity:0;transform:translate(1px,2px) rotate(10deg) scale(.85)}}
+@keyframes rdl-couple-phone-wave{0%,65%{opacity:0;transform:scale(.7)}69%{opacity:1;transform:scale(1.15)}73%{opacity:.25;transform:scale(.9)}77%{opacity:1;transform:scale(1.15)}81%,100%{opacity:0;transform:scale(.8)}}
+@keyframes rdl-couple-mark-pop{0%,22%{opacity:0;transform:scale(.5) rotate(-8deg)}26%{opacity:1;transform:scale(1.25) rotate(4deg)}30%,50%{opacity:1;transform:scale(1) rotate(0)}55%,100%{opacity:0;transform:scale(.7)}}
+@keyframes rdl-couple-legs{0%{transform:rotate(-13deg)}3%{transform:rotate(13deg)}6%{transform:rotate(-13deg)}9%{transform:rotate(13deg)}12%{transform:rotate(-13deg)}15%{transform:rotate(13deg)}18%{transform:rotate(-13deg)}20%,84%{transform:rotate(0)}87%{transform:rotate(13deg)}90%{transform:rotate(-13deg)}93%{transform:rotate(13deg)}96%{transform:rotate(-13deg)}99%,100%{transform:rotate(0)}}
+@keyframes rdl-couple-legs-b{0%{transform:rotate(13deg)}3%{transform:rotate(-13deg)}6%{transform:rotate(13deg)}9%{transform:rotate(-13deg)}12%{transform:rotate(13deg)}15%{transform:rotate(-13deg)}18%{transform:rotate(13deg)}20%,84%{transform:rotate(0)}87%{transform:rotate(-13deg)}90%{transform:rotate(13deg)}93%{transform:rotate(-13deg)}96%{transform:rotate(13deg)}99%,100%{transform:rotate(0)}}
+@media(prefers-reduced-motion:reduce){.red-design-line.is-couple-return .rdl-return-inner,.red-design-line.is-couple-return .rdl-return-driver,.red-design-line.is-couple-return .rdl-return-lover,.red-design-line.is-couple-return .rdl-return-heart,.red-design-line.is-couple-return .rdl-return-mark,.red-design-line.is-couple-return .rdl-return-driver .rdl-driver-leg,.red-design-line.is-couple-return .rdl-return-lover .rdl-lover-leg{animation:none}.red-design-line.is-couple-return .rdl-return-speech-a{animation:none;opacity:1;transform:translateX(-50%)}.red-design-line.is-couple-return .rdl-return-speech-b,.red-design-line.is-couple-return .rdl-return-speech-c{animation:none;opacity:0}.red-design-line.is-couple-return .rdl-return-paper{animation:none;opacity:1;transform:translate(-3px,-7px) rotate(-6deg)}.red-design-line.is-couple-return .rdl-return-phone{animation:none;opacity:1}.red-design-line.is-couple-return .rdl-return-phone-wave{animation:none;opacity:0}.red-design-line.is-couple-return .rdl-return-mark{opacity:1}}
 @media(max-width:360px){.red-design-line .rdl-road137-bays{width:270px;grid-template-columns:repeat(5,54px)}.red-design-line .rdl-road137-cell{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.red-design-line.is-benz-driver-exit .rdl-benz-door,.red-design-line.is-benz-driver-exit .rdl-benz-driver,.red-design-line.is-benz-driver-exit .rdl-benz-lover,.red-design-line.is-benz-driver-exit .rdl-benz-heart,.red-design-line.is-benz-driver-exit .rdl-driver-leg,.red-design-line.is-benz-driver-exit .rdl-lover-leg{animation:none}.red-design-line .rdl-road137,.red-design-line .rdl-road137-cell{transition:none}.red-design-line:not(.is-towing) .rdl-benz{transition:none}.red-design-line.is-benz-roaming .rdl-benz-wheel{animation:none}}
 </style>
@@ -9331,7 +9344,7 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
 .red-design-line .rdl-return-lover{left:13px}
 .red-design-line .rdl-return-driver svg,.red-design-line .rdl-return-lover svg{transform:scaleX(1)}
 .red-design-line .rdl-return-mark{left:5px}
-@keyframes rdl-couple-return-walk{0%{opacity:0;transform:translateX(-78px)}6%{opacity:1}28%{opacity:1;transform:translateX(-6px)}33%,76%{opacity:1;transform:translateX(0)}84%{opacity:1;transform:translateX(-18px)}96%{opacity:.35;transform:translateX(-58px)}100%{opacity:0;transform:translateX(-72px)}}
+@keyframes rdl-couple-return-walk{0%{opacity:0;transform:translateX(-78px)}4%{opacity:1}17%{opacity:1;transform:translateX(-5px)}20%,84%{opacity:1;transform:translateX(0)}90%{opacity:1;transform:translateX(-24px)}97%{opacity:.35;transform:translateX(-60px)}100%{opacity:0;transform:translateX(-74px)}}
 @media(prefers-reduced-motion:reduce){.red-design-line .rdl-car{left:calc(100% - 50px)!important}.red-design-line .rdl-car>svg,.red-design-line .rdl-officer svg,.red-design-line .rdl-officer2 svg{animation:none!important}.red-design-line .rdl-car.is-enforcing .rdl-officer{transform:translateX(-34px)}.red-design-line .rdl-car.is-enforcing .rdl-officer2{transform:translateX(-48px)}.red-design-line.is-benz-ticketed .rdl-benz-ticket{transform:rotate(-8deg)}}
 </style>
 <style id="search-sheet-style">
@@ -10084,8 +10097,8 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
   }
 
   // 견인 후 연인 복귀: 볼일 보러 나갔던 운전자와 연인이 돌아왔는데 차가 없어 빈 구획 앞에서
-  // 황당하고 난처해한다 (두리번거리기, '어? 차가 없어…!'→'어디 갔지? ㅜㅜ', ?! 표시, 하트 사라짐). (2027-01-02)
-  var COUPLE_RETURN_MS=7200;
+  // 황당하고 난처해한 뒤, 남자가 바닥 종이를 집어들고 전화하고 둘이 사라진다. (2027-01-02)
+  var COUPLE_RETURN_MS=11600;
   var coupleReturnTimer=null;
   var returnCouple=null;
   function buildReturnCouple(){
@@ -10101,13 +10114,25 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
     var speechB=document.createElement('span');
     speechB.className='rdl-return-speech rdl-return-speech-b';
     speechB.textContent='어디 갔지? ㅜㅜ';
+    var speechC=document.createElement('span');
+    speechC.className='rdl-return-speech rdl-return-speech-c';
+    speechC.textContent='여보세요… 차가 없어요';
+    var paper=document.createElement('span');
+    paper.className='rdl-return-paper';
+    paper.textContent='견인';
+    var phone=document.createElement('span');
+    phone.className='rdl-return-phone';
+    phone.textContent='📱';
+    var phoneWave=document.createElement('span');
+    phoneWave.className='rdl-return-phone-wave';
+    phoneWave.textContent=')))';
     var mark=document.createElement('span');
     mark.className='rdl-return-mark';
     mark.textContent='?!';
     var heart=document.createElement('span');
     heart.className='rdl-return-heart';
     heart.textContent='♥';
-    inner.appendChild(speechA); inner.appendChild(speechB); inner.appendChild(mark); inner.appendChild(heart);
+    inner.appendChild(speechA); inner.appendChild(speechB); inner.appendChild(speechC); inner.appendChild(paper); inner.appendChild(phone); inner.appendChild(phoneWave); inner.appendChild(mark); inner.appendChild(heart);
     var driverSrc=benz?benz.querySelector('.rdl-benz-driver'):null;
     var loverSrc=benz?benz.querySelector('.rdl-benz-lover'):null;
     if(driverSrc){ var d=driverSrc.cloneNode(true); d.className='rdl-return-driver'; inner.appendChild(d); }
@@ -10119,9 +10144,10 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
   function showCoupleReturn(done){
     var el=buildReturnCouple();
     var bayCenterX=Math.round(line.clientWidth/2+(benzBayIdx-2)*benzBayCellW());
+    bayCenterX=Math.max(44,Math.min(line.clientWidth-44,bayCenterX));   // 끝 구획에서도 종이·전화·말풍선이 잘리지 않게
     el.style.left=bayCenterX+'px';
     var speeches=el.querySelectorAll('.rdl-return-speech');
-    for(var i=0;i<speeches.length;i++) speeches[i].style.left=(benzBayIdx===0?'62%':(benzBayIdx===BENZ_BAYS.length-1?'38%':'50%'));
+    for(var i=0;i<speeches.length;i++) speeches[i].style.left=(benzBayIdx===0?'78%':(benzBayIdx===BENZ_BAYS.length-1?'22%':'50%'));
     line.classList.remove('is-couple-return');
     void line.offsetWidth;
     line.classList.add('is-couple-return');
