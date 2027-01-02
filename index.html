@@ -4042,13 +4042,12 @@ button{min-height:40px}
   #banner-mapframe{height:260px;border-radius:17px;border:1px solid #CBD5E1;background:#E8EEF3}
   #map-frame::before,#map-frame::after,#banner-mapframe::before,#banner-mapframe::after{display:none}
   .map-preview{position:absolute;inset:0;display:block;overflow:hidden}
-  .map-preview-frame{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
-  .map-preview-pin{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-38px 0 0 -17px;border-radius:50% 50% 50% 6px;transform:rotate(-45deg);background:#DC2626;border:3px solid #FFFFFF;box-shadow:0 6px 14px -4px rgba(220,38,38,.75);z-index:2}
+  .map-preview-frame{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:auto;touch-action:pan-x pan-y pinch-zoom}
+  .map-preview-pin{pointer-events:none;position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-38px 0 0 -17px;border-radius:50% 50% 50% 6px;transform:rotate(-45deg);background:#DC2626;border:3px solid #FFFFFF;box-shadow:0 6px 14px -4px rgba(220,38,38,.75);z-index:2}
   .map-preview-pin::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:#FFFFFF}
-  .map-preview-bar{position:absolute;left:8px;right:8px;bottom:8px;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:8px}
-  .map-preview-place{max-width:58%;padding:7px 11px;border-radius:999px;background:rgba(255,255,255,.94);color:#0F172A;font-size:13px;font-weight:900;line-height:1.25;box-shadow:0 4px 12px -6px rgba(15,23,42,.55);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .map-preview-open{flex:0 0 auto;padding:8px 13px;border-radius:999px;background:#FEE500;color:#191919;font-size:13px;font-weight:900;box-shadow:0 4px 12px -6px rgba(15,23,42,.55);white-space:nowrap}
-  .map-preview-attr{position:absolute;top:6px;left:8px;z-index:3;padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.82);color:#475569;font-size:9.5px;font-weight:700}
+  .map-preview-bar{pointer-events:none;position:absolute;left:8px;right:8px;bottom:8px;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .map-preview-place{max-width:92%;padding:7px 11px;border-radius:999px;background:rgba(255,255,255,.94);color:#0F172A;font-size:13px;font-weight:900;line-height:1.25;box-shadow:0 4px 12px -6px rgba(15,23,42,.55);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .map-preview-attr{pointer-events:none;position:absolute;top:6px;left:8px;z-index:3;padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.82);color:#475569;font-size:9.5px;font-weight:700}
   @media(prefers-color-scheme:dark){.kakao-map-panel{background:linear-gradient(145deg,#3A3205,#17263F);border-color:#8A7300;color:#FFF7CC}.kakao-map-inner{background:rgba(15,23,42,.88)}.kakao-map-place{color:#E2E8F0}.kakao-map-title{color:#FEE500}}
 </style>
 <style id="zl-design-v100">
@@ -4144,7 +4143,7 @@ button{min-height:40px}
 .banner-close-bottom,.search-sheet-close,.worker-sheet-close-bottom,.zl-modal-stage .zl-mclose{background:var(--btn-rose);box-shadow:var(--btn-shadow)}
 .banner-home{background:var(--btn-pale)!important;color:#40536B!important;border:1px solid #D8E0E7!important;box-shadow:0 2px 7px -4px rgba(51,71,94,.35)!important}
 .banner-close,.banner-zoom-close{border-radius:var(--btn-r)!important}
-.map-link,.map-link-primary,.kakao-map-open,.map-preview-open{background:var(--btn-amber)!important;color:#4A3D1E!important;border-color:#D8BE78!important;box-shadow:0 3px 9px -5px rgba(122,96,40,.55)!important}
+.map-link,.map-link-primary,.kakao-map-open{background:var(--btn-amber)!important;color:#4A3D1E!important;border-color:#D8BE78!important;box-shadow:0 3px 9px -5px rgba(122,96,40,.55)!important}
 .photo-link{background:var(--btn-terra)!important;color:#fff!important;border-color:transparent!important;box-shadow:var(--btn-shadow)!important;text-shadow:none!important}
 #photo-skyview,.photo-link.sky,.photo-link.alt{background:var(--btn-peri)!important}
 .zone-map-btn,.zone-item .zone-map-btn,.map-fill-btn{background:var(--btn-blue)!important;color:#fff!important;border-color:transparent!important;box-shadow:var(--btn-shadow)!important}
@@ -4786,7 +4785,7 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
       <div class="banner-photo-wrap" id="banner-photo-wrap" role="button" tabindex="0" aria-label="현장사진 확대 보기"><img class="banner-photo" id="banner-photo" alt="현수막 현장사진"><span class="banner-photo-zoom">🔍 사진 확대</span></div>
       <button type="button" class="banner-done-btn" id="banner-done-btn"><span class="banner-btn-ico" aria-hidden="true">✅</span>게첩완료</button>
       <div class="banner-done-hint">게첩이 완료되면 버튼을 누르세요</div>
-      <a class="banner-mapframe kakao-map-panel" id="banner-mapframe" href="https://map.kakao.com/" target="_blank" rel="noopener noreferrer" aria-label="카카오맵에서 현수막 위치 크게 보기"><span class="map-preview" aria-hidden="true"><iframe class="map-preview-frame" id="banner-map-preview-frame" title="현수막 위치 지도" loading="lazy" tabindex="-1"></iframe><span class="map-preview-pin"></span><span class="map-preview-attr">© OpenStreetMap</span><span class="map-preview-bar"><span class="map-preview-place" id="banner-map-place">현수막 게첩 위치</span><span class="map-preview-open">카카오맵 크게 보기 ↗</span></span></span></a>
+      <div class="banner-mapframe kakao-map-panel" id="banner-mapframe"><span class="map-preview"><iframe class="map-preview-frame" id="banner-map-preview-frame" title="현수막 위치 지도" loading="lazy"></iframe><span class="map-preview-pin"></span><span class="map-preview-attr">© OpenStreetMap</span><span class="map-preview-bar"><span class="map-preview-place" id="banner-map-place">현수막 게첩 위치</span></span></span></div>
       <div class="banner-match"><div class="banner-match-top"><span class="banner-match-label">📷 기존사진 위치와 카카오 스카이뷰 일치율</span><span class="banner-match-pct" id="banner-match-pct">-</span></div><div class="banner-match-track"><div class="banner-match-fill" id="banner-match-fill" style="width:0%"></div></div><div class="banner-match-note" id="banner-match-note"></div></div>
       <div class="banner-actions"><a class="alt" id="banner-sat" href="#" target="_blank" rel="noopener noreferrer"><span class="banner-btn-ico" aria-hidden="true">🛰️</span>카카오 스카이뷰</a><a class="road" id="banner-road" href="#" target="_blank" rel="noopener noreferrer"><span class="banner-btn-ico" aria-hidden="true">📷</span>로드뷰</a></div><div class="banner-actions banner-actions-sub"><button type="button" class="banner-close-bottom" id="banner-close-bottom">✕ 닫기</button></div>
     </div>
@@ -4865,7 +4864,7 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
         <div class="map-loc" id="map-loc">필운대로</div>
       </div>
         <div class="map-links" id="map-links">
-          <a class="map-link map-link-primary" id="map-generic" href="https://map.kakao.com/" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 열기</a>
+          <a class="map-link map-link-primary" id="map-generic" href="https://map.kakao.com/" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
           <a class="map-link map-link-primary" data-zroute="2" href="https://map.kakao.com/link/to/2-4%20%EA%B5%AC%EA%B0%84,37.579970,126.968715" target="_blank" rel="noopener noreferrer"><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
           <a class="map-link map-link-primary" data-zroute="106" href="https://map.kakao.com/link/to/9-9%20%EA%B5%AC%EA%B0%84,37.583732,126.985155" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
           <a class="map-link map-link-primary" data-zroute="0" href="https://map.kakao.com/link/to/1-4%20%EA%B5%AC%EA%B0%84,37.585782,126.971649" target="_blank" rel="noopener noreferrer" hidden><span class="ml-ico" aria-hidden="true">🧭</span>카카오맵 길찾기</a>
@@ -4960,7 +4959,7 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
             <a class="photo-link" id="photo-roadview" href="https://map.kakao.com/link/roadview/37.579970,126.968715" target="_blank" rel="noopener noreferrer">📷 실제 사진(로드뷰)</a>
           </div>
         </div>
-      <a id="map-frame" class="map-frame kakao-map-panel" href="https://map.kakao.com/link/map/2-4%20%EA%B5%AC%EA%B0%84,37.579970,126.968715" target="_blank" rel="noopener noreferrer" aria-label="카카오맵에서 선택한 구간·구획 위치 크게 보기"><span class="map-preview" aria-hidden="true"><iframe class="map-preview-frame" id="map-preview-frame" title="선택 위치 지도" loading="lazy" tabindex="-1" src="https://www.openstreetmap.org/export/embed.html?bbox=126.966515%2C37.578570%2C126.970915%2C37.581370&amp;layer=mapnik&amp;marker=37.579970%2C126.968715"></iframe><span class="map-preview-pin"></span><span class="map-preview-attr">© OpenStreetMap</span><span class="map-preview-bar"><span class="map-preview-place" id="map-frame-place">2-4 구간 · 필운대로</span><span class="map-preview-open">카카오맵 크게 보기 ↗</span></span></span></a>
+      <div id="map-frame" class="map-frame kakao-map-panel"><span class="map-preview"><iframe class="map-preview-frame" id="map-preview-frame" title="선택 위치 지도" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=126.966515%2C37.578570%2C126.970915%2C37.581370&amp;layer=mapnik&amp;marker=37.579970%2C126.968715"></iframe><span class="map-preview-pin"></span><span class="map-preview-attr">© OpenStreetMap</span><span class="map-preview-bar"><span class="map-preview-place" id="map-frame-place">2-4 구간 · 필운대로</span></span></span></div>
       <div id="map-zone-layout" class="map-zone-layout" hidden></div>
     </div>
     <div class="card" id="zone-list-card">
@@ -6634,7 +6633,7 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
   }
 
 
-  // 박스 안에 실제 지도를 깔아 선택 위치를 바로 보여준다 (누르면 카카오맵 크게 열림)
+  // 박스 안에 실제 지도를 깔아 선택 위치를 바로 보여준다 (지도 조작은 박스 안에서만)
   function renderMapPreview(lat, lng) {
     const frame = document.getElementById('map-preview-frame');
     if (!frame || !isFinite(lat) || !isFinite(lng)) return;
@@ -6646,16 +6645,11 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
     if (frame.getAttribute('src') !== src) frame.setAttribute('src', src);
   }
 
-  function kakaoPanelUrl(lat, lng, label) {
-    return window.KakaoMapLinks.map(lat, lng, label || '선택 위치');
-  }
-
   function applyMapTarget(t, scroll) {
     if (!t || !isFinite(t.lat) || !isFinite(t.lng)) return;
     mapSel = t;
     etaSetDest(t);
     const lat = to6(t.lat), lng = to6(t.lng);
-    mapFrameEl.href = kakaoPanelUrl(lat, lng, t.name || t.loc || '선택 위치');
     const mapFramePlaceEl = document.getElementById('map-frame-place');
     if (mapFramePlaceEl) mapFramePlaceEl.textContent = [t.name, t.loc].filter(Boolean).join(' · ');
     renderMapPreview(t.lat, t.lng);
@@ -9505,7 +9499,6 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
     document.getElementById('banner-photo').src='banner/'+String(b[0]).padStart(2,'0')+'.svg';
     // 좌표 기반 링크: 주소 검색으로 열면 주소 중심점으로 어긋나므로, 게첩 위치 좌표로 직접 연다.
     var lat=b[3], lng=b[4];
-    document.getElementById('banner-mapframe').href=window.KakaoMapLinks.map(lat,lng,b[1]+(b[2]?' '+b[2]:''));
     document.getElementById('banner-map-place').textContent=b[1]+(b[2]?' · '+b[2]:'');
     var bmf=document.getElementById('banner-map-preview-frame'); if(bmf){ var bdLng=0.0022,bdLat=0.0014; var bsrc='https://www.openstreetmap.org/export/embed.html?bbox='+(lng-bdLng).toFixed(6)+'%2C'+(lat-bdLat).toFixed(6)+'%2C'+(lng+bdLng).toFixed(6)+'%2C'+(lat+bdLat).toFixed(6)+'&layer=mapnik&marker='+lat.toFixed(6)+'%2C'+lng.toFixed(6); if(bmf.getAttribute('src')!==bsrc) bmf.setAttribute('src',bsrc); }
     document.getElementById('banner-road').href=window.KakaoMapLinks.roadview(lat,lng);
