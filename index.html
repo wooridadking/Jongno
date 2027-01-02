@@ -4162,6 +4162,17 @@ button{min-height:40px}
 .top-search-grid .quick-bay-in,.top-search-grid .quick-bay-in::placeholder{animation:none}
 }
 </style>
+
+<style id="example-beside-title">
+/* 예시를 제목 오른쪽·옆에 표시 */
+.top-search-grid .worker-search-label{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;white-space:nowrap}
+.top-search-grid .search-example{flex:0 0 auto;font-size:11px;font-weight:700;color:#64748B;letter-spacing:0}
+.top-search-grid .quick-bay-head{justify-content:flex-start;gap:6px;flex-wrap:nowrap;white-space:nowrap}
+.top-search-grid .quick-bay-hint{display:inline-flex;font-size:10.5px;padding:1px 6px}
+@media(prefers-color-scheme:dark){
+.top-search-grid .search-example{color:#94A3B8}
+}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -4196,9 +4207,9 @@ button{min-height:40px}
     <div class="top-search-card">
       <div class="top-search-grid">
         <div class="worker-search" id="worker-search">
-          <div class="worker-search-label" id="worker-search-label">[근무자 찾기]</div>
+          <div class="worker-search-label" id="worker-search-label"><span>[근무자 찾기]</span><span class="search-example">예: 홍길동</span></div>
           <form class="worker-search-row" id="worker-search-form" role="search" autocomplete="off" aria-labelledby="worker-search-label">
-            <input class="worker-search-input" id="worker-search-input" type="search" placeholder="근무자명 입력 (예: 홍길동)" aria-label="근무자명 입력" enterkeyhint="search">
+            <input class="worker-search-input" id="worker-search-input" type="search" placeholder="근무자명 입력" aria-label="근무자명 입력" enterkeyhint="search">
             <button type="submit" class="worker-search-btn">찾기</button>
           </form>
         </div>
