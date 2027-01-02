@@ -4144,6 +4144,24 @@ button{min-height:40px}
 .duty-pv-must .patrol-item.is-done{color:var(--quiet)}
 @media(prefers-color-scheme:dark){.duty-pv-must{color:#F87171}.duty-pv-must .patrol-item{color:#F87171}.duty-pv-must .patrol-item.is-done{color:var(--quiet)}}
 </style>
+
+<style id="quick-bay-wider-blink">
+/* 구간·구획 찾아가기를 근무자 찾기보다 조금 넓게 + 구간·구획 숫자 깜박임 */
+.top-search-grid{grid-template-columns:minmax(0,.89fr) minmax(0,1.11fr)}
+@keyframes qb-num-blink{0%,100%{color:#0F172A}50%{color:rgba(15,23,42,.18)}}
+@keyframes qb-ph-blink{0%,100%{color:#526F8F;opacity:1}50%{color:#526F8F;opacity:.15}}
+.top-search-grid .quick-bay-in{animation:qb-num-blink 1.8s ease-in-out infinite}
+.top-search-grid .quick-bay-in::placeholder{animation:qb-ph-blink 1.8s ease-in-out infinite}
+.top-search-grid .quick-bay-in:focus{animation:none}
+.top-search-grid .quick-bay-in:focus::placeholder{animation:none;opacity:.35}
+@media(prefers-color-scheme:dark){
+@keyframes qb-num-blink{0%,100%{color:#F8FAFC}50%{color:rgba(248,250,252,.18)}}
+@keyframes qb-ph-blink{0%,100%{color:#A9C6E2;opacity:1}50%{color:#A9C6E2;opacity:.15}}
+}
+@media(prefers-reduced-motion:reduce){
+.top-search-grid .quick-bay-in,.top-search-grid .quick-bay-in::placeholder{animation:none}
+}
+</style>
 </head>
 <body>
 <div class="wrap">
