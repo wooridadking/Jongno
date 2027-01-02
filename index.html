@@ -4320,7 +4320,7 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
 }
 </style>
 <style id="bell-request-drop">
-/* 종 흔들림 → 특정 시점(가장 크게 기우는 순간)에 단속요청을 떨어뜨리고, 차량에 닿으면 접수, 30초 뒤 단속중 (2027-01-02) */
+/* 종 흔들림 → 특정 시점(가장 크게 기우는 순간)에 단속요청을 떨어뜨리고, 차량에 닿으면 접수, 접수 3초 뒤 부정차량 출현·도착하면 단속중 (2027-01-02) */
 .bell-drop-chip{position:fixed;left:0;top:0;z-index:1200;pointer-events:none;padding:0 4px;border-radius:999px;background:rgba(11,18,32,.9);border:1px solid #D4AF37;color:#FFD700;font-family:'Pretendard',-apple-system,'Malgun Gothic',sans-serif;font-size:7px;font-weight:900;letter-spacing:.02em;line-height:1.45;white-space:nowrap;opacity:0;box-shadow:0 2px 6px -2px rgba(212,175,55,.8),inset 0 1px 0 rgba(255,255,255,.8);will-change:transform,opacity}
 .bell-drop-chip::after{content:"";position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);border:3px solid transparent;border-top:4px solid #D4AF37;border-bottom:0}
 /* 단속요청은 미세한 전파로 표시한다 (2027-01-02)
@@ -4334,7 +4334,7 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
 .bell-radio .br-car-ring{fill:none;stroke:#FBBF24;stroke-width:.9}
 .red-design-line[data-bell-request="dropping"] .rdl-request,.red-design-line[data-bell-request="received"] .rdl-request,.red-design-line[data-bell-request="done"] .rdl-request{opacity:0!important}
 /* 무선전파 1번에 단속 1번: 차량은 평소 순찰 주행만 하고, 단속 정지·카메라·단속중은
-   종 신호를 접수한 뒤 30초가 지나 한 번만(is-enforcing) 일어난다. */
+   종 신호를 접수한 뒤 3초 뒤 부정차량이 나타나고, 그 앞에 도착하면 한 번만(is-enforcing) 일어난다. */
 .red-design-line .rdl-car{animation:rdl-patrol-drive 29s linear infinite!important}
 @keyframes rdl-patrol-drive{0%{left:-46px}82%{left:100%}100%{left:100%}}
 .red-design-line .rdl-car svg{animation:rdl-patrol-bob 1.6s ease-in-out infinite!important}
@@ -9564,7 +9564,7 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
 (function(){
   // 종이 흔들거리다 가장 크게 기우는 특정 시점에 무선 신호 패킷 1개를 보낸다.
   // 신호가 순찰차에 닿을 때만 차량에 '접수' 문구가 표시되고,
-  // 접수 후 30초에 단속한다: 그 직전에 부정주차 벤츠가 출현해 단속차량이 그 앞까지 가고, 30초에 멈춰 단속 1번 후 지나간다.
+  // 접수하면 3초 뒤에 부정주차 벤츠가 나타나고, 단속차량이 거기 도착하면 멈춰 단속중을 띄운 뒤 지나간다.
   // 다음 무선 신호는 그 단속이 끝난 뒤에만 다시 보낸다. (무선전파 1번 = 단속 1번)
   // 단속정보는 저장하지 않는다: 예전에 저장된 정보는 지우고, 새로고침하면 처음부터 종 요청을 기다린다.
   var bell=document.querySelector('.bell-mark');
@@ -9572,7 +9572,7 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
   var car=line?line.querySelector('.rdl-car'):null;
   var benz=line?line.querySelector('.rdl-benz'):null;
   if(!bell||!line||!car) return;
-  var COMPLETE_AFTER=30*1000;      // 접수 후 30초에 단속 (벤츠 출현·접근은 그 직전부터)
+  var BENZ_APPEAR_AFTER=3*1000;    // 접수 후 3초 뒤에 부정차량(벤츠) 출현
   var DONE_SHOW=5000;              // 단속 1번을 보여주는 시간 (정지·카메라·단속중)
   var BENZ_APPROACH=2200;          // 벤츠 출현 후 단속차량이 그 앞까지 가는 시간
   var BENZ_EXIT=1200;              // 단속차량이 이미 벤츠 자리를 지난 경우 빠져나가는 시간
@@ -9646,7 +9646,7 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
     setState('benz');
   }
 
-  // 접수 후 30초 단속 시점에 맞춰 벤츠 장면을 시작한다.
+  // 접수 후 3초 뒤 벤츠 장면을 시작한다.
   function watch(){
     if(watchTimer) clearInterval(watchTimer);
     watchTimer=setInterval(check,200);
@@ -9656,9 +9656,9 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
     var s=state;
     if(!s){ if(watchTimer) clearInterval(watchTimer); return; }
     var now=Date.now();
-    // 접수 후 30초에 단속하도록, 접근 시간만큼 먼저 벤츠 장면을 시작한다.
+    // 접수 후 3초 뒤 부정차량이 나타나게 벤츠 장면을 시작한다. 도착하면 아래에서 단속중이 뜬다.
     // 안 보이면 보일 때까지 기다리므로, 보지 못한 단속이 지나가 버리지 않는다.
-    if(!s.sceneStartedAt && now-s.receivedAt>=COMPLETE_AFTER-BENZ_APPROACH &&
+    if(!s.sceneStartedAt && now-s.receivedAt>=BENZ_APPEAR_AFTER &&
        document.visibilityState==='visible' && carReady()){
       startBenzScene(now);
     }
