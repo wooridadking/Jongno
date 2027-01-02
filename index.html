@@ -6101,7 +6101,7 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
   let etaArrivalAt = 0;      // 도착 예정 시각(ms)
   let etaSeq = 0;
   let etaWatchId = null;     // watchPosition id (실시간 위치 추적)
-  let etaLastCalcAt = 0, etaLastCalcPos = null, etaCalcBusy = false, etaCalcQueued = false;
+  let etaLastCalcAt = 0, etaLastCalcPos = null, etaCalcBusy = false, etaCalcQueued = false, etaCalcTimer = null, etaLocateAt = 0;
   function etaSet(html) { if (mapEtaValueEl) mapEtaValueEl.innerHTML = html; }
   function etaClock(ms) {
     try { return new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(ms)); }
@@ -6122,8 +6122,13 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
     if (!etaDest || !etaPos) return;
     const now = Date.now();
     const movedM = etaLastCalcPos ? etaHaversineKm(etaLastCalcPos, etaPos) * 1000 : 9999;
-    if (!force && now - etaLastCalcAt < 12000 && movedM < 25) return;   // 실시간이되 경로 조회는 12초·25m 간격으로 제한
-    if (!force && now - etaLastCalcAt < 4000) return;
+    if (!force && ((now - etaLastCalcAt < 5000 && movedM < 10) || now - etaLastCalcAt < 2000)) {
+      // 실시간 재계산: 10m 이상 움직이면 바로, 제자리여도 5초마다 다시 계산.
+      // 간격 제한에 걸린 위치 갱신도 버리지 않고, 제한이 풀리는 즉시 현재 위치로 다시 계산한다.
+      const waitMs = Math.max(2000, movedM < 10 ? 5000 : 2000) - (now - etaLastCalcAt);
+      if (!etaCalcTimer) etaCalcTimer = setTimeout(() => { etaCalcTimer = null; etaCalc(false); }, Math.max(50, waitMs + 50));
+      return;
+    }
     if (etaCalcBusy) { etaCalcQueued = true; return; }
     etaCalcBusy = true; etaCalcQueued = false;
     etaLastCalcAt = now; etaLastCalcPos = { lat: etaPos.lat, lng: etaPos.lng };
@@ -6163,14 +6168,16 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
     return true;
   }
   function etaLocate() {
+    if (Date.now() - etaLocateAt < 800) return;   // 창 열기·목적지 설정이 겹쳐도 현재 위치 확인은 한 번만
+    etaLocateAt = Date.now();
     if (!etaStartWatch()) return;
     if (!etaPos) etaSet('현재위치 확인 중…');
-    navigator.geolocation.getCurrentPosition(etaOnPos, () => { if (!etaPos) etaSet('위치 허용 필요'); },
-      { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 });
+    navigator.geolocation.getCurrentPosition(pos => { etaOnPos(pos); etaCalc(true); }, () => { if (!etaPos) etaSet('위치 허용 필요'); },
+      { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 });   // 캐시 없는 현재 위치로 즉시 재계산
     if (etaPos) etaCalc(true);
   }
   if (mapEtaEl) mapEtaEl.addEventListener('click', etaLocate);
-  setInterval(etaRender, 5000);
+  setInterval(etaRender, 1000);   // 남은 시간을 1초마다 실시간으로 다시 표시
   if (navigator.permissions && navigator.permissions.query) {
     navigator.permissions.query({ name: 'geolocation' }).then(st => {
       if (st.state === 'granted') etaStartWatch();   // 이미 허용돼 있으면 실시간 추적 자동 시작
@@ -6181,7 +6188,7 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
     const changed = !etaDest || etaDest.lat !== t.lat || etaDest.lng !== t.lng;
     etaDest = { lat: t.lat, lng: t.lng, name: t.name, loc: t.loc || '' };
     if (changed) { etaArrivalAt = 0; etaLastCalcPos = null; }
-    if (etaPos) { etaStartWatch(); etaCalc(true); }
+    etaLocate();   // 목적지를 정할 때마다 현재 위치를 새로 받아 실시간 추적·재계산 시작
     if (changed && voiceActive) voiceRestart();   // 목적지가 바뀌면 음성안내도 새 목적지로 실시간 재시작
   }
 
@@ -6308,6 +6315,8 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
     }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 });
   }
   if (mapVoiceEl) mapVoiceEl.addEventListener('click', voiceGuide);
+  window.__etaRefreshRealtime = function() { if (etaDest) etaLocate(); };   // 지도 창을 열 때마다 현재 위치 기준 실시간 재설정
+  window.__stopVoiceGuide = voiceStop;   // 닫기 버튼을 누르면 음성안내 자동 종료
   if ('speechSynthesis' in window) speechSynthesis.getVoices();
 
   function to6(v) { return Number(v).toFixed(6); }
@@ -9638,6 +9647,7 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
       body.appendChild(card);
     });
     current=cards;
+    if(ids.indexOf('map-card')>=0&&window.__etaRefreshRealtime) window.__etaRefreshRealtime();   // 지도 창을 열 때마다 현재 위치에서 도착예정시간 실시간 재설정
     if(title) title.textContent=heading||'검색 결과';
     modal.hidden=false;
     modal.classList.add('open');
@@ -9654,6 +9664,7 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
     setTimeout(relayout,400);
   }
   function closeSheet(){
+    if(window.__stopVoiceGuide) window.__stopVoiceGuide();   // 닫기 버튼을 누르면 음성안내 자동 종료
     modal.classList.remove('open');
     modal.hidden=true;
     document.body.classList.remove('search-sheet-open');
