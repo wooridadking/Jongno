@@ -4184,6 +4184,15 @@ button{min-height:40px}
 .top-search-grid .quick-bay-in:focus:not(:placeholder-shown){color:#FCA5A5}
 }
 </style>
+
+<style id="worker-search-title-badge">
+/* 근무자 찾기 제목: 대괄호 대신 찾기 버튼 색과 맞춘 연보라 알약 배지 + 사람 아이콘 */
+.top-search-grid .worker-search-title{display:inline-flex;align-items:center;gap:4px;padding:2px 9px 3px;border:1px solid #C7D2FE;border-radius:999px;background:linear-gradient(180deg,#EEF2FF,#E0E7FF);color:#4338CA;font-size:12.5px;font-weight:900;letter-spacing:-.02em;line-height:1.25;box-shadow:inset 0 1px 0 #FFFFFF,0 2px 6px -3px rgba(79,70,229,.45)}
+.top-search-grid .worker-search-title .worker-search-ico{font-size:12px;line-height:1}
+@media(prefers-color-scheme:dark){
+.top-search-grid .worker-search-title{background:linear-gradient(180deg,rgba(99,102,241,.32),rgba(67,56,202,.30));border-color:rgba(165,180,252,.55);color:#C7D2FE;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 2px 6px -3px rgba(0,0,0,.6)}
+}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -4218,7 +4227,7 @@ button{min-height:40px}
     <div class="top-search-card">
       <div class="top-search-grid">
         <div class="worker-search" id="worker-search">
-          <div class="worker-search-label" id="worker-search-label"><span>[근무자 찾기]</span><span class="search-example">예: 홍길동</span></div>
+          <div class="worker-search-label" id="worker-search-label"><span class="worker-search-title"><span class="worker-search-ico" aria-hidden="true">👤</span>근무자 찾기</span><span class="search-example">예: 홍길동</span></div>
           <form class="worker-search-row" id="worker-search-form" role="search" autocomplete="off" aria-labelledby="worker-search-label">
             <input class="worker-search-input" id="worker-search-input" type="search" placeholder="근무자명 입력" aria-label="근무자명 입력" enterkeyhint="search">
             <button type="submit" class="worker-search-btn">찾기</button>
