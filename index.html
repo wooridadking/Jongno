@@ -4634,6 +4634,24 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
 @media(max-width:380px){.cctv-head .cctv-title{font-size:12.5px}.cctv-head .cctv-status{font-size:10.5px}}
 @media(prefers-reduced-motion:reduce){.cctv-bar-live i{animation:none}}
 </style>
+<style id="top-sketch-layout">
+/* 스케치 구성: 왼쪽 구간·구획 동별찾기/노상·노외주차장 검색 세로 2단, 오른쪽 실시간 도로 CCTV 보기 */
+.jump-row.jump-row-sketch{display:grid!important;grid-template-columns:1.18fr .82fr!important;gap:10px!important;align-items:stretch!important}
+.jump-left{display:grid;grid-template-rows:1fr 1fr;gap:8px;min-width:0}
+.jump-row-sketch .jump-left .jump-zones-btn{min-height:52px!important;font-size:15px!important;padding:7px 4px!important}
+.jump-cctv-btn{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:112px;padding:10px 6px;cursor:pointer;font-family:inherit;
+  background:linear-gradient(160deg,#123B73 0%,#0B2447 58%,#04122B 100%)!important;border:1.5px solid #C9A65A!important;border-radius:16px!important;color:#FFF3D6!important;
+  box-shadow:0 8px 18px -10px rgba(4,18,43,.85),inset 0 1px 0 rgba(255,255,255,.22)!important;-webkit-tap-highlight-color:transparent}
+.jump-cctv-btn::after{content:"";position:absolute;left:14px;right:14px;bottom:6px;height:2px;border-radius:999px;background:linear-gradient(90deg,transparent,#F6D365,transparent)}
+.jump-cctv-btn:active{transform:translateY(1px) scale(.985);filter:brightness(1.12)}
+.jump-cctv-ico{font-size:24px;line-height:1}
+.jump-cctv-txt{font-size:16.5px;font-weight:950;letter-spacing:-.03em;line-height:1.3;text-align:center}
+.jump-cctv-live{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:999px;background:linear-gradient(135deg,#EF4444,#B91C1C);color:#fff;font-size:10px;font-weight:950;letter-spacing:.06em}
+.jump-cctv-live i{width:6px;height:6px;border-radius:50%;background:#fff;animation:cctv-live-blink 1.2s ease-in-out infinite}
+.cctv-card .map-cctv{margin-top:2px}
+@media(max-width:380px){.jump-row-sketch .jump-left .jump-zones-btn{font-size:13.5px!important}.jump-cctv-txt{font-size:15px}.jump-cctv-ico{font-size:21px}}
+@media(prefers-reduced-motion:reduce){.jump-cctv-live i{animation:none}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -4664,9 +4682,12 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
         <span class="brand-views" id="visitBadge" hidden aria-label="누적 방문자 수">👁 누적 <strong id="visitNum">0</strong>회</span>
       </div>
     </div>
-    <div class="jump-row">
-      <button type="button" class="jump-zones-btn" id="jump-zones-btn">📍 구간·구획 동별찾기</button>
-      <button type="button" class="jump-zones-btn jump-parking-btn" id="jump-parking-btn">🅿️ 노상·노외주차장 검색</button>
+    <div class="jump-row jump-row-sketch">
+      <div class="jump-left">
+        <button type="button" class="jump-zones-btn" id="jump-zones-btn">📍 구간·구획 동별찾기</button>
+        <button type="button" class="jump-zones-btn jump-parking-btn" id="jump-parking-btn">🅿️ 노상·노외주차장 검색</button>
+      </div>
+      <button type="button" class="jump-cctv-btn" id="jump-cctv-btn" aria-label="실시간 도로 CCTV 보기"><span class="jump-cctv-ico" aria-hidden="true">📹</span><span class="jump-cctv-txt">실시간 도로<br>CCTV 보기</span><span class="jump-cctv-live"><i aria-hidden="true"></i>LIVE</span></button>
     </div>
     <div class="top-search-card">
       <div class="top-search-grid">
@@ -4845,11 +4866,7 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
         <span class="dongmap-key dongmap-key-none">무악동은 별도 시작번호 없음</span>
       </div>
     </div>
-    <div class="card" id="map-card">
-      <div class="map-title-row">
-        <h2 class="card-title map-card-title">지도·길찾기</h2>
-        <button type="button" class="map-eta" id="map-eta" title="현재 위치에서 실시간으로 계산하는 차량 도착예정시간" aria-live="polite"><span class="eta-ico" aria-hidden="true">🕒</span><span class="eta-label">도착예정시간:</span><span class="eta-value" id="map-eta-value">눌러서 확인</span></button>
-      </div>
+    <div class="card cctv-card" id="cctv-card">
       <div class="map-cctv is-collapsed" id="map-cctv">
         <button type="button" class="cctv-head" id="cctv-toggle" aria-expanded="false" aria-controls="cctv-body"><span class="cctv-title">📹 현재 위치 실시간 CCTV</span><span class="cctv-bar-live"><i aria-hidden="true"></i>LIVE</span><span class="cctv-status" id="cctv-status">눌러서 보기</span><span class="cctv-chev" id="cctv-chev" aria-hidden="true">▾</span></button>
         <div class="cctv-body" id="cctv-body">
@@ -4862,8 +4879,14 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
           <div class="cctv-info"><b id="cctv-name"></b><span id="cctv-dist"></span></div>
           <button type="button" class="cctv-nav" id="cctv-next" aria-label="다음 CCTV">›</button>
         </div>
-        <p class="cctv-note">메뉴바를 누르면 스마트폰 위치에서 가장 가까운 도로 CCTV 영상을 연결합니다. 이동하면 가장 가까운 카메라로 자동 전환되고, ‹ ›로 직접 고르면 그 화면을 유지합니다. · 출처: 서울시 TOPIS · 서울경찰청</p>
+        <p class="cctv-note">스마트폰 위치에서 가장 가까운 도로 CCTV 영상을 바로 연결합니다. 이동하면 가장 가까운 카메라로 자동 전환되고, ‹ ›로 직접 고르면 그 화면을 유지합니다. · 출처: 서울시 TOPIS · 서울경찰청</p>
         </div>
+      </div>
+    </div>
+    <div class="card" id="map-card">
+      <div class="map-title-row">
+        <h2 class="card-title map-card-title">지도·길찾기</h2>
+        <button type="button" class="map-eta" id="map-eta" title="현재 위치에서 실시간으로 계산하는 차량 도착예정시간" aria-live="polite"><span class="eta-ico" aria-hidden="true">🕒</span><span class="eta-label">도착예정시간:</span><span class="eta-value" id="map-eta-value">눌러서 확인</span></button>
       </div>
       <div class="map-target">
         <div class="map-top">
@@ -6510,6 +6533,11 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
     etaLocate(true); cctvUpdate(true);   // 메뉴바를 눌렀을 때만 현재 위치 CCTV 화면 연결
   });
   window.__cctvSetExpanded = cctvSetExpanded;
+  window.__openRoadCctv = function() {   // 상단 실시간 도로 CCTV 보기 메뉴를 누르면 바로 화면 연결
+    cctvSetExpanded(true);
+    cctvSetStatus('현재 위치 확인 중…');
+    etaLocate(true); cctvUpdate(true);
+  };
   window.__stopRoadCctv = cctvStop;
   window.__etaRefreshRealtime = function() { etaLocate(true); cctvUpdate(true); };
 
@@ -9844,11 +9872,12 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
       body.appendChild(card);
     });
     current=cards;
-    if(ids.indexOf('map-card')>=0&&window.__cctvSetExpanded) window.__cctvSetExpanded(false);   // 지도 창에서는 작은 CCTV 메뉴바만 먼저 보임
+    if(ids.indexOf('map-card')>=0&&window.__cctvSetExpanded) window.__cctvSetExpanded(false);   // 지도·길찾기 창에는 CCTV 보기 없음
     if(ids.indexOf('map-card')>=0&&window.__etaRefreshRealtime) window.__etaRefreshRealtime();   // 지도 창을 열 때마다 현재 위치에서 실시간 재설정
     if(title) title.textContent=heading||'검색 결과';
     modal.hidden=false;
     modal.classList.add('open');
+    if(ids.indexOf('cctv-card')>=0&&window.__openRoadCctv) window.__openRoadCctv();   // CCTV 메뉴를 누르면 바로 실시간 화면 연결
     document.body.classList.add('search-sheet-open');
     body.scrollTop=0;
     // 도면은 숨은 보관함에서 먼저 그려져 배율이 최소값으로 잡힐 수 있으므로,
@@ -9880,6 +9909,7 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
     var t=e.target;
     if(t.closest&&t.closest('#jump-zones-btn')) later(function(){ openSheet(['dongmap-card','zone-list-card','diagram-card'],'📍 구간·구획 검색'); },200);
     else if(t.closest&&t.closest('#jump-parking-btn')) later(function(){ openSheet('public-parking-card','🅿️ 노상·노외주차장 검색'); },200);
+    else if(t.closest&&t.closest('#jump-cctv-btn')) later(function(){ openSheet('cctv-card','📹 실시간 도로 CCTV'); },200);
     else if(t.closest&&t.closest('[data-map-bay],[data-map-zone],[data-bay]')) later(function(){ openSheet(['map-card','diagram-card'],'🗺️ 지도·길찾기'); },220);
   },true);
   // 검색 실행(찾아가기/찾기) 결과를 별도 창으로
