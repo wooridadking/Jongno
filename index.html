@@ -4323,14 +4323,15 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
 /* 종 흔들림 → 특정 시점(가장 크게 기우는 순간)에 단속요청을 떨어뜨리고, 차량에 닿으면 접수, 30초 뒤 단속중 (2027-01-02) */
 .bell-drop-chip{position:fixed;left:0;top:0;z-index:1200;pointer-events:none;padding:0 4px;border-radius:999px;background:rgba(11,18,32,.9);border:1px solid #D4AF37;color:#FFD700;font-family:'Pretendard',-apple-system,'Malgun Gothic',sans-serif;font-size:7px;font-weight:900;letter-spacing:.02em;line-height:1.45;white-space:nowrap;opacity:0;box-shadow:0 2px 6px -2px rgba(212,175,55,.8),inset 0 1px 0 rgba(255,255,255,.8);will-change:transform,opacity}
 .bell-drop-chip::after{content:"";position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);border:3px solid transparent;border-top:4px solid #D4AF37;border-bottom:0}
-/* 무선전파 표시 추천 방식: 신호 패킷 1개 (2027-01-02)
-   점선·호·링을 겹쳐 그리는 대신, 금색 신호점 1개가 짧은 잔상을 끌며 종에서 차량으로 이동한다.
-   신호가 1개라 '무선전파 1번 = 단속 1번'이 눈으로도 그대로 읽힌다. */
+/* 단속요청은 미세한 전파로 표시한다 (2027-01-02)
+   굵은 신호점 대신, 종에서 차량으로 이어지는 가늘고 옅은 금색 전파 곡선 1줄과
+   그 위를 이동하는 작은 신호점만 보여준다. 전파 1번 = 단속 1번은 그대로다. */
 .bell-radio{position:fixed;inset:0;width:100%;height:100%;z-index:1199;pointer-events:none;overflow:visible}
-.bell-radio .br-halo{fill:#FBBF24;opacity:.28;filter:blur(2px) drop-shadow(0 0 8px rgba(251,191,36,.95))}
-.bell-radio .br-packet{fill:#FFF7D6;stroke:#D97706;stroke-width:1.2;filter:drop-shadow(0 0 7px rgba(245,158,11,1))}
-.bell-radio .br-tail{fill:#F59E0B;filter:drop-shadow(0 0 5px rgba(245,158,11,.9))}
-.bell-radio .br-car-ring{fill:none;stroke:#FBBF24;stroke-width:1.8;filter:drop-shadow(0 0 5px rgba(251,191,36,.9))}
+.bell-radio .br-wave{fill:none;stroke:#D4AF37;stroke-width:.8;stroke-linecap:round;stroke-dasharray:2 4}
+.bell-radio .br-halo{fill:#FBBF24;opacity:.12;filter:blur(1.5px)}
+.bell-radio .br-packet{fill:#FFF7D6;stroke:#D97706;stroke-width:.7;filter:drop-shadow(0 0 2px rgba(245,158,11,.7))}
+.bell-radio .br-tail{fill:#F59E0B}
+.bell-radio .br-car-ring{fill:none;stroke:#FBBF24;stroke-width:.9}
 .red-design-line[data-bell-request="dropping"] .rdl-request,.red-design-line[data-bell-request="received"] .rdl-request,.red-design-line[data-bell-request="done"] .rdl-request{opacity:0!important}
 /* 무선전파 1번에 단속 1번: 차량은 평소 순찰 주행만 하고, 단속 정지·카메라·단속중은
    종 신호를 접수한 뒤 30초가 지나 한 번만(is-enforcing) 일어난다. */
@@ -9754,18 +9755,19 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
     chip.textContent='단속요청';
     chip.setAttribute('aria-hidden','true');
     document.documentElement.appendChild(chip);
-    // 무선전파 표시(추천 방식): 신호 패킷 1개만 보낸다.
-    // 금색 신호점이 짧은 잔상을 끌며 종에서 차량으로 이동하고,
-    // 닿으면 차량에서 수신 링이 한 번만 퍼진다. 점선·호·링 겹침은 없다.
+    // 단속요청은 미세한 전파로 보낸다: 가늘고 옅은 금색 전파 곡선 1줄 위에
+    // 작은 신호점 하나가 이동하고, 닿으면 차량에서 수신 링이 한 번만 옅게 퍼진다.
     var NS='http://www.w3.org/2000/svg';
     var radio=document.createElementNS(NS,'svg');
     radio.setAttribute('class','bell-radio');
     radio.setAttribute('aria-hidden','true');
+    var wave=document.createElementNS(NS,'path'); wave.setAttribute('class','br-wave');
+    radio.appendChild(wave);
     var tails=[], ti;
     for(ti=0;ti<2;ti++){ var tail=document.createElementNS(NS,'circle'); tail.setAttribute('class','br-tail'); radio.appendChild(tail); tails.push(tail); }
     var halo=document.createElementNS(NS,'circle'); halo.setAttribute('class','br-halo'); halo.setAttribute('r','8');
     radio.appendChild(halo);
-    var packet=document.createElementNS(NS,'circle'); packet.setAttribute('class','br-packet'); packet.setAttribute('r','3.2');
+    var packet=document.createElementNS(NS,'circle'); packet.setAttribute('class','br-packet'); packet.setAttribute('r','1.5');
     radio.appendChild(packet);
     var carRing=document.createElementNS(NS,'circle'); carRing.setAttribute('class','br-car-ring');
     radio.appendChild(carRing);
@@ -9802,16 +9804,19 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
       var prog=fall*fall*(3-2*fall);   // 출발·도착은 부드럽게, 중간은 빠르게
       var pos=pointAt(prog);
       var fadeIn=Math.min(1,t*5)*(t>0.94?(1-t)/0.06:1);
+      wave.setAttribute('d','M'+sx+' '+sy+' Q'+mx+' '+my+' '+tx+' '+ty);
+      wave.style.opacity=String(fadeIn*0.32);
+      wave.style.strokeDashoffset=String(-elapsed/45);
       packet.setAttribute('cx',pos.x); packet.setAttribute('cy',pos.y);
-      packet.style.opacity=String(fadeIn);
+      packet.style.opacity=String(fadeIn*0.75);
       halo.setAttribute('cx',pos.x); halo.setAttribute('cy',pos.y);
-      halo.setAttribute('r',String(7+Math.sin(ts/180)*1.6));
-      halo.style.opacity=String(fadeIn*0.3);
+      halo.setAttribute('r',String(4+Math.sin(ts/180)*0.9));
+      halo.style.opacity=String(fadeIn*0.12);
       for(var i=0;i<tails.length;i++){
         var tp=pointAt(prog-(i+1)*0.05);
         tails[i].setAttribute('cx',tp.x); tails[i].setAttribute('cy',tp.y);
-        tails[i].setAttribute('r',String(2.4-i*0.8));
-        tails[i].style.opacity=String(prog>0.02?fadeIn*(0.5-i*0.22):0);
+        tails[i].setAttribute('r',String(1.1-i*0.4));
+        tails[i].style.opacity=String(prog>0.02?fadeIn*(0.28-i*0.12):0);
       }
       // 단속요청 글자는 신호 패킷 옆에 붙어 함께 이동한다 (매우 작은 금색 글자 유지)
       chip.style.opacity='1';
@@ -9820,7 +9825,7 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
       var cp=Math.max(0,(fall-0.86)/0.14);
       carRing.setAttribute('cx',tx); carRing.setAttribute('cy',ty+4);
       carRing.setAttribute('r',String(6+cp*22));
-      carRing.style.opacity=String(cp>0?(1-cp)*0.95:0);
+      carRing.style.opacity=String(cp>0?(1-cp)*0.45:0);
       if(t<1){ requestAnimationFrame(frame); return; }
       // 차량에 닿았다: 신호 패킷과 글자가 사라지고 차량에 '접수' 표시
       chip.style.transition='opacity .25s ease';
