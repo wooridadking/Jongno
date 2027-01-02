@@ -4453,8 +4453,9 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
 .red-design-line .rdl-tow svg{display:block;width:100%;height:100%;overflow:visible;transform:scaleX(-1)}
 .red-design-line .rdl-tow-label{position:absolute;left:42%;bottom:calc(100% - 3px);transform:translateX(-50%);padding:0 4px;border:1px solid #D4AF37;border-radius:999px;background:rgba(11,18,32,.9);color:#FFD700;font-size:6.5px;font-weight:900;letter-spacing:.04em;line-height:1.5;white-space:nowrap;box-shadow:0 2px 6px rgba(212,175,55,.5)}
 .red-design-line.is-tow-arriving .rdl-tow,.red-design-line.is-tow-hooking .rdl-tow,.red-design-line.is-towing .rdl-tow{opacity:1}
-.red-design-line.is-tow-arriving .rdl-tow{transition:left 1.9s cubic-bezier(.3,.1,.25,1)}
-.red-design-line.is-towing .rdl-tow{transition:left 2.6s cubic-bezier(.55,0,.85,.4)}
+/* 견인차는 천천히 와서 가져간다 (2027-01-02): 진입은 약 두 배 느리게 기어 들어오고, 끌고 나가는 속도도 늦춘다. */
+.red-design-line.is-tow-arriving .rdl-tow{transition:left 4.6s cubic-bezier(.35,.1,.65,.9)}
+.red-design-line.is-towing .rdl-tow{transition:left 3.4s cubic-bezier(.35,.1,.65,.9)}
 .red-design-line .rdl-tow-beacon{opacity:0}
 .red-design-line.is-tow-arriving .rdl-tow-beacon,.red-design-line.is-tow-hooking .rdl-tow-beacon,.red-design-line.is-towing .rdl-tow-beacon{animation:rdl-benz-hazard .85s steps(1,end) infinite}
 .red-design-line .rdl-tow-boom{transform-box:fill-box;transform-origin:88% 88%;transform:rotate(7deg)}
@@ -4497,8 +4498,9 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
 .red-design-line .rdl-tow-tension{opacity:0;transform-box:fill-box;transform-origin:center}
 .red-design-line.is-tow-hooking .rdl-tow-tension{animation:rdl-tow-tension-work 4.25s ease both}
 @keyframes rdl-tow-tension-work{0%,76%{opacity:0;transform:scale(.5)}86%{opacity:1;transform:scale(1.25)}96%,100%{opacity:0;transform:scale(.8)}}
-.red-design-line.is-towing .rdl-benz{transform:translateY(-1.6px);transition:left 2.6s cubic-bezier(.55,0,.85,.4),transform .95s ease}
-.red-design-line.is-tow-arriving .rdl-tow-wheel,.red-design-line.is-towing .rdl-tow-wheel,.red-design-line.is-towing .rdl-benz-wheel{transform-box:fill-box;transform-origin:center;animation:rdl-wheel-patrol .83s linear infinite}
+.red-design-line.is-towing .rdl-benz{transform:translateY(-1.6px);transition:left 3.4s cubic-bezier(.35,.1,.65,.9),transform .95s ease}
+.red-design-line.is-tow-arriving .rdl-tow-wheel{transform-box:fill-box;transform-origin:center;animation:rdl-wheel-patrol 1.9s linear infinite}
+.red-design-line.is-towing .rdl-tow-wheel,.red-design-line.is-towing .rdl-benz-wheel{transform-box:fill-box;transform-origin:center;animation:rdl-wheel-patrol 1.2s linear infinite}
 .red-design-line.is-towing .rdl-tow-wheel,.red-design-line.is-towing .rdl-benz-wheel{animation-direction:reverse}
 .red-design-line .rdl-benz-hazard{opacity:0}
 .red-design-line.is-benz-scene .rdl-benz-hazard{animation:rdl-benz-hazard .85s steps(1,end) infinite}
@@ -9681,9 +9683,9 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
   var BENZ_APPROACH=2600;          // 벤츠 출현 후 단속차량이 그 앞까지 가는 시간
   var BENZ_EXIT=1400;              // 단속차량이 이미 벤츠 자리를 지난 경우 빠져나가는 시간
   var BENZ_DEPART=2800;            // 단속 후 단속차량이 지나가는 시간
-  var TOW_ARRIVE=1900;             // 견인차가 부정차량 뒤쪽으로 후진해 들어오는 시간
+  var TOW_ARRIVE=4600;             // 견인차가 부정차량 뒤쪽으로 천천히 후진해 들어오는 시간 (너무 빨리 와서 늦춤)
   var TOW_HOOK=4250;               // 작업자가 내려 안전콘·아웃리거·후크·안전체인·윈치로 뒷부분을 들어 올리는 견인 작업 시간
-  var TOW_PULL=2600;               // 견인차가 부정차량을 뒤로 끌고 나가는 시간
+  var TOW_PULL=3400;               // 견인차가 부정차량을 뒤로 천천히 끌고 나가는 시간
   var DROP_MS=4100;                // 종에서 전파 신호가 차량까지 이동하는 시간
   var HOLD_MS=1050;                 // 출발 전 종 아래에서 전파 신호를 보여주는 시간
   var ANNOUNCE_INTERVAL=30*1000;   // '부정주차단속요청접수' 문구·단속요청은 30초 간격으로 보낸다 (부정차량 출현 주기와 동일)
@@ -9870,8 +9872,9 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
       car.style.left=(line.clientWidth+8)+'px';
       setState('benz-depart');
     }
-    // 모션을 천천히 해도 30초 주기를 유지하도록, 견인차는 단속차량이 지나가는 동안 뒤쪽으로 들어온다.
-    if(s.departStartedAt && !s.towArriveStartedAt){
+    // 견인차는 천천히 오도록 단속 막바지(고지서발부·카메라 촬영 중)에 멀리서부터 기어 들어오기 시작해,
+    // 단속차량이 지나간 뒤 부정차량 뒤쪽에 닿는다. 느려진 진입·견인 시간만큼 시작을 앞당겨 30초 주기는 그대로 유지한다.
+    if(s.enforceStartedAt && !s.towArriveStartedAt && now-s.enforceStartedAt>=DONE_SHOW-3500){
       s.towArriveStartedAt=now;
       setState('tow-arriving');
       if(tow){
