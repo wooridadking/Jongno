@@ -4128,11 +4128,16 @@ button{min-height:40px}
 }
 /* 도면 제목 아래 왼쪽: 이쁜 아래 화살표 (2027-01-02 사용자 표시 위치) */
 .zl-title{flex:1 1 100%}
-.zl-down-arrow{flex:0 0 auto;width:44px;height:44px;margin:0 auto 0 2px;padding:0;border:2px solid #FFFFFF;border-radius:50%;background:linear-gradient(160deg,#FF7A90 0%,#F43F5E 55%,#E11D48 100%);box-shadow:0 6px 14px -6px rgba(225,29,72,.65),inset 0 1px 0 rgba(255,255,255,.55);cursor:pointer;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;animation:zl-down-bounce 1.6s ease-in-out infinite}
+.zl-down-arrow{flex:0 0 auto;width:44px;height:44px;margin:0 auto 0 2px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;cursor:pointer;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;animation:zl-down-bounce 1.6s ease-in-out infinite}
 .zl-down-arrow svg{display:block}
 .zl-down-arrow:active{transform:scale(.94)}
 @keyframes zl-down-bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
 @media(prefers-reduced-motion:reduce){.zl-down-arrow{animation:none}}
+/* 도면 이동 알림: 도면이 움직여도 보이는 화면 왼쪽 위에 고정 */
+.zl-move-notice{position:absolute;left:8px;top:8px;z-index:7;display:flex;align-items:center;gap:6px;max-width:calc(100% - 54px);padding:6px 10px 6px 7px;border-radius:999px;background:rgba(255,251,235,.94);border:1px solid rgba(245,158,11,.55);box-shadow:0 4px 12px -6px rgba(120,53,15,.45);color:#92400E;font-size:11.5px;font-weight:800;line-height:1.25;letter-spacing:-.02em;pointer-events:none;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.zl-move-notice .zl-bell{flex:0 0 auto;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#FBBF24,#F59E0B);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.55)}
+.zl-move-notice .zl-bell svg{display:block}
+@media(prefers-color-scheme:dark){.zl-move-notice{background:rgba(69,39,8,.92);border-color:rgba(251,191,36,.55);color:#FDE68A}}
 </style>
 
 <style id="patrol-extra-color">
@@ -7603,14 +7608,14 @@ function zlLayoutHtml(zi, opts) {
   const focusAttr = res.focus ? ` data-focus-x="${zlFmt(res.focus.x)}"` : '';
   return `<div class="zd-layout" data-zi="${zi}"${selBay ? ` data-selbay="${zlEsc(selBay)}"` : ''}>`
     + `<div class="zl-head"><span class="zl-title">${title}</span>`
-    + `<button type="button" class="zl-down-arrow" data-zl-act="down" aria-label="아래 도면으로 이동" title="아래 도면 보기"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 6.5 L12 13 L19 6.5" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 12.5 L12 19 L19 12.5" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`
+    + `<button type="button" class="zl-down-arrow" data-zl-act="down" aria-label="아래 도면으로 이동" title="아래 도면 보기"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 6.5 L12 13 L19 6.5" fill="none" stroke="#E11D48" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 12.5 L12 19 L19 12.5" fill="none" stroke="#F43F5E" stroke-opacity=".55" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`
     + `<span class="zl-ctrls">`
     + `<button type="button" class="zl-btn zl-zoom" data-zl-act="out" aria-label="축소">−</button>`
     + `<button type="button" class="zl-btn zl-zoom" data-zl-act="in" aria-label="확대">+</button>`
     + `<button type="button" class="zl-btn zl-wide" data-zl-act="reset">초기화</button>`
     + `<button type="button" class="zl-btn zl-wide" data-zl-act="full">전체화면</button>`
     + `</span></div>`
-    + `<div class="zl-stage${dirBadge ? ' has-dir' : ''}" data-zi="${zi}" data-w="${res.W}" data-h="${res.H}"${focusAttr}><div class="zl-pan">${res.svg}</div>` + dirBadge
+    + `<div class="zl-stage${dirBadge ? ' has-dir' : ''}" data-zi="${zi}" data-w="${res.W}" data-h="${res.H}"${focusAttr}><div class="zl-pan">${res.svg}</div><div class="zl-move-notice" role="note"><span class="zl-bell" aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg></span><span>두 손가락으로 밀면 도면이 쉽게 이동돼요</span></div>` + dirBadge
     + (res.oneway ? (res.owRev
       ? `<div class="zl-oneway-badge" title="차량 진입(오른쪽) → 진출(왼쪽)">← 일방통행</div>`
       : `<div class="zl-oneway-badge" title="차량 진입(왼쪽) → 진출(오른쪽)">일방통행 →</div>`) : '')
@@ -7941,6 +7946,7 @@ function zlLayoutHtml(zi, opts) {
     m.setAttribute('aria-modal', 'true');
     m.innerHTML = '<div class="zl-modal-head"><span class="zl-modal-title">' + escapeHtml(title) + '</span></div>'
       + '<div class="zl-modal-stage' + (dirBadgeEl ? ' has-dir' : '') + '" data-w="' + stage.dataset.w + '" data-h="' + stage.dataset.h + '" data-zi="' + (stage.dataset.zi || '') + '" data-modal="1"' + (stage.dataset.focusX ? ' data-focus-x="' + stage.dataset.focusX + '"' : '') + '><div class="zl-pan">' + svg.outerHTML.replace(/zlx-/g, 'zlmx-').replace(/zlclip-/g, 'zlmclip-') + '</div>'
+      + '<div class="zl-move-notice" role="note"><span class="zl-bell" aria-hidden="true"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg></span><span>두 손가락으로 밀면 도면이 쉽게 이동돼요</span></div>'
       + (dirBadgeEl ? '<div class="zl-dir-badge">' + dirBadgeEl.innerHTML + '</div>' : '')
       + (owBadgeEl ? '<div class="zl-oneway-badge" title="차량 진입(왼쪽) → 진출(오른쪽)">' + owBadgeEl.textContent + '</div>' : '')
       + '<div class="zl-north" aria-hidden="true">' + (northEl ? northEl.innerHTML : '') + '</div>'
