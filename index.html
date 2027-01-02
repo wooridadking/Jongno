@@ -9683,6 +9683,7 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
   var BENZ_APPROACH=2600;          // 벤츠 출현 후 단속차량이 그 앞까지 가는 시간
   var BENZ_EXIT=1400;              // 단속차량이 이미 벤츠 자리를 지난 경우 빠져나가는 시간
   var BENZ_DEPART=2800;            // 단속 후 단속차량이 지나가는 시간
+  var TOW_DELAY=3000;              // 견인차는 단속이 끝난 뒤 3초 후에 오기 시작한다 (2027-01-02 재설정)
   var TOW_ARRIVE=4600;             // 견인차가 부정차량 뒤쪽으로 천천히 후진해 들어오는 시간 (너무 빨리 와서 늦춤)
   var TOW_HOOK=4250;               // 작업자가 내려 안전콘·아웃리거·후크·안전체인·윈치로 뒷부분을 들어 올리는 견인 작업 시간
   var TOW_PULL=3400;               // 견인차가 부정차량을 뒤로 천천히 끌고 나가는 시간
@@ -9862,7 +9863,7 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
       s.ticketAttachedAt=now;
       line.classList.add('is-benz-ticketed');
     }
-    // 단속이 끝나면 부정차량은 인상을 쓰고, 단속차량이 지나가는 동안 견인차가 와서 뒤로 끌고 간다.
+    // 단속이 끝나면 부정차량은 인상을 쓰고 단속차량은 지나간다. 견인차는 그 뒤 3초 후에 와서 뒤로 끌고 간다.
     if(s.enforceStartedAt && !s.departStartedAt && now-s.enforceStartedAt>=DONE_SHOW){
       s.departStartedAt=now;
       line.classList.add('is-benz-frowning');
@@ -9872,9 +9873,8 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
       car.style.left=(line.clientWidth+8)+'px';
       setState('benz-depart');
     }
-    // 견인차는 천천히 오도록 단속 막바지(고지서발부·카메라 촬영 중)에 멀리서부터 기어 들어오기 시작해,
-    // 단속차량이 지나간 뒤 부정차량 뒤쪽에 닿는다. 느려진 진입·견인 시간만큼 시작을 앞당겨 30초 주기는 그대로 유지한다.
-    if(s.enforceStartedAt && !s.towArriveStartedAt && now-s.enforceStartedAt>=DONE_SHOW-3500){
+    // 견인차는 단속이 끝난 뒤 3초 후에 오기 시작해 천천히 후진해 들어와 부정차량 뒤쪽에 닿는다. (2027-01-02 재설정)
+    if(s.departStartedAt && !s.towArriveStartedAt && now-s.departStartedAt>=TOW_DELAY){
       s.towArriveStartedAt=now;
       setState('tow-arriving');
       if(tow){
