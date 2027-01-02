@@ -4543,6 +4543,11 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
 .red-design-line .rdl-car{bottom:8px}
 .red-design-line .rdl-benz{bottom:12px}
 .red-design-line .rdl-tow{bottom:8px}
+/* 사진 수정 (2027-01-02): 좁아진 행에서 꼬리말이 견인중 문구·위 카드와 겹치지 않게 오른쪽 아래로 분리 */
+.red-design-line .rdl-benz-speech{left:82%;bottom:calc(100% - 6px);font-size:8px;padding:0 5px}
+.red-design-line .rdl-benz-speech::after{left:24%}
+.red-design-line .rdl-tow-work{left:36%}
+.red-design-line.is-towing .rdl-benz-face{right:-13px;bottom:calc(100% - 13px)}
 /* 모든 모션 천천히 (2027-01-02 재설정): 종·단속·견인·페이지 반복 모션을 추가로 약 20% 천천히 */
 .tab-red{animation-duration:1.704s}
 .dong-chips .chip.selected .chip-num:not(.is-none),.dongmap-pin.is-on{animation-duration:1.56s}
