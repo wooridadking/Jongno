@@ -9102,7 +9102,7 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
   /* 입력 별도 창: 구획찾기·근무자 찾기 입력란을 누르면 별도 창에서 입력하고 그 창에서 실행 */
   .input-sheet-modal{position:fixed;inset:0;height:100dvh;height:calc(100svh / .85);max-height:calc(100svh / .85);z-index:1300;display:none;align-items:flex-end;justify-content:center;padding:0 8px calc(8px + env(safe-area-inset-bottom));box-sizing:border-box;background:rgba(15,23,42,.58);backdrop-filter:blur(3px)}
   .input-sheet-modal.open{display:flex}
-  .input-sheet{width:min(520px,100%);max-height:92dvh;max-height:calc(92svh / .85);display:flex;flex-direction:column;background:var(--card,#fff);color:var(--text,#0F172A);border:2px solid rgba(37,99,235,.55);border-radius:20px;box-shadow:0 18px 48px rgba(15,23,42,.42);overflow:hidden;animation:workerSheetUp .28s ease}
+  .input-sheet{width:min(520px,100%);max-height:92dvh;max-height:min(calc(92svh / .85),100%);display:flex;flex-direction:column;background:var(--card,#fff);color:var(--text,#0F172A);border:2px solid rgba(37,99,235,.55);border-radius:20px;box-shadow:0 18px 48px rgba(15,23,42,.42);overflow:hidden;animation:workerSheetUp .28s ease}
   .input-sheet-grip{width:40px;height:4px;border-radius:999px;background:#CBD5E1;margin:8px auto 0;flex:0 0 auto}
   .input-sheet-head{flex:0 0 auto;padding:10px 14px 11px;border-bottom:2px solid rgba(37,99,235,.45);background:linear-gradient(135deg,#DBEAFE,#EFF6FF)}
   .input-sheet-title{font-size:19px;font-weight:900;color:#1E3A8A;letter-spacing:-.02em}
@@ -9200,6 +9200,28 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
   function showErr(el,msg){ el.textContent=msg; el.hidden=false; }
   function hideErr(el){ el.hidden=true; el.textContent=''; }
 
+  // 키보드가 올라오면 보이는 영역(visualViewport)이 줄어든다. 창을 그 영역에 맞춰
+  // 키보드 위로 올려 입력칸·버튼이 키보드에 가려지지 않게 한다(body zoom .85 보정).
+  var vv=window.visualViewport||null;
+  function fitSheetToKeyboard(){
+    if(!modal.classList.contains('open')) return;
+    if(vv&&vv.height){
+      modal.style.top=(vv.offsetTop/.85)+'px';
+      modal.style.bottom='auto';
+      modal.style.height=(vv.height/.85)+'px';
+      modal.style.maxHeight=(vv.height/.85)+'px';
+    }
+  }
+  function resetSheetFit(){
+    modal.style.top=''; modal.style.bottom=''; modal.style.height=''; modal.style.maxHeight='';
+  }
+  if(vv){
+    vv.addEventListener('resize',fitSheetToKeyboard);
+    vv.addEventListener('scroll',fitSheetToKeyboard);
+  }
+  window.addEventListener('resize',fitSheetToKeyboard);
+  window.addEventListener('orientationchange',function(){ setTimeout(fitSheetToKeyboard,60); });
+
   function openSheet(kind,focusIdx){
     var isBay=(kind==='bay');
     bayForm.hidden=!isBay;
@@ -9217,14 +9239,20 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
     modal.hidden=false;
     modal.classList.add('open');
     document.body.classList.add('input-sheet-open');
+    fitSheetToKeyboard();
     var target=isBay?sheetBay[Math.min(focusIdx||0,2)]:sheetWorker;
     try{ target.focus({preventScroll:true}); }catch(e){ try{target.focus();}catch(e2){} }
     try{ target.select(); }catch(e){}
+    // 키보드 애니메이션 동안에도 창이 키보드 위에 붙어 있게 몇 번 더 맞춘다.
+    if(window.requestAnimationFrame) requestAnimationFrame(fitSheetToKeyboard);
+    setTimeout(fitSheetToKeyboard,120);
+    setTimeout(fitSheetToKeyboard,350);
   }
   function closeSheet(){
     modal.classList.remove('open');
     modal.hidden=true;
     document.body.classList.remove('input-sheet-open');
+    resetSheetFit();
   }
   document.getElementById('input-sheet-close').addEventListener('click',closeSheet);
   modal.addEventListener('click',function(e){ if(e.target===modal) closeSheet(); });
