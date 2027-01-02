@@ -9279,6 +9279,61 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
 @media(max-width:360px){.red-design-line .rdl-road137-bays{width:270px;grid-template-columns:repeat(5,54px)}.red-design-line .rdl-road137-cell{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.red-design-line.is-benz-driver-exit .rdl-benz-door,.red-design-line.is-benz-driver-exit .rdl-benz-driver,.red-design-line.is-benz-driver-exit .rdl-benz-lover,.red-design-line.is-benz-driver-exit .rdl-benz-heart,.red-design-line.is-benz-driver-exit .rdl-driver-leg,.red-design-line.is-benz-driver-exit .rdl-lover-leg{animation:none}.red-design-line .rdl-road137,.red-design-line .rdl-road137-cell{transition:none}.red-design-line:not(.is-towing) .rdl-benz{transition:none}.red-design-line.is-benz-roaming .rdl-benz-wheel{animation:none}}
 </style>
+
+<style id="oneway-13-7-left">
+/* 13-7 구간 일방통행 (2027-01-02): 대학로11길은 일방이라 모든 차량은 우측에서 좌측으로 움직인다.
+   순찰차는 우측에서 들어와 부정차량 뒤쪽(우측)에 정지해 단속한 뒤 좌측으로 지나가고,
+   부정차량은 좌측을 향해 주차되어 있으며, 견인차도 우측에서 들어와 좌측으로 끌고 간다. */
+.red-design-line .rdl-car{left:100%}
+@keyframes rdl-patrol-drive{0%{left:100%}82%{left:-46px}100%{left:-46px}}
+.red-design-line .rdl-car>svg,.red-design-line .rdl-officer svg,.red-design-line .rdl-officer2 svg{animation:rdl-patrol-bob-left 2.28s ease-in-out infinite!important}
+@keyframes rdl-patrol-bob-left{0%,100%{transform:scaleX(-1) translateY(0)}50%{transform:scaleX(-1) translateY(-.6px)}}
+.red-design-line .rdl-vehicle-text{transform:scaleX(-1);transform-box:fill-box;transform-origin:center}
+.red-design-line .rdl-wheel{animation-direction:reverse}
+.red-design-line .rdl-benz>svg{transform:scaleX(-1)}
+.red-design-line.is-tow-arriving .rdl-tow-wheel{animation-direction:reverse}
+.red-design-line.is-tow-hooking .rdl-benz{transform-origin:24% 88%}
+/* 접수·단속중 문구는 단속차량 뒤쪽(우측)에 표시한다 */
+.red-design-line.is-benz-scene .rdl-received,.red-design-line.is-benz-scene .rdl-done{left:calc(100% + 3px);right:auto}
+/* 단속원은 차에서 내려 좌측의 부정차량 쪽으로 이동한다 */
+.red-design-line .rdl-officer{left:2px}
+@keyframes rdl-officer-out{0%{opacity:0;transform:translate(11px,2px) scale(.82)}6%{opacity:1;transform:translate(4px,0) scale(.95)}14%{opacity:1;transform:translate(-14px,-1px)}20%{opacity:1;transform:translate(-24px,0)}26%,34%{opacity:1;transform:translate(-29px,2px) rotate(-11deg)}38%{opacity:1;transform:translate(-28px,0) rotate(0deg)}46%{opacity:1;transform:translate(-13px,-1px)}62%{opacity:1;transform:translate(-11px,0)}75%{opacity:1;transform:translate(-33px,-1px)}82%{opacity:1;transform:translate(-36px,-.7px) rotate(2deg)}87%{opacity:1;transform:translate(-46px,0)}90%{opacity:1;transform:translate(-48px,-.7px) rotate(-2deg)}94%{opacity:1;transform:translate(-24px,0)}97%{opacity:0;transform:translate(8px,2px) scale(.85)}100%{opacity:0;transform:translate(11px,2px) scale(.82)}}
+.red-design-line .rdl-officer2{left:11px}
+@keyframes rdl-officer2-out{0%,3%{opacity:0;transform:translate(9px,2px) scale(.82)}10%{opacity:1;transform:translate(3px,0) scale(.93)}17%{opacity:1;transform:translate(-9px,-1px)}28%{opacity:1;transform:translate(-34px,0)}38%,50%{opacity:1;transform:translate(-52px,1px) rotate(9deg)}55%{opacity:1;transform:translate(-45px,0) rotate(0deg)}64%{opacity:1;transform:translate(-48px,-1px)}71%{opacity:1;transform:translate(-57px,-1px) rotate(4deg)}76%{opacity:1;transform:translate(-38px,0)}84%{opacity:1;transform:translate(-13px,0)}89%{opacity:0;transform:translate(7px,2px) scale(.85)}100%{opacity:0;transform:translate(9px,2px) scale(.82)}}
+.red-design-line .rdl-officer-clipboard{left:-7px;right:auto}
+.red-design-line .rdl-officer-clipboard::after{left:-3px;right:auto;transform:rotate(-38deg);transform-origin:right center}
+/* 카메라·찰칵은 좌측 부정차량 쪽에서 뜬다 */
+.red-design-line .rdl-flash{left:-14px;right:auto}
+@keyframes rdl-camera-shoot{0%,76%{opacity:0;transform:translate(-34px,1px) scale(.7) rotate(8deg)}79%{opacity:1;transform:translate(-36px,0) scale(1) rotate(4deg)}82%{opacity:1;transform:translate(-37px,-1px) scale(1.35) rotate(-5deg)}85%{opacity:1;transform:translate(-43px,0) scale(1)}88%{opacity:1;transform:translate(-47px,0) scale(1)}90%{opacity:1;transform:translate(-48px,-1px) scale(1.35) rotate(5deg)}93%{opacity:1;transform:translate(-48px,0) scale(1)}96%,100%{opacity:0;transform:translate(-38px,1px) scale(.8)}}
+.red-design-line .rdl-car.is-enforcing .rdl-flash::after{left:auto;right:11px;background:linear-gradient(270deg,rgba(255,255,255,.95),rgba(255,215,0,.55) 45%,rgba(255,215,0,0));clip-path:polygon(100% 38%,0 0,0 100%,100% 62%)}
+.red-design-line .rdl-shutter{left:-16px;right:auto}
+@keyframes rdl-shutter-pop{0%,79%{opacity:0;transform:translate(-35px,2px) scale(.8)}82%{opacity:1;transform:translate(-37px,0) scale(1.12)}85%,87%{opacity:0;transform:translate(-45px,2px) scale(.8)}90%{opacity:1;transform:translate(-48px,0) scale(1.12)}94%,100%{opacity:0;transform:translate(-48px,2px) scale(.8)}}
+/* 부정차량 앞유리·번호판 위치도 좌측 방향에 맞춘다 */
+.red-design-line .rdl-benz-ticket{left:34%}
+@keyframes rdl-benz-ticket-stick{0%{opacity:0;transform:translateY(-9px) rotate(18deg) scale(1.45)}58%{opacity:1;transform:translateY(1px) rotate(-11deg) scale(.94)}78%{opacity:1;transform:translateY(-.4px) rotate(-6deg) scale(1.04)}100%{opacity:1;transform:translateY(0) rotate(-8deg) scale(1)}}
+.red-design-line .rdl-plate-check{left:auto;right:-7px}
+.red-design-line .rdl-phone-check{left:37%}
+.red-design-line .rdl-benz-face{left:-5px;right:auto;transform:scale(.4) rotate(-14deg)}
+.red-design-line.is-benz-frowning .rdl-benz-face{transform:scale(1) rotate(8deg)}
+@keyframes rdl-benz-frown-shake{0%{margin-left:0}100%{margin-left:1.6px}}
+.red-design-line.is-towing .rdl-benz-face{left:-13px;right:auto}
+/* 운전자와 연인은 좌측으로 걸어 나가고, 견인 후에는 좌측에서 돌아온다 */
+.red-design-line .rdl-benz-door{left:40%;transform-origin:100% 100%}
+@keyframes rdl-benz-door-open{0%,13%{opacity:0;transform:rotate(0)}17%{opacity:1;transform:rotate(0)}30%,62%{opacity:1;transform:rotate(42deg) translateX(1px)}74%{opacity:1;transform:rotate(0)}79%,100%{opacity:0;transform:rotate(0)}}
+.red-design-line .rdl-benz-driver{left:38%}
+.red-design-line .rdl-benz-driver svg,.red-design-line .rdl-benz-lover svg{transform:scaleX(-1)}
+@keyframes rdl-benz-driver-out{0%,27%{opacity:0;transform:translate(0,2px) scale(.72)}37%{opacity:1;transform:translate(-3px,0) scale(1)}46%{transform:translate(-11px,-1px)}55%{transform:translate(-23px,0)}64%{transform:translate(-36px,-1.4px)}73%{transform:translate(-49px,0)}82%{opacity:1;transform:translate(-62px,-1.6px)}92%{opacity:.55;transform:translate(-74px,-2.4px)}100%{opacity:0;transform:translate(-84px,-3px)}}
+.red-design-line .rdl-benz-lover{left:44%}
+@keyframes rdl-benz-lover-out{0%,34%{opacity:0;transform:translate(0,2px) scale(.72)}44%{opacity:1;transform:translate(-4px,0) scale(1)}54%{transform:translate(-16px,-1px)}63%{transform:translate(-29px,0)}72%{transform:translate(-42px,-1.4px)}81%{opacity:1;transform:translate(-55px,0)}90%{opacity:.55;transform:translate(-67px,-2px)}100%{opacity:0;transform:translate(-77px,-3px)}}
+.red-design-line .rdl-benz-heart{left:36%}
+@keyframes rdl-benz-heart-follow{0%,48%{opacity:0;transform:translate(0,2px) scale(.6)}58%{opacity:1;transform:translate(-18px,0) scale(1)}72%{transform:translate(-38px,-1.6px) scale(1.15)}84%{opacity:1;transform:translate(-56px,-.6px) scale(1)}100%{opacity:0;transform:translate(-72px,-2.6px) scale(.8)}}
+.red-design-line .rdl-return-driver{left:31px}
+.red-design-line .rdl-return-lover{left:13px}
+.red-design-line .rdl-return-driver svg,.red-design-line .rdl-return-lover svg{transform:scaleX(1)}
+.red-design-line .rdl-return-mark{left:5px}
+@keyframes rdl-couple-return-walk{0%{opacity:0;transform:translateX(-78px)}6%{opacity:1}28%{opacity:1;transform:translateX(-6px)}33%,76%{opacity:1;transform:translateX(0)}84%{opacity:1;transform:translateX(-18px)}96%{opacity:.35;transform:translateX(-58px)}100%{opacity:0;transform:translateX(-72px)}}
+@media(prefers-reduced-motion:reduce){.red-design-line .rdl-car{left:calc(100% - 50px)!important}.red-design-line .rdl-car>svg,.red-design-line .rdl-officer svg,.red-design-line .rdl-officer2 svg{animation:none!important}.red-design-line .rdl-car.is-enforcing .rdl-officer{transform:translateX(-34px)}.red-design-line .rdl-car.is-enforcing .rdl-officer2{transform:translateX(-48px)}.red-design-line.is-benz-ticketed .rdl-benz-ticket{transform:rotate(-8deg)}}
+</style>
 <style id="search-sheet-style">
   /* 검색 별도 창: 구간·구획/주차장 검색 결과를 별도 창에 표시, 맨 아래 닫기 */
   .search-sheet-modal{position:fixed;inset:0;height:100dvh;height:calc(100svh / .85);max-height:calc(100svh / .85);z-index:1250;display:none;align-items:flex-end;justify-content:center;padding:0 8px calc(8px + env(safe-area-inset-bottom));box-sizing:border-box;background:rgba(15,23,42,.58);backdrop-filter:blur(3px)}
@@ -9996,19 +10051,20 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
     s.benzLeft=benzLeft; s.benzW=benzW; s.benzBay='13-7-'+BENZ_BAYS[benzBayIdx];
     line.classList.remove('is-benz-roaming');
     placeBenzInBay();   // 행 폭 측정 시점과 무관하게 현재 구획 가운데에 고정
-    s.stopLeft=Math.max(2, benzLeft-carW-5);
+    // 13-7 구간은 일방통행(우측→좌측)이라 단속차량은 부정차량 뒤쪽(우측)에 정지한다.
+    s.stopLeft=Math.min(lineW-carW-2, benzLeft+benzW+5);
     car.style.left=patrolLeft+'px';
     void car.offsetWidth;
-    if(patrolLeft<=s.stopLeft){
+    if(patrolLeft>=s.stopLeft){
       s.approachMs=BENZ_APPROACH;
       car.classList.add('is-benz-approach');
       car.style.left=s.stopLeft+'px';
     }else{
-      // 이미 벤츠 자리를 지났으면 한 번 빠져나갔다가 왼쪽에서 다시 들어와 그 앞에 멈춘다.
+      // 이미 벤츠 자리를 지났으면 좌측으로 빠져나갔다가 우측에서 다시 들어와 그 뒤에 멈춘다.
       s.approachMs=BENZ_EXIT+BENZ_APPROACH;
       s.reenterAt=now+BENZ_EXIT;
       car.classList.add('is-benz-depart');
-      car.style.left=(lineW+8)+'px';
+      car.style.left=(-carW-8)+'px';
     }
     setState('received');
   }
@@ -10091,7 +10147,7 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
     if(s.reenterAt && !s.reentered && now>=s.reenterAt){
       s.reentered=true;
       car.classList.remove('is-benz-depart');
-      car.style.transition='none'; car.style.left='-46px';
+      car.style.transition='none'; car.style.left=(line.clientWidth+8)+'px';
       void car.offsetWidth;
       car.style.transition='';
       car.classList.add('is-benz-approach');
@@ -10118,7 +10174,7 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
       car.classList.remove('is-done'); car.classList.remove('is-enforcing');
       car.classList.remove('is-benz-approach');
       car.classList.add('is-benz-depart');
-      car.style.left=(line.clientWidth+8)+'px';
+      car.style.left=(-car.offsetWidth-8)+'px';
       setState('benz-depart');
     }
     // 견인차는 단속이 끝난 뒤 3초 후에 오기 시작해 천천히 후진해 들어와 부정차량 뒤쪽에 닿는다. (2027-01-02 재설정)
@@ -10126,7 +10182,7 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
       s.towArriveStartedAt=now;
       setState('tow-arriving');
       if(tow){
-        tow.style.transition='none'; tow.style.left='-60px';
+        tow.style.transition='none'; tow.style.left=(line.clientWidth+8)+'px';
         void tow.offsetWidth;
         tow.style.transition='';
         line.classList.add('is-tow-arriving');
@@ -10187,7 +10243,7 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
     var r=car.getBoundingClientRect();
     var cx=r.left+r.width/2;
     // 차량이 화면 안에 있고, 빠르게 빠져나가는 구간이 아닐 때만 떨어뜨린다
-    return cx>8 && cx<window.innerWidth*0.78 && r.top>0 && r.bottom<window.innerHeight;
+    return cx>window.innerWidth*0.22 && cx<window.innerWidth-8 && r.top>0 && r.bottom<window.innerHeight;
   }
   function bellVisible(){
     var r=bell.getBoundingClientRect();
