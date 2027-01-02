@@ -4652,6 +4652,22 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
 @media(max-width:380px){.jump-row-sketch .jump-left .jump-zones-btn{font-size:13.5px!important}.jump-cctv-txt{font-size:15px}.jump-cctv-ico{font-size:21px}}
 @media(prefers-reduced-motion:reduce){.jump-cctv-live i{animation:none}}
 </style>
+<style id="voice-guide-style">
+/* 도착예정시간 밑 실시간 음성안내 듣기 메뉴 */
+.voice-guide-bar{display:flex;align-items:center;gap:8px;width:100%;min-height:42px;margin:2px 0 8px;padding:8px 12px;cursor:pointer;font-family:inherit;text-align:left;
+  background:linear-gradient(145deg,#123B73 0%,#0B2447 60%,#04122B 100%);border:1.5px solid #C9A65A;border-radius:14px;color:#FFF3D6;
+  box-shadow:0 8px 18px -10px rgba(4,18,43,.85),inset 0 1px 0 rgba(255,255,255,.22);-webkit-tap-highlight-color:transparent}
+.voice-guide-bar:active{filter:brightness(1.12)}
+.voice-guide-title{font-size:14px;font-weight:950;letter-spacing:-.02em;white-space:nowrap}
+.voice-guide-live{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;background:linear-gradient(135deg,#EF4444,#B91C1C);color:#fff;font-size:9.5px;font-weight:950;letter-spacing:.05em}
+.voice-guide-live i{width:6px;height:6px;border-radius:50%;background:#fff}
+.voice-guide-bar.is-on .voice-guide-live i{animation:cctv-live-blink 1.2s ease-in-out infinite}
+.voice-guide-status{margin-left:auto;color:#E7C46A;font-size:11.5px;font-weight:850;white-space:nowrap}
+.voice-guide-bar.is-on{background:linear-gradient(145deg,#B91C1C 0%,#7F1D1D 100%);border-color:#FCA5A5}
+.voice-guide-bar.is-on .voice-guide-status{color:#FECACA}
+@media(max-width:380px){.voice-guide-title{font-size:13px}.voice-guide-status{font-size:10.5px}}
+@media(prefers-reduced-motion:reduce){.voice-guide-bar.is-on .voice-guide-live i{animation:none}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -4888,6 +4904,7 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
         <h2 class="card-title map-card-title">지도·길찾기</h2>
         <button type="button" class="map-eta" id="map-eta" title="현재 위치에서 실시간으로 계산하는 차량 도착예정시간" aria-live="polite"><span class="eta-ico" aria-hidden="true">🕒</span><span class="eta-label">도착예정시간:</span><span class="eta-value" id="map-eta-value">눌러서 확인</span></button>
       </div>
+      <button type="button" class="voice-guide-bar" id="voice-guide-btn" aria-pressed="false" aria-label="실시간 음성안내 듣기"><span class="voice-guide-title" id="voice-guide-title">🔊 실시간 음성안내 듣기</span><span class="voice-guide-live"><i aria-hidden="true"></i>LIVE</span><span class="voice-guide-status" id="voice-guide-status">눌러서 듣기</span></button>
       <div class="map-target">
         <div class="map-top">
           <div class="map-name" id="map-name" title="2-4 구간"><span class="map-sign-p" aria-hidden="true">P</span><span class="map-sign-txt" id="map-sign-txt"><span class="mn-pre">2-</span><span class="mn-num">4</span><span class="mn-tail">구간</span></span></div>
@@ -6216,6 +6233,7 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
   let etaSeq = 0;
   let etaWatchId = null;     // watchPosition id (실시간 위치 추적)
   let etaLastCalcAt = 0, etaLastCalcPos = null, etaCalcBusy = false, etaCalcQueued = false, etaCalcTimer = null, etaLocateAt = 0;
+  let voiceOn = false, voiceSteps = [], voiceStepIdx = 0, voiceDestKey = '', voiceLastEtaMin = null, voiceArrived = false, voiceStepsAt = 0, voiceFallbackSaid = false, voiceFetching = false;
   function etaSet(html) { if (mapEtaValueEl) mapEtaValueEl.innerHTML = html; }
   function etaClock(ms) {
     try { return new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(ms)); }
@@ -6281,6 +6299,7 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
       etaArrivalAt = Date.now() + mins * 60000;
       etaRender();
       cctvUpdate();
+      voiceEtaChanged(Math.round(mins));   // 도착예정시간이 2분 이상 바뀌면 음성으로 다시 안내
     }
     if (etaCalcQueued) etaCalc(true);
   }
@@ -6289,6 +6308,7 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
     if (mapEtaEl) mapEtaEl.classList.add('is-live');
     etaCalc(false);            // 움직일 때마다 현재 위치 기준으로 다시 계산
     cctvUpdate();              // 현재위치 도로 CCTV도 새 위치에서 가장 가까운 순서로 다시 찾기
+    voiceOnPos();              // 실시간 음성안내: 회전 지점 접근·도착 안내
   }
   function etaStartWatch() {
     if (!navigator.geolocation) { etaSet('위치 미지원'); return false; }
@@ -6326,10 +6346,162 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
   function etaSetDest(t) {
     const changed = !etaDest || etaDest.lat !== t.lat || etaDest.lng !== t.lng;
     if (changed || etaDest.name !== t.name || etaDest.loc !== (t.loc || '')) etaDest = { lat: t.lat, lng: t.lng, name: t.name, loc: t.loc || '' };
-    if (changed) { etaArrivalAt = 0; etaLastCalcPos = null; }
+    if (changed) { etaArrivalAt = 0; etaLastCalcPos = null; voiceDestChanged(); }
     etaLocate(true);   // 목적지를 정할 때마다 현재 위치를 새로 받아 실시간 추적·재계산 시작
     // 목적지가 바뀌어도 CCTV는 현재위치 기준이라 그대로 둔다.
   }
+
+  // ---- 🔊 실시간 음성안내 듣기: 도착예정시간 밑 메뉴, 현재 위치에서 목적지까지 음성 길안내 ----
+  const voiceBtnEl = document.getElementById('voice-guide-btn');
+  const voiceTitleEl = document.getElementById('voice-guide-title');
+  const voiceStatusEl = document.getElementById('voice-guide-status');
+  function voiceSpeak(text) {
+    if (!('speechSynthesis' in window) || !text) return;
+    try {
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'ko-KR'; u.rate = 1.02; u.pitch = 1;
+      const vs = window.speechSynthesis.getVoices() || [];
+      const ko = vs.find(v => /^ko/i.test(v.lang || ''));
+      if (ko) u.voice = ko;
+      window.speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+  function voiceSetUi() {
+    if (voiceBtnEl) { voiceBtnEl.classList.toggle('is-on', voiceOn); voiceBtnEl.setAttribute('aria-pressed', voiceOn ? 'true' : 'false'); }
+    if (voiceTitleEl) voiceTitleEl.textContent = voiceOn ? '⏹ 실시간 음성안내 중지' : '🔊 실시간 음성안내 듣기';
+    if (voiceStatusEl) voiceStatusEl.textContent = voiceOn ? '안내 중' : '눌러서 듣기';
+  }
+  function voiceEtaText() {
+    if (!etaArrivalAt) return '';
+    const mins = Math.max(1, Math.round((etaArrivalAt - Date.now()) / 60000));
+    return '도착예정시간 약 ' + mins + '분, ' + etaClock(etaArrivalAt) + ' 도착 예정입니다.';
+  }
+  function voiceEtaChanged(mins) {
+    if (!voiceOn || !isFinite(mins)) return;
+    if (voiceLastEtaMin != null && Math.abs(mins - voiceLastEtaMin) >= 2) {
+      voiceSpeak('도착예정시간이 바뀌었습니다. 약 ' + mins + '분, ' + etaClock(etaArrivalAt) + ' 도착 예정입니다.');
+    }
+    voiceLastEtaMin = mins;
+  }
+  function voiceInstruction(step) {
+    const m = step.maneuver || {}, type = m.type || '', mod = m.modifier || '';
+    const road = step.name ? step.name + ' 방향으로 ' : '';
+    if (type === 'arrive') return '목적지에 도착합니다.';
+    if (type === 'depart') return road + '출발하세요.';
+    if (type === 'roundabout' || type === 'rotary') return '회전교차로에서 ' + (m.exit ? m.exit + '번째 출구로 나가세요.' : '안내 방향으로 나가세요.');
+    if (type === 'merge') return road + '합류하세요.';
+    if (type === 'on ramp') return road + '진입하세요.';
+    if (type === 'off ramp') return road + '진출하세요.';
+    if (type === 'fork') return (mod.indexOf('left') >= 0 ? '왼쪽' : '오른쪽') + ' 갈림길로 가세요.';
+    if (type === 'end of road') return (mod.indexOf('left') >= 0 ? '왼쪽' : '오른쪽') + '으로 가세요.';
+    if (type === 'continue' || mod === 'straight') return road + '계속 직진하세요.';
+    if (mod === 'uturn') return '유턴하세요.';
+    if (mod === 'sharp left') return '급하게 왼쪽으로 꺾으세요.';
+    if (mod === 'sharp right') return '급하게 오른쪽으로 꺾으세요.';
+    if (mod === 'slight left') return road + '왼쪽으로 완만하게 가세요.';
+    if (mod === 'slight right') return road + '오른쪽으로 완만하게 가세요.';
+    if (mod === 'left') return road + '좌회전하세요.';
+    if (mod === 'right') return road + '우회전하세요.';
+    return road + '계속 가세요.';
+  }
+  async function voiceFetchSteps() {
+    if (!voiceOn || !etaDest || !etaPos || voiceFetching) return;
+    if (voiceSteps.length && Date.now() - voiceStepsAt < 60000) return;   // 같은 경로를 겹쳐 받아 같은 안내를 두 번 하지 않음
+    voiceFetching = true;
+    const dest = etaDest, from = etaPos;
+    voiceStepsAt = Date.now();
+    try {
+      const url = 'https://router.project-osrm.org/route/v1/driving/' +
+        from.lng.toFixed(6) + ',' + from.lat.toFixed(6) + ';' +
+        dest.lng.toFixed(6) + ',' + dest.lat.toFixed(6) + '?overview=false&steps=true&geometries=geojson';
+      const ctl = ('AbortController' in window) ? new AbortController() : null;
+      const timer = ctl ? setTimeout(() => ctl.abort(), 8000) : null;
+      let data = null;
+      try { const res = await fetch(url, ctl ? { signal: ctl.signal } : undefined); data = await res.json(); }
+      finally { if (timer) clearTimeout(timer); }
+      const legs = data && data.routes && data.routes[0] && data.routes[0].legs;
+      const steps = legs && legs[0] && legs[0].steps;
+      if (!voiceOn || etaDest !== dest) return;
+      if (steps && steps.length) {
+        voiceSteps = steps.map(st => ({
+          maneuver: st.maneuver, name: st.name || '',
+          lat: st.maneuver && st.maneuver.location ? st.maneuver.location[1] : null,
+          lng: st.maneuver && st.maneuver.location ? st.maneuver.location[0] : null,
+          far: false, near: false
+        })).filter(st => st.lat != null);
+        voiceStepIdx = 0;
+        // 이미 지난 출발 지점은 건너뛴다
+        while (voiceStepIdx < voiceSteps.length - 1 &&
+               etaHaversineKm(etaPos, voiceSteps[voiceStepIdx]) * 1000 < 30) voiceStepIdx++;
+        const next = voiceSteps[voiceStepIdx];
+        if (next) {
+          const d = Math.round(etaHaversineKm(etaPos, next) * 1000 / 10) * 10;
+          voiceSpeak((d > 40 ? '약 ' + d + '미터 앞, ' : '지금 ') + voiceInstruction(next));
+          next.far = true; if (d <= 40) next.near = true;
+        }
+      } else { throw new Error('no steps'); }
+    } catch (e) {
+      if (voiceOn && !voiceFallbackSaid) {
+        voiceFallbackSaid = true;
+        const km = etaPos && etaDest ? etaHaversineKm(etaPos, etaDest) : 0;
+        voiceSpeak('경로 안내를 불러오지 못했습니다. 목적지까지 직선거리 약 ' + km.toFixed(1) + '킬로미터입니다. ' + voiceEtaText());
+      }
+    } finally { voiceFetching = false; }
+  }
+  function voiceOnPos() {
+    if (!voiceOn || !etaPos || !etaDest) return;
+    const destDistM = etaHaversineKm(etaPos, etaDest) * 1000;
+    if (!voiceArrived && destDistM <= 50) {
+      voiceArrived = true;
+      voiceSpeak('목적지 근처에 도착했습니다. ' + (etaDest.name || '') + '입니다. 음성안내를 종료합니다.');
+      setTimeout(() => voiceStop(), 1500);
+      return;
+    }
+    if (Date.now() - voiceStepsAt > 90000) voiceFetchSteps();   // 경로가 오래되면 현재 위치 기준으로 다시 받기
+    const step = voiceSteps[voiceStepIdx];
+    if (!step) return;
+    const d = etaHaversineKm(etaPos, step) * 1000;
+    if (!step.far && d <= 170 && d > 40) {
+      step.far = true;
+      voiceSpeak('약 ' + Math.max(50, Math.round(d / 50) * 50) + '미터 앞, ' + voiceInstruction(step));
+    } else if (!step.near && d <= 40) {
+      step.near = true; step.far = true;
+      voiceSpeak('지금 ' + voiceInstruction(step));
+    }
+    if (step.near && (d < 20 || (voiceSteps[voiceStepIdx + 1] && etaHaversineKm(etaPos, voiceSteps[voiceStepIdx + 1]) * 1000 < d))) {
+      voiceStepIdx++;
+    }
+  }
+  function voiceDestChanged() {
+    voiceSteps = []; voiceStepIdx = 0; voiceArrived = false; voiceLastEtaMin = null; voiceFallbackSaid = false; voiceStepsAt = 0;
+    if (voiceOn && etaDest) {
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+      voiceSpeak((etaDest.name || '목적지') + (etaDest.loc ? ', ' + etaDest.loc : '') + ' 길안내로 바꿉니다.');
+      etaLocate(true);
+      setTimeout(voiceFetchSteps, 1200);
+    }
+  }
+  function voiceStop() {
+    if (!voiceOn) { voiceSetUi(); return; }
+    voiceOn = false;
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+    voiceSetUi();
+  }
+  function voiceStart() {
+    if (!('speechSynthesis' in window)) { if (voiceStatusEl) voiceStatusEl.textContent = '음성 미지원'; return; }
+    voiceOn = true; voiceArrived = false; voiceFallbackSaid = false; voiceSteps = []; voiceStepIdx = 0;
+    voiceLastEtaMin = etaArrivalAt ? Math.round((etaArrivalAt - Date.now()) / 60000) : null;
+    voiceSetUi();
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+    const destName = etaDest ? (etaDest.name + (etaDest.loc ? ', ' + etaDest.loc : '')) : '목적지';
+    voiceSpeak(destName + ' 길안내를 시작합니다. ' + voiceEtaText());
+    if (!etaPos) voiceSpeak('현재 위치를 확인하고 있습니다. 위치 허용이 필요하면 허용해 주세요.');
+    etaLocate(true);
+    setTimeout(voiceFetchSteps, etaPos ? 300 : 1800);
+  }
+  if (voiceBtnEl) voiceBtnEl.addEventListener('click', () => { if (voiceOn) voiceStop(); else voiceStart(); });
+  window.__stopVoiceGuide = voiceStop;
+
 
   // ---- 📹 현재위치 도로 CCTV: 스마트폰 현재 위치에서 가장 가까운 서울시 TOPIS 공개 카메라 실시간 영상 ----
   // 무조건 바로 연결(2027-01-02 정밀분석): TOPIS 목록 API에는 영상 주소가 없고 교차 출처도 막혀 있어
@@ -9892,6 +10064,7 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
   }
   function closeSheet(){
     if(window.__cctvSetExpanded) window.__cctvSetExpanded(false);   // 닫기 버튼을 누르면 CCTV 영상 자동 종료·메뉴바로 접힘
+    if(window.__stopVoiceGuide) window.__stopVoiceGuide();   // 닫기 버튼을 누르면 실시간 음성안내도 자동 종료
     else if(window.__stopRoadCctv) window.__stopRoadCctv();
     modal.classList.remove('open');
     modal.hidden=true;
