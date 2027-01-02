@@ -4788,7 +4788,7 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
     <div class="card" id="map-card">
       <div class="map-title-row">
         <h2 class="card-title map-card-title">지도·길찾기</h2>
-        <button type="button" class="map-eta" id="map-eta" title="현재 위치에서 실시간으로 계산하는 차량 실시간도착예정시간" aria-live="polite"><span class="eta-ico" aria-hidden="true">🕒</span><span class="eta-label">실시간도착예정시간:</span><span class="eta-value" id="map-eta-value">눌러서 확인</span></button>
+        <button type="button" class="map-eta" id="map-eta" title="현재 위치에서 실시간으로 계산하는 차량 도착예정시간" aria-live="polite"><span class="eta-ico" aria-hidden="true">🕒</span><span class="eta-label">도착예정시간:</span><span class="eta-value" id="map-eta-value">눌러서 확인</span></button>
       </div>
       <div class="map-voice-row"><button type="button" class="map-voice" id="map-voice" title="누르면 현재 위치를 따라 실시간으로 음성 길안내합니다">🔊 실시간 음성안내</button></div>
       <div class="map-target">
@@ -6307,7 +6307,7 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
     if (!voiceActive || voiceLastEtaMin == null) return;
     if (Math.abs(mins - voiceLastEtaMin) >= 2 && Date.now() - voiceLastEtaSaidAt > 60000) {
       voiceLastEtaMin = mins; voiceLastEtaSaidAt = Date.now();
-      voiceSpeak('실시간도착예정시간이 바뀌었습니다. 약 ' + mins + '분, ' + etaClock(etaArrivalAt) + ' 도착 예정입니다.', voiceSeq);
+      voiceSpeak('도착예정시간이 바뀌었습니다. 약 ' + mins + '분, ' + etaClock(etaArrivalAt) + ' 도착 예정입니다.', voiceSeq);
     }
   }
   function voiceStop() {
