@@ -3770,9 +3770,11 @@ button,a{overflow-wrap:anywhere}
 93.379%{left:100%;animation-timing-function:linear}
 100%{left:100%}}
 @keyframes rdl-car-settle{0%,66.897%,72.69%,77.655%,82.621%,93.379%,100%{transform:translateY(0)}24.828%,88.414%{transform:translateY(-.5px)}70.207%,75.172%,80.138%{transform:translateY(-1.2px)}}
-.red-design-line .rdl-status{display:none!important;position:absolute;left:calc(100% + 5px);bottom:3px;z-index:2;transform:translateY(3px);padding:1px 6px;border-radius:999px;background:#DC2626;color:#fff;font-size:8.5px;font-weight:900;letter-spacing:.06em;line-height:1.5;white-space:nowrap;opacity:0;box-shadow:0 2px 6px rgba(220,38,38,.45);animation:rdl-status-show var(--rdl-dur) linear infinite}
+/* 차량에서 카메라(📸)가 보여질 때만 매우 작은 금색 '단속중' 문구를 함께 표시한다 (2027-01-02) */
+.red-design-line .rdl-status{position:absolute;left:calc(100% + 15px);bottom:10px;z-index:3;transform:translateY(2px) scale(.9);padding:0 4px;border:1px solid #D4AF37;border-radius:999px;background:rgba(11,18,32,.9);color:#FFD700;font-size:6.5px;font-weight:900;letter-spacing:.06em;line-height:1.5;white-space:nowrap;opacity:0;pointer-events:none;box-shadow:0 2px 6px rgba(212,175,55,.5);animation:rdl-status-show var(--rdl-dur) linear infinite}
 .red-design-line:not(.rdl-two) .rdl-status-2{display:none}
-@keyframes rdl-status-show{0%,67.31%{opacity:0;transform:translateY(3px) scale(.9)}69.379%{opacity:1;transform:translateY(0) scale(1)}72.276%{opacity:1;transform:translateY(0) scale(1.14)}75.172%{opacity:1;transform:translateY(0) scale(1)}78.069%{opacity:1;transform:translateY(0) scale(1.14)}80.966%{opacity:1;transform:translateY(0) scale(1)}83.034%{opacity:1;transform:translateY(0) scale(1.08)}84.135%,100%{opacity:0;transform:translateY(3px) scale(.9)}}
+/* 카메라 플래시(rdl-flash-pop)와 같은 시점에 뜨고 사라진다 */
+@keyframes rdl-status-show{0%,70.621%{opacity:0;transform:translateY(2px) scale(.9)}71.448%{opacity:1;transform:translateY(0) scale(1.08)}72.69%,77.241%{opacity:0;transform:translateY(2px) scale(.9)}78.069%{opacity:1;transform:translateY(0) scale(1.08)}79.31%,100%{opacity:0;transform:translateY(2px) scale(.9)}}
 /* 단속요청: 요청이 뜨면 10초 정도 앞으로 이동한 뒤 멈춰 단속중이 된다. 매우 작은 글자, 단속중일 때만 뜬다. */
 .red-design-line .rdl-request{display:none!important;position:absolute;left:50%;bottom:calc(100% + 1px);z-index:2;transform:translateX(-50%) translateY(2px);padding:0 3px;border-radius:999px;background:rgba(255,251,235,.92);border:1px solid rgba(217,119,6,.45);color:#B45309;font-size:7px;font-weight:800;letter-spacing:.02em;line-height:1.45;white-space:nowrap;opacity:0;pointer-events:none;display:none;animation:rdl-request-show var(--rdl-dur) linear infinite}
 .red-design-line .rdl-request.is-on{display:block}
@@ -3834,8 +3836,8 @@ button,a{overflow-wrap:anywhere}
 92.857%{left:100%;animation-timing-function:linear}
 100%{left:100%}}
 @keyframes rdl-car-settle-2{0%,38.095%,41.619%,44.667%,47.714%,50%,73.81%,77.143%,80.19%,83.238%,85.714%,92.857%,100%{transform:translateY(0)}13.714%,89.333%{transform:translateY(-.5px)}40.095%,43.143%,46.19%,75.619%,78.667%,81.714%{transform:translateY(-1.2px)}}
-@keyframes rdl-status-show-2a{0%,38.476%{opacity:0;transform:translateY(3px) scale(.9)}39.619%{opacity:1;transform:translateY(0) scale(1)}41.524%{opacity:1;transform:translateY(0) scale(1.14)}43.81%{opacity:1;transform:translateY(0) scale(1)}46.095%{opacity:1;transform:translateY(0) scale(1.14)}48.381%{opacity:1;transform:translateY(0) scale(1)}50%,100%{opacity:0;transform:translateY(3px) scale(.9)}}
-@keyframes rdl-status-show-2b{0%,74.095%{opacity:0;transform:translateY(3px) scale(.9)}75.238%{opacity:1;transform:translateY(0) scale(1)}77.143%{opacity:1;transform:translateY(0) scale(1.14)}79.429%{opacity:1;transform:translateY(0) scale(1)}81.714%{opacity:1;transform:translateY(0) scale(1.14)}84%{opacity:1;transform:translateY(0) scale(1)}85.714%,100%{opacity:0;transform:translateY(3px) scale(.9)}}
+@keyframes rdl-status-show-2a{0%,40%{opacity:0;transform:translateY(2px) scale(.9)}40.914%{opacity:1;transform:translateY(0) scale(1.08)}41.905%,44.571%{opacity:0;transform:translateY(2px) scale(.9)}45.486%{opacity:1;transform:translateY(0) scale(1.08)}46.476%,100%{opacity:0;transform:translateY(2px) scale(.9)}}
+@keyframes rdl-status-show-2b{0%,75.619%{opacity:0;transform:translateY(2px) scale(.9)}76.533%{opacity:1;transform:translateY(0) scale(1.08)}77.524%,80.19%{opacity:0;transform:translateY(2px) scale(.9)}81.105%{opacity:1;transform:translateY(0) scale(1.08)}82.095%,100%{opacity:0;transform:translateY(2px) scale(.9)}}
 @keyframes rdl-request-show-2a{0%,14.286%{opacity:0;transform:translateX(-50%) translateY(2px)}15%,36.61%{opacity:.95;transform:translateX(-50%) translateY(0)}38.476%,100%{opacity:0;transform:translateX(-50%) translateY(2px)}}
 @keyframes rdl-request-show-2b{0%,50%{opacity:0;transform:translateX(-50%) translateY(2px)}50.714%,72.248%{opacity:.95;transform:translateX(-50%) translateY(0)}74.095%,100%{opacity:0;transform:translateX(-50%) translateY(2px)}}
 @keyframes rdl-enforce-glow-2{0%,38.476%,50%,74.095%,85.714%,100%{opacity:0}39.619%,41.905%,44.19%,46.476%,48.762%,75.238%,77.524%,79.81%,82.095%,84.381%{opacity:1}40.762%,43.048%,45.333%,47.619%,76.381%,78.667%,80.952%,83.238%{opacity:.25}}
@@ -4321,11 +4323,14 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
 /* 종 흔들림 → 특정 시점(가장 크게 기우는 순간)에 단속요청을 떨어뜨리고, 차량에 닿으면 접수, 10분 뒤 단속중 (2027-01-02) */
 .bell-drop-chip{position:fixed;left:0;top:0;z-index:1200;pointer-events:none;padding:0 4px;border-radius:999px;background:rgba(11,18,32,.9);border:1px solid #D4AF37;color:#FFD700;font-family:'Pretendard',-apple-system,'Malgun Gothic',sans-serif;font-size:7px;font-weight:900;letter-spacing:.02em;line-height:1.45;white-space:nowrap;opacity:0;box-shadow:0 2px 6px -2px rgba(212,175,55,.8),inset 0 1px 0 rgba(255,255,255,.8);will-change:transform,opacity}
 .bell-drop-chip::after{content:"";position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);border:3px solid transparent;border-top:4px solid #D4AF37;border-bottom:0}
-/* 종에서 차량으로 무선요청 전파: 종에서 퍼지는 전파 링 + 차량으로 흐르는 점선 전파 */
+/* 종에서 차량으로 무선요청 전파: 종에서 차량 방향으로 퍼지는 전파 파면 + 약한 점선 전파 + 신호 펄스 (현실감 있게, 2027-01-02) */
 .bell-radio{position:fixed;inset:0;width:100%;height:100%;z-index:1199;pointer-events:none;overflow:visible}
+.bell-radio .br-glow{fill:none;stroke:#FBBF24;stroke-width:5;stroke-linecap:round;stroke-dasharray:2 22;opacity:.14;filter:blur(2.5px) drop-shadow(0 0 6px rgba(251,191,36,.8))}
 .bell-radio .br-path{fill:none;stroke:#F59E0B;stroke-width:1.3;stroke-linecap:round;stroke-dasharray:1 11;opacity:.42;filter:drop-shadow(0 0 2px rgba(245,158,11,.45))}
-.bell-radio .br-ring{fill:none;stroke:#FBBF24;stroke-width:2.2;filter:drop-shadow(0 0 5px rgba(251,191,36,.95))}
-.bell-radio .br-dot{fill:#FDE68A;stroke:#D97706;stroke-width:1.2;filter:drop-shadow(0 0 6px rgba(245,158,11,1))}
+.bell-radio .br-arc{fill:none;stroke:#FBBF24;stroke-linecap:round;filter:drop-shadow(0 0 4px rgba(251,191,36,.85))}
+.bell-radio .br-ring{fill:none;stroke:#FBBF24;stroke-width:1.6;filter:drop-shadow(0 0 4px rgba(251,191,36,.8))}
+.bell-radio .br-dot{fill:#FEF3C7;stroke:#D97706;stroke-width:1.1;filter:drop-shadow(0 0 7px rgba(245,158,11,1))}
+.bell-radio .br-recv{fill:none;stroke:#FDE68A;stroke-linecap:round;filter:drop-shadow(0 0 4px rgba(253,224,71,.95))}
 .red-design-line[data-bell-request="dropping"] .rdl-request,.red-design-line[data-bell-request="received"] .rdl-request,.red-design-line[data-bell-request="done"] .rdl-request{opacity:0!important}
 .bell-radio .br-car-ring{fill:none;stroke:#22C55E;stroke-width:2.2;filter:drop-shadow(0 0 5px rgba(34,197,94,.9))}
 .red-design-line .rdl-received,.red-design-line .rdl-done{position:absolute;left:calc(100% + 3px);bottom:17px;z-index:3;padding:0 4px;border:1px solid #D4AF37;border-radius:999px;color:#FFD700;font-size:6.5px;font-weight:900;letter-spacing:.06em;line-height:1.5;white-space:nowrap;opacity:0;pointer-events:none;transform:translateY(4px) scale(.85)}
@@ -4334,6 +4339,8 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
 .red-design-line .rdl-car.is-received .rdl-received{opacity:1;animation:rdl-received-pop .55s cubic-bezier(.2,1.6,.4,1) both}
 @keyframes rdl-received-pop{0%{opacity:0;transform:translateY(5px) scale(.6)}55%{opacity:1;transform:translateY(-1px) scale(1.18)}100%{opacity:1;transform:translateY(0) scale(1)}}
 .red-design-line .rdl-car.is-done .rdl-done{opacity:1;animation:rdl-done-pop .75s cubic-bezier(.2,1.6,.4,1) both}
+/* 종 요청 단속중이 이미 떠 있으면 카메라 옆 단속중과 겹쳐 보이지 않게 한다 */
+.red-design-line .rdl-car.is-done .rdl-status{opacity:0!important;animation:none}
 @keyframes rdl-done-pop{0%{opacity:0;transform:translateY(6px) scale(.5) rotate(-6deg)}45%{opacity:1;transform:translateY(-2px) scale(1.28) rotate(3deg)}70%{transform:translateY(0) scale(.96) rotate(0deg)}100%{opacity:1;transform:translateY(0) scale(1)}}
 .red-design-line .rdl-done::before,.red-design-line .rdl-done::after{content:"✦";position:absolute;top:-7px;color:#FFD700;font-size:6px;line-height:1;opacity:0;text-shadow:0 1px 3px rgba(202,138,4,.8)}
 .red-design-line .rdl-done::before{left:-4px}
@@ -9561,13 +9568,23 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
   // 접수 후 10분이 됐는지 지켜보다가 단속중을 띄운다.
   function watch(){
     if(watchTimer) clearInterval(watchTimer);
-    watchTimer=setInterval(check,500);
+    watchTimer=setInterval(check,200);
     check();
   }
   function check(){
     var s=state;
     if(!s){ if(watchTimer) clearInterval(watchTimer); return; }
     var now=Date.now();
+    // 단속(카메라·단속중 문구)이 보여진 뒤에는 접수 문구를 안 보이게 한다 (2027-01-02)
+    if(!s.doneShownAt && !s.receivedHidden){
+      var flash=car.querySelector('.rdl-flash');
+      var flashOpacity=0;
+      try{ flashOpacity=flash?parseFloat(getComputedStyle(flash).opacity)||0:0; }catch(e){}
+      if(flashOpacity>0.05){
+        s.receivedHidden=true;
+        car.classList.remove('is-received');
+      }
+    }
     if(!s.doneShownAt && now-s.receivedAt>=COMPLETE_AFTER){
       s.doneShownAt=now;
       showDone();
@@ -9644,11 +9661,17 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
     var radio=document.createElementNS(NS,'svg');
     radio.setAttribute('class','bell-radio');
     radio.setAttribute('aria-hidden','true');
+    var rGlow=document.createElementNS(NS,'path'); rGlow.setAttribute('class','br-glow');
+    radio.appendChild(rGlow);
+    var arcs=[], ai;
+    for(ai=0;ai<5;ai++){ var arc=document.createElementNS(NS,'path'); arc.setAttribute('class','br-arc'); radio.appendChild(arc); arcs.push(arc); }
     var rPath=document.createElementNS(NS,'path'); rPath.setAttribute('class','br-path');
     radio.appendChild(rPath);
     var rings=[], dots=[], i;
     for(i=0;i<3;i++){ var ring=document.createElementNS(NS,'circle'); ring.setAttribute('class','br-ring'); radio.appendChild(ring); rings.push(ring); }
-    for(i=0;i<4;i++){ var dot=document.createElementNS(NS,'circle'); dot.setAttribute('class','br-dot'); dot.setAttribute('r','3.4'); radio.appendChild(dot); dots.push(dot); }
+    for(i=0;i<5;i++){ var dot=document.createElementNS(NS,'circle'); dot.setAttribute('class','br-dot'); dot.setAttribute('r','3'); radio.appendChild(dot); dots.push(dot); }
+    var recvs=[], rj;
+    for(rj=0;rj<3;rj++){ var recv=document.createElementNS(NS,'path'); recv.setAttribute('class','br-recv'); radio.appendChild(recv); recvs.push(recv); }
     var carRing=document.createElementNS(NS,'circle'); carRing.setAttribute('class','br-car-ring');
     radio.appendChild(carRing);
     document.documentElement.appendChild(radio);
@@ -9683,26 +9706,54 @@ const DUST_API = "https://air-quality-api.open-meteo.com/v1/air-quality?latitude
       var rot=reduced?0:Math.sin(fall*Math.PI*5)*(1-fall)*16;
       chip.style.opacity='1';
       chip.style.transform='translate(-50%,-50%) translate('+x+'px,'+y+'px) rotate('+rot+'deg) scale('+(1-t*0.08)+')';
-      // 무선 전파: 종→차량 곡선 점선이 차량 쪽으로 흐르고, 종에서 링이 퍼진다
+      // 무선 전파: 종에서 차량 방향으로 전파 파면(호)이 퍼져 나가고,
+      // 약한 점선 전파와 신호 펄스가 차량 쪽으로 흐른다.
       var mx=(bcx+tx)/2+36, my=(bcy+ty)/2;
-      rPath.setAttribute('d','M'+bcx+' '+bcy+' Q'+mx+' '+my+' '+tx+' '+ty);
+      var pathD='M'+bcx+' '+bcy+' Q'+mx+' '+my+' '+tx+' '+ty;
+      var fadeIn=Math.min(1,t*5)*(t>0.92?(1-t)/0.08:1);
+      rGlow.setAttribute('d',pathD);
+      rGlow.style.strokeDashoffset=String(-(ts/16)%24);
+      rGlow.style.opacity=String(fadeIn*0.16);
+      rPath.setAttribute('d',pathD);
       rPath.style.strokeDashoffset=String(-(ts/28)%10);
-      rPath.style.opacity=String(Math.min(1,t*5)*(t>0.92?(1-t)/0.08:1)*0.42);
+      rPath.style.opacity=String(fadeIn*0.42);
+      var dx=tx-bcx, dy=ty-bcy, dist=Math.sqrt(dx*dx+dy*dy)||1;
+      var ang=Math.atan2(dy,dx);
+      function arcD(cx,cy,r,center,span){
+        var a1=center-span/2, a2=center+span/2;
+        return 'M'+(cx+Math.cos(a1)*r)+' '+(cy+Math.sin(a1)*r)+
+               ' A'+r+' '+r+' 0 0 1 '+(cx+Math.cos(a2)*r)+' '+(cy+Math.sin(a2)*r);
+      }
+      for(var wi=0;wi<arcs.length;wi++){
+        var wp=((ts/1500)+wi/arcs.length)%1;
+        var wr=16+wp*dist*0.94;
+        arcs[wi].setAttribute('d',arcD(bcx,bcy,wr,ang,1.12-wp*0.34));
+        arcs[wi].style.strokeWidth=String(2.6-wp*1.5);
+        arcs[wi].style.opacity=String(Math.sin(Math.min(1,wp*1.15)*Math.PI)*0.62*fadeIn);
+      }
       for(var ri=0;ri<rings.length;ri++){
         var rp=((ts/1100)+ri/rings.length)%1;
         rings[ri].setAttribute('cx',bcx); rings[ri].setAttribute('cy',bcy);
-        rings[ri].setAttribute('r',String(10+rp*34));
-        rings[ri].style.opacity=String((1-rp)*0.9*Math.min(1,t*5));
+        rings[ri].setAttribute('r',String(9+rp*30));
+        rings[ri].style.opacity=String((1-rp)*0.55*fadeIn);
       }
       try{
         var len=rPath.getTotalLength();
         for(var di=0;di<dots.length;di++){
-          var dp=((ts/1500)+di/dots.length)%1;
+          var dp=((ts/1300)+di/dots.length)%1;
           var pt=rPath.getPointAtLength(len*dp);
           dots[di].setAttribute('cx',pt.x); dots[di].setAttribute('cy',pt.y);
-          dots[di].style.opacity=String(Math.sin(dp*Math.PI)*Math.min(1,t*5));
+          dots[di].setAttribute('r',String(1.8+Math.sin(dp*Math.PI)*1.9));
+          dots[di].style.opacity=String(Math.sin(dp*Math.PI)*fadeIn);
         }
       }catch(e){}
+      // 차량 수신부: 종 쪽을 향해 작은 수신 호가 깜박이며 전파를 받는 것처럼 보인다
+      for(var vi=0;vi<recvs.length;vi++){
+        var vp=((ts/900)+vi/recvs.length)%1;
+        recvs[vi].setAttribute('d',arcD(tx,ty+2,7+vp*17,ang+Math.PI,1.25));
+        recvs[vi].style.strokeWidth=String(2.1-vp*0.9);
+        recvs[vi].style.opacity=String((1-vp)*0.85*fadeIn*(0.35+0.65*fall));
+      }
       // 전파가 차량에 닿을 무렵 차량 둘레에도 링이 퍼진다
       var cp=Math.max(0,(fall-0.72)/0.28);
       carRing.setAttribute('cx',tx); carRing.setAttribute('cy',ty+6);
