@@ -2021,6 +2021,26 @@
     #map-card .map-card-title { color: #4ADE80; }
     #map-card .map-card-title::before { background: #22C55E; }
   }
+  /* 지도·길찾기 제목 오른쪽 도착예정시간 — 네이비·금색 배지 */
+  .map-title-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+  .map-eta {
+    flex: 0 1 auto; margin-left: auto; display: inline-flex; align-items: center; gap: 5px;
+    min-height: 30px; padding: 4px 10px; border-radius: 999px; cursor: pointer;
+    border: 1px solid rgba(212,175,55,.85);
+    background: linear-gradient(135deg, #0B2447 0%, #123B73 100%);
+    box-shadow: 0 2px 7px rgba(11,36,71,.28), inset 0 1px 0 rgba(255,255,255,.22);
+    font-family: inherit; white-space: nowrap; -webkit-tap-highlight-color: transparent;
+  }
+  .map-eta:active { transform: translateY(1px); }
+  .map-eta .eta-ico { font-size: 13px; line-height: 1; }
+  .map-eta .eta-label { font-size: 11.5px; font-weight: 800; letter-spacing: -.02em; color: #F3D27A; }
+  .map-eta .eta-value { font-size: 13.5px; font-weight: 900; letter-spacing: -.02em; color: #FFFFFF; font-variant-numeric: tabular-nums; }
+  .map-eta .eta-value b { color: #FFD34D; font-weight: 900; }
+  @media (max-width: 360px) {
+    .map-eta { padding: 4px 8px; gap: 4px; }
+    .map-eta .eta-label { font-size: 11px; }
+    .map-eta .eta-value { font-size: 12.5px; }
+  }
   .map-target { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
   .map-top {
     display: flex;
@@ -4779,7 +4799,10 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
       </div>
     </div>
     <div class="card" id="map-card">
-      <h2 class="card-title map-card-title">지도·길찾기</h2>
+      <div class="map-title-row">
+        <h2 class="card-title map-card-title">지도·길찾기</h2>
+        <button type="button" class="map-eta" id="map-eta" title="현재 위치에서 선택한 구간·구획까지 차량 도착예정시간" aria-live="polite"><span class="eta-ico" aria-hidden="true">🕒</span><span class="eta-label">도착예정시간:</span><span class="eta-value" id="map-eta-value">눌러서 확인</span></button>
+      </div>
       <div class="map-target">
         <div class="map-top">
           <div class="map-name" id="map-name" title="2-4 구간"><span class="map-sign-p" aria-hidden="true">P</span><span class="map-sign-txt" id="map-sign-txt"><span class="mn-pre">2-</span><span class="mn-num">4</span><span class="mn-tail">구간</span></span></div>
@@ -6085,6 +6108,71 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
   let mapSelBay = null;        // 지도 카드에 표시 중인 구획(깜박임 강조 대상)
   let mapLayoutReady = false;  // 위치 도면 생성기(ZL_* 상수) 초기화 후 true
 
+  // ---- 도착예정시간: 현재 위치 → 선택 구간·구획 차량 경로(OSRM) 기준 ----
+  const mapEtaEl = document.getElementById('map-eta');
+  const mapEtaValueEl = document.getElementById('map-eta-value');
+  let etaDest = null;        // {lat,lng,name}
+  let etaPos = null;         // {lat,lng,at}
+  let etaArrivalAt = 0;      // 도착 예정 시각(ms)
+  let etaSeq = 0;
+  function etaSet(html) { if (mapEtaValueEl) mapEtaValueEl.innerHTML = html; }
+  function etaClock(ms) {
+    try { return new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(ms)); }
+    catch (e) { const d = new Date(ms); return String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0'); }
+  }
+  function etaRender() {
+    if (!etaArrivalAt) return;
+    const remainMin = Math.max(1, Math.round((etaArrivalAt - Date.now()) / 60000));
+    etaSet('약 <b>' + remainMin + '분</b> · ' + etaClock(etaArrivalAt) + ' 도착');
+  }
+  function etaHaversineKm(a, b) {
+    const R = 6371, rad = Math.PI / 180;
+    const dLat = (b.lat - a.lat) * rad, dLng = (b.lng - a.lng) * rad;
+    const h = Math.sin(dLat/2)**2 + Math.cos(a.lat*rad) * Math.cos(b.lat*rad) * Math.sin(dLng/2)**2;
+    return 2 * R * Math.asin(Math.sqrt(h));
+  }
+  async function etaCalc() {
+    if (!etaDest || !etaPos) return;
+    const seq = ++etaSeq;
+    etaSet('계산 중…');
+    let mins = null;
+    try {
+      const url = 'https://router.project-osrm.org/route/v1/driving/' +
+        etaPos.lng.toFixed(6) + ',' + etaPos.lat.toFixed(6) + ';' +
+        etaDest.lng.toFixed(6) + ',' + etaDest.lat.toFixed(6) + '?overview=false';
+      const res = await fetch(url);
+      const data = await res.json();
+      if (data && data.routes && data.routes[0] && isFinite(data.routes[0].duration)) mins = data.routes[0].duration / 60;
+    } catch (e) { /* 아래 거리 추정으로 대체 */ }
+    if (seq !== etaSeq) return;
+    if (mins == null) mins = Math.max(2, etaHaversineKm(etaPos, etaDest) * 1.35 / 22 * 60); // 도심 평균속도 추정
+    etaArrivalAt = Date.now() + mins * 60000;
+    etaRender();
+  }
+  function etaLocate() {
+    if (!navigator.geolocation) { etaSet('위치 미지원'); return; }
+    etaSet('위치 확인 중…');
+    navigator.geolocation.getCurrentPosition(pos => {
+      etaPos = { lat: pos.coords.latitude, lng: pos.coords.longitude, at: Date.now() };
+      etaCalc();
+    }, () => { etaSet('위치 허용 필요'); }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 120000 });
+  }
+  if (mapEtaEl) mapEtaEl.addEventListener('click', etaLocate);
+  setInterval(etaRender, 30000);
+  // 위치 권한이 이미 허용돼 있으면 묻지 않고 자동 계산
+  if (navigator.permissions && navigator.permissions.query) {
+    navigator.permissions.query({ name: 'geolocation' }).then(st => {
+      if (st.state === 'granted') etaLocate();
+      st.onchange = () => { if (st.state === 'granted') etaLocate(); };
+    }).catch(() => {});
+  }
+  function etaSetDest(t) {
+    etaDest = { lat: t.lat, lng: t.lng, name: t.name };
+    etaArrivalAt = 0;
+    if (etaPos && Date.now() - etaPos.at < 180000) etaCalc();
+    else if (etaPos) etaLocate();
+  }
+
   function to6(v) { return Number(v).toFixed(6); }
 
   function bayLatLng(bay) {
@@ -6117,6 +6205,7 @@ body{background:radial-gradient(circle at 50% -8%,rgba(212,175,55,.16),transpare
   function applyMapTarget(t, scroll) {
     if (!t || !isFinite(t.lat) || !isFinite(t.lng)) return;
     mapSel = t;
+    etaSetDest(t);
     const lat = to6(t.lat), lng = to6(t.lng);
     mapFrameEl.href = kakaoPanelUrl(lat, lng, t.name || t.loc || '선택 위치');
     const mapFramePlaceEl = document.getElementById('map-frame-place');
